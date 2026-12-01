@@ -3,7 +3,6 @@ package dev.grapeofwrath.ardanborn.items.rings;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.Ores;
 import dev.grapeofwrath.ardanborn.adornments.AdornmentEffects;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
 import dev.grapeofwrath.ardanborn.weapons.Miruvor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -115,11 +114,6 @@ public final class RingBearer implements Listener {
         setShadow(player, shadow(player) + amount);
     }
 
-    /// Shadow gains are halved for Hobbits, whom the Ring could not easily master.
-    private static double gain(Player player, double amount) {
-        return OriginCheck.is(player, OriginCheck.HOBBIT) ? amount / 2 : amount;
-    }
-
     // ------------------------------------------------------------------ wearing
 
     /** The ring a player is wearing right now, or null: on, and held in the off-hand. */
@@ -173,7 +167,7 @@ public final class RingBearer implements Listener {
             if (player.getPersistentDataContainer().has(WORN)) setWorn(player, false);
             if (eye) {
                 // The Eye sees the Ring in the Nether whether it's worn or not.
-                addShadow(player, gain(player, EYE_SHADOW_PER_SECOND));
+                addShadow(player, EYE_SHADOW_PER_SECOND);
                 applyCurse(player, shadow(player));
                 player.sendActionBar(Component.text("The Eye is upon you. Shadow: " + (int) shadow(player),
                         NamedTextColor.DARK_RED));
@@ -185,7 +179,7 @@ public final class RingBearer implements Listener {
             }
             return;
         }
-        addShadow(player, gain(player, ring.shadowPerSecond() * AdornmentEffects.ringShadow(player) + (eye ? EYE_SHADOW_PER_SECOND : 0)));
+        addShadow(player, ring.shadowPerSecond() * AdornmentEffects.ringShadow(player) + (eye ? EYE_SHADOW_PER_SECOND : 0));
         double shadow = shadow(player);
         applyPowers(player, ring);
         applyCurse(player, shadow);
@@ -222,8 +216,8 @@ public final class RingBearer implements Listener {
         seconds++;
         eyeSeconds.put(id, seconds);
 
-        // The burden: heavier for those not made to bear it.
-        effect(player, PotionEffectType.SLOWNESS, OriginCheck.is(player, OriginCheck.HOBBIT) ? 0 : 1);
+        // The burden.
+        effect(player, PotionEffectType.SLOWNESS, 1);
 
         if (seconds % 5 == 0) stirMordor(player);
         if (seconds % NAZGUL_EVERY_SECONDS == 0 && ThreadLocalRandom.current().nextDouble() < NAZGUL_CHANCE) {
@@ -485,6 +479,6 @@ public final class RingBearer implements Listener {
             event.getBlock().getWorld().dropItemNaturally(event.getBlock().getLocation().add(0.5, 0.5, 0.5),
                     ItemStack.of(Material.GOLD_NUGGET, random.nextInt(1, 4)));
         }
-        addShadow(player, gain(player, GREED_PER_ORE));
+        addShadow(player, GREED_PER_ORE);
     }
 }

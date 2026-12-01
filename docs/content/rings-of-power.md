@@ -36,10 +36,10 @@ Shadow is numbered from 0 to 100, and it is not lost by logging out. While a rin
 
 | Cause | Change |
 |---|---|
-| While a ring is on | It rises at the rate of that ring. In Hobbits it rises at half the rate, and greed likewise. |
+| While a ring is on | It rises at the rate of that ring. |
 | While no ring is on | It falls by 1 every 10 seconds, so that from 100 to 0 is about 17 minutes. |
 | [Miruvor](evenstar.md#miruvor) | It falls by 15. |
-| [Longbottom Pipe](mathom.md#longbottom-pipe) | It falls by 5, or by 10 from the pipe of a Hobbit. |
+| [Longbottom Pipe](mathom.md#longbottom-pipe) | It falls by 5. |
 
 | Shadow | What befalls |
 |---|---|
@@ -78,8 +78,8 @@ When the One Ring is carried into the Nether, whether it is worn or not, the Eye
 
 | Peril | Effect |
 |---|---|
-| The burden | You have Slowness II for as long as you remain there with the ring. Hobbits bear it better, and have Slowness I. |
-| The Eye | Shadow rises by 0.5 each second, and by the ring's own rate besides if it is worn. In Hobbits it rises by half. The wraith-world does not hide you. |
+| The burden | You have Slowness II for as long as you remain there with the ring. |
+| The Eye | Shadow rises by 0.5 each second, and by the ring's own rate besides if it is worn. The wraith-world does not hide you. |
 | The stirring of the Nether | Every 5 seconds the hostile creatures within 24 blocks turn upon you: piglins and brutes, whether you wear gold or no, ghasts, blazes, wither skeletons, hoglins and magma cubes. Zombified piglins do not heed it. |
 | The Nazgûl | Every 3 minutes there is a 30% chance that 2 Ringwraiths are sent, from 24-32 blocks away. They hunt as on the new moon, and turn back if you leave the Nether or lose the ring. |
 

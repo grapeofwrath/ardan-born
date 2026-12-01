@@ -69,7 +69,7 @@ public enum RingType {
         return look;
     }
 
-    /** Shadow gained each second the ring is on (halved for Hobbits). */
+    /** Shadow gained each second the ring is on. */
     public double shadowPerSecond() {
         return shadowPerSecond;
     }

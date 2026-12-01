@@ -45,6 +45,6 @@ The pipe is made from a [stick](race-items.md#armorweaponstools), and it is not 
 | Who | Effect |
 |---|---|
 | Anyone | You and all players within 6 blocks receive Regeneration I for 10 seconds, and 5 [Shadow](rings-of-power.md#shadow) is lifted from each. It may not be used again until 5 minutes have passed. |
-| Hobbits | 10 Shadow is lifted. |
+| Hobbits | The smoke lingers about the place for 30 seconds. Each player who comes within 4 blocks of it is fed once, with 4 hunger and 4 saturation, and given Regeneration I for 20 seconds. |
 
 `custom_model_data`: `mathom`, `mithril`, `sting`, `longbottom_pipe`
