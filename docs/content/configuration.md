@@ -28,9 +28,7 @@ adornments:
 
 ### Morgul wound
 
-These settings control the [Morgul wound](morgul-wound.md).
-
-| Setting | Default | What it does |
+| Name | Default | Function |
 |---|---|---|
 | `enabled` | `true` | Set to `false` to turn wounds off entirely |
 | `chance` | `0.10` | Chance per melee hit from an eligible mob (0.10 is 10%) |
@@ -42,39 +40,33 @@ These settings control the [Morgul wound](morgul-wound.md).
 
 ### Race items
 
-These settings control how strong race item and armor effects are. The numbers on this wiki are at power 1.0, and item tooltips don't show numbers.
-
-| Setting | Default | What it does |
+| Name | Default | Function |
 |---|---|---|
-| `power` | `1.0` | From 0.5 to 3.0. Scales bonus damage, damage reduction, damage dealt, healing and chances. At 2.0, +25% damage becomes +50%. Try 1.5 if mobs are tough, such as with high LevelledMobs levels |
-| `overrides` | none | A power for single items or armor effects, instead of the one above, e.g. `{sting: 1.5}` |
-| `disabled` | none | Items and armor effects that do nothing, e.g. `[sting, fellowship]` |
+| `power` | `1.0` | From 0.5 to 3.0. Scales bonus damage, damage reduction, damage dealt, healing and chances. At 2.0, +25% damage becomes +50%. |
+| `overrides` | none | A power for single items effects, instead of the one above, e.g. `{sting: 1.5}` |
+| `disabled` | none | Items effects that do nothing, e.g. `[sting, fellowship]` |
 
 - A single reduction never goes above 50%, and a single chance never goes above 60%.
 - Power does not change cooldowns, ranges, speed, durations, potion effects or Soft Landing.
-- An id is the name of the item or effect in lower case, with underscores and no accents or apostrophes, such as `axe_of_azaghal`, `durins_wealth`. The Mithril Coat is `mithril`. A typo is reported in the console at startup.
+- An id is the name of the item or effect in lower case, with underscores and no accents or apostrophes, such as `axe_of_azaghal`, `durins_wealth`. The Mithril Coat is `mithril`
 - What a piece does just by being its base item (walking on powder snow, the spyglass, the turtle shell) can't be disabled.
 
 ### Rohirrim
 
-| Setting | Default | What it does |
+| Name | Default | Function |
 |---|---|---|
 | `damage-bonus-cap` | `0.60` | The most that Charge of the Mark, Spear-hardy, the [Spear of the Mark](banner-of-the-mark.md#spear-of-the-mark) and Death! can add to melee damage together (0.60 is 60%). Item power is applied before the cap |
 
 ### Mearas
 
-These settings control the [Mearas](banner-of-the-mark.md#the-mearas).
-
-| Setting | Default | What it does |
+| Name | Default | Function |
 |---|---|---|
 | `chance` | `0.02` | Chance that an eligible foal or wild horse is one of the Mearas (0.02 is 2%). Each horse is rolled once |
 | `shadowfax-chance` | `0.20` | Chance that a new Meara is Shadowfax, while there is none in the world |
 
 ### Adornments
 
-These settings are for [adornments](adornments.md). Their effects also follow the `race-items` settings above, under ids such as `sams_pack`.
-
-| Setting | Default | What it does |
+| Name | Default | Function |
 |---|---|---|
 | `drop-on-death` | `true` | Whether worn adornments drop when a player dies, as armor does. The `keep_inventory` game rule still applies |
 | `resource-pack` | `true` | Offers players the resource pack of the adornments screen, along with the Origins-Reborn pack |

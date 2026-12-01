@@ -23,7 +23,7 @@ Some origins use powers from these addons. If one is missing, those origins can 
 
 [LevelledMobs](https://modrinth.com/plugin/levelledmobs) is also optional. With it, mob levels decide which undead can inflict a [Morgul wound](configuration.md#morgul-wound).
 
-## What happens on startup
+## Startup procedure
 
 - ArdanBorn copies its origins into `plugins/ArdanBorn/origins/`. Existing files are never overwritten, and deleted ones come back.
 - It adds missing layer defaults to `plugins/Origins-Reborn/config.yml`:

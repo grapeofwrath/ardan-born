@@ -1,22 +1,13 @@
 ---
 title: "Origins"
 ---
-Every player picks three origins, one from each layer, and has the powers of all three.
+Every player picks one origin from each layer.
 
-| Order | Layer | Notes |
+| Order | Layer | |
 |---|---|---|
-| 1 | [Ancestry](ancestries.md) | Each has a [race item](race-items.md) |
-| 2 | [Class](classes.md) | Any class goes with any ancestry |
+| 1 | [Ancestry](ancestries.md) | |
+| 2 | [Class](classes.md) | |
 | 3 | [Size](sizes.md) | Defaults to Normal Size |
-
-## Reading an origin
-
-| Entry | Meaning |
-|---|---|
-| Impact | Origins-Reborn's rating of how much the origin changes the game, None to High |
-| Icon | The item that stands for it |
-| File | Its file in `plugins/ArdanBorn/origins/` |
-| From | The plugin a power comes from |
 
 ## Powers
 
