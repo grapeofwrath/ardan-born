@@ -15,7 +15,7 @@ When it is made it has the likeness of white dye.
 
 ## Isengard armor
 
-Any [armor](race-items.md#armor) of diamond or netherite may be joined with the White Hand.
+Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be joined with the White Hand.
 
 | Piece | Effect |
 |---|---|
@@ -27,7 +27,7 @@ Any [armor](race-items.md#armor) of diamond or netherite may be joined with the 
 
 ## Scimitar of Isengard
 
-The scimitar is made from a [sword](race-items.md#weapons) of diamond or netherite.
+The scimitar is made from a [sword](race-items.md#armorweaponstools) of diamond or netherite.
 
 | Who | Effect |
 |---|---|
@@ -36,7 +36,7 @@ The scimitar is made from a [sword](race-items.md#weapons) of diamond or netheri
 
 ## Orc-draught
 
-The draught is made from a [glass bottle](race-items.md#tools), and it is not used up.
+The draught is made from a [glass bottle](race-items.md#armorweaponstools), and it is not used up.
 
 | Who | Effect |
 |---|---|

@@ -15,7 +15,7 @@ When it is made it has the likeness of a heart of the sea.
 
 ## Imladris armor
 
-Any [armor](race-items.md#armor) of diamond or netherite may be joined with the Evenstar.
+Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be joined with the Evenstar.
 
 | Piece | Effect |
 |---|---|
@@ -27,7 +27,7 @@ Any [armor](race-items.md#armor) of diamond or netherite may be joined with the 
 
 ## Hadhafang
 
-Hadhafang is made from a [sword](race-items.md#weapons) of diamond or netherite.
+Hadhafang is made from a [sword](race-items.md#armorweaponstools) of diamond or netherite.
 
 | Who | Effect |
 |---|---|
@@ -36,7 +36,7 @@ Hadhafang is made from a [sword](race-items.md#weapons) of diamond or netherite.
 
 ## Miruvor
 
-The cordial is made from a [honey bottle](race-items.md#tools), and one Evenstar makes one draught.
+The cordial is made from a [honey bottle](race-items.md#armorweaponstools), and one Evenstar makes one draught.
 
 | Who | Effect when it is drunk |
 |---|---|

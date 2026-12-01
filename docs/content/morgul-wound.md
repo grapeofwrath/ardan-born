@@ -9,7 +9,7 @@ It is dealt by a melee hit, and by these mobs only; and no one can bear more tha
 
 | Mob | Chance with each hit |
 |---|---|
-| [Undead](lore-and-items.md#undead) of level 30 or higher, where [LevelledMobs](https://modrinth.com/plugin/levelledmobs) is installed | 10% |
+| Undead of level 30 or higher, where [LevelledMobs](https://modrinth.com/plugin/levelledmobs) is installed | 10% |
 | Wither skeletons, where it is not | 10% |
 | [Servants of the Enemy and Ringwraiths](rings-of-power.md#those-who-hunt-the-rings) | 50% |
 

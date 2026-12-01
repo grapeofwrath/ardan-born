@@ -15,7 +15,7 @@ When it is made it has the likeness of a heart of the sea.
 
 ## Alqualondë armor
 
-Any [armor](race-items.md#armor) of diamond or netherite may be joined with the Pearl.
+Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be joined with the Pearl.
 
 | Piece | Effect |
 |---|---|
@@ -31,7 +31,7 @@ The helmet has the form of a turtle shell, yet it has the full stats of the diam
 
 ## Spear of the Havens
 
-The spear is made from a [trident](race-items.md#weapons).
+The spear is made from a [trident](race-items.md#armorweaponstools).
 
 | Who | Effect |
 |---|---|
@@ -41,7 +41,7 @@ The spear is made from a [trident](race-items.md#weapons).
 
 ## Net of the Havens
 
-The net is made from a [lead](race-items.md#tools).
+The net is made from a [lead](race-items.md#armorweaponstools).
 
 | Who | Effect |
 |---|---|

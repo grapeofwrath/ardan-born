@@ -15,7 +15,7 @@ When it is made it has the likeness of honeycomb that glints.
 
 ## Carrock armor
 
-Any [armor](race-items.md#armor) of diamond or netherite may be joined with the Honey.
+Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be joined with the Honey.
 
 | Piece | Effect |
 |---|---|
@@ -27,7 +27,7 @@ Any [armor](race-items.md#armor) of diamond or netherite may be joined with the 
 
 ## Hunting Bow
 
-The bow is made from a [bow](race-items.md#weapons).
+The bow is made from a [bow](race-items.md#armorweaponstools).
 
 | Who | Effect |
 |---|---|
@@ -39,7 +39,7 @@ The bow is made from a [bow](race-items.md#weapons).
 
 ## Skin-changer's Claw
 
-The claw is made from a [flint](race-items.md#tools).
+The claw is made from a [flint](race-items.md#armorweaponstools).
 
 | Who | Effect |
 |---|---|

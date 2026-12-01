@@ -15,7 +15,7 @@ When it is made it has the likeness of a nether star.
 
 ## Citadel armor
 
-Any [armor](race-items.md#armor) of diamond or netherite may be joined with the Star.
+Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be joined with the Star.
 
 | Piece | Effect |
 |---|---|
@@ -27,16 +27,16 @@ Any [armor](race-items.md#armor) of diamond or netherite may be joined with the 
 
 ## Andúril
 
-Andúril is made from a [sword](race-items.md#weapons) of diamond or netherite.
+Andúril is made from a [sword](race-items.md#armorweaponstools) of diamond or netherite.
 
 | Who | Effect |
 |---|---|
-| Anyone | It sets the [undead](lore-and-items.md#undead) alight, and deals 5% more damage for each other player within 12 blocks, up to 15%. |
+| Anyone | It sets the undead alight, and deals 5% more damage for each other player within 12 blocks, up to 15%. |
 | Dúnedain | One more player is counted, so that one who is alone has 5%. |
 
 ## Horn of Gondor
 
-The horn is made from a [goat horn](race-items.md#tools) of any tune.
+The horn is made from a [goat horn](race-items.md#armorweaponstools) of any tune.
 
 | Who | Effect |
 |---|---|

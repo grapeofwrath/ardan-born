@@ -15,7 +15,7 @@ When it is made it has the likeness of raw gold that glows.
 
 ## Arkenstone armor
 
-Any [armor](race-items.md#armor) of diamond or netherite may be joined with the Arkenstone, and some of its powers are greater in netherite.
+Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be joined with the Arkenstone, and some of its powers are greater in netherite.
 
 | Piece | Effect |
 |---|---|
@@ -31,7 +31,7 @@ The boots have the form of leather boots, yet they have the full stats of the di
 
 ## Axe of Azaghâl
 
-The axe is made from an [axe](race-items.md#weapons) of diamond or netherite.
+The axe is made from an [axe](race-items.md#armorweaponstools) of diamond or netherite.
 
 | Who | Effect |
 |---|---|
@@ -40,7 +40,7 @@ The axe is made from an [axe](race-items.md#weapons) of diamond or netherite.
 
 ## Arkenstone Pickaxe
 
-The pickaxe is made from a [pickaxe](race-items.md#weapons) of diamond or netherite.
+The pickaxe is made from a [pickaxe](race-items.md#armorweaponstools) of diamond or netherite.
 
 | Who | Effect |
 |---|---|

@@ -15,7 +15,7 @@ When it is made it has the likeness of glowstone dust that glints.
 
 ## Gondolin armor
 
-Any [armor](race-items.md#armor) of diamond or netherite may be joined with the Light.
+Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be joined with the Light.
 
 | Piece | Effect |
 |---|---|
@@ -27,7 +27,7 @@ Any [armor](race-items.md#armor) of diamond or netherite may be joined with the 
 
 ## Orcrist
 
-Orcrist is made from a [sword](race-items.md#weapons) of diamond or netherite.
+Orcrist is made from a [sword](race-items.md#armorweaponstools) of diamond or netherite.
 
 | Who | Effect |
 |---|---|
@@ -36,7 +36,7 @@ Orcrist is made from a [sword](race-items.md#weapons) of diamond or netherite.
 
 ## Phial of Galadriel
 
-The phial is made from a [glass bottle](race-items.md#tools). It does not stack, and it is never filled with water.
+The phial is made from a [glass bottle](race-items.md#armorweaponstools). It does not stack, and it is never filled with water.
 
 | Who | Effect |
 |---|---|

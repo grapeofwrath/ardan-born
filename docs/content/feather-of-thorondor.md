@@ -15,7 +15,7 @@ When it is made it has the likeness of a feather.
 
 ## Thorondor armor
 
-Any [armor](race-items.md#armor) of diamond or netherite may be joined with the Feather.
+Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be joined with the Feather.
 
 | Piece | Effect |
 |---|---|
@@ -31,7 +31,7 @@ The helmet is a spyglass, but worn upon the head it has the full stats and the l
 
 ## Aeglos
 
-Aeglos is made from a [spear](race-items.md#weapons) of diamond or netherite.
+Aeglos is made from a [spear](race-items.md#armorweaponstools) of diamond or netherite.
 
 | Who | Effect |
 |---|---|
@@ -40,7 +40,7 @@ Aeglos is made from a [spear](race-items.md#weapons) of diamond or netherite.
 
 ## Breath of Manwë
 
-The Breath is made from a [breeze rod](race-items.md#tools).
+The Breath is made from a [breeze rod](race-items.md#armorweaponstools).
 
 | Who | Effect |
 |---|---|

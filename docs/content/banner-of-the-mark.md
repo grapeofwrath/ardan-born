@@ -15,7 +15,7 @@ When it is made it has the likeness of a green banner.
 
 ## Edoras armor
 
-Any [armor](race-items.md#armor) of diamond or netherite may be joined with the Banner. You ride, in these tables, when you are upon a horse, donkey, mule, camel or llama, and your mount gallops when it goes 4 or more blocks in a second.
+Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be joined with the Banner. You ride, in these tables, when you are upon a horse, donkey, mule, camel or llama, and your mount gallops when it goes 4 or more blocks in a second.
 
 | Piece | Effect |
 |---|---|
@@ -27,7 +27,7 @@ Any [armor](race-items.md#armor) of diamond or netherite may be joined with the 
 
 ## Spear of the Mark
 
-The spear is made from a [spear](race-items.md#weapons) of diamond or netherite.
+The spear is made from a [spear](race-items.md#armorweaponstools) of diamond or netherite.
 
 | Who | Effect |
 |---|---|

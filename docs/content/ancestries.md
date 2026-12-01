@@ -53,7 +53,7 @@ title: "Ancestries"
 | [Undying Body](powers.md#undying-body) | Immune to Poison and Hunger from every source. | ArdanBorn |
 | [Deep Lore](powers.md#deep-lore) | Enchanting costs 1 fewer level, but never less than the option's slot number (1, 2 or 3). Lapis cost and enchantments don't change. | ArdanBorn |
 | [Elven-wrought](powers.md#elven-wrought) | Tools, weapons, armor, shields, elytra and fishing rods have a 40% chance to lose no durability when used. Stacks with Unbreaking. | ArdanBorn |
-| [Wrath of the Noldor](powers.md#wrath-of-the-noldor) | Melee hits deal 25% more damage to the [undead](lore-and-items.md#undead) and to creatures of the Nether. Not projectiles. | ArdanBorn |
+| [Wrath of the Noldor](powers.md#wrath-of-the-noldor) | Melee hits deal 25% more damage to the undead and to creatures of the Nether. Not projectiles. | ArdanBorn |
 
 ## Silvan
 

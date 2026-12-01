@@ -32,7 +32,7 @@ At a smithing table the Smith sets these things, and the rune-stone and the lapi
 | Middle | Weapon or tool |
 | Last | 1 lapis lazuli |
 
-The item keeps its enchantments, damage and name, and any race-item upgrade; and an item that bears a rune may still become a [race item](race-items.md#weapons), and keeps its rune. The runes are written at the end of its tooltip.
+The item keeps its enchantments, damage and name, and any race-item upgrade; and an item that bears a rune may still become a [race item](race-items.md#armorweaponstools), and keeps its rune. The runes are written at the end of its tooltip.
 
 ### How many runes
 
@@ -47,12 +47,12 @@ When an item can hold no more, a new rune takes the place of the oldest. Diamond
 
 | Rune | Inscribed upon | Effect |
 |---|---|---|
-| **Westernesse** | Swords, axes, spears, maces, tridents | ×1.3 melee damage to the [undead](lore-and-items.md#undead) |
+| **Westernesse** | Swords, axes, spears, maces, tridents | ×1.3 melee damage to the undead |
 | **Warning** | Swords, axes, spears, maces, tridents | While you hold it and a monster is within 16 blocks, your action bar reads *Your blade is kindled blue*, and blue sparks are seen at the blade. |
 | **Frost** | Swords, axes, spears, maces, tridents, bows, crossbows | Melee hits, arrows and thrown tridents give Slowness I for 2 seconds. |
 | **Delving** | Pickaxes | Iron, copper and gold ore, and their deepslate forms, yield ingots. Fortune multiplies them still. |
 | **Harvest** | Hoes | Right-click a ripe crop, and every ripe crop in the 3×3 about it is reaped, and replanted from its own drops, at the cost of 1 durability. |
-| **Vein** | Pickaxes | Mine an [ore](lore-and-items.md#ores) while sneaking, and the connected ore of the same kind is broken with it, up to 16 more blocks. |
+| **Vein** | Pickaxes | Mine an ore while sneaking, and the connected ore of the same kind is broken with it, up to 16 more blocks. |
 
 ### Details
 

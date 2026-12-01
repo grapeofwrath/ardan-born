@@ -15,7 +15,7 @@ The leaves may be of any kind, and of several kinds together. When it is made it
 
 ## Lórien armor
 
-Any [armor](race-items.md#armor) of diamond or netherite may be joined with the Leaf.
+Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be joined with the Leaf.
 
 | Piece | Effect |
 |---|---|
@@ -31,7 +31,7 @@ The chestplate has the form of a leather tunic, yet it has the full stats of the
 
 ## Bow of the Galadhrim
 
-The bow is made from a [bow](race-items.md#weapons).
+The bow is made from a [bow](race-items.md#armorweaponstools).
 
 | Who | Effect |
 |---|---|
@@ -40,7 +40,7 @@ The bow is made from a [bow](race-items.md#weapons).
 
 ## Hithlain
 
-The rope is made from a [lead](race-items.md#tools).
+The rope is made from a [lead](race-items.md#armorweaponstools).
 
 | Who | Effect |
 |---|---|

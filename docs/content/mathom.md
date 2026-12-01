@@ -15,7 +15,7 @@ When it is made it has the likeness of a bundle.
 
 ## Mithril armor
 
-Any [armor](race-items.md#armor) of diamond or netherite may be joined with the Mathom, and becomes thereafter a piece of this harness.
+Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be joined with the Mathom, and becomes thereafter a piece of this harness.
 
 | Piece | Effect |
 |---|---|
@@ -31,7 +31,7 @@ The coat has the form of chain mail, yet in strength it is the equal of the diam
 
 ## Sting
 
-Sting is made from a [sword](race-items.md#weapons) of diamond or netherite.
+Sting is made from a [sword](race-items.md#armorweaponstools) of diamond or netherite.
 
 | Who | Effect |
 |---|---|
@@ -40,7 +40,7 @@ Sting is made from a [sword](race-items.md#weapons) of diamond or netherite.
 
 ## Longbottom Pipe
 
-The pipe is made from a [stick](race-items.md#tools), and it is not consumed in the smoking.
+The pipe is made from a [stick](race-items.md#armorweaponstools), and it is not consumed in the smoking.
 
 | Who | Effect |
 |---|---|

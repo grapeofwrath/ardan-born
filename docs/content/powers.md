@@ -409,7 +409,7 @@ Speed I in woodland biomes and for 3 seconds after leaving.
 
 ### Wrath of the Noldor
 
-Melee hits deal 25% more damage to the [undead](lore-and-items.md#undead) and to creatures of the Nether. Not projectiles.
+Melee hits deal 25% more damage to the undead and to creatures of the Nether. Not projectiles.
 
 - Creatures of the Nether: blazes, ghasts, magma cubes, hoglins, piglins, piglin brutes.
 
