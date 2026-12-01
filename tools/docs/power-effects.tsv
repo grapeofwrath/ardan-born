@@ -42,7 +42,7 @@ ardanborn:undying_body	Immune to Poison and Hunger from every source.
 ardanborn:unseen	While you sneak, hostile mobs more than 6 blocks away don't notice you.
 ardanborn:wayfarer	25% chance not to lose a hunger point. Saturation drains as usual.
 ardanborn:woodland_stride	Speed I in woodland biomes and for 3 seconds after leaving.
-ardanborn:wrath_of_the_noldor	Melee hits deal 25% more damage to the [undead](lore-and-items.md#undead) and to creatures of the Nether. Not projectiles.
+ardanborn:wrath_of_the_noldor	Melee hits deal 25% more damage to the undead and to creatures of the Nether. Not projectiles.
 origins:fall_immunity	No fall damage. Landing on a magma block still burns.
 origins:aerial_combatant	Double damage while gliding. Stacks with [Aeglos](feather-of-thorondor.md#aeglos).
 origins:aqua_affinity	Mine underwater at normal speed, with no helmet enchantment.
