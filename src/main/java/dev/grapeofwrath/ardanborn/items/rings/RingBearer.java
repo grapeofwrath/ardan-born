@@ -12,7 +12,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
-import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -314,12 +313,6 @@ public final class RingBearer implements Listener {
         Notices.actionBar(player, Component.text("You cannot let it from your grasp!", RingType.ONE.color()));
     }
 
-    /// Thrown while looking upon lava, it always goes: Mount Doom must stay within reach.
-    private static boolean facingFire(Player player) {
-        Block target = player.getTargetBlockExact(5, FluidCollisionMode.ALWAYS);
-        return target != null && target.getType() == Material.LAVA;
-    }
-
     /// Dropping it, with Q or out of the inventory screen. Worn, it cannot be; once off, it takes a roll.
     @EventHandler(ignoreCancelled = true)
     public void onDropOne(PlayerDropItemEvent event) {
@@ -330,7 +323,6 @@ public final class RingBearer implements Listener {
             cannotLetGo(player);
             return;
         }
-        if (facingFire(player)) return;
         if (!letGo(player, "You tighten your grip…")) event.setCancelled(true);
     }
 
