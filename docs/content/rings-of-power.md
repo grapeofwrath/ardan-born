@@ -71,23 +71,19 @@ On nights of the new moon the Black Riders are abroad in the Overworld, and they
 - They depart at dawn, or after 5 minutes. If you carry the ring no longer, they lose your trail after 30 seconds.
 - From them the wraith-world does not hide you. They leave nothing behind when slain, and one in five of their melee hits leaves a [Morgul wound](morgul-wound.md).
 
-The new moon returns every 8 days, four days after the full.
-
 ### The One Ring in the Nether
 
-When the One Ring is carried into the Nether, whether it is worn or not, the Eye is drawn to it, and your action bar reads *The Eye is turned upon you.*
+When the One Ring is carried into the Nether by a finger or a pocket, the Eye is drawn to it along with all his might:
 
-| Peril | Effect |
-|---|---|
-| The burden | You have Slowness II for as long as you remain there with the ring. |
-| The Eye | Shadow rises by 0.4 each second, and by the ring's own rate besides if it is worn. The wraith-world does not hide you. |
-| The grip | While the ring is on, it will not leave your hand: it cannot be dropped, swapped or moved from your off-hand. Each attempt to take it off succeeds at a chance of 100 less your Shadow, in percent, but never less than 10%; and each other player within 8 blocks adds 5% more, up to 15%. After a failed attempt you must wait a second. |
-| Parting with it | When it is off, to drop it or lay it in a container needs the same chance. But if you cast it while looking upon lava within 5 blocks, it always goes. |
-| Betrayal | At 100 Shadow the ring does not leave you. It puts itself upon your hand, and the rest of [betrayal](#betrayal) comes upon you. |
-| The stirring of the Nether | Every 5 seconds the hostile creatures within 24 blocks turn upon you: piglins and brutes, whether you wear gold or no, ghasts, blazes, wither skeletons, hoglins and magma cubes. Zombified piglins do not heed it. |
-| The Nazgûl | Every 3 minutes there is a 30% chance that 2 Ringwraiths are sent, from 24-32 blocks away. They hunt as on the new moon, and turn back if you leave the Nether or lose the ring. |
+- You have Slowness II for as long as you remain there with the ring.
+- Shadow rises by 0.4 each second, and by the ring's own rate besides if it is worn. The wraith-world does not hide you.
+- While the ring is on, it will not leave your hand: it cannot be dropped, swapped or moved from your off-hand. Each attempt to take it off succeeds at a chance of 100 less your Shadow, in percent, but never less than 10%; and each other player within 8 blocks adds 5% more, up to 15%. After a failed attempt you must wait a second.
+- When it is off, to drop it or lay it in a container needs the same chance. But if you cast it while looking upon lava within 5 blocks, it always goes.
+- At 100 Shadow the ring does not leave you. It puts itself upon your hand, and the rest of [betrayal](#betrayal) comes upon you.
+- Every 5 seconds the hostile creatures within 24 blocks turn upon you: piglins and brutes, whether you wear gold or no, ghasts, blazes, wither skeletons, hoglins and magma cubes. Zombified piglins do not heed it.
+- Every 3 minutes there is a 30% chance that 2 Ringwraiths are sent, from 24-32 blocks away. They hunt as on the new moon, and turn back if you leave the Nether or lose the ring.
 
-Only at [Mount Doom](#mount-doom) may this be ended.
+Only in [Mount Doom](#mount-doom) may this be stopped.
 
 ## Unique rings
 
