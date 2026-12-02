@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.CustomModelData;
 import io.papermc.paper.datacomponent.item.ItemLore;
@@ -75,7 +75,7 @@ public final class Aeglos implements ToolUpgrade, Listener {
         if (victim.isGlowing() || victim.hasPotionEffect(PotionEffectType.GLOWING)) {
             event.setDamage(event.getDamage() * ItemPower.bonus(ID, GLOWING_BONUS));
         }
-        if (player.isGliding() && OriginCheck.is(player, OriginCheck.GREAT_EAGLE)) {
+        if (player.isGliding() && PlayerHeritage.is(player, PlayerHeritage.GREAT_EAGLE)) {
             victim.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, MARK_TICKS, 0, true, false, false));
         }
     }

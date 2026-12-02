@@ -4,7 +4,7 @@ import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -26,7 +26,7 @@ public final class WindlordEffect extends PieceEffect implements Listener {
     private final Map<UUID, Flight> flights = new HashMap<>();
 
     public WindlordEffect(String setId) {
-        super("windlord", "Windlord", setId, null, OriginCheck.GREAT_EAGLE);
+        super("windlord", "Windlord", setId, null, PlayerHeritage.GREAT_EAGLE);
     }
 
     @Override

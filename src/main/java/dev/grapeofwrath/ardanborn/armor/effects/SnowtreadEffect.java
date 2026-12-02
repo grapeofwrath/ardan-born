@@ -4,7 +4,7 @@ import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.SetEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import net.kyori.adventure.text.Component;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Tag;
@@ -50,7 +50,7 @@ public final class SnowtreadEffect implements SetEffect {
 
     @Override
     public void tick(Player player, ArmorTier tier) {
-        boolean dwarf = OriginCheck.is(player, OriginCheck.DWARF);
+        boolean dwarf = PlayerHeritage.is(player, PlayerHeritage.DWARF);
         Effects.modifier(player, Attribute.STEP_HEIGHT, STEP_KEY, dwarf ? STEP_BONUS : 0,
                 AttributeModifier.Operation.ADD_NUMBER);
         boolean onStone = Tag.BASE_STONE_OVERWORLD.isTagged(

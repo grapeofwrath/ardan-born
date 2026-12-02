@@ -3,8 +3,8 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Particle;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -23,7 +23,7 @@ public final class MaulEffect extends PieceEffect implements Listener {
     private final Map<UUID, Integer> hits = new HashMap<>();
 
     public MaulEffect(String setId) {
-        super("maul", "Maul", setId, null, OriginCheck.BEORNING);
+        super("maul", "Maul", setId, null, PlayerHeritage.BEORNING);
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class MaulEffect extends PieceEffect implements Listener {
     public void onHit(EntityDamageByEntityEvent event) {
         Player player = Effects.meleeAttacker(event);
         if (player == null || !(event.getEntity() instanceof LivingEntity victim) || !worn(player)) return;
-        int every = OriginAbilities.isNight(player.getWorld()) && own(player) ? 3 : 4;
+        int every = Powers.isNight(player.getWorld()) && own(player) ? 3 : 4;
         if (hits.merge(player.getUniqueId(), 1, Integer::sum) < every) return;
         hits.remove(player.getUniqueId());
         double splash = ItemPower.amount(id, event.getFinalDamage() * 0.5);

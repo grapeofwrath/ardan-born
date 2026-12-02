@@ -1,0 +1,12 @@
+name: Beastfriend
+layer: class
+order: 8
+icon: bone
+description: >-
+  As Beren was, and Lúthien, so are these: the friends of wild things. No beast troubles them, and those in their
+  keeping are hardy; and Huan, the hound of Valinor, comes at their call.
+powers:
+  - friend_of_beasts
+  - call_of_huan
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

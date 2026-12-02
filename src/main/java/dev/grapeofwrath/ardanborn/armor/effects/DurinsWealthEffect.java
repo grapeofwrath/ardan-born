@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.Ores;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Item;
@@ -18,7 +18,7 @@ import java.util.List;
 /// Full set: ores sometimes yield double.
 public final class DurinsWealthEffect extends PieceEffect implements Listener {
     public DurinsWealthEffect(String setId) {
-        super("durins_wealth", "Durin's Wealth", setId, null, OriginCheck.DWARF);
+        super("durins_wealth", "Durin's Wealth", setId, null, PlayerHeritage.DWARF);
     }
 
     @Override

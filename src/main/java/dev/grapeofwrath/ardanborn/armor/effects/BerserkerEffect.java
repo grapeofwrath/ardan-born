@@ -4,7 +4,7 @@ import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
@@ -16,7 +16,7 @@ public final class BerserkerEffect extends PieceEffect {
     private static final NamespacedKey KEY = Keys.key("berserker");
 
     public BerserkerEffect(String setId) {
-        super("berserker", "Berserker", setId, null, OriginCheck.URUK_HAI);
+        super("berserker", "Berserker", setId, null, PlayerHeritage.URUK_HAI);
     }
 
     @Override

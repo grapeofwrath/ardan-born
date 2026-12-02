@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
 import dev.grapeofwrath.ardanborn.armor.sets.ArkenstoneSet;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.CustomModelData;
 import io.papermc.paper.datacomponent.item.ItemLore;
@@ -122,7 +122,7 @@ public final class ArkenstonePickaxe implements ToolUpgrade, Listener {
     @EventHandler(ignoreCancelled = true)
     public void onWear(PlayerItemDamageEvent event) {
         Player player = event.getPlayer();
-        if (boring.contains(player.getUniqueId()) && OriginCheck.is(player, OriginCheck.DWARF)) {
+        if (boring.contains(player.getUniqueId()) && PlayerHeritage.is(player, PlayerHeritage.DWARF)) {
             event.setCancelled(true);
         }
     }

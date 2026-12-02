@@ -2,13 +2,329 @@
 title: "Powers"
 entries: true
 ---
-## ArdanBorn powers
+## Ancestry powers
 
 ### Axe of Durin
 
 Axes deal 20% more damage and give Slowness I for 2 seconds.
 
-`ardanborn:axe_of_durin` · from ArdanBorn · used by [Dwarf](ancestries.md#dwarf)
+Used by [Dwarf](ancestries.md#dwarf)
+
+### Baggins' Pocket
+
+9 extra inventory slots, kept on death. Right-click your chestplate slot, or use `/pocket`, to open them. If you stop being a Hobbit, what is in them is given back to you.
+
+Used by [Hobbit](ancestries.md#hobbit)
+
+### Bane of Mirkwood
+
+Arrows and thrown tridents deal 20% more damage while you're in a [woodland biome](powers.md#woodland-stride), and 50% more to spiders and cave spiders.
+
+- The two bonuses stack: ×1.8 against a spider in woodland.
+
+Used by [Silvan](ancestries.md#silvan)
+
+### Bane of the Dunlendings
+
+Melee hits and projectiles deal 20% more damage to illagers.
+
+- Illagers: pillagers, vindicators, evokers and illusioners. Not ravagers, vexes or witches.
+- Not part of the 60% cap; multiplies with it.
+
+Used by [Rohirrim](ancestries.md#rohirrim)
+
+### Battle-fury
+
+A kill gives Speed I for 8 seconds and Strength I for 5. Killing players counts. New kills refresh the timers.
+
+Used by [Uruk-hai](ancestries.md#uruk-hai)
+
+### Bear-strength
+
++10 hearts, for 20 in all.
+
+Used by [Beorning](ancestries.md#beorning)
+
+### Bearer
+
+Players can right-click you to ride on your back, including while you glide. A rider takes no fall damage while carried, and has Slow Falling while carried and for 5 seconds after.
+
+Used by [Great Eagle](ancestries.md#great-eagle)
+
+### Bee-friend
+
+Bees don't attack when you take honey or honeycomb, with or without a campfire. Honey bottles heal you 2 hearts.
+
+Used by [Beorning](ancestries.md#beorning)
+
+### Breath of the Sea
+
+Breathe underwater indefinitely.
+
+Used by [Teleri](ancestries.md#teleri)
+
+### Breeder of the Mark
+
+Foals you breed have speed, jump and health no lower than the average of their parents, and grow up in 10 minutes. They can be one of the [Mearas](banner-of-the-mark.md#the-mearas).
+
+- Each quality is the better of the foal's own and its parents' average.
+- Works on mules, but only horses can be Mearas.
+
+Used by [Rohirrim](ancestries.md#rohirrim)
+
+### Charge of the Mark
+
+Melee hits while riding deal 20% more damage. After 3 seconds of galloping, the next melee hit also knocks a monster back.
+
+- Riding means a horse, donkey, mule, camel or llama. Galloping is 4 blocks per second or more.
+- A hit that knocks a monster back starts the 3 seconds again. Bosses aren't knocked back.
+- Adds to Spear-hardy, the [Spear of the Mark](banner-of-the-mark.md#spear-of-the-mark) and Death!, up to [60%](configuration.md#rohirrim) together.
+
+Used by [Rohirrim](ancestries.md#rohirrim)
+
+### Deep Lore
+
+Enchanting costs 1 fewer level, but never less than the option's slot number (1, 2 or 3). Lapis cost and enchantments don't change.
+
+Used by [Noldor](ancestries.md#noldor)
+
+### Delver's Instinct
+
+Haste I and Night Vision below Y 50 where sky light is under 4.
+
+- Night Vision lasts 16 seconds after you leave.
+
+Used by [Dwarf](ancestries.md#dwarf)
+
+### Elven-wrought
+
+Tools, weapons, armor, shields, elytra and fishing rods have a 40% chance to lose no durability when used. Stacks with Unbreaking.
+
+Used by [Noldor](ancestries.md#noldor)
+
+### Eyes of the Dark
+
+Night Vision while not in water. Milk removes it only briefly.
+
+Used by [Uruk-hai](ancestries.md#uruk-hai)
+
+### Forge-hardened
+
+40% less damage from fire, burning, lava and magma blocks. You can still catch fire. Works alongside Fire Resistance.
+
+Used by [Dwarf](ancestries.md#dwarf)
+
+### Fortunate Folk
+
+Permanent Luck I: better fishing treasure and some chest loot.
+
+Used by [Hobbit](ancestries.md#hobbit)
+
+### Gift of Men
+
+25% more experience from all sources, rounded up per orb or reward (a 1-point orb gives 2).
+
+- Sources include mobs, ore, smelting, breeding, fishing and trading.
+
+Used by [Dúnedain](ancestries.md#dúnedain)
+
+### Gift of the Winds
+
+Sneak while gliding to launch about 20 blocks up. 30-second cooldown. Doesn't work from the ground.
+
+Used by [Great Eagle](ancestries.md#great-eagle)
+
+### Healer of Imladris
+
+Instant Health, Regeneration and golden apples heal you 50% more.
+
+- Any source: beacons, [Star of Eärendil](#star-of-eärendil), [Staff of Rest](#staff-of-rest), [Healing Presence](#healing-presence).
+- Not natural regeneration from hunger.
+
+Used by [Peredhil](ancestries.md#peredhil)
+
+### Hope Unquenched
+
+Damage that leaves you alive at or below 30% health gives Resistance I and Regeneration I for 8 seconds. 90-second cooldown, from when it triggers.
+
+Used by [Dúnedain](ancestries.md#dúnedain)
+
+### Iron Stomach
+
+Food never gives you Hunger, Poison or Nausea, including raw chicken, pufferfish and suspicious stew. Potions and mobs still can.
+
+Used by [Uruk-hai](ancestries.md#uruk-hai)
+
+### Isengard Quarrier
+
+Mine natural stone without a pickaxe, as fast as with a wooden one, and still get its drop: stone, deepslate, tuff, granite, diorite, andesite, sandstones, blackstone, netherrack.
+
+Used by [Uruk-hai](ancestries.md#uruk-hai)
+
+### Leaf-walker
+
+No fall damage landing on leaves. Speed II and Jump Boost II while on leaves and for 2 seconds after.
+
+- Any leaves, including azalea and mangrove. You can't pass through them.
+
+Used by [Silvan](ancestries.md#silvan)
+
+### Lembas
+
+Bread fills hunger and saturation and gives Regeneration I for 5 seconds. 60-second cooldown; until then bread is ordinary.
+
+Used by [Silvan](ancestries.md#silvan)
+
+### Light of the Eldar
+
+Night Vision while not in water. Milk removes it only briefly.
+
+Used by [Noldor](ancestries.md#noldor)
+
+### Long Reach
+
++1.5 blocks of reach for blocks and entities.
+
+Used by [Dúnedain](ancestries.md#dúnedain)
+
+### Mahal's Gift
+
+Ores drop as if your tool had 1 more level of Fortune.
+
+Used by [Dwarf](ancestries.md#dwarf)
+
+### Moonbound
+
+At night in the Overworld (time 13000-23000): Strength I. Gibbous moon (either): also Speed I. Full moon: Strength II, Speed I and Resistance I.
+
+- The sky needn't be visible.
+- Moon phase: `/time query day`, divided by 8; a remainder of 0 is full.
+
+Used by [Beorning](ancestries.md#beorning)
+
+### Pearls of Alqualondë
+
+Luck I while holding a fishing rod in either hand. Each catch has a 25% chance to be doubled. Stacks with Luck of the Sea.
+
+Used by [Teleri](ancestries.md#teleri)
+
+### Ranger's Stride
+
+Jump Boost II while sprinting.
+
+Used by [Dúnedain](ancestries.md#dúnedain)
+
+### Sea's Vigor
+
++2 hearts while in water or rain. They start empty and are lost, with any health in them, when you leave.
+
+Used by [Teleri](ancestries.md#teleri)
+
+### Second Breakfast
+
+Food restores 1 more hunger point and 2 more saturation, up to full.
+
+Used by [Hobbit](ancestries.md#hobbit)
+
+### Shipwright's Hands
+
+Mine underwater at normal speed, with no helmet enchantment.
+
+Used by [Teleri](ancestries.md#teleri)
+
+### Soft-footed
+
+Sculk sensors and shriekers don't detect you walking, landing, eating or drinking.
+
+Used by [Hobbit](ancestries.md#hobbit), [Silvan](ancestries.md#silvan)
+
+### Spear-hardy
+
+Spears deal 15% more damage, mounted or on foot.
+
+- Adds to [Charge of the Mark](#charge-of-the-mark) and the Rohirrim's items, up to [60%](configuration.md#rohirrim) together.
+
+Used by [Rohirrim](ancestries.md#rohirrim)
+
+### Spoils of Victory
+
+Each kill adds a quarter of the creature's health to yours, up to 30 extra hearts. They wear away as you take damage, and are lost when you die.
+
+Used by [Beorning](ancestries.md#beorning)
+
+### Star of Eärendil
+
+Regeneration I and Night Vision at night in the Overworld, with open sky overhead. Glass counts as open; leaves don't.
+
+Used by [Peredhil](ancestries.md#peredhil)
+
+### Swift Messenger
+
+Horses, donkeys, mules, camels and llamas you ride have Speed I and take no fall damage.
+
+Used by [Peredhil](ancestries.md#peredhil)
+
+### Swift of the Half-elven
+
++20% walking speed.
+
+Used by [Peredhil](ancestries.md#peredhil)
+
+### Talons of the Eagle
+
+Double damage while gliding. Stacks with [Aeglos](feather-of-thorondor.md#aeglos).
+
+Used by [Great Eagle](ancestries.md#great-eagle)
+
+### Tide's Fury
+
+Melee and trident hits, thrown included, deal 25% more damage while you're in water or rain. Stacks with the [Spear of the Havens](pearl-of-osse.md#spear-of-the-havens).
+
+Used by [Teleri](ancestries.md#teleri)
+
+### Tough as Old Tree-roots
+
+30% less damage from the Wither effect, Slowness lasts half as long, and immune to Darkness.
+
+- Slowness from other ArdanBorn powers isn't shortened.
+
+Used by [Hobbit](ancestries.md#hobbit)
+
+### Undying Body
+
+Immune to Poison and Hunger from every source.
+
+Used by [Noldor](ancestries.md#noldor), [Peredhil](ancestries.md#peredhil)
+
+### Wind-borne
+
+No fall damage. Landing on a magma block still burns.
+
+Used by [Great Eagle](ancestries.md#great-eagle)
+
+### Winged
+
+Glide without an elytra: jump, then jump again in mid-air. You can wear a chestplate. Firework rockets give no boost unless you wear a real elytra.
+
+Used by [Great Eagle](ancestries.md#great-eagle)
+
+### Woodland Stride
+
+Speed I in woodland biomes and for 3 seconds after leaving.
+
+- Woodland: any biome with *forest*, *taiga*, *jungle*, *grove* or *woods* in its name.
+
+Used by [Silvan](ancestries.md#silvan)
+
+### Wrath of the Noldor
+
+Melee hits deal 25% more damage to the undead and to creatures of the Nether. Not projectiles.
+
+- Creatures of the Nether: blazes, ghasts, magma cubes, hoglins, piglins, piglin brutes.
+
+Used by [Noldor](ancestries.md#noldor)
+
+## Class powers
 
 ### Backstab
 
@@ -18,45 +334,7 @@ Melee hits from behind deal 35% more damage, or 50% more to a mob that isn't tar
 - A mob chasing someone else counts as not targeting you.
 - Critical-hit particles show when it lands.
 
-`ardanborn:backstab` · from ArdanBorn · used by [Burglar](classes.md#burglar)
-
-### Bane of Mirkwood
-
-Arrows and thrown tridents deal 20% more damage while you're in a [woodland biome](powers.md#woodland-stride), and 50% more to spiders and cave spiders.
-
-- The two bonuses stack: ×1.8 against a spider in woodland.
-
-`ardanborn:bane_of_mirkwood` · from ArdanBorn · used by [Silvan](ancestries.md#silvan)
-
-### Bane of the Dunlendings
-
-Melee hits and projectiles deal 20% more damage to illagers.
-
-- Illagers: pillagers, vindicators, evokers and illusioners. Not ravagers, vexes or witches.
-- Not part of the 60% cap; multiplies with it.
-
-`ardanborn:bane_of_the_dunlendings` · from ArdanBorn · used by [Rohirrim](ancestries.md#rohirrim)
-
-### Battle-fury
-
-A kill gives Speed I for 8 seconds and Strength I for 5. Killing players counts. New kills refresh the timers.
-
-`ardanborn:battle_fury` · from ArdanBorn · used by [Uruk-hai](ancestries.md#uruk-hai)
-
-### Breath of the Sea
-
-Breathe underwater indefinitely.
-
-`ardanborn:breath_of_the_sea` · from ArdanBorn · used by [Teleri](ancestries.md#teleri)
-
-### Breeder of the Mark
-
-Foals you breed have speed, jump and health no lower than the average of their parents, and grow up in 10 minutes. They can be one of the [Mearas](banner-of-the-mark.md#the-mearas).
-
-- Each quality is the better of the foal's own and its parents' average.
-- Works on mules, but only horses can be Mearas.
-
-`ardanborn:breeder_of_the_mark` · from ArdanBorn · used by [Rohirrim](ancestries.md#rohirrim)
+Used by [Burglar](classes.md#burglar)
 
 ### Call of Huan
 
@@ -67,61 +345,25 @@ Right-click with a bone, in the air or at a block, to call Huan for 60 seconds. 
 - Can't be fed, bred or dyed. Right-click with an empty hand to sit or stand. Drops nothing.
 - Bones still tame ordinary wolves. The cooldown shows on your action bar.
 
-`ardanborn:call_of_huan` · from ArdanBorn · used by [Beastfriend](classes.md#beastfriend)
-
-### Charge of the Mark
-
-Melee hits while riding deal 20% more damage. After 3 seconds of galloping, the next melee hit also knocks a monster back.
-
-- Riding means a horse, donkey, mule, camel or llama. Galloping is 4 blocks per second or more.
-- A hit that knocks a monster back starts the 3 seconds again. Bosses aren't knocked back.
-- Adds to Spear-hardy, the [Spear of the Mark](banner-of-the-mark.md#spear-of-the-mark) and Death!, up to [60%](configuration.md#rohirrim) together.
-
-`ardanborn:charge_of_the_mark` · from ArdanBorn · used by [Rohirrim](ancestries.md#rohirrim)
+Used by [Beastfriend](classes.md#beastfriend)
 
 ### Cleave
 
 Sword and axe hits also deal half damage to one hostile mob within 2.5 blocks of the target. Never hits players, pets or villagers.
 
-`ardanborn:cleave` · from ArdanBorn · used by [Warrior](classes.md#warrior)
+Used by [Warrior](classes.md#warrior)
 
-### Deep Lore
+### Endless Quiver
 
-Enchanting costs 1 fewer level, but never less than the option's slot number (1, 2 or 3). Lapis cost and enchantments don't change.
+Arrows aren't used up, including tipped and spectral. An arrow you shoot can't be picked up again.
 
-`ardanborn:deep_lore` · from ArdanBorn · used by [Noldor](ancestries.md#noldor)
-
-### Delver's Instinct
-
-Haste I and Night Vision below Y 50 where sky light is under 4.
-
-- Night Vision lasts 16 seconds after you leave.
-
-`ardanborn:delvers_instinct` · from ArdanBorn · used by [Dwarf](ancestries.md#dwarf)
-
-### Elven-wrought
-
-Tools, weapons, armor, shields, elytra and fishing rods have a 40% chance to lose no durability when used. Stacks with Unbreaking.
-
-`ardanborn:elven_wrought` · from ArdanBorn · used by [Noldor](ancestries.md#noldor)
+Used by [Ranger](classes.md#ranger)
 
 ### First Strike
 
 A melee hit after 3 seconds without one deals 50% more damage. Every melee hit that lands restarts the timer.
 
-`ardanborn:first_strike` · from ArdanBorn · used by [Warrior](classes.md#warrior)
-
-### Forge-hardened
-
-40% less damage from fire, burning, lava and magma blocks. You can still catch fire. Works alongside Fire Resistance.
-
-`ardanborn:forge_hardened` · from ArdanBorn · used by [Dwarf](ancestries.md#dwarf)
-
-### Fortunate Folk
-
-Permanent Luck I: better fishing treasure and some chest loot.
-
-`ardanborn:fortunate_folk` · from ArdanBorn · used by [Hobbit](ancestries.md#hobbit)
+Used by [Warrior](classes.md#warrior)
 
 ### Friend of Beasts
 
@@ -131,15 +373,7 @@ Wild beasts don't target you unless you strike first. Your tamed animals take ha
 - Half damage covers every animal you've tamed, from any source, at any distance, while you're online. Not void or `/kill`.
 - [Huan](#call-of-huan) counts.
 
-`ardanborn:friend_of_beasts` · from ArdanBorn · used by [Beastfriend](classes.md#beastfriend)
-
-### Gift of Men
-
-25% more experience from all sources, rounded up per orb or reward (a 1-point orb gives 2).
-
-- Sources include mobs, ore, smelting, breeding, fishing and trading.
-
-`ardanborn:gift_of_men` · from ArdanBorn · used by [Dúnedain](ancestries.md#dúnedain)
+Used by [Beastfriend](classes.md#beastfriend)
 
 ### Green Thumb
 
@@ -148,22 +382,13 @@ Each second, crops within 5 blocks (2 up or down) have a 5% chance to grow a sta
 - Crops: wheat, carrots, potatoes, beetroots, nether wart, sweet berries, cocoa, torchflowers, melon and pumpkin stems. Not pitcher plants.
 - Wheat takes about 2-3 minutes from seed to ripe.
 
-`ardanborn:green_thumb` · from ArdanBorn · used by [Herbalist](classes.md#herbalist)
+Used by [Herbalist](classes.md#herbalist)
 
 ### Hardened Veteran
 
 +2 hearts and +25% knockback resistance, which stacks with netherite armor. The new hearts start empty.
 
-`ardanborn:hardened_veteran` · from ArdanBorn · used by [Warrior](classes.md#warrior)
-
-### Healer of Imladris
-
-Instant Health, Regeneration and golden apples heal you 50% more.
-
-- Any source: beacons, [Star of Eärendil](#star-of-eärendil), [Staff of Rest](#staff-of-rest), [Healing Presence](#healing-presence).
-- Not natural regeneration from hunger.
-
-`ardanborn:healer_of_imladris` · from ArdanBorn · used by [Peredhil](ancestries.md#peredhil)
+Used by [Warrior](classes.md#warrior)
 
 ### Healing Presence
 
@@ -171,13 +396,7 @@ Every 10 seconds, you and players within 6 blocks heal 1 heart. Players at full 
 
 - [Healer of Imladris](#healer-of-imladris) raises it to 1.5 hearts for a Peredhil.
 
-`ardanborn:healing_presence` · from ArdanBorn · used by [Healer](classes.md#healer)
-
-### Hope Unquenched
-
-Damage that leaves you alive at or below 30% health gives Resistance I and Regeneration I for 8 seconds. 90-second cooldown, from when it triggers.
-
-`ardanborn:hope_unquenched` · from ArdanBorn · used by [Dúnedain](ancestries.md#dúnedain)
+Used by [Healer](classes.md#healer)
 
 ### Hunt Prey
 
@@ -187,27 +406,7 @@ The last mob your arrow hit glows for 60 seconds, through walls, and takes 20% m
 - The marking arrow gets no bonus unless that mob was already marked.
 - Never marks players.
 
-`ardanborn:hunt_prey` · from ArdanBorn · used by [Ranger](classes.md#ranger)
-
-### Iron Stomach
-
-Food never gives you Hunger, Poison or Nausea, including raw chicken, pufferfish and suspicious stew. Potions and mobs still can.
-
-`ardanborn:iron_stomach` · from ArdanBorn · used by [Uruk-hai](ancestries.md#uruk-hai)
-
-### Leaf-walker
-
-No fall damage landing on leaves. Speed II and Jump Boost II while on leaves and for 2 seconds after.
-
-- Any leaves, including azalea and mangrove. You can't pass through them.
-
-`ardanborn:leaf_walker` · from ArdanBorn · used by [Silvan](ancestries.md#silvan)
-
-### Lembas
-
-Bread fills hunger and saturation and gives Regeneration I for 5 seconds. 60-second cooldown; until then bread is ordinary.
-
-`ardanborn:lembas` · from ArdanBorn · used by [Silvan](ancestries.md#silvan)
+Used by [Ranger](classes.md#ranger)
 
 ### Light of the Staff
 
@@ -216,58 +415,43 @@ Right-click with a blaze rod: hostile mobs within 6 blocks take 3 hearts of magi
 - Ignores armor, and gets no melee bonuses. Kills count as yours.
 - The cooldown shows on your action bar.
 
-`ardanborn:light_of_the_staff` · from ArdanBorn · used by [Loremaster](classes.md#loremaster)
+Used by [Loremaster](classes.md#loremaster)
 
 ### Mending Craft
 
 The item in your main hand and each worn armor piece regain 1 durability every 10 seconds. Stacks with Mending.
 
-`ardanborn:mending_craft` · from ArdanBorn · used by [Smith](classes.md#smith)
+Used by [Smith](classes.md#smith)
 
-### Moonbound
+### Potion Master
 
-At night in the Overworld (time 13000-23000): Strength I. Gibbous moon (either): also Speed I. Full moon: Strength II, Speed I and Resistance I.
+Potions you drink or throw are one level stronger and last twice as long.
 
-- The sky needn't be visible.
-- Moon phase: `/time query day`, divided by 8; a remainder of 0 is full.
-
-`ardanborn:moonbound` · from ArdanBorn · used by [Beorning](ancestries.md#beorning)
-
-### Pearls of Alqualondë
-
-Luck I while holding a fishing rod in either hand. Each catch has a 25% chance to be doubled. Stacks with Luck of the Sea.
-
-`ardanborn:pearls_of_alqualonde` · from ArdanBorn · used by [Teleri](ancestries.md#teleri)
+Used by [Herbalist](classes.md#herbalist)
 
 ### Quiet Steps
 
 Speed I while sneaking.
 
-`ardanborn:quiet_steps` · from ArdanBorn · used by [Burglar](classes.md#burglar)
+Used by [Burglar](classes.md#burglar)
 
-### Sea's Vigor
+### Shield of the Line
 
-+2 hearts while in water or rain. They start empty and are lost, with any health in them, when you leave.
+Arrows and other projectiles deal half their damage.
 
-`ardanborn:seas_vigor` · from ArdanBorn · used by [Teleri](ancestries.md#teleri)
-
-### Second Breakfast
-
-Food restores 1 more hunger point and 2 more saturation, up to full.
-
-`ardanborn:second_breakfast` · from ArdanBorn · used by [Hobbit](ancestries.md#hobbit)
+Used by [Defender](classes.md#defender)
 
 ### Shield Wall
 
 While holding a shield in either hand, you take 15% less damage and other players within 5 blocks take 10% less. Several Defenders don't stack. Not void or `/kill`.
 
-`ardanborn:shield_wall` · from ArdanBorn · used by [Defender](classes.md#defender)
+Used by [Defender](classes.md#defender)
 
 ### Silver Tongue
 
 Hero of the Village I within 8 blocks of a villager or wandering trader, and for 3 seconds after.
 
-`ardanborn:silver_tongue` · from ArdanBorn · used by [Minstrel](classes.md#minstrel)
+Used by [Minstrel](classes.md#minstrel)
 
 ### Smith's Mark
 
@@ -304,7 +488,7 @@ Each extra one is drawn from what's left, skipping any that clash with what the 
 
 Never drawn: Silk Touch, Mending, Infinity, Flame, Multishot, Channeling. Only those that fit the item count, so the odds depend on the item. For a diamond pickaxe the choices are Efficiency (10), Unbreaking (5) and Fortune (1): 63% Efficiency, 31% Unbreaking, 6% Fortune.
 
-`ardanborn:smiths_mark` · from ArdanBorn · used by [Smith](classes.md#smith)
+Used by [Smith](classes.md#smith)
 
 ### Songs of Power
 
@@ -331,15 +515,7 @@ Sound a goat horn to play its song, within 24 blocks. 90-second cooldown shared 
 | Yearn | Song of Hope | Allies: Poison, Wither, Weakness, Slowness, Mining Fatigue, Hunger, Blindness and Darkness are cleared, then Regeneration I for 5s |
 | Dream | Lullaby of Lúthien | Monsters within 10 blocks: Slowness IV for 5s, and they forget who they were chasing |
 
-`ardanborn:songs_of_power` · from ArdanBorn · used by [Minstrel](classes.md#minstrel)
-
-### Spear-hardy
-
-Spears deal 15% more damage, mounted or on foot.
-
-- Adds to [Charge of the Mark](#charge-of-the-mark) and the Rohirrim's items, up to [60%](configuration.md#rohirrim) together.
-
-`ardanborn:spear_hardy` · from ArdanBorn · used by [Rohirrim](ancestries.md#rohirrim)
+Used by [Minstrel](classes.md#minstrel)
 
 ### Staff of Rest
 
@@ -351,39 +527,13 @@ Right-click a player with a stick named "Staff of Rest" at an anvil: they gain R
 - [Healer of Imladris](#healer-of-imladris) raises the heal to 4.5 hearts for a Peredhil.
 - `custom_model_data` for resource packs: `staff_of_rest`. The anvil adds it, as does the first use of a staff that lacks it. Naming the stick anything else takes it off.
 
-`ardanborn:hands_of_the_healer` · from ArdanBorn · used by [Healer](classes.md#healer)
+Used by [Healer](classes.md#healer)
 
-### Star of Eärendil
+### Stillness of Mind
 
-Regeneration I and Night Vision at night in the Overworld, with open sky overhead. Glass counts as open; leaves don't.
+Regeneration I after standing still for 3 seconds. Any movement ends it.
 
-`ardanborn:star_of_earendil` · from ArdanBorn · used by [Peredhil](ancestries.md#peredhil)
-
-### Swift Messenger
-
-Horses, donkeys, mules, camels and llamas you ride have Speed I and take no fall damage.
-
-`ardanborn:swift_messenger` · from ArdanBorn · used by [Peredhil](ancestries.md#peredhil)
-
-### Tide's Fury
-
-Melee and trident hits, thrown included, deal 25% more damage while you're in water or rain. Stacks with the [Spear of the Havens](pearl-of-osse.md#spear-of-the-havens).
-
-`ardanborn:tides_fury` · from ArdanBorn · used by [Teleri](ancestries.md#teleri)
-
-### Tough as Old Tree-roots
-
-30% less damage from the Wither effect, Slowness lasts half as long, and immune to Darkness.
-
-- Slowness from other ArdanBorn or Origins powers isn't shortened.
-
-`ardanborn:tough_as_old_tree_roots` · from ArdanBorn · used by [Hobbit](ancestries.md#hobbit)
-
-### Undying Body
-
-Immune to Poison and Hunger from every source.
-
-`ardanborn:undying_body` · from ArdanBorn · used by [Noldor](ancestries.md#noldor), [Peredhil](ancestries.md#peredhil)
+Used by [Loremaster](classes.md#loremaster)
 
 ### Unseen
 
@@ -391,161 +541,19 @@ While you sneak, hostile mobs more than 6 blocks away don't notice you.
 
 - A mob you hit can fight back, and one already chasing you may keep chasing.
 
-`ardanborn:unseen` · from ArdanBorn · used by [Burglar](classes.md#burglar)
+Used by [Burglar](classes.md#burglar)
 
 ### Wayfarer
 
 25% chance not to lose a hunger point. Saturation drains as usual.
 
-`ardanborn:wayfarer` · from ArdanBorn · used by [Ranger](classes.md#ranger)
+Used by [Ranger](classes.md#ranger)
 
-### Woodland Stride
+## Size powers
 
-Speed I in woodland biomes and for 3 seconds after leaving.
+### Halfling Stature
 
-- Woodland: any biome with *forest*, *taiga*, *jungle*, *grove* or *woods* in its name.
+Half the usual height, 0.9 blocks, so you walk through 1-block gaps without sneaking.
 
-`ardanborn:woodland_stride` · from ArdanBorn · used by [Silvan](ancestries.md#silvan)
-
-### Wrath of the Noldor
-
-Melee hits deal 25% more damage to the undead and to creatures of the Nether. Not projectiles.
-
-- Creatures of the Nether: blazes, ghasts, magma cubes, hoglins, piglins, piglin brutes.
-
-`ardanborn:wrath_of_the_noldor` · from ArdanBorn · used by [Noldor](ancestries.md#noldor)
-
-## Origins-Reborn and addon powers
-
-### Acrobatics
-
-No fall damage. Landing on a magma block still burns.
-
-`origins:fall_immunity` · from [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) · used by [Great Eagle](ancestries.md#great-eagle)
-
-### Aerial Combatant
-
-Double damage while gliding. Stacks with [Aeglos](feather-of-thorondor.md#aeglos).
-
-`origins:aerial_combatant` · from [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) · used by [Great Eagle](ancestries.md#great-eagle)
-
-### Aqua Affinity
-
-Mine underwater at normal speed, with no helmet enchantment.
-
-`origins:aqua_affinity` · from [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) · used by [Teleri](ancestries.md#teleri)
-
-### Bearer
-
-Players can right-click you to ride on your back, including while you glide.
-
-`moborigins:rideable_creature` · from [Origins-Mobs](https://modrinth.com/plugin/origins-mobs) · used by [Great Eagle](ancestries.md#great-eagle)
-
-### Bee-friend
-
-Bees don't attack when you take honey or honeycomb, with or without a campfire.
-
-`moborigins:queen_bee` · from [Origins-Mobs](https://modrinth.com/plugin/origins-mobs) · used by [Beorning](ancestries.md#beorning)
-
-### Careful Miner
-
-Ores drop as if your tool had 2 more levels of Fortune.
-
-`fantasyorigins:fortune_increaser` · from [Origins-Fantasy](https://modrinth.com/plugin/origins-fantasy) · used by [Dwarf](ancestries.md#dwarf)
-
-### Endless Quiver
-
-Arrows aren't used up, including tipped and spectral.
-
-`monsterorigins:infinite_arrows` · from [Origins-Monsters](https://modrinth.com/plugin/origins-monsters) · used by [Ranger](classes.md#ranger)
-
-### Gift of the Winds
-
-Sneak while gliding to launch about 20 blocks up. 30-second cooldown. Doesn't work from the ground.
-
-`origins:launch_into_air` · from [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) · used by [Great Eagle](ancestries.md#great-eagle)
-
-### Healing Focus
-
-Regeneration I after standing still for a moment. Any movement ends it.
-
-`magicorigins:regeneration_when_still` · from [Origins-Magic](https://modrinth.com/plugin/origins-magic) · used by [Loremaster](classes.md#loremaster)
-
-### Hoarder
-
-9 extra inventory slots, kept on death. By default, right-click your chestplate slot to open them.
-
-`origins:shulker_inventory` · from [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) · used by [Hobbit](ancestries.md#hobbit)
-
-### Long Reach
-
-+1.5 blocks of reach for blocks and entities.
-
-`origins:extra_reach` · from [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) · used by [Dúnedain](ancestries.md#dúnedain)
-
-### Mighty Frame
-
-+10 hearts, for 20 in all.
-
-`fantasyorigins:double_health` · from [Origins-Fantasy](https://modrinth.com/plugin/origins-fantasy) · used by [Beorning](ancestries.md#beorning)
-
-### Nocturnal
-
-Night Vision while not in water. Milk removes it only briefly.
-
-`origins:cat_vision` · from [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) · used by [Noldor](ancestries.md#noldor), [Uruk-hai](ancestries.md#uruk-hai)
-
-### Potion Master
-
-Potions you drink or throw are one level stronger and last twice as long.
-
-`magicorigins:potion_master` · from [Origins-Magic](https://modrinth.com/plugin/origins-magic) · used by [Herbalist](classes.md#herbalist)
-
-### Small Body
-
-One block tall. You fit through 1-block gaps.
-
-`fantasyorigins:small_body` · from [Origins-Fantasy](https://modrinth.com/plugin/origins-fantasy) · used by [Small Size](sizes.md#small-size)
-
-### Soft-footed
-
-Sculk sensors and shriekers don't detect you walking, landing, eating or drinking.
-
-`magicorigins:silent` · from [Origins-Magic](https://modrinth.com/plugin/origins-magic) · used by [Hobbit](ancestries.md#hobbit), [Silvan](ancestries.md#silvan)
-
-### Spoils of Victory
-
-Kills give extra health, more from stronger creatures, up to 30 extra hearts.
-
-`magicorigins:kill_boost` · from [Origins-Magic](https://modrinth.com/plugin/origins-magic) · used by [Beorning](ancestries.md#beorning)
-
-### Strong Ankles
-
-Jump Boost II while sprinting.
-
-`origins:sprint_jump` · from [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) · used by [Dúnedain](ancestries.md#dúnedain)
-
-### Strong Arms
-
-Mine natural stone without a pickaxe and still get its drop: stone, deepslate, tuff, granite, diorite, andesite, sandstones, blackstone, netherrack.
-
-`origins:strong_arms` · from [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) · used by [Uruk-hai](ancestries.md#uruk-hai)
-
-### Tailwind
-
-+20% walking speed.
-
-`origins:tailwind` · from [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) · used by [Peredhil](ancestries.md#peredhil)
-
-### Thick Skin
-
-Arrows and other projectiles deal a quarter of their damage.
-
-`fantasyorigins:strong_skin` · from [Origins-Fantasy](https://modrinth.com/plugin/origins-fantasy) · used by [Defender](classes.md#defender)
-
-### Winged
-
-Glide without an elytra: jump, then jump again in mid-air. Firework rockets work, and you can wear a chestplate.
-
-`origins:elytra` · from [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) · used by [Great Eagle](ancestries.md#great-eagle)
+Used by [Small Size](sizes.md#small-size)
 

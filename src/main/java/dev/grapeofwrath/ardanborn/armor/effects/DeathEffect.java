@@ -4,7 +4,7 @@ import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
 import dev.grapeofwrath.ardanborn.mounts.Riding;
 import dev.grapeofwrath.ardanborn.mounts.RohirrimDamage;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Enemy;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -26,7 +26,7 @@ public final class DeathEffect extends PieceEffect implements Listener {
     private final Map<UUID, Fury> furies = new HashMap<>();
 
     public DeathEffect(String setId) {
-        super("death", "Death!", setId, null, OriginCheck.ROHIRRIM);
+        super("death", "Death!", setId, null, PlayerHeritage.ROHIRRIM);
         RohirrimDamage.add(this::bonus);
     }
 

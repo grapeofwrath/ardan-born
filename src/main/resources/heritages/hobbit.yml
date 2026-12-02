@@ -1,0 +1,16 @@
+name: Hobbit
+layer: ancestry
+order: 8
+icon: bread
+description: >-
+  Of the Halflings little was told in the elder tales, for they loved good tilled earth and a full table, and went
+  softly. But fortune walked with them, and their pockets were deep; and they endured what would have broken the
+  great, who had not thought to reckon with them.
+powers:
+  - soft_footed
+  - second_breakfast
+  - fortunate_folk
+  - tough_as_old_tree_roots
+  - baggins_pocket
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

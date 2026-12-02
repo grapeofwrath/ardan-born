@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -16,7 +16,7 @@ import java.util.List;
 /// Helmet: a meal does you good. Hobbits share the cheer.
 public final class MerryHeartEffect extends PieceEffect implements Listener {
     public MerryHeartEffect(String setId) {
-        super("merry_heart", "Merry Heart", setId, EquipmentSlot.HEAD, OriginCheck.HOBBIT);
+        super("merry_heart", "Merry Heart", setId, EquipmentSlot.HEAD, PlayerHeritage.HOBBIT);
     }
 
     @Override

@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Spider;
@@ -16,7 +16,7 @@ import java.util.List;
 public final class Sting extends RaceItem implements Listener {
     public Sting() {
         super("sting", "Sting", Template.of(RaceTemplate.MATHOM),
-                OriginCheck.HOBBIT, SWORDS);
+                PlayerHeritage.HOBBIT, SWORDS);
     }
 
     @Override

@@ -4,7 +4,7 @@ import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.CustomArmor;
 import dev.grapeofwrath.ardanborn.armor.SetEffect;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -66,7 +66,7 @@ public final class FriendOfOsseEffect implements SetEffect, Listener {
 
     @Override
     public void tick(Player player, ArmorTier tier) {
-        if (player.isInWater() && OriginCheck.is(player, OriginCheck.TELERI)) {
+        if (player.isInWater() && PlayerHeritage.is(player, PlayerHeritage.TELERI)) {
             player.addPotionEffect(new PotionEffect(PotionEffectType.DOLPHINS_GRACE, 40, 0, true, false, true));
         }
     }

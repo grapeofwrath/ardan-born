@@ -4,7 +4,7 @@ import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -23,7 +23,7 @@ public final class WhiteTreeEffect extends PieceEffect implements Listener {
     private final Map<UUID, Long> hurt = new HashMap<>();
 
     public WhiteTreeEffect(String setId) {
-        super("white_tree", "White Tree", setId, EquipmentSlot.CHEST, OriginCheck.DUNEDAIN);
+        super("white_tree", "White Tree", setId, EquipmentSlot.CHEST, PlayerHeritage.DUNEDAIN);
     }
 
     @Override

@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Egg;
 import org.bukkit.entity.Enemy;
 import org.bukkit.entity.Mob;
@@ -19,7 +19,7 @@ import java.util.List;
 /// Leggings: thrown snowballs and eggs sting, and draw the monster to you.
 public final class StonesThrowEffect extends PieceEffect implements Listener {
     public StonesThrowEffect(String setId) {
-        super("stones_throw", "Stone's Throw", setId, EquipmentSlot.LEGS, OriginCheck.HOBBIT);
+        super("stones_throw", "Stone's Throw", setId, EquipmentSlot.LEGS, PlayerHeritage.HOBBIT);
     }
 
     @Override

@@ -1,7 +1,7 @@
 package Playtest;
 # Helpers for the playtests: RCON, the client, and checks. See ../README.md.
 use strict; use warnings; use FindBin; use IO::Socket::INET; use Time::HiRes qw(sleep); use Exporter 'import';
-our @EXPORT=qw($P r ok near has wear hold origin class mob hit hurt hp nap sect loss cnt gone summary ev);
+our @EXPORT=qw($P r ok near has wear hold heritage class mob hit hurt hp nap sect loss cnt gone summary ev);
 sub ok($$;$); our $P='ClaudeTester'; sub P{$P} my($pass,$fail)=(0,0); my @f; my $tools="$FindBin::Bin/.."; my $R="$tools/../../run-test/.playtest/rcon";
 my $pw=do{local(@ARGV,$/)=$R;<>}; my $s=IO::Socket::INET->new('127.0.0.1:25576') or die; $s->autoflush(1);
 sub rd{my$n=shift;my$b='';while(length$b<$n){my$k=sysread($s,$b,$n-length$b,length$b);die"rcon closed"unless$k}$b}
@@ -23,7 +23,7 @@ sub wearall{my($set,$t,@p)=@_;$t||='diamond';@p=qw(head chest legs feet)unless@p
 {no warnings;*wear=sub{my($set,@p)=@_;unless($set){r("clear $P");sleep .2;return}my$t='diamond';if($set=~s/:(\w+)//){$t=$1}wearall($set,$t,@p)}}
 sub hold{my$id=shift;r("item replace entity $P hotbar.0 with air");return unless$id;
  if($id=~/:/){r("item replace entity $P hotbar.0 with $id")}else{r("ardanborn give $P $id")}sleep .15}
-sub origin{my$o=shift;my$x=r("origin set $P origin $o");sleep .3;r("attribute $P minecraft:armor modifier add t:z -1 add_multiplied_total","attribute $P minecraft:max_health base set 400");$x} sub class{r("origin set $P class $_[0]");sleep .3}
+sub heritage{my$o=shift;$o='none' if $o eq 'human';my$x=r("heritage set $P ancestry $o");sleep .3;r("attribute $P minecraft:armor modifier add t:z -1 add_multiplied_total","attribute $P minecraft:max_health base set 400");$x} sub class{r("heritage set $P class $_[0]");sleep .3}
 sub mob{my($type,%o)=@_;my$h=$o{hp}//1000;my$m=$o{max}//1000;my$x=$o{x}//'0.5';my$z=$o{z}//'4.5';my$extra=$o{nbt}//'';my$n=$o{n}//1;r("kill \@e[tag=v]")unless$o{keep};
  r("summon $type $x -60 $z {Tags:[\"v\",\"new\"],NoAI:1b,Silent:1b,PersistenceRequired:1b,Health:${h}f,attributes:[{id:\"minecraft:max_health\",base:$m},{id:\"minecraft:armor\",base:0},{id:\"minecraft:knockback_resistance\",base:0}]$extra}")for 1..$n;sleep .1}
 sub hp{my$t=shift//'@e[tag=v,limit=1]';my$o=r("data get entity $t Health");$o=~/data: ([\d.]+)f/?$1:undef}
@@ -33,6 +33,8 @@ sub cnt{my$q=shift;my$o=r("execute if entity $q");$o=~/count: (\d+)/i?$1:0}
 sub summary{print"\nPASS $pass FAIL $fail\n";print"  - $_\n"for@f}
 
 sub setup{
+# A heritage first, so the screen that opens on a first join is closed (or never opens) before testing.
+r("heritage set $P ancestry dunedain","heritage set $P class herbalist");nap(.5);
 r("difficulty normal","time set noon","weather clear","gamerule natural_health_regeneration false","gamerule keep_inventory true","gamemode survival $P","attribute $P minecraft:armor modifier remove t:z","attribute $P minecraft:armor modifier add t:z -1 add_multiplied_total","attribute $P minecraft:max_health base set 400","effect give $P minecraft:instant_health 1 10","effect clear $P","tp $P 0.5 -60 0.5 0 0","fillbiome -20 -61 -20 20 -50 20 minecraft:plains","kill \@e[type=!player]","gamerule max_entity_cramming 0","attribute $P minecraft:knockback_resistance base set 1","setworldspawn 0 -60 0");
 class('herbalist');
 in("keyup shift");in("key 1");die "the player is dead: respawn first\n" if hp($P)<=0}

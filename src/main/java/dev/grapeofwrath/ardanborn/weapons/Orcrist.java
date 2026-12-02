@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Illager;
 import org.bukkit.entity.LivingEntity;
@@ -18,7 +18,7 @@ import java.util.List;
 public final class Orcrist extends RaceItem implements Listener {
     public Orcrist() {
         super("orcrist", "Orcrist", Template.of(RaceTemplate.LIGHT_OF_THE_TREES),
-                OriginCheck.NOLDOR, SWORDS);
+                PlayerHeritage.NOLDOR, SWORDS);
     }
 
     @Override

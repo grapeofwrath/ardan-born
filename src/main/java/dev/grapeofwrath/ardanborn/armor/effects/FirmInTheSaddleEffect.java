@@ -5,7 +5,7 @@ import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.mounts.Riding;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
@@ -18,7 +18,7 @@ public final class FirmInTheSaddleEffect extends PieceEffect {
     private static final NamespacedKey KEY = Keys.key("firm_in_the_saddle");
 
     public FirmInTheSaddleEffect(String setId) {
-        super("firm_in_the_saddle", "Firm in the Saddle", setId, EquipmentSlot.LEGS, OriginCheck.ROHIRRIM);
+        super("firm_in_the_saddle", "Firm in the Saddle", setId, EquipmentSlot.LEGS, PlayerHeritage.ROHIRRIM);
     }
 
     @Override

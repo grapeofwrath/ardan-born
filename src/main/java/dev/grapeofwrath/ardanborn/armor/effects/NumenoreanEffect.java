@@ -1,7 +1,7 @@
 package dev.grapeofwrath.ardanborn.armor.effects;
 
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Boat;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.FishHook;
@@ -18,7 +18,7 @@ import java.util.List;
 /// Boots: boats you ride are unharmed, and fish bite sooner.
 public final class NumenoreanEffect extends PieceEffect implements Listener {
     public NumenoreanEffect(String setId) {
-        super("numenorean", "Númenórean", setId, EquipmentSlot.FEET, OriginCheck.DUNEDAIN);
+        super("numenorean", "Númenórean", setId, EquipmentSlot.FEET, PlayerHeritage.DUNEDAIN);
     }
 
     @Override

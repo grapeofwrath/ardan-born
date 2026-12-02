@@ -1,7 +1,7 @@
 package dev.grapeofwrath.ardanborn.armor;
 
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -21,7 +21,7 @@ public abstract class PieceEffect implements SetEffect {
     private final @Nullable EquipmentSlot slot;
     private final String people;
 
-    /// `slot` is null for a full-set bonus; `people` is an origin file name (see [OriginCheck]).
+    /// `slot` is null for a full-set bonus; `people` is a heritage file name (see [PlayerHeritage]).
     protected PieceEffect(String id, String name, String setId, @Nullable EquipmentSlot slot, String people) {
         this.id = id;
         this.name = name;
@@ -57,7 +57,7 @@ public abstract class PieceEffect implements SetEffect {
     }
 
     protected boolean own(Player player) {
-        return OriginCheck.is(player, people);
+        return PlayerHeritage.is(player, people);
     }
 
     /// True once every `ticks` game ticks, for use in [#tick].

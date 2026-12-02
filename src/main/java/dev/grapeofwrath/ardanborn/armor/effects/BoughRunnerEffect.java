@@ -4,8 +4,8 @@ import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
@@ -20,7 +20,7 @@ public final class BoughRunnerEffect extends PieceEffect {
     private static final NamespacedKey KEY = Keys.key("bough_runner");
 
     public BoughRunnerEffect(String setId) {
-        super("bough_runner", "Bough-runner", setId, EquipmentSlot.FEET, OriginCheck.SILVAN);
+        super("bough_runner", "Bough-runner", setId, EquipmentSlot.FEET, PlayerHeritage.SILVAN);
     }
 
     @Override
@@ -32,7 +32,7 @@ public final class BoughRunnerEffect extends PieceEffect {
     public void tick(Player player, ArmorTier tier) {
         // Vanilla step height is 0.6.
         Effects.modifier(player, Attribute.STEP_HEIGHT, KEY, 0.5, AttributeModifier.Operation.ADD_NUMBER);
-        if (every(20) && OriginAbilities.inWoodland(player) && own(player)) {
+        if (every(20) && Powers.inWoodland(player) && own(player)) {
             Effects.potion(player, PotionEffectType.JUMP_BOOST, 40, 0);
         }
     }

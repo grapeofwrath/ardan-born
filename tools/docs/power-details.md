@@ -2,70 +2,70 @@
 
 Rules that don't fit in a power's one-line effect (`power-effects.tsv`). `generate.pl` prints each section under
 the effect on the Powers page. Leave a power out if the effect says it all. Keep numbers in step with the code
-(`OriginAbilities.java`) or, for borrowed powers, with Origins-Reborn's `ability-config.yml` defaults.
+(the power classes in `src/main/java/dev/grapeofwrath/ardanborn/heritage/powers/`).
 
 Each section starts with `## <power key>`; everything until the next `## ` is copied as Markdown.
 
-## ardanborn:backstab
+## backstab
 - "Behind" means facing the same way as the target, within about 60°.
 - A mob chasing someone else counts as not targeting you.
 - Critical-hit particles show when it lands.
 
-## ardanborn:bane_of_mirkwood
+## bane_of_mirkwood
 - The two bonuses stack: ×1.8 against a spider in woodland.
 
-## ardanborn:call_of_huan
+## call_of_huan
 - A tamed wolf, 1.5× size: 30 hearts, 4 hearts of bite damage, +20% speed, 50% knockback resistance.
 - Leaves early if you log out, die or call him again. Not saved with the world.
 - Can't be fed, bred or dyed. Right-click with an empty hand to sit or stand. Drops nothing.
 - Bones still tame ordinary wolves. The cooldown shows on your action bar.
 
-## ardanborn:delvers_instinct
+## delvers_instinct
 - Night Vision lasts 16 seconds after you leave.
 
-## ardanborn:friend_of_beasts
+## friend_of_beasts
 - Beasts: wolves, bees, polar bears, llamas, trader llamas, pandas, goats.
 - Half damage covers every animal you've tamed, from any source, at any distance, while you're online. Not void or `/kill`.
 - [Huan](#call-of-huan) counts.
 
-## ardanborn:gift_of_men
+## gift_of_men
 - Sources include mobs, ore, smelting, breeding, fishing and trading.
 
-## ardanborn:green_thumb
+## green_thumb
 - Crops: wheat, carrots, potatoes, beetroots, nether wart, sweet berries, cocoa, torchflowers, melon and pumpkin stems. Not pitcher plants.
 - Wheat takes about 2-3 minutes from seed to ripe.
 
-## ardanborn:hands_of_the_healer
+## hands_of_the_healer
 - The staff must be in your main hand, and isn't used up. Capitals in its name don't matter. The two cooldowns are separate and show on your action bar.
 - Holding back a Morgul wound restarts its timer; it doesn't cure it. Once every 10 minutes per wounded player, by any Healer.
 - Sneak and right-click works at anything, and doesn't cure Poison or Wither.
 - [Healer of Imladris](#healer-of-imladris) raises the heal to 4.5 hearts for a Peredhil.
 - `custom_model_data` for resource packs: `staff_of_rest`. The anvil adds it, as does the first use of a staff that lacks it. Naming the stick anything else takes it off.
 
-## ardanborn:healer_of_imladris
+## healer_of_imladris
 - Any source: beacons, [Star of Eärendil](#star-of-eärendil), [Staff of Rest](#staff-of-rest), [Healing Presence](#healing-presence).
 - Not natural regeneration from hunger.
 
-## ardanborn:healing_presence
+## healing_presence
 - [Healer of Imladris](#healer-of-imladris) raises it to 1.5 hearts for a Peredhil.
 
-## ardanborn:hunt_prey
+## hunt_prey
 - A hit on another mob moves the mark.
 - The marking arrow gets no bonus unless that mob was already marked.
 - Never marks players.
 
-## ardanborn:leaf_walker
+## leaf_walker
 - Any leaves, including azalea and mangrove. You can't pass through them.
 
-## ardanborn:light_of_the_staff
+## light_of_the_staff
 - Ignores armor, and gets no melee bonuses. Kills count as yours.
 - The cooldown shows on your action bar.
 
-## ardanborn:moonbound
+## moonbound
 - The sky needn't be visible.
 - Moon phase: `/time query day`, divided by 8; a remainder of 0 is full.
 
-## ardanborn:smiths_mark
+## smiths_mark
 - **Under a full moon:** craft at night in the Overworld, with nothing at all overhead.
   - Tools and weapons are pickaxes, axes, shovels, hoes, swords, spears, maces, bows, crossbows, tridents and fishing rods. Armor isn't blessed.
   - Every moonlit enchantment starts one level above its vanilla maximum and goes up to **5 levels above it**: Sharpness VI-X, Fortune IV-VIII, Unbreaking IV-VIII, Knockback III-VII, Fire Aspect III-VII. Lower levels are likelier; for Fortune, IV is 5 times as likely as VIII.
@@ -97,7 +97,7 @@ Each extra one is drawn from what's left, skipping any that clash with what the 
 
 Never drawn: Silk Touch, Mending, Infinity, Flame, Multishot, Channeling. Only those that fit the item count, so the odds depend on the item. For a diamond pickaxe the choices are Efficiency (10), Unbreaking (5) and Fortune (1): 63% Efficiency, 31% Unbreaking, 6% Fortune.
 
-## ardanborn:songs_of_power
+## songs_of_power
 - "Allies" below means you and every player within 24 blocks.
 - Range is measured from you. Custom horns such as the Horn of Gondor don't play songs.
 
@@ -119,30 +119,30 @@ Never drawn: Silk Touch, Mending, Infinity, Flame, Multishot, Channeling. Only t
 | Yearn | Song of Hope | Allies: Poison, Wither, Weakness, Slowness, Mining Fatigue, Hunger, Blindness and Darkness are cleared, then Regeneration I for 5s |
 | Dream | Lullaby of Lúthien | Monsters within 10 blocks: Slowness IV for 5s, and they forget who they were chasing |
 
-## ardanborn:tough_as_old_tree_roots
-- Slowness from other ArdanBorn or Origins powers isn't shortened.
+## tough_as_old_tree_roots
+- Slowness from other ArdanBorn powers isn't shortened.
 
-## ardanborn:unseen
+## unseen
 - A mob you hit can fight back, and one already chasing you may keep chasing.
 
-## ardanborn:woodland_stride
+## woodland_stride
 - Woodland: any biome with *forest*, *taiga*, *jungle*, *grove* or *woods* in its name.
 
-## ardanborn:wrath_of_the_noldor
+## wrath_of_the_noldor
 - Creatures of the Nether: blazes, ghasts, magma cubes, hoglins, piglins, piglin brutes.
 
-## ardanborn:charge_of_the_mark
+## charge_of_the_mark
 - Riding means a horse, donkey, mule, camel or llama. Galloping is 4 blocks per second or more.
 - A hit that knocks a monster back starts the 3 seconds again. Bosses aren't knocked back.
 - Adds to Spear-hardy, the [Spear of the Mark](banner-of-the-mark.md#spear-of-the-mark) and Death!, up to [60%](configuration.md#rohirrim) together.
 
-## ardanborn:breeder_of_the_mark
+## breeder_of_the_mark
 - Each quality is the better of the foal's own and its parents' average.
 - Works on mules, but only horses can be Mearas.
 
-## ardanborn:spear_hardy
+## spear_hardy
 - Adds to [Charge of the Mark](#charge-of-the-mark) and the Rohirrim's items, up to [60%](configuration.md#rohirrim) together.
 
-## ardanborn:bane_of_the_dunlendings
+## bane_of_the_dunlendings
 - Illagers: pillagers, vindicators, evokers and illusioners. Not ravagers, vexes or witches.
 - Not part of the 60% cap; multiplies with it.

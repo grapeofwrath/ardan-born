@@ -1,7 +1,7 @@
 package dev.grapeofwrath.ardanborn.armor.effects;
 
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -13,7 +13,7 @@ import java.util.List;
 /// Leggings: run on and on.
 public final class ForcedMarchEffect extends PieceEffect implements Listener {
     public ForcedMarchEffect(String setId) {
-        super("forced_march", "Forced March", setId, EquipmentSlot.LEGS, OriginCheck.URUK_HAI);
+        super("forced_march", "Forced March", setId, EquipmentSlot.LEGS, PlayerHeritage.URUK_HAI);
     }
 
     @Override

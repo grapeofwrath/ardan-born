@@ -1,21 +1,21 @@
 ---
 title: "Sizes"
 ---
-| | Impact | Powers |
-|---|---|---|
-| [Normal Size](#normal-size) | None | 0 |
-| [Small Size](#small-size) | Low | 1 |
+| | Powers |
+|---|---|
+| [Normal Size](#normal-size) | 0 |
+| [Small Size](#small-size) | 1 |
 
 ## Normal Size
 
-**Impact:** None · **Icon:** `oak_log` · **File:** `normal_size.json`
+**Icon:** `oak_log` · **File:** `normal_size.yml`
 
 No powers.
 
 ## Small Size
 
-**Impact:** Low · **Icon:** `oak_sapling` · **File:** `small_size.json`
+**Icon:** `oak_sapling` · **File:** `small_size.yml`
 
-| Power | What it does | From |
-|---|---|---|
-| [Small Body](powers.md#small-body) | One block tall. You fit through 1-block gaps. | [Origins-Fantasy](https://modrinth.com/plugin/origins-fantasy) |
+| Power | What it does |
+|---|---|
+| [Halfling Stature](powers.md#halfling-stature) | Half the usual height, 0.9 blocks, so you walk through 1-block gaps without sneaking. |

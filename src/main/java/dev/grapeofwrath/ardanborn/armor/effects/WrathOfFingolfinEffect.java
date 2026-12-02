@@ -4,8 +4,8 @@ import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Particle;
@@ -29,7 +29,7 @@ public final class WrathOfFingolfinEffect extends PieceEffect implements Listene
     private final Map<UUID, Integer> kills = new HashMap<>();
 
     public WrathOfFingolfinEffect(String setId) {
-        super("wrath_of_fingolfin", "Wrath of Fingolfin", setId, null, OriginCheck.NOLDOR);
+        super("wrath_of_fingolfin", "Wrath of Fingolfin", setId, null, PlayerHeritage.NOLDOR);
     }
 
     @Override
@@ -51,7 +51,7 @@ public final class WrathOfFingolfinEffect extends PieceEffect implements Listene
         Player player = event.getEntity().getKiller();
         if (player == null || Effects.striking() || !worn(player)) return;
         EntityType type = event.getEntityType();
-        if (!OriginAbilities.UNDEAD.contains(type) && !OriginAbilities.NETHER.contains(type)) return;
+        if (!Powers.UNDEAD.contains(type) && !Powers.NETHER.contains(type)) return;
         int count = kills.merge(player.getUniqueId(), 1, Integer::sum);
         if (count == needed(player)) {
             Notices.actionBar(player, Component.text("The wrath of Fingolfin is come upon you", NamedTextColor.GOLD));

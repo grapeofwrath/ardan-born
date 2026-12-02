@@ -1,165 +1,165 @@
 ---
 title: "Ancestries"
 ---
-| | Impact | Powers |
-|---|---|---|
-| [Dúnedain](#dúnedain) | Low | 4 |
-| [Rohirrim](#rohirrim) | Medium | 4 |
-| [Noldor](#noldor) | Low | 5 |
-| [Silvan](#silvan) | Medium | 5 |
-| [Teleri](#teleri) | Medium | 5 |
-| [Peredhil](#peredhil) | Low | 5 |
-| [Dwarf](#dwarf) | Medium | 4 |
-| [Hobbit](#hobbit) | Low | 5 |
-| [Uruk-hai](#uruk-hai) | Medium | 4 |
-| [Great Eagle](#great-eagle) | High | 5 |
-| [Beorning](#beorning) | High | 4 |
+| | Powers |
+|---|---|
+| [Dúnedain](#dúnedain) | 4 |
+| [Rohirrim](#rohirrim) | 4 |
+| [Noldor](#noldor) | 5 |
+| [Silvan](#silvan) | 5 |
+| [Teleri](#teleri) | 5 |
+| [Peredhil](#peredhil) | 5 |
+| [Dwarf](#dwarf) | 4 |
+| [Hobbit](#hobbit) | 5 |
+| [Uruk-hai](#uruk-hai) | 4 |
+| [Great Eagle](#great-eagle) | 5 |
+| [Beorning](#beorning) | 4 |
 
 ## Dúnedain
 
-**Impact:** Low · **Icon:** `white_banner` · **File:** `dunedain.json`
+**Icon:** `white_banner` · **File:** `dunedain.yml`
 
 **Race item:** [Star of Elendil](star-of-elendil.md)
 
-| Power | What it does | From |
-|---|---|---|
-| [Gift of Men](powers.md#gift-of-men) | 25% more experience from all sources, rounded up per orb or reward (a 1-point orb gives 2). | ArdanBorn |
-| [Hope Unquenched](powers.md#hope-unquenched) | Damage that leaves you alive at or below 30% health gives Resistance I and Regeneration I for 8 seconds. 90-second cooldown, from when it triggers. | ArdanBorn |
-| [Long Reach](powers.md#long-reach) | +1.5 blocks of reach for blocks and entities. | [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) |
-| [Strong Ankles](powers.md#strong-ankles) | Jump Boost II while sprinting. | [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) |
+| Power | What it does |
+|---|---|
+| [Gift of Men](powers.md#gift-of-men) | 25% more experience from all sources, rounded up per orb or reward (a 1-point orb gives 2). |
+| [Hope Unquenched](powers.md#hope-unquenched) | Damage that leaves you alive at or below 30% health gives Resistance I and Regeneration I for 8 seconds. 90-second cooldown, from when it triggers. |
+| [Long Reach](powers.md#long-reach) | +1.5 blocks of reach for blocks and entities. |
+| [Ranger's Stride](powers.md#rangers-stride) | Jump Boost II while sprinting. |
 
 ## Rohirrim
 
-**Impact:** Medium · **Icon:** `saddle` · **File:** `rohirrim.json`
+**Icon:** `saddle` · **File:** `rohirrim.yml`
 
 **Race item:** [Banner of the Mark](banner-of-the-mark.md)
 
-| Power | What it does | From |
-|---|---|---|
-| [Charge of the Mark](powers.md#charge-of-the-mark) | Melee hits while riding deal 20% more damage. After 3 seconds of galloping, the next melee hit also knocks a monster back. | ArdanBorn |
-| [Breeder of the Mark](powers.md#breeder-of-the-mark) | Foals you breed have speed, jump and health no lower than the average of their parents, and grow up in 10 minutes. They can be one of the [Mearas](banner-of-the-mark.md#the-mearas). | ArdanBorn |
-| [Spear-hardy](powers.md#spear-hardy) | Spears deal 15% more damage, mounted or on foot. | ArdanBorn |
-| [Bane of the Dunlendings](powers.md#bane-of-the-dunlendings) | Melee hits and projectiles deal 20% more damage to illagers. | ArdanBorn |
+| Power | What it does |
+|---|---|
+| [Charge of the Mark](powers.md#charge-of-the-mark) | Melee hits while riding deal 20% more damage. After 3 seconds of galloping, the next melee hit also knocks a monster back. |
+| [Breeder of the Mark](powers.md#breeder-of-the-mark) | Foals you breed have speed, jump and health no lower than the average of their parents, and grow up in 10 minutes. They can be one of the [Mearas](banner-of-the-mark.md#the-mearas). |
+| [Spear-hardy](powers.md#spear-hardy) | Spears deal 15% more damage, mounted or on foot. |
+| [Bane of the Dunlendings](powers.md#bane-of-the-dunlendings) | Melee hits and projectiles deal 20% more damage to illagers. |
 
 ## Noldor
 
-**Impact:** Low · **Icon:** `amethyst_shard` · **File:** `noldor.json`
+**Icon:** `amethyst_shard` · **File:** `noldor.yml`
 
 **Race item:** [Light of the Trees](light-of-the-trees.md)
 
-| Power | What it does | From |
-|---|---|---|
-| [Nocturnal](powers.md#nocturnal) | Night Vision while not in water. Milk removes it only briefly. | [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) |
-| [Undying Body](powers.md#undying-body) | Immune to Poison and Hunger from every source. | ArdanBorn |
-| [Deep Lore](powers.md#deep-lore) | Enchanting costs 1 fewer level, but never less than the option's slot number (1, 2 or 3). Lapis cost and enchantments don't change. | ArdanBorn |
-| [Elven-wrought](powers.md#elven-wrought) | Tools, weapons, armor, shields, elytra and fishing rods have a 40% chance to lose no durability when used. Stacks with Unbreaking. | ArdanBorn |
-| [Wrath of the Noldor](powers.md#wrath-of-the-noldor) | Melee hits deal 25% more damage to the undead and to creatures of the Nether. Not projectiles. | ArdanBorn |
+| Power | What it does |
+|---|---|
+| [Light of the Eldar](powers.md#light-of-the-eldar) | Night Vision while not in water. Milk removes it only briefly. |
+| [Undying Body](powers.md#undying-body) | Immune to Poison and Hunger from every source. |
+| [Deep Lore](powers.md#deep-lore) | Enchanting costs 1 fewer level, but never less than the option's slot number (1, 2 or 3). Lapis cost and enchantments don't change. |
+| [Elven-wrought](powers.md#elven-wrought) | Tools, weapons, armor, shields, elytra and fishing rods have a 40% chance to lose no durability when used. Stacks with Unbreaking. |
+| [Wrath of the Noldor](powers.md#wrath-of-the-noldor) | Melee hits deal 25% more damage to the undead and to creatures of the Nether. Not projectiles. |
 
 ## Silvan
 
-**Impact:** Medium · **Icon:** `oak_leaves` · **File:** `silvan.json`
+**Icon:** `oak_leaves` · **File:** `silvan.yml`
 
 **Race item:** [Mallorn Leaf](mallorn-leaf.md)
 
-| Power | What it does | From |
-|---|---|---|
-| [Soft-footed](powers.md#soft-footed) | Sculk sensors and shriekers don't detect you walking, landing, eating or drinking. | [Origins-Magic](https://modrinth.com/plugin/origins-magic) |
-| [Bane of Mirkwood](powers.md#bane-of-mirkwood) | Arrows and thrown tridents deal 20% more damage while you're in a [woodland biome](powers.md#woodland-stride), and 50% more to spiders and cave spiders. | ArdanBorn |
-| [Woodland Stride](powers.md#woodland-stride) | Speed I in woodland biomes and for 3 seconds after leaving. | ArdanBorn |
-| [Lembas](powers.md#lembas) | Bread fills hunger and saturation and gives Regeneration I for 5 seconds. 60-second cooldown; until then bread is ordinary. | ArdanBorn |
-| [Leaf-walker](powers.md#leaf-walker) | No fall damage landing on leaves. Speed II and Jump Boost II while on leaves and for 2 seconds after. | ArdanBorn |
+| Power | What it does |
+|---|---|
+| [Soft-footed](powers.md#soft-footed) | Sculk sensors and shriekers don't detect you walking, landing, eating or drinking. |
+| [Bane of Mirkwood](powers.md#bane-of-mirkwood) | Arrows and thrown tridents deal 20% more damage while you're in a [woodland biome](powers.md#woodland-stride), and 50% more to spiders and cave spiders. |
+| [Woodland Stride](powers.md#woodland-stride) | Speed I in woodland biomes and for 3 seconds after leaving. |
+| [Lembas](powers.md#lembas) | Bread fills hunger and saturation and gives Regeneration I for 5 seconds. 60-second cooldown; until then bread is ordinary. |
+| [Leaf-walker](powers.md#leaf-walker) | No fall damage landing on leaves. Speed II and Jump Boost II while on leaves and for 2 seconds after. |
 
 ## Teleri
 
-**Impact:** Medium · **Icon:** `nautilus_shell` · **File:** `teleri.json`
+**Icon:** `nautilus_shell` · **File:** `teleri.yml`
 
 **Race item:** [Pearl of Ossë](pearl-of-osse.md)
 
-| Power | What it does | From |
-|---|---|---|
-| [Aqua Affinity](powers.md#aqua-affinity) | Mine underwater at normal speed, with no helmet enchantment. | [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) |
-| [Pearls of Alqualondë](powers.md#pearls-of-alqualondë) | Luck I while holding a fishing rod in either hand. Each catch has a 25% chance to be doubled. Stacks with Luck of the Sea. | ArdanBorn |
-| [Tide's Fury](powers.md#tides-fury) | Melee and trident hits, thrown included, deal 25% more damage while you're in water or rain. Stacks with the [Spear of the Havens](pearl-of-osse.md#spear-of-the-havens). | ArdanBorn |
-| [Breath of the Sea](powers.md#breath-of-the-sea) | Breathe underwater indefinitely. | ArdanBorn |
-| [Sea's Vigor](powers.md#seas-vigor) | +2 hearts while in water or rain. They start empty and are lost, with any health in them, when you leave. | ArdanBorn |
+| Power | What it does |
+|---|---|
+| [Shipwright's Hands](powers.md#shipwrights-hands) | Mine underwater at normal speed, with no helmet enchantment. |
+| [Pearls of Alqualondë](powers.md#pearls-of-alqualondë) | Luck I while holding a fishing rod in either hand. Each catch has a 25% chance to be doubled. Stacks with Luck of the Sea. |
+| [Tide's Fury](powers.md#tides-fury) | Melee and trident hits, thrown included, deal 25% more damage while you're in water or rain. Stacks with the [Spear of the Havens](pearl-of-osse.md#spear-of-the-havens). |
+| [Breath of the Sea](powers.md#breath-of-the-sea) | Breathe underwater indefinitely. |
+| [Sea's Vigor](powers.md#seas-vigor) | +2 hearts while in water or rain. They start empty and are lost, with any health in them, when you leave. |
 
 ## Peredhil
 
-**Impact:** Low · **Icon:** `nether_star` · **File:** `peredhil.json`
+**Icon:** `nether_star` · **File:** `peredhil.yml`
 
 **Race item:** [Evenstar](evenstar.md)
 
-| Power | What it does | From |
-|---|---|---|
-| [Tailwind](powers.md#tailwind) | +20% walking speed. | [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) |
-| [Undying Body](powers.md#undying-body) | Immune to Poison and Hunger from every source. | ArdanBorn |
-| [Star of Eärendil](powers.md#star-of-eärendil) | Regeneration I and Night Vision at night in the Overworld, with open sky overhead. Glass counts as open; leaves don't. | ArdanBorn |
-| [Swift Messenger](powers.md#swift-messenger) | Horses, donkeys, mules, camels and llamas you ride have Speed I and take no fall damage. | ArdanBorn |
-| [Healer of Imladris](powers.md#healer-of-imladris) | Instant Health, Regeneration and golden apples heal you 50% more. | ArdanBorn |
+| Power | What it does |
+|---|---|
+| [Swift of the Half-elven](powers.md#swift-of-the-half-elven) | +20% walking speed. |
+| [Undying Body](powers.md#undying-body) | Immune to Poison and Hunger from every source. |
+| [Star of Eärendil](powers.md#star-of-eärendil) | Regeneration I and Night Vision at night in the Overworld, with open sky overhead. Glass counts as open; leaves don't. |
+| [Swift Messenger](powers.md#swift-messenger) | Horses, donkeys, mules, camels and llamas you ride have Speed I and take no fall damage. |
+| [Healer of Imladris](powers.md#healer-of-imladris) | Instant Health, Regeneration and golden apples heal you 50% more. |
 
 ## Dwarf
 
-**Impact:** Medium · **Icon:** `iron_pickaxe` · **File:** `dwarf.json`
+**Icon:** `iron_pickaxe` · **File:** `dwarf.yml`
 
 **Race item:** [Arkenstone](arkenstone.md)
 
-| Power | What it does | From |
-|---|---|---|
-| [Axe of Durin](powers.md#axe-of-durin) | Axes deal 20% more damage and give Slowness I for 2 seconds. | ArdanBorn |
-| [Delver's Instinct](powers.md#delvers-instinct) | Haste I and Night Vision below Y 50 where sky light is under 4. | ArdanBorn |
-| [Forge-hardened](powers.md#forge-hardened) | 40% less damage from fire, burning, lava and magma blocks. You can still catch fire. Works alongside Fire Resistance. | ArdanBorn |
-| [Careful Miner](powers.md#careful-miner) | Ores drop as if your tool had 2 more levels of Fortune. | [Origins-Fantasy](https://modrinth.com/plugin/origins-fantasy) |
+| Power | What it does |
+|---|---|
+| [Axe of Durin](powers.md#axe-of-durin) | Axes deal 20% more damage and give Slowness I for 2 seconds. |
+| [Delver's Instinct](powers.md#delvers-instinct) | Haste I and Night Vision below Y 50 where sky light is under 4. |
+| [Forge-hardened](powers.md#forge-hardened) | 40% less damage from fire, burning, lava and magma blocks. You can still catch fire. Works alongside Fire Resistance. |
+| [Mahal's Gift](powers.md#mahals-gift) | Ores drop as if your tool had 1 more level of Fortune. |
 
 ## Hobbit
 
-**Impact:** Low · **Icon:** `bread` · **File:** `hobbit.json`
+**Icon:** `bread` · **File:** `hobbit.yml`
 
 **Race item:** [Mathom](mathom.md)
 
-| Power | What it does | From |
-|---|---|---|
-| [Soft-footed](powers.md#soft-footed) | Sculk sensors and shriekers don't detect you walking, landing, eating or drinking. | [Origins-Magic](https://modrinth.com/plugin/origins-magic) |
-| [Second Breakfast](powers.md#second-breakfast) | Food restores 1 more hunger point and 2 more saturation, up to full. | ArdanBorn |
-| [Fortunate Folk](powers.md#fortunate-folk) | Permanent Luck I: better fishing treasure and some chest loot. | ArdanBorn |
-| [Tough as Old Tree-roots](powers.md#tough-as-old-tree-roots) | 30% less damage from the Wither effect, Slowness lasts half as long, and immune to Darkness. | ArdanBorn |
-| [Hoarder](powers.md#hoarder) | 9 extra inventory slots, kept on death. By default, right-click your chestplate slot to open them. | [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) |
+| Power | What it does |
+|---|---|
+| [Soft-footed](powers.md#soft-footed) | Sculk sensors and shriekers don't detect you walking, landing, eating or drinking. |
+| [Second Breakfast](powers.md#second-breakfast) | Food restores 1 more hunger point and 2 more saturation, up to full. |
+| [Fortunate Folk](powers.md#fortunate-folk) | Permanent Luck I: better fishing treasure and some chest loot. |
+| [Tough as Old Tree-roots](powers.md#tough-as-old-tree-roots) | 30% less damage from the Wither effect, Slowness lasts half as long, and immune to Darkness. |
+| [Baggins' Pocket](powers.md#baggins-pocket) | 9 extra inventory slots, kept on death. Right-click your chestplate slot, or use `/pocket`, to open them. If you stop being a Hobbit, what is in them is given back to you. |
 
 ## Uruk-hai
 
-**Impact:** Medium · **Icon:** `rotten_flesh` · **File:** `uruk_hai.json`
+**Icon:** `rotten_flesh` · **File:** `uruk_hai.yml`
 
 **Race item:** [White Hand](white-hand.md)
 
-| Power | What it does | From |
-|---|---|---|
-| [Nocturnal](powers.md#nocturnal) | Night Vision while not in water. Milk removes it only briefly. | [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) |
-| [Battle-fury](powers.md#battle-fury) | A kill gives Speed I for 8 seconds and Strength I for 5. Killing players counts. New kills refresh the timers. | ArdanBorn |
-| [Iron Stomach](powers.md#iron-stomach) | Food never gives you Hunger, Poison or Nausea, including raw chicken, pufferfish and suspicious stew. Potions and mobs still can. | ArdanBorn |
-| [Strong Arms](powers.md#strong-arms) | Mine natural stone without a pickaxe and still get its drop: stone, deepslate, tuff, granite, diorite, andesite, sandstones, blackstone, netherrack. | [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) |
+| Power | What it does |
+|---|---|
+| [Eyes of the Dark](powers.md#eyes-of-the-dark) | Night Vision while not in water. Milk removes it only briefly. |
+| [Battle-fury](powers.md#battle-fury) | A kill gives Speed I for 8 seconds and Strength I for 5. Killing players counts. New kills refresh the timers. |
+| [Iron Stomach](powers.md#iron-stomach) | Food never gives you Hunger, Poison or Nausea, including raw chicken, pufferfish and suspicious stew. Potions and mobs still can. |
+| [Isengard Quarrier](powers.md#isengard-quarrier) | Mine natural stone without a pickaxe, as fast as with a wooden one, and still get its drop: stone, deepslate, tuff, granite, diorite, andesite, sandstones, blackstone, netherrack. |
 
 ## Great Eagle
 
-**Impact:** High · **Icon:** `feather` · **File:** `great_eagle.json`
+**Icon:** `feather` · **File:** `great_eagle.yml`
 
 **Race item:** [Feather of Thorondor](feather-of-thorondor.md)
 
-| Power | What it does | From |
-|---|---|---|
-| [Winged](powers.md#winged) | Glide without an elytra: jump, then jump again in mid-air. Firework rockets work, and you can wear a chestplate. | [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) |
-| [Gift of the Winds](powers.md#gift-of-the-winds) | Sneak while gliding to launch about 20 blocks up. 30-second cooldown. Doesn't work from the ground. | [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) |
-| [Bearer](powers.md#bearer) | Players can right-click you to ride on your back, including while you glide. | [Origins-Mobs](https://modrinth.com/plugin/origins-mobs) |
-| [Aerial Combatant](powers.md#aerial-combatant) | Double damage while gliding. Stacks with [Aeglos](feather-of-thorondor.md#aeglos). | [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) |
-| [Acrobatics](powers.md#acrobatics) | No fall damage. Landing on a magma block still burns. | [Origins-Reborn](https://modrinth.com/plugin/origins-reborn) |
+| Power | What it does |
+|---|---|
+| [Winged](powers.md#winged) | Glide without an elytra: jump, then jump again in mid-air. You can wear a chestplate. Firework rockets give no boost unless you wear a real elytra. |
+| [Gift of the Winds](powers.md#gift-of-the-winds) | Sneak while gliding to launch about 20 blocks up. 30-second cooldown. Doesn't work from the ground. |
+| [Bearer](powers.md#bearer) | Players can right-click you to ride on your back, including while you glide. A rider takes no fall damage while carried, and has Slow Falling while carried and for 5 seconds after. |
+| [Talons of the Eagle](powers.md#talons-of-the-eagle) | Double damage while gliding. Stacks with [Aeglos](feather-of-thorondor.md#aeglos). |
+| [Wind-borne](powers.md#wind-borne) | No fall damage. Landing on a magma block still burns. |
 
 ## Beorning
 
-**Impact:** High · **Icon:** `honey_bottle` · **File:** `beorning.json`
+**Icon:** `honey_bottle` · **File:** `beorning.yml`
 
 **Race item:** [Honey of Beorn](honey-of-beorn.md)
 
-| Power | What it does | From |
-|---|---|---|
-| [Moonbound](powers.md#moonbound) | At night in the Overworld (time 13000-23000): Strength I. Gibbous moon (either): also Speed I. Full moon: Strength II, Speed I and Resistance I. | ArdanBorn |
-| [Spoils of Victory](powers.md#spoils-of-victory) | Kills give extra health, more from stronger creatures, up to 30 extra hearts. | [Origins-Magic](https://modrinth.com/plugin/origins-magic) |
-| [Mighty Frame](powers.md#mighty-frame) | +10 hearts, for 20 in all. | [Origins-Fantasy](https://modrinth.com/plugin/origins-fantasy) |
-| [Bee-friend](powers.md#bee-friend) | Bees don't attack when you take honey or honeycomb, with or without a campfire. | [Origins-Mobs](https://modrinth.com/plugin/origins-mobs) |
+| Power | What it does |
+|---|---|
+| [Moonbound](powers.md#moonbound) | At night in the Overworld (time 13000-23000): Strength I. Gibbous moon (either): also Speed I. Full moon: Strength II, Speed I and Resistance I. |
+| [Spoils of Victory](powers.md#spoils-of-victory) | Each kill adds a quarter of the creature's health to yours, up to 30 extra hearts. They wear away as you take damage, and are lost when you die. |
+| [Bear-strength](powers.md#bear-strength) | +10 hearts, for 20 in all. |
+| [Bee-friend](powers.md#bee-friend) | Bees don't attack when you take honey or honeycomb, with or without a campfire. Honey bottles heal you 2 hearts. |

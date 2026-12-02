@@ -1,0 +1,12 @@
+name: Minstrel
+layer: class
+order: 4
+icon: goat_horn
+description: >-
+  In song the world had its beginning, and there is power in it still. At the sound of the horn companions take
+  heart and enemies falter; and a fair tongue makes a fair bargain.
+powers:
+  - songs_of_power
+  - silver_tongue
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

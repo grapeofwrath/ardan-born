@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 
 import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.SetEffect;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Monster;
@@ -57,7 +57,7 @@ public final class HawkSightEffect implements SetEffect {
             monster.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 100, 0, true, false, false));
         }
         if (player.getLocation().getY() > HIGH_ALTITUDE && !player.isOnGround()
-                && OriginCheck.is(player, OriginCheck.GREAT_EAGLE)) {
+                && PlayerHeritage.is(player, PlayerHeritage.GREAT_EAGLE)) {
             player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, 320, 0, true, false, true));
         }
     }

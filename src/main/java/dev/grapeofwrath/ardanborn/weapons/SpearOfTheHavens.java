@@ -4,7 +4,7 @@ import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.armor.ArmorSets;
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.CustomModelData;
 import io.papermc.paper.datacomponent.item.ItemLore;
@@ -143,7 +143,7 @@ public final class SpearOfTheHavens implements ToolUpgrade, Listener {
         } else {
             return;
         }
-        if (is(spear) && OriginCheck.is(wielder, OriginCheck.TELERI)) {
+        if (is(spear) && PlayerHeritage.is(wielder, PlayerHeritage.TELERI)) {
             event.setDamage(event.getDamage() * ItemPower.bonus(SPEAR_ID, TELERI_BONUS));
         }
     }

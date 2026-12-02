@@ -2,8 +2,8 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Cooldown;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -19,10 +19,10 @@ public final class ForesightEffect extends PieceEffect implements Listener {
     /// Scratches don't use it up.
     private static final double SMALLEST = 2.0;
 
-    private final OriginAbilities.Cooldown cooldown = new OriginAbilities.Cooldown();
+    private final Cooldown cooldown = new Cooldown();
 
     public ForesightEffect(String setId) {
-        super("foresight", "Foresight", setId, EquipmentSlot.HEAD, OriginCheck.PEREDHIL);
+        super("foresight", "Foresight", setId, EquipmentSlot.HEAD, PlayerHeritage.PEREDHIL);
     }
 
     @Override

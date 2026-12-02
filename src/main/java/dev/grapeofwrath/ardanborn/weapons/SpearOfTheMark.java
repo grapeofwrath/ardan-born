@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
 import dev.grapeofwrath.ardanborn.mounts.Riding;
 import dev.grapeofwrath.ardanborn.mounts.RohirrimDamage;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
@@ -13,7 +13,7 @@ import java.util.List;
 public final class SpearOfTheMark extends RaceItem {
     public SpearOfTheMark() {
         super("spear_of_the_mark", "Spear of the Mark", Template.of(RaceTemplate.BANNER_OF_THE_MARK),
-                OriginCheck.ROHIRRIM, List.of(Material.DIAMOND_SPEAR, Material.NETHERITE_SPEAR));
+                PlayerHeritage.ROHIRRIM, List.of(Material.DIAMOND_SPEAR, Material.NETHERITE_SPEAR));
         RohirrimDamage.add(this::bonus);
     }
 

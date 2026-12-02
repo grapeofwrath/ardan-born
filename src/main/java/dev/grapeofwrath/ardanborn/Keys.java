@@ -2,8 +2,7 @@ package dev.grapeofwrath.ardanborn;
 
 import org.bukkit.NamespacedKey;
 
-/// The single namespace used everywhere: plugin name (lowercased), Origins-Reborn addon namespace
-/// (ability keys `ardanborn:<id>`), persistent-data keys and recipe keys.
+/// The single namespace used everywhere: plugin name (lowercased), persistent-data keys and recipe keys.
 public final class Keys {
     public static final String NAMESPACE = "ardanborn";
 

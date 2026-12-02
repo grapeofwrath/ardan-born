@@ -1,0 +1,12 @@
+name: Healer
+layer: class
+order: 6
+icon: glistering_melon_slice
+description: >-
+  To some it is given to heal, and that gift was held in honor above the sword. Poison and hurt depart at their
+  touch, and all who stand near them are mended.
+powers:
+  - hands_of_the_healer
+  - healing_presence
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

@@ -1,7 +1,7 @@
 package dev.grapeofwrath.ardanborn.armor.effects;
 
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -15,7 +15,7 @@ import java.util.List;
 /// Boots: you and your mount land lightly.
 public final class SoftLandingEffect extends PieceEffect implements Listener {
     public SoftLandingEffect(String setId) {
-        super("soft_landing", "Soft Landing", setId, EquipmentSlot.FEET, OriginCheck.PEREDHIL);
+        super("soft_landing", "Soft Landing", setId, EquipmentSlot.FEET, PlayerHeritage.PEREDHIL);
     }
 
     @Override

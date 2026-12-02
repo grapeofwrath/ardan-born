@@ -1,7 +1,7 @@
 package dev.grapeofwrath.ardanborn.weapons;
 
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -15,7 +15,7 @@ import java.util.List;
 public final class BreathOfManwe extends Artifact {
     public BreathOfManwe() {
         super("breath_of_manwe", "Breath of Manwë", Template.FEATHER,
-                OriginCheck.GREAT_EAGLE, Material.BREEZE_ROD);
+                PlayerHeritage.GREAT_EAGLE, Material.BREEZE_ROD);
     }
 
     @Override

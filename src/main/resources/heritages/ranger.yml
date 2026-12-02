@@ -1,0 +1,13 @@
+name: Ranger
+layer: class
+order: 2
+icon: bow
+description: >-
+  In the wild lands the Dúnedain wandered, and few knew their names. Their quivers were not emptied, the prey they
+  had marked was not lost, and the long road did not weary them.
+powers:
+  - endless_quiver
+  - hunt_prey
+  - wayfarer
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

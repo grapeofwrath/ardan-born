@@ -1,7 +1,7 @@
 package dev.grapeofwrath.ardanborn.armor.effects;
 
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -15,7 +15,7 @@ import java.util.List;
 /// Helmet: no Weakness. Dúnedain shake off harmful effects sooner. Effects from plugins, such as the Morgul wound's, aren't changed.
 public final class SteadfastEffect extends PieceEffect implements Listener {
     public SteadfastEffect(String setId) {
-        super("steadfast", "Steadfast", setId, EquipmentSlot.HEAD, OriginCheck.DUNEDAIN);
+        super("steadfast", "Steadfast", setId, EquipmentSlot.HEAD, PlayerHeritage.DUNEDAIN);
     }
 
     @Override

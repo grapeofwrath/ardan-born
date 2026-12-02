@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.rings.RingBearer;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -29,7 +29,7 @@ public final class LongbottomPipe extends Artifact {
 
     public LongbottomPipe() {
         super("longbottom_pipe", "Longbottom Pipe", Template.of(RaceTemplate.MATHOM),
-                OriginCheck.HOBBIT, Material.STICK);
+                PlayerHeritage.HOBBIT, Material.STICK);
     }
 
     @Override

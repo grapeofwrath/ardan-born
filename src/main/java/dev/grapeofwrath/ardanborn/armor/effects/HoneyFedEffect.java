@@ -3,8 +3,8 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Cooldown;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -17,10 +17,10 @@ import java.util.List;
 
 /// Helmet: honey heals you.
 public final class HoneyFedEffect extends PieceEffect implements Listener {
-    private final OriginAbilities.Cooldown cooldown = new OriginAbilities.Cooldown();
+    private final Cooldown cooldown = new Cooldown();
 
     public HoneyFedEffect(String setId) {
-        super("honey_fed", "Honey-fed", setId, EquipmentSlot.HEAD, OriginCheck.BEORNING);
+        super("honey_fed", "Honey-fed", setId, EquipmentSlot.HEAD, PlayerHeritage.BEORNING);
     }
 
     @Override

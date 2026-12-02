@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.mounts.Riding;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -14,7 +14,7 @@ import java.util.List;
 /// Chestplate: more experience from kills made in the saddle.
 public final class WindInTheGrassEffect extends PieceEffect implements Listener {
     public WindInTheGrassEffect(String setId) {
-        super("wind_in_the_grass", "Wind in the Grass", setId, EquipmentSlot.CHEST, OriginCheck.ROHIRRIM);
+        super("wind_in_the_grass", "Wind in the Grass", setId, EquipmentSlot.CHEST, PlayerHeritage.ROHIRRIM);
     }
 
     @Override

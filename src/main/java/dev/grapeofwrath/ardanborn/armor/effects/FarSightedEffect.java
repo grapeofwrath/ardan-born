@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -15,7 +15,7 @@ import java.util.List;
 /// Helmet: long shots strike harder.
 public final class FarSightedEffect extends PieceEffect implements Listener {
     public FarSightedEffect(String setId) {
-        super("far_sighted", "Far-sighted", setId, EquipmentSlot.HEAD, OriginCheck.SILVAN);
+        super("far_sighted", "Far-sighted", setId, EquipmentSlot.HEAD, PlayerHeritage.SILVAN);
     }
 
     @Override

@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.entity.LivingEntity;
@@ -18,7 +18,7 @@ import java.util.List;
 /// Full set: an arrow sometimes strikes a second foe.
 public final class GaladhrimVolleyEffect extends PieceEffect implements Listener {
     public GaladhrimVolleyEffect(String setId) {
-        super("galadhrim_volley", "Galadhrim Volley", setId, null, OriginCheck.SILVAN);
+        super("galadhrim_volley", "Galadhrim Volley", setId, null, PlayerHeritage.SILVAN);
     }
 
     @Override

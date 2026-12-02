@@ -1,0 +1,16 @@
+name: Noldor
+layer: ancestry
+order: 3
+icon: amethyst_shard
+description: >-
+  The Noldor, of the High Elves, beheld the Light of the Two Trees, and it was never wholly gone from their eyes.
+  No sickness touched them, and great was their lore; the works of their hands endured, and the servants of the
+  Dark Lord had cause to hate them.
+powers:
+  - light_of_the_eldar
+  - undying_body
+  - deep_lore
+  - elven_wrought
+  - wrath_of_the_noldor
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

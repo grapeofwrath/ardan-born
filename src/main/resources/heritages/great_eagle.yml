@@ -1,0 +1,15 @@
+name: Great Eagle
+layer: ancestry
+order: 10
+icon: feather
+description: >-
+  Of the kin of Thorondor were the great Eagles, and the sky was theirs. They rose upon the winds and feared no
+  fall; at times they bore a rider, and those who were stricken from above did not see it come.
+powers:
+  - winged
+  - gift_of_the_winds
+  - bearer
+  - talons_of_the_eagle
+  - wind_borne
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

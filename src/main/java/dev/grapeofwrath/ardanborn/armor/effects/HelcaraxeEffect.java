@@ -4,7 +4,7 @@ import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Tag;
@@ -22,7 +22,7 @@ public final class HelcaraxeEffect extends PieceEffect implements Listener {
     private static final NamespacedKey KEY = Keys.key("helcaraxe");
 
     public HelcaraxeEffect(String setId) {
-        super("helcaraxe", "Helcaraxë", setId, EquipmentSlot.FEET, OriginCheck.NOLDOR);
+        super("helcaraxe", "Helcaraxë", setId, EquipmentSlot.FEET, PlayerHeritage.NOLDOR);
     }
 
     @Override

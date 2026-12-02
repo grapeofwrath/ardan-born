@@ -6,8 +6,8 @@ import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.CustomArmor;
 import dev.grapeofwrath.ardanborn.armor.SetEffect;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Cooldown;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Color;
@@ -72,7 +72,7 @@ public final class OreSenseEffect implements SetEffect, Listener {
             Map.entry(Material.ANCIENT_DEBRIS, Color.fromRGB(0x8B5A3C)));
 
     private final String setId;
-    private final OriginAbilities.Cooldown cooldown = new OriginAbilities.Cooldown();
+    private final Cooldown cooldown = new Cooldown();
     private final Map<UUID, Reveal> active = new HashMap<>();
 
     private record Reveal(Map<Block, BlockDisplay> marks, BukkitTask expiry) {}
@@ -119,7 +119,7 @@ public final class OreSenseEffect implements SetEffect, Listener {
         event.setCancelled(true);
         if (!cooldown.tryUse(player, LoreWiseEffect.shorten(player, COOLDOWN_MS))) return;
 
-        int radius = radius(tier) + (OriginCheck.is(player, OriginCheck.DWARF) ? DWARF_BONUS : 0);
+        int radius = radius(tier) + (PlayerHeritage.is(player, PlayerHeritage.DWARF) ? DWARF_BONUS : 0);
         int found = reveal(player, radius);
         player.playSound(player.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 1f, 0.7f);
         Notices.actionBar(player, Component.text(found == 0 ? "The stone here is silent" : "You sense " + found + " ore",

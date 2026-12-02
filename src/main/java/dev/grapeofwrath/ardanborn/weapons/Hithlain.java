@@ -1,7 +1,7 @@
 package dev.grapeofwrath.ardanborn.weapons;
 
 import dev.grapeofwrath.ardanborn.items.Notices;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.FluidCollisionMode;
@@ -25,7 +25,7 @@ import java.util.UUID;
 public final class Hithlain extends Artifact {
     public Hithlain() {
         super("hithlain", "Hithlain", Template.of(RaceTemplate.MALLORN_LEAF),
-                OriginCheck.SILVAN, Material.LEAD);
+                PlayerHeritage.SILVAN, Material.LEAD);
     }
 
     /// How long after a pull a fall does no harm.

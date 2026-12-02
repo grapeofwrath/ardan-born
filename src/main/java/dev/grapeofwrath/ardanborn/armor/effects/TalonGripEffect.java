@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Boss;
 import org.bukkit.entity.Mob;
@@ -22,7 +22,7 @@ public final class TalonGripEffect extends PieceEffect implements Listener {
     private static final double LIFT = 0.55;
 
     public TalonGripEffect(String setId) {
-        super("talon_grip", "Talon-grip", setId, EquipmentSlot.LEGS, OriginCheck.GREAT_EAGLE);
+        super("talon_grip", "Talon-grip", setId, EquipmentSlot.LEGS, PlayerHeritage.GREAT_EAGLE);
     }
 
     @Override

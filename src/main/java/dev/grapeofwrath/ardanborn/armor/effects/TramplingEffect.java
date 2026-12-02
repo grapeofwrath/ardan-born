@@ -5,7 +5,7 @@ import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
 import dev.grapeofwrath.ardanborn.mounts.Riding;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.AbstractHorse;
 import org.bukkit.entity.Enemy;
@@ -26,7 +26,7 @@ public final class TramplingEffect extends PieceEffect {
     private final Map<UUID, Integer> trampled = new HashMap<>();
 
     public TramplingEffect(String setId) {
-        super("trampling", "Trampling", setId, EquipmentSlot.FEET, OriginCheck.ROHIRRIM);
+        super("trampling", "Trampling", setId, EquipmentSlot.FEET, PlayerHeritage.ROHIRRIM);
     }
 
     @Override

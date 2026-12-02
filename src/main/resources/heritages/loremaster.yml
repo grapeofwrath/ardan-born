@@ -1,0 +1,12 @@
+name: Loremaster
+layer: class
+order: 7
+icon: blaze_rod
+description: >-
+  Deep was their study, and they bore a staff that was filled with light. By it the shadow was smitten and driven
+  back; and in stillness their strength returned to them.
+powers:
+  - light_of_the_staff
+  - stillness_of_mind
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

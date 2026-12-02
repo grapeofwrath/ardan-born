@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.AbstractArrow;
@@ -22,7 +22,7 @@ import java.util.List;
 public final class BowOfTheGaladhrim extends RaceItem implements Listener {
     public BowOfTheGaladhrim() {
         super("bow_of_the_galadhrim", "Bow of the Galadhrim", Template.of(RaceTemplate.MALLORN_LEAF),
-                OriginCheck.SILVAN, List.of(Material.BOW));
+                PlayerHeritage.SILVAN, List.of(Material.BOW));
     }
 
     /// Marks full-draw arrows shot from the bow, so their hits are known even after the bow is put away.

@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.afflictions;
 import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.items.rings.RingBearer;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
 import dev.grapeofwrath.ardanborn.weapons.Miruvor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -152,7 +152,7 @@ public final class MorgulWound implements Listener {
 
     private static boolean canWound(LivingEntity mob) {
         if (RingBearer.isServant(mob)) return true;
-        if (!OriginAbilities.UNDEAD.contains(mob.getType())) return false;
+        if (!Powers.UNDEAD.contains(mob.getType())) return false;
         if (Bukkit.getPluginManager().isPluginEnabled("LevelledMobs")) {
             Integer level = mob.getPersistentDataContainer().get(LEVELLEDMOBS_LEVEL, PersistentDataType.INTEGER);
             return level != null && level >= minLevel;

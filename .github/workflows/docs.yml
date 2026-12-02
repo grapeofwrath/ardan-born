@@ -6,8 +6,8 @@ on:
     paths:
       - "docs/**"
       - "tools/docs/**"
-      - "src/main/resources/origins/**"
-      - "src/main/java/dev/grapeofwrath/ardanborn/origins/OriginAbilities.java"
+      - "src/main/resources/heritages/**"
+      - "src/main/java/dev/grapeofwrath/ardanborn/heritage/powers/**"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 

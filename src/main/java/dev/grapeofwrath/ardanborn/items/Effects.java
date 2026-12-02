@@ -1,7 +1,7 @@
 package dev.grapeofwrath.ardanborn.items;
 
 import dev.grapeofwrath.ardanborn.ArdanBorn;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -87,13 +87,13 @@ public final class Effects {
 
     /// The player behind a melee hit, or null. Secondary damage never counts.
     public static @Nullable Player meleeAttacker(EntityDamageByEntityEvent event) {
-        return !striking && event.getDamager() instanceof Player player && OriginAbilities.isMelee(event) ? player : null;
+        return !striking && event.getDamager() instanceof Player player && Powers.isMelee(event) ? player : null;
     }
 
     /// As [#meleeAttacker], counting sweeping hits too.
     public static @Nullable Player swingAttacker(EntityDamageByEntityEvent event) {
         if (striking || !(event.getDamager() instanceof Player player)) return null;
-        return OriginAbilities.isMelee(event)
+        return Powers.isMelee(event)
                 || event.getCause() == EntityDamageEvent.DamageCause.ENTITY_SWEEP_ATTACK ? player : null;
     }
 
@@ -105,7 +105,7 @@ public final class Effects {
 
     /// The mob behind a melee hit, or null.
     public static @Nullable Mob meleeMob(EntityDamageByEntityEvent event) {
-        return event.getDamager() instanceof Mob mob && OriginAbilities.isMelee(event) ? mob : null;
+        return event.getDamager() instanceof Mob mob && Powers.isMelee(event) ? mob : null;
     }
 
     public static List<LivingEntity> enemiesNear(Entity center, double range) {

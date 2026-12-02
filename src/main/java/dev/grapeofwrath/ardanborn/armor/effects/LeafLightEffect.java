@@ -2,8 +2,8 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -18,7 +18,7 @@ import java.util.List;
 /// Leggings: an arrow that strikes home quickens your step.
 public final class LeafLightEffect extends PieceEffect implements Listener {
     public LeafLightEffect(String setId) {
-        super("leaf_light", "Leaf-light", setId, EquipmentSlot.LEGS, OriginCheck.SILVAN);
+        super("leaf_light", "Leaf-light", setId, EquipmentSlot.LEGS, PlayerHeritage.SILVAN);
     }
 
     @Override
@@ -30,6 +30,6 @@ public final class LeafLightEffect extends PieceEffect implements Listener {
     public void onArrow(EntityDamageByEntityEvent event) {
         Player player = Effects.archer(event);
         if (player == null || event.getEntity() == player || !(event.getEntity() instanceof LivingEntity) || !worn(player)) return;
-        Effects.potion(player, PotionEffectType.SPEED, 60, own(player) && OriginAbilities.inWoodland(player) ? 1 : 0);
+        Effects.potion(player, PotionEffectType.SPEED, 60, own(player) && Powers.inWoodland(player) ? 1 : 0);
     }
 }

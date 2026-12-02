@@ -1,8 +1,8 @@
 package dev.grapeofwrath.ardanborn.armor.effects;
 
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Cooldown;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -16,10 +16,10 @@ import java.util.List;
 
 /// Boots: sneak in the air for a second leap. Eagles on the wing surge forward instead.
 public final class UpdraftEffect extends PieceEffect implements Listener {
-    private final OriginAbilities.Cooldown cooldown = new OriginAbilities.Cooldown();
+    private final Cooldown cooldown = new Cooldown();
 
     public UpdraftEffect(String setId) {
-        super("updraft", "Updraft", setId, EquipmentSlot.FEET, OriginCheck.GREAT_EAGLE);
+        super("updraft", "Updraft", setId, EquipmentSlot.FEET, PlayerHeritage.GREAT_EAGLE);
     }
 
     @Override

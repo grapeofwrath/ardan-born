@@ -3,8 +3,8 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Cooldown;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Particle;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -18,10 +18,10 @@ import java.util.List;
 
 /// Full set: blows struck in water or rain sometimes heal the company.
 public final class SongOfTheSeaEffect extends PieceEffect implements Listener {
-    private final OriginAbilities.Cooldown cooldown = new OriginAbilities.Cooldown();
+    private final Cooldown cooldown = new Cooldown();
 
     public SongOfTheSeaEffect(String setId) {
-        super("song_of_the_sea", "Song of the Sea", setId, null, OriginCheck.TELERI);
+        super("song_of_the_sea", "Song of the Sea", setId, null, PlayerHeritage.TELERI);
     }
 
     @Override

@@ -1,8 +1,5 @@
 package dev.grapeofwrath.ardanborn;
 
-import com.starshootercity.OriginsAddon;
-import com.starshootercity.abilities.types.Ability;
-import com.starshootercity.version.ResourcePackInfo;
 import dev.grapeofwrath.ardanborn.adornments.AdornmentPack;
 import dev.grapeofwrath.ardanborn.adornments.Adornments;
 import dev.grapeofwrath.ardanborn.afflictions.Athelas;
@@ -16,63 +13,34 @@ import dev.grapeofwrath.ardanborn.items.rings.Rings;
 import dev.grapeofwrath.ardanborn.mounts.Mearas;
 import dev.grapeofwrath.ardanborn.mounts.Riding;
 import dev.grapeofwrath.ardanborn.mounts.RohirrimDamage;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginFiles;
-import dev.grapeofwrath.ardanborn.origins.OriginsDefaults;
-import dev.grapeofwrath.ardanborn.origins.PowerText;
+
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
+import dev.grapeofwrath.ardanborn.heritage.HeritagePowers;
+import dev.grapeofwrath.ardanborn.heritage.HeritageScreen;
+import dev.grapeofwrath.ardanborn.heritage.JoinFlow;
+import dev.grapeofwrath.ardanborn.heritage.MirrorOfGaladriel;
+import dev.grapeofwrath.ardanborn.heritage.Heritages;
+import dev.grapeofwrath.ardanborn.heritage.PlayerData;
+import dev.grapeofwrath.ardanborn.heritage.PowerRegistry;
+import dev.grapeofwrath.ardanborn.heritage.Protection;
+import dev.grapeofwrath.ardanborn.heritage.powers.beastfriend.CallOfHuan;
 import dev.grapeofwrath.ardanborn.weapons.ToolUpgrades;
 import dev.grapeofwrath.ardanborn.weapons.runes.Runes;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
+import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.List;
 import java.util.Set;
 
-/// Origins-Reborn addon (namespace "ardanborn") plus the custom armor sets.
-///
-/// `OriginsAddon.onEnable()` is final: it calls [#onRegister()], registers our origins and
-/// abilities with Origins-Reborn, then calls [#afterRegister()].
-public final class ArdanBorn extends OriginsAddon {
-
-    private final List<Ability> abilities = OriginAbilities.all();
+/// ArdanBorn: Tolkien heritages (ancestry, class and size) and their powers, race items, armor sets, rings and
+/// adornments.
+public final class ArdanBorn extends JavaPlugin {
     private ArmorEffectManager armorEffects;
 
     @Override
-    public @NotNull String getNamespace() {
-        // Same as the plugin name, PDC keys and recipe keys; origin JSONs reference abilities as ardanborn:<id>.
-        return Keys.NAMESPACE;
-    }
-
-    @Override
-    public @NotNull List<Ability> getRegisteredAbilities() {
-        return abilities;
-    }
-
-    @Override
-    public ResourcePackInfo getResourcePackInfo() {
-        return AdornmentPack.info(this);
-    }
-
-    @Override
-    public void onRegister() {
-        // Must run before Origins-Reborn reads plugins/ArdanBorn/origins/.
-        OriginFiles.syncBundled(this);
-        OriginsDefaults.apply(getLogger());
-        PowerText.apply(getLogger());
-
-        // Once a second, update every ability that needs periodic work.
-        Bukkit.getScheduler().runTaskTimer(this, () -> {
-            for (Player player : Bukkit.getOnlinePlayers()) {
-                for (Ability ability : abilities) {
-                    if (ability instanceof OriginAbilities.Tickable tickable) {
-                        tickable.tick(player);
-                    }
-                }
-            }
-        }, 20L, 20L);
-
+    public void onEnable() {
         saveDefaultConfig();
+        Heritages.load(this);
+        PlayerHeritage.loadConfig(getConfig(), getLogger());
+        PlayerData.load(this);
         ItemPower.load(getConfig());
         Riding.register(this);
         RohirrimDamage.register(this);
@@ -94,13 +62,22 @@ public final class ArdanBorn extends OriginsAddon {
         MorgulWound.register(this);
         Athelas.register(this);
         armorEffects.start();
+
+        AdornmentPack.load(this);
+        HeritageScreen.start(this);
+        PowerRegistry.start(this, HeritagePowers.all());
+        MirrorOfGaladriel.register(this);
+        pm.registerEvents(new Protection(), this);
+        pm.registerEvents(new JoinFlow(this), this);
     }
 
     @Override
     public void onDisable() {
         if (armorEffects != null) armorEffects.shutdown();
         Mearas.shutdown();
-        OriginAbilities.CallOfHuan.dismissAll();
+        CallOfHuan.dismissAll();
+        PowerRegistry.loseAll();
+        PlayerData.saveNow();
         ArmorSets.unregisterAll();
     }
 }

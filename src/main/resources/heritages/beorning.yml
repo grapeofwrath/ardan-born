@@ -1,0 +1,14 @@
+name: Beorning
+layer: ancestry
+order: 11
+icon: honey_bottle
+description: >-
+  The sons of Beorn were skin-changers, and went as Men by day and as great bears by night. Vast they were, and
+  the Moon lent them strength; with each victory they grew harder, and the bees were their friends.
+powers:
+  - moonbound
+  - spoils_of_victory
+  - bear_strength
+  - bee_friend
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

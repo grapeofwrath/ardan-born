@@ -3,8 +3,8 @@ package dev.grapeofwrath.ardanborn.weapons;
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
 import dev.grapeofwrath.ardanborn.armor.effects.LoreWiseEffect;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Cooldown;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.CustomModelData;
 import io.papermc.paper.datacomponent.item.ItemLore;
@@ -65,7 +65,7 @@ public final class PhialOfGaladriel implements ToolUpgrade, Listener {
     private static final double VIEW_RANGE = 48;
     private static final long LIGHT_PERIOD_TICKS = 4;
 
-    private final OriginAbilities.Cooldown cooldown = new OriginAbilities.Cooldown();
+    private final Cooldown cooldown = new Cooldown();
     private final Map<UUID, Glow> glows = new HashMap<>();
 
     /// Where a holder's light is, and who has been sent it.
@@ -135,7 +135,7 @@ public final class PhialOfGaladriel implements ToolUpgrade, Listener {
         event.setCancelled(true);
         if (event.getHand() != EquipmentSlot.HAND || !ItemPower.enabled(ID)) return;
         Player player = event.getPlayer();
-        boolean noldor = OriginCheck.is(player, OriginCheck.NOLDOR);
+        boolean noldor = PlayerHeritage.is(player, PlayerHeritage.NOLDOR);
         if (!cooldown.tryUse(player,
                 LoreWiseEffect.shorten(player, noldor ? NOLDOR_COOLDOWN_MS : COOLDOWN_MS))) return;
         raise(player, noldor ? NOLDOR_RANGE : RANGE, noldor);

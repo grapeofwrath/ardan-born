@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -20,7 +20,7 @@ public final class SpellWardEffect extends PieceEffect implements Listener {
             EntityDamageEvent.DamageCause.WITHER, EntityDamageEvent.DamageCause.DRAGON_BREATH);
 
     public SpellWardEffect(String setId) {
-        super("spell_ward", "Spell-ward", setId, EquipmentSlot.CHEST, OriginCheck.NOLDOR);
+        super("spell_ward", "Spell-ward", setId, EquipmentSlot.CHEST, PlayerHeritage.NOLDOR);
     }
 
     @Override

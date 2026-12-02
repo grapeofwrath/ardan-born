@@ -1,0 +1,9 @@
+name: Normal Size
+layer: size
+order: 1
+icon: oak_log
+description: >-
+  You have the stature that is common among your people.
+powers: []
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

@@ -4,8 +4,9 @@ import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
 import dev.grapeofwrath.ardanborn.armor.effects.LoreWiseEffect;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Cooldown;
+import dev.grapeofwrath.ardanborn.heritage.powers.dunedain.HopeUnquenched;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.CustomModelData;
 import io.papermc.paper.datacomponent.item.ItemLore;
@@ -44,7 +45,7 @@ public final class HornOfGondor implements ToolUpgrade, Listener {
     private static final int RALLY_SECONDS = 30;
     private static final double GOLEM_HUNT_RANGE = 16;
 
-    private final OriginAbilities.Cooldown cooldown = new OriginAbilities.Cooldown();
+    private final Cooldown cooldown = new Cooldown();
     private Plugin plugin;
 
     @Override
@@ -110,7 +111,7 @@ public final class HornOfGondor implements ToolUpgrade, Listener {
             Notices.actionBar(ally, Component.text("The Horn of Gondor is blown!", RaceTemplate.STAR_OF_ELENDIL.color()));
         }
         player.getWorld().spawnParticle(Particle.NOTE, player.getEyeLocation(), 12, 1, 0.5, 1, 1);
-        if (OriginCheck.is(player, OriginCheck.DUNEDAIN)) OriginAbilities.HopeUnquenched.renew(player);
+        if (PlayerHeritage.is(player, PlayerHeritage.DUNEDAIN)) HopeUnquenched.renew(player);
         if (!golems.isEmpty() && plugin != null) rally(player, golems);
     }
 

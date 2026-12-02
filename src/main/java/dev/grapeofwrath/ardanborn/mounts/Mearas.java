@@ -3,8 +3,9 @@ package dev.grapeofwrath.ardanborn.mounts;
 import dev.grapeofwrath.ardanborn.items.Notices;
 import com.destroystokyo.paper.event.entity.EntityAddToWorldEvent;
 import dev.grapeofwrath.ardanborn.Keys;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Cooldown;
+import dev.grapeofwrath.ardanborn.heritage.powers.rohirrim.BreederOfTheMark;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -69,7 +70,7 @@ public final class Mearas implements Listener {
     private final File file;
     private final double chance;
     private final double shadowfaxChance;
-    private final OriginAbilities.Cooldown cooldown = new OriginAbilities.Cooldown();
+    private final Cooldown cooldown = new Cooldown();
 
     // The living, claimed Shadowfax; null when there is none.
     private @Nullable UUID shadowfax;
@@ -202,7 +203,7 @@ public final class Mearas implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBreed(EntityBreedEvent event) {
         if (!(event.getEntity() instanceof Horse foal)) return;
-        if (!(event.getBreeder() instanceof Player breeder) || !OriginAbilities.BreederOfTheMark.has(breeder)) {
+        if (!(event.getBreeder() instanceof Player breeder) || !BreederOfTheMark.has(breeder)) {
             foal.getPersistentDataContainer().set(ROLLED, PersistentDataType.BOOLEAN, true);
             return;
         }
@@ -226,7 +227,7 @@ public final class Mearas implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onTame(EntityTameEvent event) {
         if (!(event.getEntity() instanceof Horse horse) || kind(horse) == null) return;
-        if (event.getOwner() instanceof Player player && OriginCheck.is(player, OriginCheck.ROHIRRIM)) return;
+        if (event.getOwner() instanceof Player player && PlayerHeritage.is(player, PlayerHeritage.ROHIRRIM)) return;
         event.setCancelled(true);
         if (event.getOwner() instanceof Player player) {
             Notices.actionBar(player, Component.text("The Mearas suffer none to tame them save the Rohirrim.", NamedTextColor.GOLD));

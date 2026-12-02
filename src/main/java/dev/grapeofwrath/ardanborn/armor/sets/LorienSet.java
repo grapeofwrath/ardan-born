@@ -18,7 +18,7 @@ import org.bukkit.plugin.Plugin;
 
 import java.util.Optional;
 
-/// The Galadhrim of Lothlórien: an armor set made to complement the Silvan origin. Made with the Mallorn
+/// The Galadhrim of Lothlórien: an armor set made to complement the Silvan heritage. Made with the Mallorn
 /// Leaf, the Silvan Elves' template. The chestplate is the Cloak of Lórien.
 public final class LorienSet implements ArmorSet {
     public static final String ID = "lorien";

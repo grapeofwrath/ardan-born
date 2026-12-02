@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
 import dev.grapeofwrath.ardanborn.armor.sets.ArkenstoneSet;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.CustomModelData;
 import io.papermc.paper.datacomponent.item.ItemLore;
@@ -46,7 +46,7 @@ public abstract class RaceItem implements ToolUpgrade {
     private final String people;
     private final List<Material> bases;
 
-    /// `people` is an origin file name (see [OriginCheck]).
+    /// `people` is a heritage file name (see [PlayerHeritage]).
     protected RaceItem(String id, String name, Template template, String people, List<Material> bases) {
         this.id = id;
         this.name = name;
@@ -67,7 +67,7 @@ public abstract class RaceItem implements ToolUpgrade {
     protected abstract List<String> ownLines();
 
     protected boolean own(Player player) {
-        return OriginCheck.is(player, people);
+        return PlayerHeritage.is(player, people);
     }
 
     /// Holding it in the main hand, and it isn't disabled in the config.

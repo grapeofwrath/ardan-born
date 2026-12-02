@@ -16,7 +16,7 @@ import org.bukkit.plugin.Plugin;
 
 import java.util.Optional;
 
-/// The Swanhaven of the Teleri: a sea-elven armor set made to complement the Teleri origin. Made with
+/// The Swanhaven of the Teleri: a sea-elven armor set made to complement the Teleri heritage. Made with
 /// the Pearl of Ossë, the Teleri's template, which also makes the Spear of the Havens.
 public final class AlqualondeSet implements ArmorSet {
     public static final String ID = "alqualonde";

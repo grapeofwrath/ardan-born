@@ -4,7 +4,7 @@ import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -17,7 +17,7 @@ import java.util.List;
 /// Leggings: rider and mount take less harm. A Peredhil's mount slowly heals.
 public final class RidersGraceEffect extends PieceEffect implements Listener {
     public RidersGraceEffect(String setId) {
-        super("riders_grace", "Rider's Grace", setId, EquipmentSlot.LEGS, OriginCheck.PEREDHIL);
+        super("riders_grace", "Rider's Grace", setId, EquipmentSlot.LEGS, PlayerHeritage.PEREDHIL);
     }
 
     @Override

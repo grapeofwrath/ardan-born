@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -20,7 +20,7 @@ import java.util.List;
 public final class NetOfTheHavens extends Artifact {
     public NetOfTheHavens() {
         super("net_of_the_havens", "Net of the Havens", Template.PEARL,
-                OriginCheck.TELERI, Material.LEAD);
+                PlayerHeritage.TELERI, Material.LEAD);
     }
 
     private static final int RANGE = 16;

@@ -5,7 +5,7 @@ import dev.grapeofwrath.ardanborn.armor.CustomArmor;
 import dev.grapeofwrath.ardanborn.armor.SetEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import io.papermc.paper.event.entity.EntityKnockbackEvent;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -61,7 +61,7 @@ public final class MithrilGuardEffect implements SetEffect, Listener {
         if (!(event.getEntity() instanceof Player player)) return;
         if (Effects.UNSTOPPABLE.contains(event.getCause()) || event.getFinalDamage() <= BIG_HIT) return;
         if (!ItemPower.enabled(EFFECT_ID) || CustomArmor.wornTier(player, EquipmentSlot.CHEST, setId) == null) return;
-        boolean hobbit = OriginCheck.is(player, OriginCheck.HOBBIT);
+        boolean hobbit = PlayerHeritage.is(player, PlayerHeritage.HOBBIT);
         event.setDamage(event.getDamage() * ItemPower.reduction(EFFECT_ID, hobbit ? HOBBIT_REDUCTION : REDUCTION));
         player.getWorld().spawnParticle(Particle.ELECTRIC_SPARK, player.getLocation().add(0, 1.1, 0), 12, 0.3, 0.3, 0.3, 0.05);
         if (hobbit) bigHitTick.put(player.getUniqueId(), Bukkit.getCurrentTick());

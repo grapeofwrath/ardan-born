@@ -21,7 +21,7 @@ Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be join
 |---|---|
 | Helmet | **Unclouded:** you are immune to Blindness and Darkness. The **Noldor** have Night Vision in the Nether. |
 | Chestplate | **Spell-ward:** you take 20% less damage from magic, Wither and dragon's breath, and the **Noldor** 30% less. |
-| Leggings | **Lore-wise:** the cooldowns of race items and armor are 10% shorter, and for the **Noldor** 20%. The powers of origin and class are not changed. |
+| Leggings | **Lore-wise:** the cooldowns of race items and armor are 10% shorter, and for the **Noldor** 20%. The powers of heritage are not changed. |
 | Boots | **Helcaraxë:** you are immune to freezing, and go 10% faster on snow and ice. The **Noldor** go 20% faster. |
 | Full set | **Wrath of Fingolfin:** when you have slain 5 of the undead or the creatures of the Nether, your next melee hit bursts forth, and deals 4 hearts to the monsters within 5 blocks. The **Noldor** need slay but 3. |
 

@@ -1,5 +1,19 @@
 # ArdanBorn settings. Delete a setting (or the whole file) to get its default back.
 
+heritage:
+  # Each player has one heritage in each layer that is on. A layer with a default never holds a player back;
+  # "none" means they must choose. The heritages themselves are the files in plugins/ArdanBorn/heritages/.
+  layers:
+    ancestry: { enabled: true, default: none }
+    class: { enabled: true, default: none }
+    size: { enabled: true, default: normal_size }
+  # Scales the cooldown of every heritage power (0.5 = half as long). Race items and armor are not changed.
+  # From 0.1 to 10.0.
+  cooldown-multiplier: 1.0
+  # Whether the Mirror of Galadriel, which lets a player choose their heritage anew, can be crafted. Admins can
+  # always give it with /heritage give-mirror.
+  mirror-recipe: true
+
 morgul-wound:
   # Melee hits from undead can leave a Morgul wound that worsens in stages until treated.
   enabled: true
@@ -46,6 +60,6 @@ mearas:
 adornments:
   # Whether worn adornments drop when a player dies, as armor does. The keep_inventory game rule still applies.
   drop-on-death: true
-  # Offer players the resource pack of the adornments screen, along with the Origins-Reborn pack. Without it the
-  # screen is plain, and works the same.
+  # Offer players the resource pack of the adornments screen as they join. Without it the screen is plain, and
+  # works the same.
   resource-pack: true

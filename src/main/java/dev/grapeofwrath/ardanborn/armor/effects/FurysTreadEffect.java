@@ -2,8 +2,8 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.powers.uruk_hai.BattleFury;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import io.papermc.paper.event.entity.EntityKnockbackEvent;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -17,7 +17,7 @@ import java.util.List;
 /// Boots: each kill speeds you on. Uruk-hai in Battle-fury can't be thrown back.
 public final class FurysTreadEffect extends PieceEffect implements Listener {
     public FurysTreadEffect(String setId) {
-        super("furys_tread", "Fury's Tread", setId, EquipmentSlot.FEET, OriginCheck.URUK_HAI);
+        super("furys_tread", "Fury's Tread", setId, EquipmentSlot.FEET, PlayerHeritage.URUK_HAI);
     }
 
     @Override
@@ -33,7 +33,7 @@ public final class FurysTreadEffect extends PieceEffect implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onKnockback(EntityKnockbackEvent event) {
-        if (event.getEntity() instanceof Player player && OriginAbilities.BattleFury.active(player)
+        if (event.getEntity() instanceof Player player && BattleFury.active(player)
                 && worn(player) && own(player)) event.setCancelled(true);
     }
 }

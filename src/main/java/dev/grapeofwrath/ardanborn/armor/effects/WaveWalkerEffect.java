@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.ArmorEffectManager;
 import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -38,7 +38,7 @@ public final class WaveWalkerEffect extends PieceEffect implements Listener {
     private final Map<UUID, Walk> walks = new HashMap<>();
 
     public WaveWalkerEffect(String setId) {
-        super("wave_walker", "Wave-walker", setId, EquipmentSlot.FEET, OriginCheck.TELERI);
+        super("wave_walker", "Wave-walker", setId, EquipmentSlot.FEET, PlayerHeritage.TELERI);
     }
 
     @Override

@@ -16,7 +16,7 @@ import org.bukkit.plugin.Plugin;
 
 import java.util.Optional;
 
-/// The King of Eagles: an armor set made to complement the Great Eagle origin. Made with the Feather of
+/// The King of Eagles: an armor set made to complement the Great Eagle heritage. Made with the Feather of
 /// Thorondor, the Eagles' template, which also makes Aeglos.
 public final class ThorondorSet implements ArmorSet {
     public static final String ID = "thorondor";

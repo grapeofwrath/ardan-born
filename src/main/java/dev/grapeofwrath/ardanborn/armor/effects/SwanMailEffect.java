@@ -4,7 +4,7 @@ import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -16,7 +16,7 @@ import java.util.List;
 /// Chestplate: water and rain shield you. Teleri slowly heal there.
 public final class SwanMailEffect extends PieceEffect implements Listener {
     public SwanMailEffect(String setId) {
-        super("swan_mail", "Swan-mail", setId, EquipmentSlot.CHEST, OriginCheck.TELERI);
+        super("swan_mail", "Swan-mail", setId, EquipmentSlot.CHEST, PlayerHeritage.TELERI);
     }
 
     @Override

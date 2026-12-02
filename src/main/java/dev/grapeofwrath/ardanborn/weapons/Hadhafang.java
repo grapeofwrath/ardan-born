@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -16,7 +16,7 @@ import java.util.List;
 public final class Hadhafang extends RaceItem implements Listener {
     public Hadhafang() {
         super("hadhafang", "Hadhafang", Template.of(RaceTemplate.EVENSTAR),
-                OriginCheck.PEREDHIL, SWORDS);
+                PlayerHeritage.PEREDHIL, SWORDS);
     }
 
     @Override

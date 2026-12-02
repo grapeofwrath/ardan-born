@@ -4,9 +4,12 @@ title: "Commands"
 | Command | Who can use it | What it does |
 |---|---|---|
 | `/adornments` | Everyone | Opens your [adornments](adornments.md) |
+| `/heritage` | Everyone | Shows your [heritage](heritage.md) and its powers |
+| `/pocket` | Hobbits | Opens [Baggins' Pocket](powers.md#baggins-pocket) |
 | `/ardanborn` | Everyone | Shows the plugin version |
 | `/ardanborn give <players> <item> [amount]` | Ops (permission `ardanborn.give`) | Gives ArdanBorn items |
 | `/ardanborn ring release <ring>` | Ops (permission `ardanborn.rings`) | Sends a unique Ring of Power back into the loot pool |
+| `/heritage info`, `choose`, `set`, `give-mirror` | Ops (permission `ardanborn.heritage`) | See [below](#heritage). Also `/ardanborn heritage ...` |
 
 ## `/ardanborn give`
 
@@ -32,6 +35,7 @@ Vanilla `/give` can't create ArdanBorn items. Tab completion lists every item.
 | `ring_<ring>`, e.g. `ring_one` | A [Ring of Power](rings-of-power.md). Rings: `seven`, `nine`, `narya`, `nenya`, `vilya`, `one`. Giving a unique ring (the Three or the One) makes that copy the current one, and any older copy crumbles |
 | `white_gem_of_arwen`, `emeralds_of_girion`, `quiver_of_legolas`, `sams_pack`, `belt_of_boromir`, `sheath_belt_of_anduril` | That [adornment](adornments.md) |
 | `athelas` | A sprig of [athelas](morgul-wound.md#athelas) |
+| `mirror_of_galadriel` | The [Mirror of Galadriel](heritage.md#choosing-anew) |
 
 - `amount` is 1-64 and defaults to 1. Armor pieces come separately.
 - What doesn't fit in the inventory drops at the player's feet.
@@ -43,3 +47,14 @@ Example: `/ardanborn give @s arkenstone_netherite_boots`
 `/ardanborn ring release <narya|nenya|vilya|one>` sends a unique [Ring of Power](rings-of-power.md#unique-rings) back into the loot pool, so it can be found in chests again. Any copy still in the world crumbles: right away if it's dropped or carried by an online player, otherwise the first time it's seen.
 
 For a unique ring nobody can reach. `/kill` doesn't work: a ring that is killed or cleared is put back where it was.
+
+## `/heritage`
+
+| Command | What it does |
+|---|---|
+| `/heritage info <player>` | Shows a player's heritage and powers |
+| `/heritage choose <player>` | Opens the heritage screen for a player, with every layer free to change. They may keep what they have |
+| `/heritage set <player> <layer> <heritage>` | Sets one layer at once, e.g. `/heritage set Steve class smith`. `none` clears the layer, and they choose it again on their next join |
+| `/heritage give-mirror <player>` | Gives a [Mirror of Galadriel](heritage.md#choosing-anew) |
+
+`set` closes the heritage screen if the player has it open.

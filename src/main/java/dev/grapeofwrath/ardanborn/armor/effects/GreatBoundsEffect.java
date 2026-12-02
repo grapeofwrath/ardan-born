@@ -4,8 +4,8 @@ import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
@@ -21,7 +21,7 @@ public final class GreatBoundsEffect extends PieceEffect {
     private static final double NIGHT = 0.162;
 
     public GreatBoundsEffect(String setId) {
-        super("great_bounds", "Great Bounds", setId, EquipmentSlot.LEGS, OriginCheck.BEORNING);
+        super("great_bounds", "Great Bounds", setId, EquipmentSlot.LEGS, PlayerHeritage.BEORNING);
     }
 
     @Override
@@ -32,7 +32,7 @@ public final class GreatBoundsEffect extends PieceEffect {
     @Override
     public void tick(Player player, ArmorTier tier) {
         Effects.scale(player, Attribute.JUMP_STRENGTH, KEY,
-                OriginAbilities.isNight(player.getWorld()) && own(player) ? NIGHT : HIGHER);
+                Powers.isNight(player.getWorld()) && own(player) ? NIGHT : HIGHER);
     }
 
     @Override

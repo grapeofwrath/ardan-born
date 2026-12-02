@@ -1,6 +1,6 @@
 # Adornments: the screen, wearing, death, effects and loot.
 use FindBin;use lib $FindBin::Bin;use Playtest;use strict;use warnings;
-setup();origin('human');
+setup();heritage('human');
 r("gamerule keep_inventory true","attribute $P minecraft:max_health base set 20","effect clear $P");
 my %X=(necklace=>2,back=>4,belt=>6);
 my %IT=(necklace=>'white_gem_of_arwen',back=>'quiver_of_legolas',belt=>'belt_of_boromir');

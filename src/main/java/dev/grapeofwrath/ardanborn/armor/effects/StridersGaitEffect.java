@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.EquipmentSlot;
@@ -19,7 +19,7 @@ public final class StridersGaitEffect extends PieceEffect implements Listener {
     private final Map<UUID, Long> since = new HashMap<>();
 
     public StridersGaitEffect(String setId) {
-        super("striders_gait", "Strider's Gait", setId, EquipmentSlot.LEGS, OriginCheck.DUNEDAIN);
+        super("striders_gait", "Strider's Gait", setId, EquipmentSlot.LEGS, PlayerHeritage.DUNEDAIN);
     }
 
     @Override

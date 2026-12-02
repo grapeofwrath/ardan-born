@@ -14,5 +14,5 @@ Here are set down the peoples and powers of ArdanBorn, a Paper plugin for server
 
 | For | Pages |
 |---|---|
-| Players | [Origins](origins.md), [Powers](powers.md), [Race items](race-items.md), [Lore and items](lore-and-items.md) |
+| Players | [Heritage](heritage.md), [Powers](powers.md), [Race items](race-items.md), [Lore and items](lore-and-items.md) |
 | Server owners | [Installation](installation.md), [Configuration](configuration.md), [Commands](commands.md) |

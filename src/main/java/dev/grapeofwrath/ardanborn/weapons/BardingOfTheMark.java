@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
 import dev.grapeofwrath.ardanborn.mounts.Riding;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.AbstractHorse;
@@ -23,7 +23,7 @@ public final class BardingOfTheMark extends RaceItem implements Listener {
 
     public BardingOfTheMark() {
         super("barding_of_the_mark", "Barding of the Mark", Template.of(RaceTemplate.BANNER_OF_THE_MARK),
-                OriginCheck.ROHIRRIM, List.of(Material.DIAMOND_HORSE_ARMOR, Material.NETHERITE_HORSE_ARMOR));
+                PlayerHeritage.ROHIRRIM, List.of(Material.DIAMOND_HORSE_ARMOR, Material.NETHERITE_HORSE_ARMOR));
     }
 
     @Override

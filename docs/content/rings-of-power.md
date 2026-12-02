@@ -21,12 +21,12 @@ Take the ring in your off-hand and right-click to put it on, and right-click aga
 
 | Ring | Power while worn | Shadow each second |
 |---|---|---|
-| **Ring of the Seven** | Ores yield as though your tool has 2 more levels of Fortune, and at times 1-3 gold nuggets besides. With each ore mined greed adds 0.8 Shadow. | 0.4 |
-| **Ring of the Nine** | **Deathless:** a lethal hit leaves you with 1 heart, at the price of 40 Shadow. **Wraith-world:** monsters more than 8 blocks away do not perceive you. | 1.2 |
-| **Narya**, the Ring of Fire | You have Fire Resistance, and your melee hits set your foes alight; and you and all players within 8 blocks have Strength I. | 0.2 |
-| **Nenya**, the Ring of Adamant | You have Water Breathing, Dolphin's Grace and Resistance I, and your gear loses no durability. | 0.2 |
-| **Vilya**, the Ring of Air | You have Speed I and Slow Falling, and every 5 seconds you and all players within 8 blocks are healed of 1 heart of harm. | 0.2 |
-| **The One Ring** | You have Strength II and Resistance I; monsters more than 6 blocks away do not perceive you; and you are Deathless, at the same price of 40 Shadow. | 1.6 |
+| **Ring of the Seven** | Ores yield as though your tool has 2 more levels of Fortune, and at times 1-3 gold nuggets besides. With each ore mined greed adds 0.8 Shadow. | 0.2 |
+| **Ring of the Nine** | **Deathless:** a lethal hit leaves you with 1 heart, at the price of 40 Shadow. **Wraith-world:** monsters more than 8 blocks away do not perceive you. | 0.55 |
+| **Narya**, the Ring of Fire | You have Fire Resistance, and your melee hits set your foes alight; and you and all players within 8 blocks have Strength I. | 0.1 |
+| **Nenya**, the Ring of Adamant | You have Water Breathing, Dolphin's Grace and Resistance I, and your gear loses no durability. | 0.1 |
+| **Vilya**, the Ring of Air | You have Speed I and Slow Falling, and every 5 seconds you and all players within 8 blocks are healed of 1 heart of harm. | 0.1 |
+| **The One Ring** | You have Strength II and Resistance I; monsters more than 6 blocks away do not perceive you; and you are Deathless, at the same price of 40 Shadow. | 0.75 |
 
 Ores taken with Silk Touch are not multiplied. Deathless is of no avail against the void or `/kill`. And though monsters may not perceive you, one that you have struck can still strike back.
 
@@ -78,7 +78,7 @@ When the One Ring is carried into the Nether by a finger or a pocket, the Eye is
 - You have Slowness II for as long as you remain there with the ring.
 - Shadow rises by 0.4 each second, and by the ring's own rate besides if it is worn. The wraith-world does not hide you.
 - While the ring is on, it will not leave your hand: it cannot be dropped, swapped or moved from your off-hand. Each attempt to take it off succeeds at a chance of 100 less your Shadow, in percent, but never less than 10%; and each other player within 8 blocks adds 5% more, up to 15%. After a failed attempt you must wait a second.
-- When it is off, to drop it or lay it in a container needs the same chance. But if you cast it while looking upon lava within 5 blocks, it always goes.
+- When it is off, to drop it or lay it in a container needs the same chance, and so does casting it into lava, though you look upon the fire as you cast it.
 - At 100 Shadow the ring does not leave you. It puts itself upon your hand, and the rest of [betrayal](#betrayal) comes upon you.
 - Every 5 seconds the hostile creatures within 24 blocks turn upon you: piglins and brutes, whether you wear gold or no, ghasts, blazes, wither skeletons, hoglins and magma cubes. Zombified piglins do not heed it.
 - Every 3 minutes there is a 30% chance that 2 Ringwraiths are sent, from 24-32 blocks away. They hunt as on the new moon, and turn back if you leave the Nether or lose the ring.

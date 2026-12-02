@@ -1,0 +1,11 @@
+name: Small Size
+layer: size
+order: 2
+icon: oak_sapling
+description: >-
+  You stand but one block tall, which is half the stature of others; and through low gaps and narrow places you
+  may pass.
+powers:
+  - halfling_stature
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

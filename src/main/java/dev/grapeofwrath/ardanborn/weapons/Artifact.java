@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 
 import dev.grapeofwrath.ardanborn.armor.effects.LoreWiseEffect;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
+import dev.grapeofwrath.ardanborn.heritage.Cooldown;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -20,7 +20,7 @@ import java.util.List;
 /// A race item used by right-clicking with it in the main hand. It doesn't stack, and whatever its base
 /// item does when used is stopped.
 public abstract class Artifact extends RaceItem implements Listener {
-    private final OriginAbilities.Cooldown cooldown = new OriginAbilities.Cooldown();
+    private final Cooldown cooldown = new Cooldown();
 
     protected Artifact(String id, String name, Template template, String people, Material base) {
         super(id, name, template, people, List.of(base));

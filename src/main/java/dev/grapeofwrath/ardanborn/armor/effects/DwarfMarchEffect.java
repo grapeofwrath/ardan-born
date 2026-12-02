@@ -3,8 +3,8 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.Ores;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -19,7 +19,7 @@ import java.util.List;
 /// Leggings: sprinting in deep, unlit places is tireless. Dwarves work faster after each ore.
 public final class DwarfMarchEffect extends PieceEffect implements Listener {
     public DwarfMarchEffect(String setId) {
-        super("dwarf_march", "Dwarf-march", setId, EquipmentSlot.LEGS, OriginCheck.DWARF);
+        super("dwarf_march", "Dwarf-march", setId, EquipmentSlot.LEGS, PlayerHeritage.DWARF);
     }
 
     @Override
@@ -30,7 +30,7 @@ public final class DwarfMarchEffect extends PieceEffect implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onExhaust(EntityExhaustionEvent event) {
         if (event.getExhaustionReason() != EntityExhaustionEvent.ExhaustionReason.SPRINT) return;
-        if (event.getEntity() instanceof Player player && worn(player) && OriginAbilities.inTheDeep(player)) {
+        if (event.getEntity() instanceof Player player && worn(player) && Powers.inTheDeep(player)) {
             event.setCancelled(true);
         }
     }

@@ -14,7 +14,7 @@ import java.util.List;
 /// Ossë and a trident make the Spear of the Havens. [ToolUpgrades] registers the recipe and builds the
 /// result. Implementations that are also a [org.bukkit.event.Listener] are registered automatically.
 ///
-/// Like every ArdanBorn race item, anyone gets the base effects and the origin it is made for gets extra.
+/// Like every ArdanBorn race item, anyone gets the base effects and the heritage it is made for gets extra.
 public interface ToolUpgrade {
 
     /// Stable id stored on the result (and used by `/ardanborn give`). Never change it once released.

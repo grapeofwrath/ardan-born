@@ -2,8 +2,8 @@ package dev.grapeofwrath.ardanborn.weapons;
 
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.powers.uruk_hai.BattleFury;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.CustomModelData;
 import io.papermc.paper.datacomponent.item.ItemLore;
@@ -78,7 +78,7 @@ public final class ScimitarOfIsengard implements ToolUpgrade, Listener {
         double max = attr == null ? victim.getHealth() : attr.getValue();
         if (victim.getHealth() < max / 2) event.setDamage(event.getDamage() * ItemPower.bonus(ID, FINISHING_BONUS));
 
-        if (OriginCheck.is(player, OriginCheck.URUK_HAI) && OriginAbilities.BattleFury.active(player)) {
+        if (PlayerHeritage.is(player, PlayerHeritage.URUK_HAI) && BattleFury.active(player)) {
             player.heal(ItemPower.amount(ID, FURY_HEAL), EntityRegainHealthEvent.RegainReason.CUSTOM);
         }
     }

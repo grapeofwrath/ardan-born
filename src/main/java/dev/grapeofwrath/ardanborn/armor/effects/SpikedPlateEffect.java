@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
@@ -18,7 +18,7 @@ import java.util.List;
 /// Chestplate: whoever strikes you is hurt in turn.
 public final class SpikedPlateEffect extends PieceEffect implements Listener {
     public SpikedPlateEffect(String setId) {
-        super("spiked_plate", "Spiked Plate", setId, EquipmentSlot.CHEST, OriginCheck.URUK_HAI);
+        super("spiked_plate", "Spiked Plate", setId, EquipmentSlot.CHEST, PlayerHeritage.URUK_HAI);
     }
 
     @Override

@@ -1,0 +1,13 @@
+name: Burglar
+layer: class
+order: 3
+icon: shears
+description: >-
+  There are some whose craft is not to be seen. Soft are their feet, and foes far off do not mark them; and to the
+  unwary their stroke comes from behind.
+powers:
+  - backstab
+  - quiet_steps
+  - unseen
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

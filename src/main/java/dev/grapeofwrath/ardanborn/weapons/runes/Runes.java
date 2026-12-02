@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.weapons.runes;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.armor.ArmorSets;
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
+import dev.grapeofwrath.ardanborn.heritage.powers.smith.SmithsMark;
 import dev.grapeofwrath.ardanborn.weapons.ToolUpgrade;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.CustomModelData;
@@ -212,7 +212,7 @@ public final class Runes implements Listener {
         boolean valid = base != null && !base.isEmpty()
                 && addition != null && addition.getType() == Material.LAPIS_LAZULI
                 && event.getView().getPlayer() instanceof Player player
-                && OriginAbilities.SmithsMark.isSmith(player);
+                && SmithsMark.isSmith(player);
         event.setResult(valid ? inscribe(base.asOne(), rune) : null);
     }
 }

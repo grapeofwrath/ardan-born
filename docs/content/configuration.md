@@ -6,6 +6,13 @@ title: "Configuration"
 `plugins/ArdanBorn/config.yml` is created the first time the server starts. Restart the server after you change it. If an older file is missing a setting, the default is used.
 
 ```yaml
+heritage:
+  layers:
+    ancestry: { enabled: true, default: none }
+    class: { enabled: true, default: none }
+    size: { enabled: true, default: normal_size }
+  cooldown-multiplier: 1.0
+  mirror-recipe: true
 morgul-wound:
   enabled: true
   chance: 0.10
@@ -25,6 +32,17 @@ adornments:
   drop-on-death: true
   resource-pack: true
 ```
+
+### Heritage
+
+| Name | Default | Function |
+|---|---|---|
+| `layers.<layer>.enabled` | `true` | Whether players have this layer (`ancestry`, `class` or `size`). A layer that is off gives no powers and isn't shown on the [heritage](heritage.md) screen |
+| `layers.<layer>.default` | `none`, `none`, `normal_size` | The heritage a player has in this layer until they choose. With a default the layer never holds a player back; with `none` they must choose |
+| `cooldown-multiplier` | `1.0` | Scales the cooldown of every heritage power (0.5 is half as long), from 0.1 to 10.0. Race items and armor are not changed |
+| `mirror-recipe` | `true` | Whether the [Mirror of Galadriel](heritage.md#choosing-anew) can be crafted. Admins can always give it with `/heritage give-mirror` |
+
+The heritages themselves are files in `plugins/ArdanBorn/heritages/`; see [Heritage files](installation.md#heritage-files).
 
 ### Morgul wound
 
@@ -75,9 +93,11 @@ adornments:
 | Name | Default | Function |
 |---|---|---|
 | `drop-on-death` | `true` | Whether worn adornments drop when a player dies, as armor does. The `keep_inventory` game rule still applies |
-| `resource-pack` | `true` | Offers players the resource pack of the adornments screen, along with the Origins-Reborn pack |
+| `resource-pack` | `true` | Offers players the resource pack of the adornments screen as they join. Without it the screen is plain, and works the same |
 
-The pack is sent only if Origins-Reborn sends its own (`resource-pack: enabled` in its config).
+## Players
+
+`plugins/ArdanBorn/players.yml` keeps each player's heritage and what is in their [Baggins' Pocket](powers.md#baggins-pocket). Don't edit it while the server is running.
 
 ## Shadowfax
 

@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -16,7 +16,7 @@ import java.util.List;
 public final class AxeOfAzaghal extends RaceItem implements Listener {
     public AxeOfAzaghal() {
         super("axe_of_azaghal", "Axe of Azaghâl", Template.ARKENSTONE,
-                OriginCheck.DWARF, List.of(Material.DIAMOND_AXE, Material.NETHERITE_AXE));
+                PlayerHeritage.DWARF, List.of(Material.DIAMOND_AXE, Material.NETHERITE_AXE));
     }
 
     private static final double BIG = 40; // 20 hearts

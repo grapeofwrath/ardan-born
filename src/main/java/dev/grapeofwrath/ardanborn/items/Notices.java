@@ -10,9 +10,9 @@ import java.util.Map;
 import java.util.UUID;
 
 /// Action bar messages that stay long enough to read. The client shows one for only about 1.5 seconds, so it is
-/// sent again each second until it has held for 4. A newer message for the same player takes the place of the older.
+/// sent again each second until it has held for 3. A newer message for the same player takes the place of the older.
 public final class Notices {
-    private static final int RESENDS = 3;
+    private static final int RESENDS = 2;
     private static final long PERIOD_TICKS = 20;
 
     private static final Map<UUID, BukkitTask> holding = new HashMap<>();

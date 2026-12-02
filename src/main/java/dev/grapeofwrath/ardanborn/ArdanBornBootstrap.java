@@ -9,6 +9,8 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import dev.grapeofwrath.ardanborn.adornments.Adornment;
 import dev.grapeofwrath.ardanborn.afflictions.Athelas;
 import dev.grapeofwrath.ardanborn.armor.ArmorSets;
+import dev.grapeofwrath.ardanborn.heritage.HeritageCommands;
+import dev.grapeofwrath.ardanborn.heritage.MirrorOfGaladriel;
 import dev.grapeofwrath.ardanborn.items.rings.RingType;
 import dev.grapeofwrath.ardanborn.items.rings.Rings;
 import dev.grapeofwrath.ardanborn.weapons.ToolUpgrades;
@@ -49,8 +51,12 @@ public final class ArdanBornBootstrap implements PluginBootstrap {
                     })
                     .then(giveCommand())
                     .then(ringCommand())
+                    .then(HeritageCommands.heritage("heritage"))
                     .build();
             event.registrar().register(root, "ArdanBorn version and admin commands");
+            event.registrar().register(HeritageCommands.heritage("heritage").build(),
+                    "Your heritage: ancestry, class and size");
+            event.registrar().register(HeritageCommands.pocket().build(), "Open Baggins' Pocket");
         });
     }
 
@@ -110,6 +116,7 @@ public final class ArdanBornBootstrap implements PluginBootstrap {
         items.putAll(Rings.giveableItems());
         items.putAll(Adornment.giveableItems());
         items.put(Athelas.ID, Athelas::create);
+        items.put(MirrorOfGaladriel.ID, MirrorOfGaladriel::create);
         return items;
     }
 

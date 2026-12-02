@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Particle;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
@@ -18,7 +18,7 @@ import java.util.List;
 /// Chestplate: melee attackers are sometimes buffeted back.
 public final class StormFeathersEffect extends PieceEffect implements Listener {
     public StormFeathersEffect(String setId) {
-        super("storm_feathers", "Storm-feathers", setId, EquipmentSlot.CHEST, OriginCheck.GREAT_EAGLE);
+        super("storm_feathers", "Storm-feathers", setId, EquipmentSlot.CHEST, PlayerHeritage.GREAT_EAGLE);
     }
 
     @Override

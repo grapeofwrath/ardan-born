@@ -5,8 +5,8 @@ import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
@@ -23,7 +23,7 @@ public final class UnmovedEffect extends PieceEffect implements Listener {
     private static final NamespacedKey KEY = Keys.key("unmoved");
 
     public UnmovedEffect(String setId) {
-        super("unmoved", "Unmoved", setId, EquipmentSlot.CHEST, OriginCheck.DWARF);
+        super("unmoved", "Unmoved", setId, EquipmentSlot.CHEST, PlayerHeritage.DWARF);
     }
 
     @Override
@@ -50,7 +50,7 @@ public final class UnmovedEffect extends PieceEffect implements Listener {
                 || event.getCause() == EntityDamageEvent.DamageCause.ENTITY_EXPLOSION) {
             factor *= ItemPower.reduction(id, 0.25);
         }
-        if (OriginAbilities.inTheDeep(player) && own(player)) factor *= ItemPower.reduction(id, 0.15);
+        if (Powers.inTheDeep(player) && own(player)) factor *= ItemPower.reduction(id, 0.15);
         if (factor != 1) event.setDamage(event.getDamage() * factor);
     }
 }

@@ -1,0 +1,15 @@
+name: Dúnedain
+layer: ancestry
+order: 1
+icon: white_banner
+description: >-
+  Men of the West were the Dúnedain, heirs of Númenor, and long after its drowning they kept the memory of the
+  West. Swiftly they learned, and far they reached; and when hope failed they did not yield, but were then most to
+  be feared.
+powers:
+  - gift_of_men
+  - hope_unquenched
+  - long_reach
+  - rangers_stride
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

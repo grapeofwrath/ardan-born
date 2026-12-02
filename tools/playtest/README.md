@@ -16,7 +16,7 @@ tools/playtest/stop
 - The client is a separate Prism instance, `ardan-test`. `run/` and your own instance are not touched.
 - Aim with `rcon 'execute as ClaudeTester at @s run tp @s ~ ~ ~ <yaw> <pitch>'`; click with `input click 1` (left) or `input click 3` (right).
 - Screen is 854x480, so screenshot pixels are mouse coordinates.
-- First join: the resource pack prompt waits under the origin menu. Click Confirm (425, 250) to reach it, then Proceed (272, 298); the menu returns with its proper look.
+- First join: the resource pack is offered, then the heritage screen opens. The tests set a heritage by command first (`setup` in `Playtest.pm`), which closes it.
 - For healing tests: `rcon 'gamerule natural_health_regeneration false'`. Escape with no menu open pauses the game, and clicks do nothing until it is closed.
 
 ## Tests
@@ -34,6 +34,7 @@ perl tools/playtest/tests/items.pl
 | `armor.pl` | Armor piece and full-set effects (about 20 minutes) |
 | `weapons.pl` | Weapon bonuses, barding, Cleave |
 | `powers.pl` | Ancestry and class powers, food |
+| `heritage.pl` | Heritage commands, and powers checked by attribute, damage, food and effect |
 | `artifacts.pl` | Artifacts used by right-click, the Arkenstone pickaxe |
 | `rings.pl` | Rings of Power, betrayal, the Morgul wound |
 | `adornments.pl` | The adornments screen, wearing, death, effects and loot (about 15 minutes) |
@@ -41,6 +42,5 @@ perl tools/playtest/tests/items.pl
 - Run one at a time, and leave the client alone meanwhile: they move its mouse. Each ends with the counts and a list of failures.
 - They erase the tester's inventory and kill nearby mobs, and raise the tester's health to 400 so that hits can be measured.
 - `/damage ... by` raises the same events as a real hit, but some damage types then have the cause `CUSTOM`. Where the cause matters, use the real thing (TNT, magma, a thrown potion).
-- Known miss: `powers.pl` fails its Beorning Honey-fed check, because their health powers clash with the raised health. At normal health it heals 6 as it should.
 - Chance effects are checked within 3.5 standard deviations, so a rare failure can be luck. Run it again.
-- Edited origins in `run-test/plugins/ArdanBorn/origins/` are never overwritten: delete that folder to test changed origin files.
+- Edited heritage files in `run-test/plugins/ArdanBorn/heritages/` are never overwritten: delete the file to test the changed one from the jar.

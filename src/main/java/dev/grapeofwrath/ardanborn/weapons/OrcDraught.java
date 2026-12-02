@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -20,7 +20,7 @@ import java.util.List;
 public final class OrcDraught extends Artifact {
     public OrcDraught() {
         super("orc_draught", "Orc-draught", Template.of(RaceTemplate.WHITE_HAND),
-                OriginCheck.URUK_HAI, Material.GLASS_BOTTLE);
+                PlayerHeritage.URUK_HAI, Material.GLASS_BOTTLE);
     }
 
     private static final NamespacedKey KEY = Keys.key("orc_draught");

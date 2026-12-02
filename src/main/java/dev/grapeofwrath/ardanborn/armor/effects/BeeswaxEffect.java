@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Sound;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
@@ -19,7 +19,7 @@ import java.util.List;
 /// Chestplate: bees sting whoever strikes you.
 public final class BeeswaxEffect extends PieceEffect implements Listener {
     public BeeswaxEffect(String setId) {
-        super("beeswax", "Beeswax", setId, EquipmentSlot.CHEST, OriginCheck.BEORNING);
+        super("beeswax", "Beeswax", setId, EquipmentSlot.CHEST, PlayerHeritage.BEORNING);
     }
 
     @Override

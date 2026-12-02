@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Particle;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
@@ -19,7 +19,7 @@ import java.util.List;
 /// Leggings: melee attackers are sometimes swept back.
 public final class UndertowEffect extends PieceEffect implements Listener {
     public UndertowEffect(String setId) {
-        super("undertow", "Undertow", setId, EquipmentSlot.LEGS, OriginCheck.TELERI);
+        super("undertow", "Undertow", setId, EquipmentSlot.LEGS, PlayerHeritage.TELERI);
     }
 
     @Override

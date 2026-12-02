@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.weapons.runes;
 import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.Ores;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
@@ -103,7 +103,7 @@ public final class RuneEffects implements Listener {
         }
         if (runes.isEmpty()) return;
 
-        if (runes.contains(Rune.WESTERNESSE) && melee && OriginAbilities.UNDEAD.contains(victim.getType())) {
+        if (runes.contains(Rune.WESTERNESSE) && melee && Powers.UNDEAD.contains(victim.getType())) {
             e.setDamage(e.getDamage() * WESTERNESSE_BONUS);
         }
         if (runes.contains(Rune.FROST)) {

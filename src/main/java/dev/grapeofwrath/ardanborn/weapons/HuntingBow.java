@@ -4,8 +4,8 @@ import dev.grapeofwrath.ardanborn.ArdanBorn;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.CustomModelData;
 import io.papermc.paper.datacomponent.item.ItemLore;
@@ -88,7 +88,7 @@ public final class HuntingBow implements ToolUpgrade, Listener {
         if (!(event.getDamager() instanceof AbstractArrow arrow)) return;
         if (!arrow.getPersistentDataContainer().has(ARROW_KEY)) return;
         if (!(arrow.getShooter() instanceof Player shooter)) return;
-        if (OriginAbilities.isNight(shooter.getWorld()) && OriginCheck.is(shooter, OriginCheck.BEORNING)) {
+        if (Powers.isNight(shooter.getWorld()) && PlayerHeritage.is(shooter, PlayerHeritage.BEORNING)) {
             event.setDamage(event.getDamage() * ItemPower.bonus(ID, BEORNING_NIGHT_BONUS));
         }
     }

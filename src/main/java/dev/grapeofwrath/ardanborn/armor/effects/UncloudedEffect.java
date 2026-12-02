@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -18,7 +18,7 @@ import java.util.List;
 /// Helmet: no darkness clouds your eyes. Noldor see in the dark of the Nether.
 public final class UncloudedEffect extends PieceEffect implements Listener {
     public UncloudedEffect(String setId) {
-        super("unclouded", "Unclouded", setId, EquipmentSlot.HEAD, OriginCheck.NOLDOR);
+        super("unclouded", "Unclouded", setId, EquipmentSlot.HEAD, PlayerHeritage.NOLDOR);
     }
 
     @Override

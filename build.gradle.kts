@@ -10,33 +10,18 @@ version = "0.14.0-SNAPSHOT"
 
 val paperVersion = "26.3.build.256-stable"
 val minecraftVersion = "26.3"
-val originsRebornVersion = "2.10.11"
 
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
-    // Origins-Reborn has no Maven repo of its own; Modrinth serves its releases as Maven artifacts.
-    maven("https://api.modrinth.com/maven") {
-        content { includeGroup("maven.modrinth") }
-    }
 }
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:$paperVersion")
-    compileOnly("maven.modrinth:origins-reborn:$originsRebornVersion")
 }
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
-}
-
-fun RunServer.addTestPlugins() = downloadPlugins {
-    modrinth("origins-reborn", originsRebornVersion)
-    // Optional addons whose powers our origins use; same versions as the live server.
-    modrinth("origins-fantasy", "1.1.14")
-    modrinth("origins-magic", "1.0.18")
-    modrinth("origins-mobs", "1.0.41")
-    modrinth("origins-monsters", "1.2.3")
 }
 
 tasks {
@@ -60,7 +45,6 @@ tasks {
         // Downloads Paper and starts a local test server in ./run with the plugin loaded.
         minecraftVersion(minecraftVersion)
         jvmArgs("-Dcom.mojang.eula.agree=true")
-        addTestPlugins()
     }
 
     // Server for Claude's own playtests, in ./run-test. Start it with tools/playtest/server.
@@ -71,6 +55,5 @@ tasks {
         runDirectory = layout.projectDirectory.dir("run-test")
         pluginJars(jar.flatMap { it.archiveFile })
         jvmArgs("-Dcom.mojang.eula.agree=true", "-Xmx1536m")
-        addTestPlugins()
     }
 }

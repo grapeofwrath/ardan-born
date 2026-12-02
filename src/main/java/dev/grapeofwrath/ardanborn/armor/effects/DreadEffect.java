@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -18,7 +18,7 @@ import java.util.List;
 /// Helmet: your blows sometimes sap the foe's strength.
 public final class DreadEffect extends PieceEffect implements Listener {
     public DreadEffect(String setId) {
-        super("dread", "Dread", setId, EquipmentSlot.HEAD, OriginCheck.URUK_HAI);
+        super("dread", "Dread", setId, EquipmentSlot.HEAD, PlayerHeritage.URUK_HAI);
     }
 
     @Override

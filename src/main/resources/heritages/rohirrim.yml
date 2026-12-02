@@ -1,0 +1,15 @@
+name: Rohirrim
+layer: ancestry
+order: 2
+icon: saddle
+description: >-
+  Out of the North rode Eorl the Young, and the Rohirrim were his people, the Horse-lords, who loved their horses
+  as their kin. Long were their spears and terrible was their charge, and the raiders of Dunland had cause to fear
+  them.
+powers:
+  - charge_of_the_mark
+  - breeder_of_the_mark
+  - spear_hardy
+  - bane_of_the_dunlendings
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

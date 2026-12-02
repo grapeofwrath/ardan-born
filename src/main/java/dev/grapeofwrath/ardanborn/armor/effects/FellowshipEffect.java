@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -14,7 +14,7 @@ import java.util.List;
 /// Full set: you and those beside you take less harm. Two wearers don't add up.
 public final class FellowshipEffect extends PieceEffect implements Listener {
     public FellowshipEffect(String setId) {
-        super("fellowship", "Fellowship", setId, null, OriginCheck.HOBBIT);
+        super("fellowship", "Fellowship", setId, null, PlayerHeritage.HOBBIT);
     }
 
     @Override

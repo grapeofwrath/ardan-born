@@ -3,8 +3,8 @@ package dev.grapeofwrath.ardanborn.weapons;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -24,7 +24,7 @@ import java.util.UUID;
 public final class SkinChangersClaw extends Artifact {
     public SkinChangersClaw() {
         super("skin_changers_claw", "Skin-changer's Claw", Template.HONEY,
-                OriginCheck.BEORNING, Material.FLINT);
+                PlayerHeritage.BEORNING, Material.FLINT);
     }
 
     private static final NamespacedKey KEY = Keys.key("skin_changers_claw");
@@ -55,7 +55,7 @@ public final class SkinChangersClaw extends Artifact {
 
     @Override
     protected void use(Player player) {
-        int ticks = own(player) && OriginAbilities.isNight(player.getWorld()) ? NIGHT_TICKS : TICKS;
+        int ticks = own(player) && Powers.isNight(player.getWorld()) ? NIGHT_TICKS : TICKS;
         until.put(player.getUniqueId(), System.currentTimeMillis() + ticks * 50L);
         Effects.scale(player, Attribute.MOVEMENT_SPEED, KEY, 0.1);
         Bukkit.getScheduler().runTaskLater(Effects.plugin(),

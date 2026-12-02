@@ -4,8 +4,8 @@ import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.CustomArmor;
 import dev.grapeofwrath.ardanborn.armor.SetEffect;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Particle;
 import org.bukkit.entity.Entity;
@@ -63,13 +63,13 @@ public final class ElusiveEffect implements SetEffect, Listener {
         Mob attacker = attackingMob(event.getDamager());
         if (attacker == null) return;
         if (!ItemPower.enabled(EFFECT_ID) || CustomArmor.wornTier(player, EquipmentSlot.CHEST, setId) == null) return;
-        double chance = OriginAbilities.inWoodland(player) ? WOODLAND_CHANCE : CHANCE;
+        double chance = Powers.inWoodland(player) ? WOODLAND_CHANCE : CHANCE;
         if (!ItemPower.roll(EFFECT_ID, chance)) return;
 
         event.setCancelled(true);
         if (event.getDamager() instanceof Projectile projectile) projectile.remove();
         player.getWorld().spawnParticle(Particle.CHERRY_LEAVES, player.getLocation().add(0, 1, 0), 20, 0.4, 0.6, 0.4, 0);
-        if (OriginCheck.is(player, OriginCheck.SILVAN)) {
+        if (PlayerHeritage.is(player, PlayerHeritage.SILVAN)) {
             attacker.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, TANGLE_TICKS, 1, true, true, true));
         }
     }

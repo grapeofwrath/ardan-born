@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}Origins, race items and lore for ArdanBorn, a Tolkien-themed Paper plugin.{{ end }}">
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}Heritages, race items and lore for ArdanBorn, a Tolkien-themed Paper plugin.{{ end }}">
   <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t } catch (e) {}</script>
   {{ with resources.Get "css/ardan.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">

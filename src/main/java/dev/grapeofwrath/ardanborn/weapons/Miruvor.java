@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.weapons;
 
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.CustomModelData;
 import io.papermc.paper.datacomponent.item.ItemLore;
@@ -84,7 +84,7 @@ public final class Miruvor implements ToolUpgrade, Listener {
     public void onDrinkEvent(PlayerItemConsumeEvent event) {
         if (!ItemPower.enabled(ID) || !is(event.getItem())) return;
         Player player = event.getPlayer();
-        boolean peredhil = OriginCheck.is(player, OriginCheck.PEREDHIL);
+        boolean peredhil = PlayerHeritage.is(player, PlayerHeritage.PEREDHIL);
         player.setFoodLevel(20);
         player.setSaturation(Math.max(player.getSaturation(), 10f));
         CLEARS.forEach(player::removePotionEffect);

@@ -2,8 +2,8 @@ package dev.grapeofwrath.ardanborn.armor.effects;
 
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Cooldown;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -16,10 +16,10 @@ import java.util.List;
 
 /// Full set: brought low, you rally the company.
 public final class LastAllianceEffect extends PieceEffect implements Listener {
-    private final OriginAbilities.Cooldown cooldown = new OriginAbilities.Cooldown();
+    private final Cooldown cooldown = new Cooldown();
 
     public LastAllianceEffect(String setId) {
-        super("last_alliance", "Last Alliance", setId, null, OriginCheck.DUNEDAIN);
+        super("last_alliance", "Last Alliance", setId, null, PlayerHeritage.DUNEDAIN);
     }
 
     @Override

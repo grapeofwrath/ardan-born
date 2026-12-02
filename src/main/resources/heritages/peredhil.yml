@@ -1,0 +1,16 @@
+name: Peredhil
+layer: ancestry
+order: 6
+icon: nether_star
+description: >-
+  Of two kindreds were the Peredhil, the Half-elven, as were Elrond and Elros. Swift were they on foot, and
+  swifter in the saddle; sickness did not come to them, and they had the gift of healing, and were themselves
+  healed beneath their father's star.
+powers:
+  - swift_of_the_half_elven
+  - undying_body
+  - star_of_earendil
+  - swift_messenger
+  - healer_of_imladris
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

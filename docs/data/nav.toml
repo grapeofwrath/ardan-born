@@ -3,7 +3,7 @@
 top = ["/", "/installation", "/configuration", "/commands"]
 
 [[group]]
-page = "/origins"
+page = "/heritage"
 pages = ["/ancestries", "/classes", "/sizes", "/powers"]
 
 [[group]]

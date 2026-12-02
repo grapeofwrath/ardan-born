@@ -4,8 +4,8 @@ import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
@@ -22,7 +22,7 @@ public final class WildWaysEffect extends PieceEffect implements Listener {
     private static final NamespacedKey KEY = Keys.key("wild_ways");
 
     public WildWaysEffect(String setId) {
-        super("wild_ways", "Wild Ways", setId, EquipmentSlot.FEET, OriginCheck.BEORNING);
+        super("wild_ways", "Wild Ways", setId, EquipmentSlot.FEET, PlayerHeritage.BEORNING);
     }
 
     @Override
@@ -34,7 +34,7 @@ public final class WildWaysEffect extends PieceEffect implements Listener {
     public void tick(Player player, ArmorTier tier) {
         boolean grass = Effects.onBlock(player, m -> m == Material.GRASS_BLOCK);
         Effects.scale(player, Attribute.MOVEMENT_SPEED, KEY, !grass ? 0
-                : OriginAbilities.isNight(player.getWorld()) && own(player) ? 0.10 : 0.05);
+                : Powers.isNight(player.getWorld()) && own(player) ? 0.10 : 0.05);
     }
 
     @Override

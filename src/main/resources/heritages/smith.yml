@@ -1,0 +1,12 @@
+name: Smith
+layer: class
+order: 10
+icon: anvil
+description: >-
+  From Aulë the craft came down to Fëanor, and from him to all who labor at the forge. Their work mends itself,
+  and they alone may grave the Cirth; and what they forge beneath the full moon is beyond the skill of others.
+powers:
+  - mending_craft
+  - smiths_mark
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

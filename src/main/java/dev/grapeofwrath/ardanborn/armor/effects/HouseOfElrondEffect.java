@@ -4,7 +4,7 @@ import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
-import dev.grapeofwrath.ardanborn.origins.OriginCheck;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import org.bukkit.entity.Player;
 
 import java.util.List;
@@ -12,7 +12,7 @@ import java.util.List;
 /// Full set: you and those beside you slowly heal.
 public final class HouseOfElrondEffect extends PieceEffect {
     public HouseOfElrondEffect(String setId) {
-        super("house_of_elrond", "House of Elrond", setId, null, OriginCheck.PEREDHIL);
+        super("house_of_elrond", "House of Elrond", setId, null, PlayerHeritage.PEREDHIL);
     }
 
     @Override
