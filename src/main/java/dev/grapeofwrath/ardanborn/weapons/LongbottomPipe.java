@@ -44,7 +44,7 @@ public final class LongbottomPipe extends Artifact {
 
     @Override
     protected List<String> ownLines() {
-        return List.of("Hobbits: and the smoke lingers");
+        return List.of("Hobbits: the smoke lingers a while longer,", "providing a little comfort of home.");
     }
 
     @Override

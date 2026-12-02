@@ -7,7 +7,7 @@ morgul-wound:
   chance: 0.10
   # Chance per melee hit from a Servant of the Enemy or a Ringwraith (sent by a betraying ring, a
   # new-moon hunt, or the Eye in the Nether).
-  servant-chance: 0.50
+  servant-chance: 0.20
   # With LevelledMobs installed: the lowest mob level that can wound. Keep it in step with your
   # LevelledMobs rules. Without LevelledMobs, only wither skeletons and the servants of a betraying
   # Ring of Power can wound.
@@ -25,6 +25,11 @@ race-items:
   overrides: {}
   # Items and armor effects that do nothing, e.g. [sting, fellowship]
   disabled: []
+
+rings:
+  # How fast Shadow builds: from wearing a ring, from the Eye in the Nether, and from the greed of the Seven.
+  # From 0.1 to 2.0.
+  shadow-rate: 1.0
 
 rohirrim:
   # The most that Charge of the Mark, Spear-hardy, the Spear of the Mark and Death! can add to melee damage

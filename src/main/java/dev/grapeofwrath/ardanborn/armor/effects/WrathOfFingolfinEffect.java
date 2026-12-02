@@ -1,5 +1,6 @@
 package dev.grapeofwrath.ardanborn.armor.effects;
 
+import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
@@ -53,7 +54,7 @@ public final class WrathOfFingolfinEffect extends PieceEffect implements Listene
         if (!OriginAbilities.UNDEAD.contains(type) && !OriginAbilities.NETHER.contains(type)) return;
         int count = kills.merge(player.getUniqueId(), 1, Integer::sum);
         if (count == needed(player)) {
-            player.sendActionBar(Component.text("The wrath of Fingolfin is come upon you", NamedTextColor.GOLD));
+            Notices.actionBar(player, Component.text("The wrath of Fingolfin is come upon you", NamedTextColor.GOLD));
         }
     }
 

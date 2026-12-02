@@ -1,5 +1,6 @@
 package dev.grapeofwrath.ardanborn.items.rings;
 
+import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.Keys;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -80,7 +81,7 @@ public final class RingwraithHunts {
             if (random.nextDouble() >= chance) continue;
             pdc.set(NEW_MOON_HUNTED, PersistentDataType.LONG, night);
             int count = carries(player, RingType.ONE) ? 5 : 3;
-            player.sendActionBar(Component.text("The Black Riders are abroad…", NamedTextColor.DARK_GRAY)
+            Notices.actionBar(player, Component.text("The Black Riders are abroad…", NamedTextColor.DARK_GRAY)
                     .decoration(TextDecoration.ITALIC, true));
             hunt(player, count, 32, 48, RingwraithHunts::carriesUnique,
                     p -> newMoonNight(p.getWorld()));

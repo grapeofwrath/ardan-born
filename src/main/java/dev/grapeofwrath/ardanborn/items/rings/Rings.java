@@ -223,11 +223,26 @@ public final class Rings implements Listener {
                 && item.getWorld().getEnvironment() == World.Environment.NETHER
                 && !isStale(item.getItemStack())) {
             event.setCancelled(true);
-            mountDoom(item);
+            if (item.getThrower() != null) mountDoom(item);
+            else unbidden(item);
             return;
         }
         event.setCancelled(true);
         item.setFireTicks(0);
+    }
+
+    /// The One Ring fell into the fire with no hand to cast it, as from one who died there. Half the time it is
+    /// simply lost; else it is unmade, but without reward, and the Shadow does not pass. Either way it may be
+    /// found again.
+    private static void unbidden(Item item) {
+        release(RingType.ONE);
+        item.remove();
+        if (ThreadLocalRandom.current().nextBoolean()) return;
+        item.getWorld().spawnParticle(Particle.LAVA, item.getLocation(), 40, 0.5, 0.5, 0.5, 0);
+        item.getWorld().playSound(item.getLocation(), Sound.ENTITY_GENERIC_EXPLODE, 2f, 0.6f);
+        Bukkit.broadcast(Component.text(
+                "The One Ring is consumed in the fire, yet no hand cast it in, and the Shadow does not pass.",
+                RingType.ONE.color()));
     }
 
     private static void mountDoom(Item item) {

@@ -1,13 +1,18 @@
 package dev.grapeofwrath.ardanborn.items.rings;
 
+import dev.grapeofwrath.ardanborn.items.Effects;
+import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.Ores;
 import dev.grapeofwrath.ardanborn.adornments.AdornmentEffects;
 import dev.grapeofwrath.ardanborn.weapons.Miruvor;
+import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
+import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -37,16 +42,26 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityTargetEvent;
 import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemDamageEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.jetbrains.annotations.Nullable;
 
+import java.time.Duration;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
@@ -73,9 +88,9 @@ public final class RingBearer implements Listener {
     private static final double MAX = 100;
     private static final double DECAY_PER_SECOND = 0.1;
     private static final double DEATHLESS_COST = 40;
-    private static final double GREED_PER_ORE = 1;
+    private static final double GREED_PER_ORE = 0.8;
     private static final long HUNT_TICKS = 2400; // 2 minutes
-    private static final double EYE_SHADOW_PER_SECOND = 0.5;
+    private static final double EYE_SHADOW_PER_SECOND = 0.4;
     private static final double MORDOR_RANGE = 24;
     private static final int NAZGUL_EVERY_SECONDS = 180;
     private static final double NAZGUL_CHANCE = 0.3;
@@ -83,10 +98,33 @@ public final class RingBearer implements Listener {
             EntityDamageEvent.DamageCause.VOID, EntityDamageEvent.DamageCause.KILL,
             EntityDamageEvent.DamageCause.SUICIDE);
     private static final List<String> WHISPERS = List.of(
-            "…put it on…", "…to no other was it given…", "…the Eye does not sleep…",
-            "…wherefore take it off?…", "…they covet it, all of them…");
+            "…on the finger, precious, where it belongs…", "…given to us it was, precious, not to them…",
+            "…He sees us precious! Gollum! Gollum!…", "…Nasty to takes it off, nasty, nasssssty…",
+            "…THIEVES! They'll steal it from us precious…");
+    /// Where the curse deepens: whispers, then Hunger and Darkness, then Wither.
+    private static final double RISING = 25;
+    private static final double HEAVY = 50;
+    private static final double CONSUMING = 75;
 
     private Plugin plugin;
+    /// How fast Shadow builds, from `rings.shadow-rate`.
+    private static double rate = 1.0;
+    /// Each player's Shadow bar, shown while they have any Shadow.
+    private final Map<UUID, BossBar> bars = new HashMap<>();
+
+    // The grip of the One Ring in the Nether.
+    private static final double GRIP_FLOOR = 0.10;
+    private static final double GRIP_FRIEND_RANGE = 8;
+    private static final double GRIP_PER_FRIEND = 0.05;
+    private static final double GRIP_FRIEND_CAP = 0.15;
+    private static final long GRIP_WAIT_MS = 1000;
+    /// After the ring comes off, clicks are ignored this long, so a hurried hand doesn't put it straight back on.
+    private static final long SETTLE_MS = 1000;
+    private static final int OFF_HAND_SLOT = 40;
+    /// When each player last failed to let the One Ring go.
+    private final Map<UUID, Long> lastFailed = new HashMap<>();
+    /// Until when each player's clicks are ignored, having just taken the One Ring off.
+    private final Map<UUID, Long> settling = new HashMap<>();
     /// Seconds since each Vilya bearer's last healing pulse.
     private final Map<UUID, Integer> vilyaPulse = new HashMap<>();
     /// Seconds each player has spent under the Eye (carrying the One Ring in the Nether), this visit.
@@ -94,6 +132,7 @@ public final class RingBearer implements Listener {
 
     void start(Plugin plugin) {
         this.plugin = plugin;
+        rate = Math.clamp(plugin.getConfig().getDouble("rings.shadow-rate", 1.0), 0.1, 2.0);
         Bukkit.getScheduler().runTaskTimer(plugin, this::tickAll, 20L, 20L);
         Miruvor.onDrink(player -> addShadow(player, -15));
         RingwraithHunts.start(plugin);
@@ -136,7 +175,7 @@ public final class RingBearer implements Listener {
         Player player = event.getPlayer();
         event.setCancelled(true);
         if (event.getHand() != EquipmentSlot.OFF_HAND) {
-            player.sendActionBar(Component.text("The ring is worn from the off-hand.", NamedTextColor.GRAY));
+            Notices.actionBar(player, Component.text("The ring is worn from the off-hand.", NamedTextColor.GRAY));
             return;
         }
         if (Rings.isStale(event.getItem())) {
@@ -144,17 +183,26 @@ public final class RingBearer implements Listener {
             Rings.crumbleMessage(player);
             return;
         }
+        Long settled = settling.get(player.getUniqueId());
+        if (settled != null && System.currentTimeMillis() < settled) return; // just taken off: a click too many
         boolean on = worn(player) == null;
+        if (!on && type == RingType.ONE && inTheNether(player)) {
+            if (!letGo(player, "Your hand will not let it go…")) return;
+            settling.put(player.getUniqueId(), System.currentTimeMillis() + SETTLE_MS);
+        }
         setWorn(player, on);
         player.playSound(player.getLocation(), on ? Sound.BLOCK_SCULK_SHRIEKER_SHRIEK : Sound.BLOCK_CHAIN_PLACE,
                 0.4f, on ? 1.6f : 1.2f);
-        player.sendActionBar(Component.text(on ? "The ring is on your hand." : "You put the ring from you.", type.color()));
+        Notices.actionBar(player, Component.text(on ? "The ring is on your hand." : "You put the ring from you.", type.color()));
     }
 
     // ------------------------------------------------------------------ every second
 
     private void tickAll() {
-        for (Player player : Bukkit.getOnlinePlayers()) tick(player);
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            tick(player);
+            showBar(player);
+        }
     }
 
     private void tick(Player player) {
@@ -167,27 +215,19 @@ public final class RingBearer implements Listener {
             if (player.getPersistentDataContainer().has(WORN)) setWorn(player, false);
             if (eye) {
                 // The Eye sees the Ring in the Nether whether it's worn or not.
-                addShadow(player, EYE_SHADOW_PER_SECOND);
+                addShadow(player, EYE_SHADOW_PER_SECOND * rate);
                 applyCurse(player, shadow(player));
-                player.sendActionBar(Component.text("The Eye is upon you. Shadow: " + (int) shadow(player),
-                        NamedTextColor.DARK_RED));
                 return;
             }
-            if (before > 0) {
-                setShadow(player, before - DECAY_PER_SECOND);
-                if ((int) before != (int) shadow(player) && (int) before % 10 == 0) showShadow(player, null);
-            }
+            if (before > 0) setShadow(player, before - DECAY_PER_SECOND);
             return;
         }
-        addShadow(player, ring.shadowPerSecond() * AdornmentEffects.ringShadow(player) + (eye ? EYE_SHADOW_PER_SECOND : 0));
+        addShadow(player, (ring.shadowPerSecond() * AdornmentEffects.ringShadow(player)
+                + (eye ? EYE_SHADOW_PER_SECOND : 0)) * rate);
         double shadow = shadow(player);
         applyPowers(player, ring);
         applyCurse(player, shadow);
-        if (shadow >= MAX) {
-            betray(player, ring);
-            return;
-        }
-        showShadow(player, ring);
+        if (shadow >= MAX) betray(player, ring);
     }
 
     // ------------------------------------------------------------------ the Eye (the One Ring in the Nether)
@@ -208,7 +248,7 @@ public final class RingBearer implements Listener {
         }
         Integer seconds = eyeSeconds.get(id);
         if (seconds == null) {
-            player.sendActionBar(Component.text("The Eye is turned upon you.", NamedTextColor.DARK_RED)
+            Notices.actionBar(player, Component.text("The Eye is turned upon you.", NamedTextColor.DARK_RED)
                     .decoration(TextDecoration.ITALIC, true));
             player.playSound(player.getLocation(), Sound.ENTITY_WARDEN_HEARTBEAT, 1f, 0.5f);
             seconds = 0;
@@ -221,7 +261,7 @@ public final class RingBearer implements Listener {
 
         if (seconds % 5 == 0) stirMordor(player);
         if (seconds % NAZGUL_EVERY_SECONDS == 0 && ThreadLocalRandom.current().nextDouble() < NAZGUL_CHANCE) {
-            player.sendActionBar(Component.text("The Nazgûl are gone forth…", NamedTextColor.DARK_GRAY)
+            Notices.actionBar(player, Component.text("The Nazgûl are gone forth…", NamedTextColor.DARK_GRAY)
                     .decoration(TextDecoration.ITALIC, true));
             RingwraithHunts.hunt(player, 2, 24, 32, RingBearer::underTheEye, RingBearer::underTheEye);
         }
@@ -238,12 +278,153 @@ public final class RingBearer implements Listener {
         }
     }
 
-    private static void showShadow(Player player, @Nullable RingType ring) {
-        int value = (int) shadow(player);
-        NamedTextColor color = value >= 75 ? NamedTextColor.DARK_RED : value >= 50 ? NamedTextColor.RED
-                : value >= 25 ? NamedTextColor.GRAY : NamedTextColor.DARK_GRAY;
-        String prefix = ring == null ? "Shadow fading: " : "Shadow: ";
-        player.sendActionBar(Component.text(prefix + value, color));
+    // ------------------------------------------------------------------ the grip (the One Ring in the Nether)
+
+    private static boolean inTheNether(Player player) {
+        return player.getWorld().getEnvironment() == World.Environment.NETHER;
+    }
+
+    /// The chance that the One Ring lets go, under the Eye: less as Shadow grows, more with friends beside you.
+    static double letGoChance(Player player) {
+        double alone = Math.max(GRIP_FLOOR, (MAX - shadow(player)) / MAX);
+        int friends = Effects.company(player, GRIP_FRIEND_RANGE).size() - 1;
+        return Math.min(1.0, alone + Math.min(GRIP_FRIEND_CAP, friends * GRIP_PER_FRIEND));
+    }
+
+    /// One try at letting the One Ring go. After a failure, tries in the next second fail too.
+    private boolean letGo(Player player, String failure) {
+        UUID id = player.getUniqueId();
+        long now = System.currentTimeMillis();
+        Long failed = lastFailed.get(id);
+        boolean waiting = failed != null && now - failed < GRIP_WAIT_MS;
+        if (waiting || ThreadLocalRandom.current().nextDouble() >= letGoChance(player)) {
+            if (!waiting) lastFailed.put(id, now);
+            Notices.actionBar(player, Component.text(failure, RingType.ONE.color()));
+            return false;
+        }
+        lastFailed.remove(id);
+        return true;
+    }
+
+    private static boolean isOne(@Nullable ItemStack stack) {
+        return Rings.typeOf(stack) == RingType.ONE;
+    }
+
+    private static void cannotLetGo(Player player) {
+        Notices.actionBar(player, Component.text("You cannot let it from your grasp!", RingType.ONE.color()));
+    }
+
+    /// Thrown while looking upon lava, it always goes: Mount Doom must stay within reach.
+    private static boolean facingFire(Player player) {
+        Block target = player.getTargetBlockExact(5, FluidCollisionMode.ALWAYS);
+        return target != null && target.getType() == Material.LAVA;
+    }
+
+    /// Dropping it, with Q or out of the inventory screen. Worn, it cannot be; once off, it takes a roll.
+    @EventHandler(ignoreCancelled = true)
+    public void onDropOne(PlayerDropItemEvent event) {
+        Player player = event.getPlayer();
+        if (!inTheNether(player) || !isOne(event.getItemDrop().getItemStack())) return;
+        if (worn(player) == RingType.ONE) {
+            event.setCancelled(true);
+            cannotLetGo(player);
+            return;
+        }
+        if (facingFire(player)) return;
+        if (!letGo(player, "You tighten your grip…")) event.setCancelled(true);
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onSwapOne(PlayerSwapHandItemsEvent event) {
+        Player player = event.getPlayer();
+        if (!inTheNether(player) || worn(player) != RingType.ONE) return;
+        event.setCancelled(true);
+        cannotLetGo(player);
+    }
+
+    /// Moving it in the inventory screen. Worn, the off-hand slot is shut; once off, it moves freely among your own
+    /// things, but laying it in a container takes a roll.
+    @EventHandler(ignoreCancelled = true)
+    public void onClickOne(InventoryClickEvent event) {
+        if (!(event.getWhoClicked() instanceof Player player) || !inTheNether(player)) return;
+        boolean offHandSlot = event.getClickedInventory() instanceof PlayerInventory && event.getSlot() == OFF_HAND_SLOT;
+        if (worn(player) == RingType.ONE) {
+            if (offHandSlot || event.getClick() == ClickType.SWAP_OFFHAND) {
+                event.setCancelled(true);
+                cannotLetGo(player);
+            }
+            return;
+        }
+        Inventory top = event.getView().getTopInventory();
+        if (!isContainer(top)) return;
+        boolean intoTop = top.equals(event.getClickedInventory());
+        ItemStack hotbar = event.getHotbarButton() >= 0 ? player.getInventory().getItem(event.getHotbarButton()) : null;
+        boolean leaving = switch (event.getAction()) {
+            case MOVE_TO_OTHER_INVENTORY -> !intoTop && isOne(event.getCurrentItem());
+            case PLACE_ALL, PLACE_ONE, PLACE_SOME, SWAP_WITH_CURSOR -> intoTop && isOne(event.getCursor());
+            case HOTBAR_SWAP -> intoTop && isOne(hotbar);
+            default -> false;
+        };
+        if (leaving && !letGo(player, "You tighten your grip…")) event.setCancelled(true);
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onDragOne(InventoryDragEvent event) {
+        if (!(event.getWhoClicked() instanceof Player player) || !inTheNether(player)) return;
+        if (!isOne(event.getOldCursor())) return;
+        Inventory top = event.getView().getTopInventory();
+        if (!isContainer(top)) return;
+        boolean intoTop = event.getRawSlots().stream().anyMatch(slot -> slot < top.getSize());
+        if (intoTop && !letGo(player, "You tighten your grip…")) event.setCancelled(true);
+    }
+
+    /// A container the player has open, rather than their own inventory screen.
+    private static boolean isContainer(Inventory top) {
+        return top.getType() != InventoryType.CRAFTING && top.getType() != InventoryType.CREATIVE;
+    }
+
+    /// The Shadow bar: shown while there is any Shadow, filled to it, and named and colored for its stage.
+    private void showBar(Player player) {
+        double shadow = shadow(player);
+        UUID id = player.getUniqueId();
+        if (shadow <= 0) {
+            BossBar bar = bars.remove(id);
+            if (bar != null) player.hideBossBar(bar);
+            return;
+        }
+        String stage;
+        BossBar.Color color;
+        if (shadow >= CONSUMING) {
+            stage = "Consuming";
+            color = BossBar.Color.PURPLE;
+        } else if (shadow >= HEAVY) {
+            stage = "Heavy";
+            color = BossBar.Color.RED;
+        } else if (shadow >= RISING) {
+            stage = "Rising";
+            color = BossBar.Color.YELLOW;
+        } else {
+            stage = "Faint";
+            color = BossBar.Color.WHITE;
+        }
+        Component title = Component.text("Shadow " + (int) shadow + " · " + stage);
+        float progress = (float) Math.min(1, shadow / MAX);
+        BossBar bar = bars.get(id);
+        if (bar == null) {
+            bar = BossBar.bossBar(title, progress, color, BossBar.Overlay.NOTCHED_20);
+            bars.put(id, bar);
+            player.showBossBar(bar);
+        } else {
+            bar.name(title).progress(progress).color(color);
+        }
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        lastFailed.remove(event.getPlayer().getUniqueId());
+        settling.remove(event.getPlayer().getUniqueId());
+        BossBar bar = bars.remove(event.getPlayer().getUniqueId());
+        if (bar != null) event.getPlayer().hideBossBar(bar);
     }
 
     private static void effect(LivingEntity target, PotionEffectType type, int amplifier) {
@@ -296,36 +477,48 @@ public final class RingBearer implements Listener {
 
     private static void applyCurse(Player player, double shadow) {
         ThreadLocalRandom random = ThreadLocalRandom.current();
-        if (shadow >= 25 && random.nextDouble() < 0.08) {
+        if (shadow >= RISING && random.nextDouble() < 0.08) {
             String whisper = WHISPERS.get(random.nextInt(WHISPERS.size()));
             player.sendMessage(Component.text(whisper, NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, true));
             player.playSound(player.getLocation(), Sound.AMBIENT_CAVE, 0.5f, 0.6f);
         }
-        if (shadow >= 50) {
+        if (shadow >= HEAVY) {
             player.addPotionEffect(new PotionEffect(PotionEffectType.HUNGER, 60, 0, true, false, true));
             if (random.nextDouble() < 0.07) {
                 player.addPotionEffect(new PotionEffect(PotionEffectType.DARKNESS, 80, 0, true, false, true));
             }
         }
-        if (shadow >= 75) {
+        if (shadow >= CONSUMING) {
             player.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 60, 0, true, false, true));
         }
     }
 
     // ------------------------------------------------------------------ betrayal
 
+    /// At full Shadow the ring betrays its bearer. Elsewhere it forsakes them and is cast away; but under the Eye
+    /// the One Ring will not leave the hand, and puts itself on.
     private void betray(Player player, RingType ring) {
+        boolean clings = ring == RingType.ONE && inTheNether(player);
+        String words = clings ? "The ring returns to your hand, and the Eye is upon you!"
+                : "The ring has forsaken you, and is gone from your hand!";
+        String cry = clings ? "I SEE YOU..." : "MY PRECIOUS!!";
         ItemStack stack = player.getInventory().getItemInOffHand().clone();
-        player.getInventory().setItemInOffHand(null);
-        setWorn(player, false);
+        if (!clings) player.getInventory().setItemInOffHand(null);
+        setWorn(player, clings);
         setShadow(player, 50);
         player.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 200, 1, false, true, true));
-        player.sendMessage(Component.text("The ring has forsaken you, and is gone from your hand!", NamedTextColor.DARK_RED));
+        player.sendMessage(Component.text(words, NamedTextColor.DARK_RED));
+        player.showTitle(Title.title(
+                Component.text("Betrayed", NamedTextColor.DARK_RED),
+                Component.text(cry, NamedTextColor.RED),
+                Title.Times.times(Duration.ofMillis(250), Duration.ofSeconds(4), Duration.ofSeconds(1))));
         player.playSound(player.getLocation(), Sound.ENTITY_WITHER_SPAWN, 0.6f, 1.4f);
 
-        Location drop = landingSpot(player);
-        Item item = player.getWorld().dropItem(drop, stack);
-        item.setThrower(player.getUniqueId());
+        if (!clings) {
+            Location drop = landingSpot(player);
+            Item item = player.getWorld().dropItem(drop, stack);
+            item.setThrower(player.getUniqueId());
+        }
 
         if (ring == RingType.ONE) {
             for (int i = 0; i < 3; i++) spawnRingwraith(player);
@@ -405,11 +598,11 @@ public final class RingBearer implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onHurt(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
-        if (shadow(player) < 75 || worn(player) != null) return;
+        if (shadow(player) < CONSUMING || worn(player) != null) return;
         if (Rings.typeOf(player.getInventory().getItemInOffHand()) == null) return;
         if (ThreadLocalRandom.current().nextDouble() >= 0.2) return;
         setWorn(player, true);
-        player.sendActionBar(Component.text("Unbidden, the ring is on your hand…", NamedTextColor.DARK_RED));
+        Notices.actionBar(player, Component.text("Unbidden, the ring is on your hand…", NamedTextColor.DARK_RED));
     }
 
     /// Deathless (the Nine and the One): a killing blow leaves you at 1 heart, for a price.
@@ -424,7 +617,7 @@ public final class RingBearer implements Listener {
         player.setHealth(2.0); // 1 heart
         addShadow(player, DEATHLESS_COST);
         player.getWorld().spawnParticle(Particle.SMOKE, player.getLocation().add(0, 1, 0), 30, 0.4, 0.6, 0.4, 0.02);
-        player.sendActionBar(Component.text("Death came, and the ring denied it.", NamedTextColor.DARK_RED));
+        Notices.actionBar(player, Component.text("Death came, and the ring denied it.", NamedTextColor.DARK_RED));
     }
 
     /// The wraith-world (the Nine and the One): monsters far off don't notice you.
@@ -479,6 +672,6 @@ public final class RingBearer implements Listener {
             event.getBlock().getWorld().dropItemNaturally(event.getBlock().getLocation().add(0.5, 0.5, 0.5),
                     ItemStack.of(Material.GOLD_NUGGET, random.nextInt(1, 4)));
         }
-        addShadow(player, GREED_PER_ORE);
+        addShadow(player, GREED_PER_ORE * rate);
     }
 }

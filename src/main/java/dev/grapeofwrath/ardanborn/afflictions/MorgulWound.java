@@ -1,5 +1,6 @@
 package dev.grapeofwrath.ardanborn.afflictions;
 
+import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.items.rings.RingBearer;
 import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
@@ -27,7 +28,10 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 /// The Morgul wound: a cold blade's wound from the servants of the Shadow, which worsens in stages until
@@ -55,16 +59,18 @@ public final class MorgulWound implements Listener {
 
     private static boolean enabled = true;
     private static double chance = 0.10;
-    private static double servantChance = 0.50;
+    private static double servantChance = 0.20;
     private static int minLevel = 30;
     private static long stageMs = 180_000;
+    /// Those wounded by dying under the Eye, to be told so when they respawn.
+    private static final Set<UUID> woundedByTheEye = new HashSet<>();
 
     public static void register(Plugin plugin) {
         ConfigurationSection config = plugin.getConfig().getConfigurationSection("morgul-wound");
         if (config != null) {
             enabled = config.getBoolean("enabled", true);
             chance = config.getDouble("chance", 0.10);
-            servantChance = config.getDouble("servant-chance", 0.50);
+            servantChance = config.getDouble("servant-chance", 0.20);
             minLevel = config.getInt("min-level", 30);
             stageMs = Math.max(1, config.getLong("stage-minutes", 3)) * 60_000;
         }
@@ -93,7 +99,7 @@ public final class MorgulWound implements Listener {
         }
         pdc.set(STAGE, PersistentDataType.INTEGER, stage);
         pdc.set(LEFT, PersistentDataType.LONG, stageMs);
-        player.sendActionBar(Component.text(STAGE_NAMES.get(stage), NamedTextColor.DARK_AQUA)
+        Notices.actionBar(player, Component.text(STAGE_NAMES.get(stage), NamedTextColor.DARK_AQUA)
                 .decoration(TextDecoration.ITALIC, true));
     }
 
@@ -103,7 +109,7 @@ public final class MorgulWound implements Listener {
         setStage(player, 0);
         player.removePotionEffect(PotionEffectType.WITHER);
         player.removePotionEffect(PotionEffectType.DARKNESS);
-        player.sendActionBar(Component.text("The cold is gone out of you.", NamedTextColor.AQUA));
+        Notices.actionBar(player, Component.text("The cold is gone out of you.", NamedTextColor.AQUA));
         return true;
     }
 
@@ -117,7 +123,7 @@ public final class MorgulWound implements Listener {
         if (pdc.getOrDefault(HELD_UNTIL, PersistentDataType.LONG, 0L) > now) return false;
         pdc.set(HELD_UNTIL, PersistentDataType.LONG, now + HOLD_COOLDOWN_MS);
         pdc.set(LEFT, PersistentDataType.LONG, stageMs);
-        player.sendActionBar(Component.text("The cold is stayed by the Staff of Rest.", NamedTextColor.AQUA));
+        Notices.actionBar(player, Component.text("The cold is stayed by the Staff of Rest.", NamedTextColor.AQUA));
         return true;
     }
 
@@ -196,12 +202,23 @@ public final class MorgulWound implements Listener {
 
     /// Death doesn't cure the wound, so nobody dies on purpose to be rid of it. It may ease a stage (never
     /// to nothing), and a fading wound always eases, or Wither II would kill the player again on respawn.
+    ///
+    /// Under the Eye (dying in the Nether with the One Ring) the unwounded are wounded, and the wounded are given
+    /// no chance of easing, save a fading wound.
     @EventHandler
     public void onDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
         int stage = stage(player);
-        if (stage <= 0) return;
-        boolean ease = stage >= MAX_STAGE || ThreadLocalRandom.current().nextDouble() < DEATH_EASE_CHANCE;
+        boolean eye = enabled && RingBearer.underTheEye(player);
+        if (stage <= 0) {
+            if (!eye) return;
+            PersistentDataContainer pdc = player.getPersistentDataContainer();
+            pdc.set(STAGE, PersistentDataType.INTEGER, 1);
+            pdc.set(LEFT, PersistentDataType.LONG, stageMs);
+            woundedByTheEye.add(player.getUniqueId());
+            return;
+        }
+        boolean ease = stage >= MAX_STAGE || (!eye && ThreadLocalRandom.current().nextDouble() < DEATH_EASE_CHANCE);
         int next = ease ? Math.max(1, stage - 1) : stage;
         PersistentDataContainer pdc = player.getPersistentDataContainer();
         pdc.set(STAGE, PersistentDataType.INTEGER, next);
@@ -211,7 +228,12 @@ public final class MorgulWound implements Listener {
     @EventHandler
     public void onRespawn(PlayerRespawnEvent event) {
         if (!isWounded(event.getPlayer())) return;
-        event.getPlayer().sendActionBar(Component.text("Not even death has healed the wound.",
+        if (woundedByTheEye.remove(event.getPlayer().getUniqueId())) {
+            Notices.actionBar(event.getPlayer(), Component.text("Darkness has wounded you.", NamedTextColor.DARK_AQUA)
+                    .decoration(TextDecoration.ITALIC, true));
+            return;
+        }
+        Notices.actionBar(event.getPlayer(), Component.text("Not even death has healed the wound.",
                 NamedTextColor.DARK_AQUA).decoration(TextDecoration.ITALIC, true));
     }
 }

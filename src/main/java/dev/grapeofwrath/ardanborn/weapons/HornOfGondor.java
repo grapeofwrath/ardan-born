@@ -1,5 +1,6 @@
 package dev.grapeofwrath.ardanborn.weapons;
 
+import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
 import dev.grapeofwrath.ardanborn.armor.effects.LoreWiseEffect;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
@@ -106,7 +107,7 @@ public final class HornOfGondor implements ToolUpgrade, Listener {
         for (Player ally : allies) {
             ally.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, BUFF_TICKS, 0, true, true, true));
             ally.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, BUFF_TICKS, 0, true, true, true));
-            ally.sendActionBar(Component.text("The Horn of Gondor is blown!", RaceTemplate.STAR_OF_ELENDIL.color()));
+            Notices.actionBar(ally, Component.text("The Horn of Gondor is blown!", RaceTemplate.STAR_OF_ELENDIL.color()));
         }
         player.getWorld().spawnParticle(Particle.NOTE, player.getEyeLocation(), 12, 1, 0.5, 1, 1);
         if (OriginCheck.is(player, OriginCheck.DUNEDAIN)) OriginAbilities.HopeUnquenched.renew(player);

@@ -1,5 +1,6 @@
 package dev.grapeofwrath.ardanborn.origins;
 
+import dev.grapeofwrath.ardanborn.items.Notices;
 import com.starshootercity.abilities.types.Ability;
 import com.starshootercity.abilities.types.VisibleAbility;
 import dev.grapeofwrath.ardanborn.ArdanBorn;
@@ -177,7 +178,7 @@ public final class OriginAbilities {
             Long end = until.get(p.getUniqueId());
             if (end != null && end > now) {
                 long left = (end - now + 999) / 1000;
-                p.sendActionBar(Component.text("Ready in " + left + "s", NamedTextColor.GRAY));
+                Notices.actionBar(p, Component.text("Ready in " + left + "s", NamedTextColor.GRAY));
                 return false;
             }
             until.put(p.getUniqueId(), now + ms);
@@ -291,7 +292,7 @@ public final class OriginAbilities {
                 effect(p, PotionEffectType.RESISTANCE, 160, 0);
                 effect(p, PotionEffectType.REGENERATION, 160, 0);
                 p.getWorld().spawnParticle(Particle.END_ROD, p.getLocation().add(0, 1, 0), 20, 0.4, 0.6, 0.4, 0.02);
-                p.sendActionBar(Component.text("This too shall pass!", NamedTextColor.GOLD));
+                Notices.actionBar(p, Component.text("This too shall pass!", NamedTextColor.GOLD));
             });
         }
     }
@@ -1088,7 +1089,7 @@ public final class OriginAbilities {
             target.removePotionEffect(PotionEffectType.POISON);
             target.removePotionEffect(PotionEffectType.WITHER);
             if (MorgulWound.isWounded(target) && !MorgulWound.holdBack(target)) {
-                healer.sendActionBar(Component.text("The wound will not yet heed your staff.", NamedTextColor.GRAY));
+                Notices.actionBar(healer, Component.text("The wound will not yet heed your staff.", NamedTextColor.GRAY));
             }
             effect(target, PotionEffectType.REGENERATION, 160, 1);
             target.getWorld().spawnParticle(Particle.HEART, target.getLocation().add(0, 1.8, 0), 6, 0.3, 0.3, 0.3, 0);
@@ -1412,7 +1413,7 @@ public final class OriginAbilities {
             runForAbility(e.getPlayer(), p -> {
                 if (!cooldown.tryUse(p, COOLDOWN_MS)) return;
                 String song = play(p, tune);
-                if (song != null) p.sendActionBar(Component.text("♪ " + song, NamedTextColor.GOLD));
+                if (song != null) Notices.actionBar(p, Component.text("♪ " + song, NamedTextColor.GOLD));
             });
         }
 
@@ -1811,7 +1812,7 @@ public final class OriginAbilities {
             if (!isMoonlit(e.getCurrentItem())) return;
             if (e.isShiftClick()) {
                 e.setCancelled(true);
-                player.sendActionBar(Component.text("The work of moonlight is taken singly.", NamedTextColor.GRAY));
+                Notices.actionBar(player, Component.text("The work of moonlight is taken singly.", NamedTextColor.GRAY));
                 return;
             }
             int forged = forgedTonight(player) + 1;
@@ -1819,7 +1820,7 @@ public final class OriginAbilities {
             pdc.set(MOON_DAY, PersistentDataType.LONG, today(player));
             pdc.set(MOON_COUNT, PersistentDataType.INTEGER, forged);
             int left = PER_FULL_MOON - forged;
-            player.sendActionBar(Component.text(left > 0
+            Notices.actionBar(player, Component.text(left > 0
                     ? "The moon is upon your work. " + left + " more tonight."
                     : "The moon has no more to give this night.", NamedTextColor.AQUA));
         }

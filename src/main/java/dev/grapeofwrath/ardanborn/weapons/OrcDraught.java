@@ -1,5 +1,6 @@
 package dev.grapeofwrath.ardanborn.weapons;
 
+import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.origins.OriginCheck;
@@ -49,7 +50,7 @@ public final class OrcDraught extends Artifact {
     @Override
     protected boolean ready(Player player) {
         if (own(player) || player.getHealth() > COST) return true;
-        player.sendActionBar(Component.text("You have not the strength to bear it", NamedTextColor.GRAY));
+        Notices.actionBar(player, Component.text("You have not the strength to bear it", NamedTextColor.GRAY));
         return false;
     }
 

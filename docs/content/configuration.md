@@ -9,7 +9,7 @@ title: "Configuration"
 morgul-wound:
   enabled: true
   chance: 0.10
-  servant-chance: 0.50
+  servant-chance: 0.20
   min-level: 30
   stage-minutes: 3
 race-items:
@@ -32,7 +32,7 @@ adornments:
 |---|---|---|
 | `enabled` | `true` | Set to `false` to turn wounds off entirely |
 | `chance` | `0.10` | Chance per melee hit from an eligible mob (0.10 is 10%) |
-| `servant-chance` | `0.50` | Chance per melee hit from a Servant of the Enemy or a Ringwraith |
+| `servant-chance` | `0.20` | Chance per melee hit from a Servant of the Enemy or a Ringwraith |
 | `min-level` | `30` | With LevelledMobs: the lowest mob level that can wound |
 | `stage-minutes` | `3` | Online minutes before the wound worsens |
 
@@ -50,6 +50,12 @@ adornments:
 - Power does not change cooldowns, ranges, speed, durations, potion effects or Soft Landing.
 - An id is the name of the item or effect in lower case, with underscores and no accents or apostrophes, such as `axe_of_azaghal`, `durins_wealth`. The Mithril Coat is `mithril`
 - What a piece does just by being its base item (walking on powder snow, the spyglass, the turtle shell) can't be disabled.
+
+### Rings
+
+| Name | Default | Function |
+|---|---|---|
+| `shadow-rate` | `1.0` | From 0.1 to 2.0. Scales how fast [Shadow](rings-of-power.md#shadow) builds: from wearing a ring, from the Eye in the Nether, and from the greed of the Seven |
 
 ### Rohirrim
 

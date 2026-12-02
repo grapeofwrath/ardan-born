@@ -1,5 +1,6 @@
 package dev.grapeofwrath.ardanborn.armor.effects;
 
+import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.ArdanBorn;
 import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.CustomArmor;
@@ -121,7 +122,7 @@ public final class OreSenseEffect implements SetEffect, Listener {
         int radius = radius(tier) + (OriginCheck.is(player, OriginCheck.DWARF) ? DWARF_BONUS : 0);
         int found = reveal(player, radius);
         player.playSound(player.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 1f, 0.7f);
-        player.sendActionBar(Component.text(found == 0 ? "The stone here is silent" : "You sense " + found + " ore",
+        Notices.actionBar(player, Component.text(found == 0 ? "The stone here is silent" : "You sense " + found + " ore",
                 NamedTextColor.GOLD));
     }
 

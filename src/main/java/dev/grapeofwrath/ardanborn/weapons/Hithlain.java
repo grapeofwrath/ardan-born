@@ -1,5 +1,6 @@
 package dev.grapeofwrath.ardanborn.weapons;
 
+import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.origins.OriginCheck;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -61,7 +62,7 @@ public final class Hithlain extends Artifact {
     protected boolean ready(Player player) {
         if (player.isInsideVehicle()) return false;
         if (anchor(player) != null) return true;
-        player.sendActionBar(Component.text("The rope finds no hold", NamedTextColor.GRAY));
+        Notices.actionBar(player, Component.text("The rope finds no hold", NamedTextColor.GRAY));
         return false;
     }
 

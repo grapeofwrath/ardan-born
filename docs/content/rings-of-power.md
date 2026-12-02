@@ -21,18 +21,18 @@ Take the ring in your off-hand and right-click to put it on, and right-click aga
 
 | Ring | Power while worn | Shadow each second |
 |---|---|---|
-| **Ring of the Seven** | Ores yield as though your tool has 2 more levels of Fortune, and at times 1-3 gold nuggets besides. With each ore mined greed adds 1 Shadow. | 0.5 |
-| **Ring of the Nine** | **Deathless:** a lethal hit leaves you with 1 heart, at the price of 40 Shadow. **Wraith-world:** monsters more than 8 blocks away do not perceive you. | 1.5 |
-| **Narya**, the Ring of Fire | You have Fire Resistance, and your melee hits set your foes alight; and you and all players within 8 blocks have Strength I. | 0.25 |
-| **Nenya**, the Ring of Adamant | You have Water Breathing, Dolphin's Grace and Resistance I, and your gear loses no durability. | 0.25 |
-| **Vilya**, the Ring of Air | You have Speed I and Slow Falling, and every 5 seconds you and all players within 8 blocks are healed of 1 heart of harm. | 0.25 |
-| **The One Ring** | You have Strength II and Resistance I; monsters more than 6 blocks away do not perceive you; and you are Deathless, at the same price of 40 Shadow. | 2 |
+| **Ring of the Seven** | Ores yield as though your tool has 2 more levels of Fortune, and at times 1-3 gold nuggets besides. With each ore mined greed adds 0.8 Shadow. | 0.4 |
+| **Ring of the Nine** | **Deathless:** a lethal hit leaves you with 1 heart, at the price of 40 Shadow. **Wraith-world:** monsters more than 8 blocks away do not perceive you. | 1.2 |
+| **Narya**, the Ring of Fire | You have Fire Resistance, and your melee hits set your foes alight; and you and all players within 8 blocks have Strength I. | 0.2 |
+| **Nenya**, the Ring of Adamant | You have Water Breathing, Dolphin's Grace and Resistance I, and your gear loses no durability. | 0.2 |
+| **Vilya**, the Ring of Air | You have Speed I and Slow Falling, and every 5 seconds you and all players within 8 blocks are healed of 1 heart of harm. | 0.2 |
+| **The One Ring** | You have Strength II and Resistance I; monsters more than 6 blocks away do not perceive you; and you are Deathless, at the same price of 40 Shadow. | 1.6 |
 
 Ores taken with Silk Touch are not multiplied. Deathless is of no avail against the void or `/kill`. And though monsters may not perceive you, one that you have struck can still strike back.
 
 ## Shadow
 
-Shadow is numbered from 0 to 100, and it is not lost by logging out. While a ring is on, your action bar shows how far it has grown.
+Shadow is numbered from 0 to 100, and it is not lost by logging out. While any lies upon you, a bar at the top of the screen shows how far it has grown, and names its stage. The rates given here are those of the default [setting](configuration.md#rings), which may make them swifter or slower.
 
 | Cause | Change |
 |---|---|
@@ -41,18 +41,19 @@ Shadow is numbered from 0 to 100, and it is not lost by logging out. While a rin
 | [Miruvor](evenstar.md#miruvor) | It falls by 15. |
 | [Longbottom Pipe](mathom.md#longbottom-pipe) | It falls by 5. |
 
-| Shadow | What befalls |
-|---|---|
-| 25 and above | Whispers come to your ear. |
-| 50 and above | Hunger comes upon you, and now and then Darkness. |
-| 75 and above | You suffer Wither I while the ring is on; and if you take damage with the ring in your off-hand, there is a 20% chance that it puts itself on. |
-| 100 | The ring [betrays](#betrayal) you. |
+| Shadow | Stage | What befalls |
+|---|---|---|
+| Below 25 | Faint | Nothing yet. |
+| 25 and above | Rising | Whispers come to your ear. |
+| 50 and above | Heavy | Hunger comes upon you, and now and then Darkness. |
+| 75 and above | Consuming | You suffer Wither I while the ring is on; and if you take damage with the ring in your off-hand, there is a 20% chance that it puts itself on. |
+| 100 | | The ring [betrays](#betrayal) you. |
 
 ### Betrayal
 
 When the Shadow is full the ring forsakes its bearer. It drops from your hand, and may be found as far as 16 blocks away; Wither II is upon you for 10 seconds, and your Shadow falls to 50. Then two **Servants of the Enemy** come, in the form of wither skeletons. But if it was the One Ring that betrayed you, three **Ringwraiths** come in their stead, wither skeletons clad in black and riding skeleton horses.
 
-For 2 minutes they hunt you, and then they vanish, and they leave nothing behind when slain. Half of their melee hits leave a [Morgul wound](morgul-wound.md).
+For 2 minutes they hunt you, and then they vanish, and they leave nothing behind when slain. One in five of their melee hits leaves a [Morgul wound](morgul-wound.md). But in the Nether the One Ring keeps to your hand; see [below](#the-one-ring-in-the-nether).
 
 ## Those who hunt the rings
 
@@ -68,7 +69,7 @@ On nights of the new moon the Black Riders are abroad in the Overworld, and they
 - They come no more than once in each new moon: 3 Ringwraiths, or 5 for the One Ring.
 - They appear 32-48 blocks away and out of sight, and ride toward you; and when they are within 16 blocks they attack. Your action bar gives warning: *The Black Riders are abroad…*
 - They depart at dawn, or after 5 minutes. If you carry the ring no longer, they lose your trail after 30 seconds.
-- From them the wraith-world does not hide you. They leave nothing behind when slain, and half of their melee hits leave a [Morgul wound](morgul-wound.md).
+- From them the wraith-world does not hide you. They leave nothing behind when slain, and one in five of their melee hits leaves a [Morgul wound](morgul-wound.md).
 
 The new moon returns every 8 days, four days after the full.
 
@@ -79,7 +80,10 @@ When the One Ring is carried into the Nether, whether it is worn or not, the Eye
 | Peril | Effect |
 |---|---|
 | The burden | You have Slowness II for as long as you remain there with the ring. |
-| The Eye | Shadow rises by 0.5 each second, and by the ring's own rate besides if it is worn. The wraith-world does not hide you. |
+| The Eye | Shadow rises by 0.4 each second, and by the ring's own rate besides if it is worn. The wraith-world does not hide you. |
+| The grip | While the ring is on, it will not leave your hand: it cannot be dropped, swapped or moved from your off-hand. Each attempt to take it off succeeds at a chance of 100 less your Shadow, in percent, but never less than 10%; and each other player within 8 blocks adds 5% more, up to 15%. After a failed attempt you must wait a second. |
+| Parting with it | When it is off, to drop it or lay it in a container needs the same chance. But if you cast it while looking upon lava within 5 blocks, it always goes. |
+| Betrayal | At 100 Shadow the ring does not leave you. It puts itself upon your hand, and the rest of [betrayal](#betrayal) comes upon you. |
 | The stirring of the Nether | Every 5 seconds the hostile creatures within 24 blocks turn upon you: piglins and brutes, whether you wear gold or no, ghasts, blazes, wither skeletons, hoglins and magma cubes. Zombified piglins do not heed it. |
 | The Nazgûl | Every 3 minutes there is a 30% chance that 2 Ringwraiths are sent, from 24-32 blocks away. They hunt as on the new moon, and turn back if you leave the Nether or lose the ring. |
 
@@ -93,7 +97,7 @@ A unique ring is lost when its item falls into the void, or when no player has c
 
 ### Mount Doom
 
-If the One Ring is cast into lava in the Nether, it is unmade. Then the Shadow of every player online falls to 0, and the whole server is told of it; and to the one who cast it in are given 30 levels' worth of experience. Thereafter the One Ring may be found again.
+If the One Ring is cast into lava in the Nether, it is unmade. Then the Shadow of every player online falls to 0, and the whole server is told of it; and to the one who cast it in are given 30 levels' worth of experience. Thereafter the One Ring may be found again. But if the ring should fall into the fire with no hand to cast it, as from one who dies there, then it is either lost, or unmade without reward, and the Shadow does not pass.
 
 Fire alone cannot unmake it, and neither fire nor lava can unmake Narya, Nenya or Vilya.
 

@@ -1,5 +1,6 @@
 package dev.grapeofwrath.ardanborn.adornments;
 
+import dev.grapeofwrath.ardanborn.items.Notices;
 import com.mojang.brigadier.Command;
 import dev.grapeofwrath.ardanborn.Keys;
 import io.papermc.paper.command.brigadier.Commands;
@@ -225,7 +226,7 @@ final class AdornmentScreen implements Listener {
         if (event.getClickedBlock() != null && event.getClickedBlock().getType().isInteractable() && !player.isSneaking()) return;
         event.setCancelled(true);
         if (Adornments.get(player, adornment.slot()) != null || !fits(item, adornment.slot())) {
-            player.sendActionBar(Component.text("You already wear an adornment there.", NamedTextColor.GRAY));
+            Notices.actionBar(player, Component.text("You already wear an adornment there.", NamedTextColor.GRAY));
             return;
         }
         Adornments.set(player, adornment.slot(), item);

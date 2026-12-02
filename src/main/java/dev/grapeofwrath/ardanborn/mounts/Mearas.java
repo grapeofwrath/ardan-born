@@ -1,5 +1,6 @@
 package dev.grapeofwrath.ardanborn.mounts;
 
+import dev.grapeofwrath.ardanborn.items.Notices;
 import com.destroystokyo.paper.event.entity.EntityAddToWorldEvent;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.origins.OriginAbilities;
@@ -228,7 +229,7 @@ public final class Mearas implements Listener {
         if (event.getOwner() instanceof Player player && OriginCheck.is(player, OriginCheck.ROHIRRIM)) return;
         event.setCancelled(true);
         if (event.getOwner() instanceof Player player) {
-            player.sendActionBar(Component.text("The Mearas suffer none to tame them save the Rohirrim.", NamedTextColor.GOLD));
+            Notices.actionBar(player, Component.text("The Mearas suffer none to tame them save the Rohirrim.", NamedTextColor.GOLD));
         }
     }
 
@@ -288,7 +289,7 @@ public final class Mearas implements Listener {
     private static void come(Horse horse, Player player) {
         horse.setLeashHolder(null);
         horse.teleport(player.getLocation());
-        player.sendActionBar(Component.text("Shadowfax comes.", NamedTextColor.GOLD));
+        Notices.actionBar(player, Component.text("Shadowfax comes.", NamedTextColor.GOLD));
     }
 
     /// Loads the chunk he was last in, and waits up to 3 seconds for him.

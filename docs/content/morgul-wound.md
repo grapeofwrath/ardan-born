@@ -11,7 +11,9 @@ It is dealt by a melee hit, and by these mobs only; and no one can bear more tha
 |---|---|
 | Undead of level 30 or higher, where [LevelledMobs](https://modrinth.com/plugin/levelledmobs) is installed | 10% |
 | Wither skeletons, where it is not | 10% |
-| [Servants of the Enemy and Ringwraiths](rings-of-power.md#those-who-hunt-the-rings) | 50% |
+| [Servants of the Enemy and Ringwraiths](rings-of-power.md#those-who-hunt-the-rings) | 20% |
+
+And whoever dies in the Nether with the One Ring among their gear is wounded by the darkness.
 
 ## The stages
 
