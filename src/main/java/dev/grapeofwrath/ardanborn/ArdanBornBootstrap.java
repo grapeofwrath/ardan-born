@@ -8,6 +8,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import dev.grapeofwrath.ardanborn.adornments.Adornment;
 import dev.grapeofwrath.ardanborn.items.lore.LoreItems;
+import dev.grapeofwrath.ardanborn.items.lore.Silmaril;
 import dev.grapeofwrath.ardanborn.afflictions.Athelas;
 import dev.grapeofwrath.ardanborn.armor.ArmorSets;
 import dev.grapeofwrath.ardanborn.heritage.HeritageCommands;
@@ -80,7 +81,7 @@ public final class ArdanBornBootstrap implements PluginBootstrap {
                                         .executes(ctx -> give(ctx, IntegerArgumentType.getInteger(ctx, "amount"))))));
     }
 
-    /// `/ardanborn ring release <ring>`: sends a unique ring back into the loot pool. Any copy still in
+    /// `/ardanborn ring release <ring>`: sends a unique ring (or the Silmaril) back into the loot pool. Any copy still in
     /// the world crumbles. For a ring lost somewhere it can't be reached, now that `/kill` can't remove one.
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> ringCommand() {
         return Commands.literal("ring")
@@ -93,11 +94,17 @@ public final class ArdanBornBootstrap implements PluginBootstrap {
                                             builder.suggest(type.id());
                                         }
                                     }
+                                    if (Silmaril.ID.startsWith(builder.getRemainingLowerCase())) builder.suggest(Silmaril.ID);
                                     return builder.buildFuture();
                                 })
                                 .executes(ctx -> {
                                     var sender = ctx.getSource().getSender();
                                     String id = StringArgumentType.getString(ctx, "ring").toLowerCase(Locale.ROOT);
+                                    if (id.equals(Silmaril.ID)) {
+                                        Silmaril.release();
+                                        sender.sendMessage(Component.text("The Silmaril is back in the loot pool. Any existing copy will crumble.", NamedTextColor.GRAY));
+                                        return Command.SINGLE_SUCCESS;
+                                    }
                                     RingType type = RingType.byId(id);
                                     if (type == null || !Rings.releaseByCommand(type)) {
                                         sender.sendMessage(Component.text("Not a unique ring: " + id, NamedTextColor.RED));

@@ -9,6 +9,9 @@ Many things of power were wrought in the Elder Days and in the ages after, and w
 | [Red Arrow](#red-arrow) | Chests of pillager outposts and woodland mansions, 5% | No |
 | [Horn of Ulumúri](#horn-of-ulumúri) | Treasure of shipwrecks and the great ruins under the sea, 2%; elder guardians slain by a player, 15% | Yes |
 | [Stone of Erech](#stone-of-erech) | Chests of ancient cities, 1%; ominous vaults of trial chambers, 1% | Yes |
+| [Dragon-helm of Dor-lómin](#dragon-helm-of-dor-lómin) | The Wither slain by a player, 10%; the Ender Dragon, 5%; chests of ancient cities and the treasure of end cities and bastion remnants, 0.5% | No |
+| [Dragon-scale Shield](#dragon-scale-shield) | The Ender Dragon slain by a player, 10%; treasure of bastion remnants, 0.5% | No |
+| [Silmaril](#silmaril) | Treasure of end cities, 0.5%; elder guardians slain by a player, 0.5%; only while it is not in the world | No |
 
 ## Palantír
 
@@ -42,4 +45,24 @@ Right-click with it at night, and three **Shades of Erech** come to fight beside
 
 {{< recipe grid="polished_blackstone soul_sand polished_blackstone | soul_sand lodestone soul_sand | polished_blackstone echo_shard polished_blackstone" result="lodestone@Stone_of_Erech" >}}
 
-`custom_model_data`: `palantir`, `red_arrow`, `horn_of_ulumuri`, `stone_of_erech`
+## Dragon-helm of Dor-lómin
+
+*Upon its crest was set in defiance the image of Glaurung the dragon.*
+
+It is a helmet of netherite in all but name, and may be mended, enchanted and trimmed as one; but no race template may be set upon it. While you wear it fire, lava and the breath of dragons deal you 30% less damage, and the lesser servants of the dark quail before you: each second, every zombie, skeleton and spider within 6 blocks has about one chance in seven to lose heart, forget you and fall back.
+
+## Dragon-scale Shield
+
+*No blade nor shaft could pierce the hide of the dragons of old.*
+
+It is a shield, and may be mended and enchanted as one. An arrow that it turns flies back at the one who loosed it, with the same force, and cannot be picked up again; and fire and blasts that it takes wear it but half as much.
+
+## Silmaril
+
+*In it the light of the Two Trees lives, and it burns the unholy.*
+
+Of the jewels of Fëanor there is but one in the world, and it is kept as the [unique rings](rings-of-power.md#unique-rings) are: when it is dropped it does not despawn, nothing can destroy it, and if `/kill` or a plugin should remove it, it is set again where it lay. It is lost when it falls into the void, or when no player has carried it for 7 days, and then it may be found anew; and any older copy crumbles: *The jewel's light is gone out, as it were never here…*
+
+Held in either hand, its light is about you, so that you see in the dark; and every undead thing within 8 blocks is set aflame. But it burns the hands of those who serve the dark: the [Uruk-hai](ancestries.md#uruk-hai) who hold it take a heart of fire damage each second.
+
+`custom_model_data`: `palantir`, `red_arrow`, `horn_of_ulumuri`, `stone_of_erech`, `dragon_helm_of_dor_lomin`, `dragon_scale_shield`, `silmaril`

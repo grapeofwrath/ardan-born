@@ -8,7 +8,7 @@ title: "Commands"
 | `/pocket` | Hobbits | Opens [Baggins' Pocket](powers.md#baggins-pocket) |
 | `/ardanborn` | Everyone | Shows the plugin version |
 | `/ardanborn give <players> <item> [amount]` | Ops (permission `ardanborn.give`) | Gives ArdanBorn items |
-| `/ardanborn ring release <ring>` | Ops (permission `ardanborn.rings`) | Sends a unique Ring of Power back into the loot pool |
+| `/ardanborn ring release <ring>` | Ops (permission `ardanborn.rings`) | Sends a unique Ring of Power, or the Silmaril, back into the loot pool |
 | `/heritage info`, `choose`, `set`, `give-mirror` | Ops (permission `ardanborn.heritage`) | See [below](#heritage). Also `/ardanborn heritage ...` |
 
 ## `/ardanborn give`
@@ -31,9 +31,11 @@ Vanilla `/give` can't create ArdanBorn items. Tab completion lists every item.
 | `hunting_bow` | A Hunting Bow |
 | `anduril_<tier>`, `spear_of_the_mark_<tier>`, `orcrist_<tier>`, `hadhafang_<tier>`, `axe_of_azaghal_<tier>`, `sting_<tier>` | That weapon, `diamond` or `netherite` |
 | `hithlain`, `net_of_the_havens`, `longbottom_pipe`, `orc_draught`, `breath_of_manwe`, `skin_changers_claw` | That artifact |
-| `rune_stone_<rune>`, e.g. `rune_stone_westernesse` | A [rune-stone](cirth-runes.md). Runes: `westernesse`, `warning`, `frost`, `delving`, `harvest`, `vein` |
+| `rune_stone_<rune>`, e.g. `rune_stone_westernesse` | A [rune-stone](cirth-runes.md). Runes: `westernesse`, `warning`, `frost`, `delving`, `harvest`, `vein`, `cleaving`, `breadth`, `ulmo`, `seeking`, `aule` |
 | `ring_<ring>`, e.g. `ring_one` | A [Ring of Power](rings-of-power.md). Rings: `seven`, `nine`, `narya`, `nenya`, `vilya`, `one`. Giving a unique ring (the Three or the One) makes that copy the current one, and any older copy crumbles |
-| `white_gem_of_arwen`, `emeralds_of_girion`, `quiver_of_legolas`, `sams_pack`, `belt_of_boromir`, `sheath_belt_of_anduril` | That [adornment](adornments.md) |
+| `white_gem_of_arwen`, `emeralds_of_girion`, `nauglamir`, `elessar`, `leaf_brooch_of_lorien`, `quiver_of_legolas`, `sams_pack`, `black_arrow_of_bard`, `cloak_of_tuor`, `grey_cloak_of_mithrandir`, `belt_of_boromir`, `sheath_belt_of_anduril`, `girdle_of_melian`, `barrow_blade_sheath`, `burglars_pouch` | That [adornment](adornments.md) |
+| `lembas`, `ale_of_the_prancing_pony`, `rangers_salve`, `arrows_of_the_galadhrim`, `staff_of_radagast`, `pukel_man` | That item of [Provisions and Craft](provisions-and-craft.md) |
+| `palantir`, `red_arrow`, `horn_of_ulumuri`, `stone_of_erech`, `dragon_helm_of_dor_lomin`, `dragon_scale_shield`, `silmaril` | That [relic](relics-of-old.md). Giving the Silmaril makes that copy the current one, and any older copy crumbles |
 | `athelas` | A sprig of [athelas](morgul-wound.md#athelas) |
 | `mirror_of_galadriel` | The [Mirror of Galadriel](heritage.md#choosing-anew) |
 
@@ -44,9 +46,9 @@ Example: `/ardanborn give @s arkenstone_netherite_boots`
 
 ## `/ardanborn ring release`
 
-`/ardanborn ring release <narya|nenya|vilya|one>` sends a unique [Ring of Power](rings-of-power.md#unique-rings) back into the loot pool, so it can be found in chests again. Any copy still in the world crumbles: right away if it's dropped or carried by an online player, otherwise the first time it's seen.
+`/ardanborn ring release <narya|nenya|vilya|one|silmaril>` sends a unique [Ring of Power](rings-of-power.md#unique-rings), or the [Silmaril](relics-of-old.md#silmaril), back into the loot pool, so it can be found again. Any copy still in the world crumbles: right away if it's dropped or carried by an online player, otherwise the first time it's seen.
 
-For a unique ring nobody can reach. `/kill` doesn't work: a ring that is killed or cleared is put back where it was.
+For a unique ring or Silmaril nobody can reach. `/kill` doesn't work: a ring that is killed or cleared is put back where it was.
 
 ## `/heritage`
 

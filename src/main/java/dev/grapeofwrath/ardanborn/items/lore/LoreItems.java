@@ -15,7 +15,8 @@ import java.util.function.Supplier;
 public final class LoreItems {
     private static final List<LoreItem> ALL = List.of(
             new Lembas(), new PrancingPonyAle(), new RangersSalve(), new GaladhrimArrows(), new StaffOfRadagast(),
-            new Palantir(), new RedArrow(), new HornOfUlumuri(), new StoneOfErech(), new PukelMan());
+            new Palantir(), new RedArrow(), new HornOfUlumuri(), new StoneOfErech(), new PukelMan(),
+            new DragonHelm(), new DragonScaleShield(), new Silmaril());
 
     private LoreItems() {}
 
