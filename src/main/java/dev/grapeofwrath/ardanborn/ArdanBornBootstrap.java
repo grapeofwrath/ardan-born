@@ -7,6 +7,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import dev.grapeofwrath.ardanborn.adornments.Adornment;
+import dev.grapeofwrath.ardanborn.items.lore.LoreItems;
 import dev.grapeofwrath.ardanborn.afflictions.Athelas;
 import dev.grapeofwrath.ardanborn.armor.ArmorSets;
 import dev.grapeofwrath.ardanborn.heritage.HeritageCommands;
@@ -115,6 +116,7 @@ public final class ArdanBornBootstrap implements PluginBootstrap {
         items.putAll(Runes.giveableItems());
         items.putAll(Rings.giveableItems());
         items.putAll(Adornment.giveableItems());
+        items.putAll(LoreItems.giveableItems());
         items.put(Athelas.ID, Athelas::create);
         items.put(MirrorOfGaladriel.ID, MirrorOfGaladriel::create);
         return items;
