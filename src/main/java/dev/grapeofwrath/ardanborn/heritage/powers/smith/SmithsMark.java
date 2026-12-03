@@ -4,6 +4,8 @@ import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.heritage.BasePower;
 import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import dev.grapeofwrath.ardanborn.heritage.Hooks;
+import dev.grapeofwrath.ardanborn.heritage.MoonSense;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
 import dev.grapeofwrath.ardanborn.items.Notices;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -73,7 +75,17 @@ public final class SmithsMark extends BasePower {
 
     public SmithsMark() {
         super(ID, "Smith's Mark",
-                "You alone may inscribe the Cirth upon weapons and tools. And twice in each full moon, a tool or weapon that you forge beneath its open sky gains an enchantment beyond its usual maximum, by up to 5 levels.");
+                "You alone may inscribe the Cirth upon weapons and tools. And twice in each full moon, a tool or weapon that you forge beneath its open sky gains an enchantment beyond its usual maximum, by up to 5 levels. At each nightfall you know the moon, and how many nights remain until it is full.");
+    }
+
+    @Override
+    public void tick(Player p) {
+        MoonSense.tellAtNightfall(p);
+    }
+
+    /** Moonlit items this player may still forge tonight. */
+    public static int moonlitLeftTonight(Player p) {
+        return Math.max(0, PER_FULL_MOON - forgedTonight(p));
     }
 
     /** Whether a player has Smith's Mark (the Smith class). */
@@ -151,7 +163,7 @@ public final class SmithsMark extends BasePower {
         if (world.getEnvironment() != World.Environment.NORMAL) return false;
         long time = world.getTime();
         if (time < 13000 || time > 23000) return false;
-        if ((world.getFullTime() / 24000L) % 8L != 0) return false; // phase 0 = full moon
+        if (Powers.moonPhase(world) != 0) return false; // phase 0 = full moon
         return p.getLocation().getBlock().getLightFromSky() == 15;
     }
 

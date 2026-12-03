@@ -70,6 +70,23 @@ public final class Powers {
         return time >= 13000 && time <= 23000;
     }
 
+    /// The moon's phase, as the sky shows it: 0 is full, 1-3 waning, 4 dark (new), 5-7 waxing.
+    public static int moonPhase(World world) {
+        return (int) ((world.getFullTime() / 24000L) % 8L);
+    }
+
+    /** Nights from this one until the moon is full: 0 on a full-moon night. */
+    public static int nightsUntilFullMoon(World world) {
+        return (8 - moonPhase(world)) % 8;
+    }
+
+    private static final String[] MOON_PHASES = {"full", "waning gibbous", "last quarter", "waning crescent",
+            "dark", "waxing crescent", "first quarter", "waxing gibbous"};
+
+    public static String moonPhaseName(World world) {
+        return MOON_PHASES[moonPhase(world)];
+    }
+
     /** The entity of an entity event, if it is a player. */
     public static @Nullable Player self(EntityEvent e) {
         return e.getEntity() instanceof Player p ? p : null;

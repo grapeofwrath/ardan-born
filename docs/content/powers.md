@@ -198,7 +198,7 @@ Used by [Dwarf](ancestries.md#dwarf)
 At night in the Overworld (time 13000-23000): Strength I. Gibbous moon (either): also Speed I. Full moon: Strength II, Speed I and Resistance I.
 
 - The sky needn't be visible.
-- Moon phase: `/time query day`, divided by 8; a remainder of 0 is full.
+- At nightfall your action bar names the moon's phase and how many nights remain until it is full.
 
 Used by [Beorning](ancestries.md#beorning)
 
@@ -464,7 +464,7 @@ Only you can inscribe [Cirth runes](cirth-runes.md). Twice per full moon, a tool
   - The roll shows in the result slot before you take the item, and taking the ingredients out and putting them back gives the same roll. Each item you take rolls a new one.
   - **Twice per full moon.** Each moonlit item you take counts, and your action bar shows how many are left. The count is tracked on your character, so logging out or a restart doesn't reset it, and it starts over at the next full moon. After the second, crafting is ordinary until then.
   - Moonlit items must be taken one click at a time; shift-click is refused for them.
-  - Check the moon in the sky, or with `/time query day` (full moon when the day divided by 8 leaves 0).
+  - At nightfall your action bar names the moon's phase and how many nights remain until it is full; on a full-moon night it tells how many moonlit items are left.
   - Crafter blocks never bless an item.
 
 **How many enchantments**
