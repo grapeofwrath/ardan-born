@@ -66,7 +66,7 @@ title: "Ancestries"
 | [Soft-footed](powers.md#soft-footed) | Sculk sensors and shriekers don't detect you walking, landing, eating or drinking. |
 | [Bane of Mirkwood](powers.md#bane-of-mirkwood) | Arrows and thrown tridents deal 20% more damage while you're in a [woodland biome](powers.md#woodland-stride), and 50% more to spiders and cave spiders. |
 | [Woodland Stride](powers.md#woodland-stride) | Speed I in woodland biomes and for 3 seconds after leaving. |
-| [Lembas](powers.md#lembas) | Bread fills hunger and saturation and gives Regeneration I for 5 seconds. 60-second cooldown; until then bread is ordinary. |
+| [Wine of Dorwinion](powers.md#wine-of-dorwinion) | Potions you drink last 25% longer. Effects with no duration, such as instant healing, are not changed. |
 | [Leaf-walker](powers.md#leaf-walker) | No fall damage landing on leaves. Speed II and Jump Boost II while on leaves and for 2 seconds after. |
 
 ## Teleri

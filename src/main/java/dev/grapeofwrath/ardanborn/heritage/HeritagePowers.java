@@ -63,7 +63,7 @@ public final class HeritagePowers {
                 new dev.grapeofwrath.ardanborn.heritage.powers.shared.UndyingBody(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.silvan.BaneOfMirkwood(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.silvan.LeafWalker(),
-                new dev.grapeofwrath.ardanborn.heritage.powers.silvan.Lembas(),
+                new dev.grapeofwrath.ardanborn.heritage.powers.silvan.WineOfDorwinion(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.silvan.WoodlandStride(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.small_size.HalflingStature(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.smith.MendingCraft(),

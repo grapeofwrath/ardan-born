@@ -22,7 +22,7 @@ hope_unquenched	Damage that leaves you alive at or below 30% health gives Resist
 hunt_prey	The last mob your arrow hit glows for 60 seconds, through walls, and takes 20% more damage from you, from any source.
 iron_stomach	Food never gives you Hunger, Poison or Nausea, including raw chicken, pufferfish and suspicious stew. Potions and mobs still can.
 leaf_walker	No fall damage landing on leaves. Speed II and Jump Boost II while on leaves and for 2 seconds after.
-lembas	Bread fills hunger and saturation and gives Regeneration I for 5 seconds. 60-second cooldown; until then bread is ordinary.
+wine_of_dorwinion	Potions you drink last 25% longer. Effects with no duration, such as instant healing, are not changed.
 light_of_the_staff	Right-click with a blaze rod: hostile mobs within 6 blocks take 3 hearts of magic damage, are thrown back and glow for 5 seconds. Undead take 6 hearts and burn for 4 seconds. 15-second cooldown.
 mending_craft	The item in your main hand and each worn armor piece regain 1 durability every 10 seconds. Stacks with Mending.
 moonbound	At night in the Overworld (time 13000-23000): Strength I. Gibbous moon (either): also Speed I. Full moon: Strength II, Speed I and Resistance I.

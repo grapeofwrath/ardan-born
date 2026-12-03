@@ -169,12 +169,6 @@ No fall damage landing on leaves. Speed II and Jump Boost II while on leaves and
 
 Used by [Silvan](ancestries.md#silvan)
 
-### Lembas
-
-Bread fills hunger and saturation and gives Regeneration I for 5 seconds. 60-second cooldown; until then bread is ordinary.
-
-Used by [Silvan](ancestries.md#silvan)
-
 ### Light of the Eldar
 
 Night Vision while not in water. Milk removes it only briefly.
@@ -301,6 +295,12 @@ Used by [Noldor](ancestries.md#noldor), [Peredhil](ancestries.md#peredhil)
 No fall damage. Landing on a magma block still burns.
 
 Used by [Great Eagle](ancestries.md#great-eagle)
+
+### Wine of Dorwinion
+
+Potions you drink last 25% longer. Effects with no duration, such as instant healing, are not changed.
+
+Used by [Silvan](ancestries.md#silvan)
 
 ### Winged
 
