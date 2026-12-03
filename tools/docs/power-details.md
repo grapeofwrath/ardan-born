@@ -63,7 +63,7 @@ Each section starts with `## <power key>`; everything until the next `## ` is co
 
 ## moonbound
 - The sky needn't be visible.
-- Moon phase: `/time query day`, divided by 8; a remainder of 0 is full.
+- At nightfall your action bar names the moon's phase and how many nights remain until it is full.
 
 ## smiths_mark
 - **Under a full moon:** craft at night in the Overworld, with nothing at all overhead.
@@ -73,7 +73,7 @@ Each section starts with `## <power key>`; everything until the next `## ` is co
   - The roll shows in the result slot before you take the item, and taking the ingredients out and putting them back gives the same roll. Each item you take rolls a new one.
   - **Twice per full moon.** Each moonlit item you take counts, and your action bar shows how many are left. The count is tracked on your character, so logging out or a restart doesn't reset it, and it starts over at the next full moon. After the second, crafting is ordinary until then.
   - Moonlit items must be taken one click at a time; shift-click is refused for them.
-  - Check the moon in the sky, or with `/time query day` (full moon when the day divided by 8 leaves 0).
+  - At nightfall your action bar names the moon's phase and how many nights remain until it is full; on a full-moon night it tells how many moonlit items are left.
   - Crafter blocks never bless an item.
 
 **How many enchantments**
