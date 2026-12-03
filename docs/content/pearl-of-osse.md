@@ -5,11 +5,7 @@ On the shores of Alqualondë the [Teleri](ancestries.md#teleri) gathered pearls,
 
 ## The making of the Pearl
 
-| | | |
-|:-:|:-:|:-:|
-| Prismarine Shard | Nautilus Shell | Prismarine Shard |
-| Gold Ingot | Diamond | Gold Ingot |
-| Prismarine Shard | Nautilus Shell | Prismarine Shard |
+{{< recipe grid="prismarine_shard nautilus_shell prismarine_shard | gold_ingot diamond gold_ingot | prismarine_shard nautilus_shell prismarine_shard" result="heart_of_the_sea@Pearl_of_Ossë" >}}
 
 When it is made it has the likeness of a heart of the sea.
 

@@ -5,11 +5,7 @@ The Elendilmir was borne upon the brow of the kings of Arnor, who were of the [D
 
 ## The making of the Star
 
-| | | |
-|:-:|:-:|:-:|
-| Quartz | Iron Ingot | Quartz |
-| Gold Ingot | Diamond | Gold Ingot |
-| Quartz | Iron Ingot | Quartz |
+{{< recipe grid="quartz iron_ingot quartz | gold_ingot diamond gold_ingot | quartz iron_ingot quartz" result="nether_star@Star_of_Elendil" >}}
 
 When it is made it has the likeness of a nether star.
 

@@ -33,3 +33,21 @@ Pushing to `main` publishes the site (`.github/workflows/docs.yml`). The workflo
 | Each ancestry's race item | `race-items.tsv` (heritage id, page, item name; tab-separated) |
 
 The script stops with an error if a heritage uses a power that has no effect in `power-effects.tsv`, or an ancestry has no race item. For every new power, add a line to `power-effects.tsv`, and a section to `power-details.md` if the effect doesn't cover every rule.
+
+## Recipe grids and item icons
+
+Recipes are drawn with the `recipe` shortcode, and an icon can be set before a name in text or tables with the
+`item` shortcode (both are in `docs/layouts/_shortcodes/`, with usage notes at the top of each file):
+
+```
+{{< recipe grid="quartz iron_ingot quartz | gold_ingot diamond gold_ingot | quartz iron_ingot quartz" result="nether_star@Star_of_Elendil" >}}
+{{< item redstone "Redstone Dust" >}}
+```
+
+The icons are the game's own textures, in `docs/static/icons/`. To add one, copy it out of the client jar:
+
+```sh
+tools/docs/icons ~/.local/share/PrismLauncher/libraries/com/mojang/minecraft/26.3/minecraft-26.3-client.jar <name>...
+```
+
+The textures are Mojang's; the footer of every page says so.

@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Copies item icons for the wiki's recipe grids out of the Minecraft client jar, into docs/static/icons/.
+# The textures are Mojang's; the site footer says so.
+#
+#   tools/docs/icons <client.jar> <icon> [<icon>...]
+#   tools/docs/icons ~/.local/share/PrismLauncher/libraries/com/mojang/minecraft/26.3/minecraft-26.3-client.jar wheat oak_leaves
+#
+# Most icons are the item's texture, or the block's face when it has no item texture. A few are made:
+#   hay_block, honey_block   the side of the block
+#   oak_leaves, lily_pad     tinted green, as the game tints them
+#   water_bottle, ale        a potion bottle, its liquid colored
+#   green_banner             drawn, since banners have no item texture
+set -euo pipefail
+
+jar=$1
+shift
+out="$(dirname "$0")/../../docs/static/icons"
+mkdir -p "$out"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# Writes a texture from the jar to $2; false if there is none.
+texture() {
+    unzip -p "$jar" "assets/minecraft/textures/$1.png" > "$2" 2>/dev/null && [ -s "$2" ]
+}
+
+# A potion bottle with its liquid in the given color.
+bottle() {
+    texture item/potion "$tmp/bottle.png"
+    texture item/potion_overlay "$tmp/overlay.png"
+    magick "$tmp/overlay.png" -colorspace sRGB -type TrueColorAlpha \( +clone -fill "$1" -colorize 100 \) -compose multiply -composite \
+        "$tmp/overlay.png" -compose copy_opacity -composite \
+        "$tmp/bottle.png" -colorspace sRGB -type TrueColorAlpha -compose over -composite "PNG32:$2"
+}
+
+tint() {
+    magick "$1" -colorspace sRGB -type TrueColorAlpha \( +clone -fill "$2" -colorize 100 \) -compose multiply -composite \
+        "$1" -compose copy_opacity -composite "PNG32:$1"
+}
+
+for name in "$@"; do
+    file="$tmp/$name.png"
+    case $name in
+        water_bottle) bottle '#385dc6' "$file" ;;
+        ale) bottle '#c98a2b' "$file" ;;
+        hay_block|honey_block) texture "block/${name}_side" "$file" ;;
+        green_banner)
+            magick -size 16x16 xc:none \
+                -fill '#6b4a2b' -draw 'rectangle 2,0 13,1' \
+                -fill '#5e7c16' -draw 'rectangle 4,2 11,15' \
+                -fill '#4a6411' -draw 'rectangle 4,2 4,15 rectangle 11,2 11,15 rectangle 4,15 11,15' \
+                -fill '#e8e8e8' -draw 'rectangle 6,6 9,9' "$file" ;;
+        *)
+            texture "item/$name" "$file" || texture "block/$name" "$file" \
+                || { echo "no texture for $name" >&2; exit 1; } ;;
+    esac
+    # Animated textures are a strip of frames: keep the first.
+    magick "$file" -crop 16x16+0+0 +repage "$file"
+    case $name in
+        oak_leaves|jungle_leaves|acacia_leaves|dark_oak_leaves|mangrove_leaves|vine) tint "$file" '#59ae30' ;;
+        lily_pad) tint "$file" '#208030' ;;
+    esac
+    cp "$file" "$out/$name.png"
+    echo "$name"
+done

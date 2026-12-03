@@ -5,11 +5,7 @@ A white horse upon a green field was the banner of the Mark, and the [Rohirrim](
 
 ## The making of the Banner
 
-| | | |
-|:-:|:-:|:-:|
-| Hay Bale | Leather | Hay Bale |
-| Gold Ingot | Diamond | Gold Ingot |
-| Hay Bale | Leather | Hay Bale |
+{{< recipe grid="hay_block@Hay_Bale leather hay_block@Hay_Bale | gold_ingot diamond gold_ingot | hay_block@Hay_Bale leather hay_block@Hay_Bale" result="green_banner@Banner_of_the_Mark" >}}
 
 When it is made it has the likeness of a green banner.
 

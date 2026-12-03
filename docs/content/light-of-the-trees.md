@@ -5,11 +5,7 @@ When the Two Trees were no more there remained some glimmer of Laurelin and Telp
 
 ## The making of the Light
 
-| | | |
-|:-:|:-:|:-:|
-| Glowstone Dust | Glow Berries | Glowstone Dust |
-| Gold Ingot | Diamond | Gold Ingot |
-| Glowstone Dust | Glow Berries | Glowstone Dust |
+{{< recipe grid="glowstone_dust glow_berries glowstone_dust | gold_ingot diamond gold_ingot | glowstone_dust glow_berries glowstone_dust" result="glowstone_dust@Light_of_the_Trees" >}}
 
 When it is made it has the likeness of glowstone dust that glints.
 

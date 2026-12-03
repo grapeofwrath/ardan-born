@@ -5,25 +5,21 @@ The Cirth were the runes of the Dwarves, and of the Elves of Beleriand. Any may 
 
 ## The making of rune-stones
 
-| | | |
-|:-:|:-:|:-:|
-| A | B | A |
-| B | Amethyst Shard | B |
-| A | B | A |
+{{< recipe grid="A B A | B amethyst_shard B | A B A" result="amethyst_shard@Rune-stone" >}}
 
 | Rune | A (corners) | B (edges) |
 |---|---|---|
-| Westernesse | Bone | Gold Nugget |
-| Warning | Glow Ink Sac | Lapis Lazuli |
-| Frost | Blue Ice | Snowball |
-| Delving | Coal | Raw Iron |
-| Harvest | Wheat | Bone Meal |
-| Vein | Redstone Dust | Iron Ingot |
-| Cleaving | Flint | Iron Nugget |
-| Breadth | Clay Ball | Gravel |
-| Ulmo | Prismarine Shard | Kelp |
-| Seeking | Feather | Spider Eye |
-| Aulë | Gold Ingot | Iron Ingot |
+| Westernesse | {{< item bone >}} | {{< item gold_nugget >}} |
+| Warning | {{< item glow_ink_sac >}} | {{< item lapis_lazuli >}} |
+| Frost | {{< item blue_ice >}} | {{< item snowball >}} |
+| Delving | {{< item coal >}} | {{< item raw_iron >}} |
+| Harvest | {{< item wheat >}} | {{< item bone_meal >}} |
+| Vein | {{< item redstone "Redstone Dust" >}} | {{< item iron_ingot >}} |
+| Cleaving | {{< item flint >}} | {{< item iron_nugget >}} |
+| Breadth | {{< item clay_ball >}} | {{< item gravel >}} |
+| Ulmo | {{< item prismarine_shard >}} | {{< item kelp >}} |
+| Seeking | {{< item feather >}} | {{< item spider_eye >}} |
+| Aulë | {{< item gold_ingot >}} | {{< item iron_ingot >}} |
 
 The recipes are shaped, and are shown in the recipe book. Rune-stones have the likeness of amethyst shards that glint, and they cannot be used in other recipes.
 

@@ -1,0 +1,7 @@
+{{- /*
+  An item icon before its name, for use in text and tables: {{< item wheat >}}, or {{< item lily_pad "Mallorn Leaf" >}}.
+*/ -}}
+{{- $icon := .Get 0 -}}
+{{- $name := .Get 1 | default (replace $icon "_" " " | title) -}}
+<span class="item"><img src="{{ printf "icons/%s.png" $icon | relURL }}" alt="" width="16" height="16" loading="lazy">{{ $name }}</span>
+{{- /* trailing newline trimmed */ -}}

@@ -23,11 +23,7 @@ The power level of effects can be adjusted in the [main config file](configurati
 
 Each template is crafted with the pattern below with **A** and **B** as variables.
 
-| | | |
-|:-:|:-:|:-:|
-| A | B | A |
-| Gold Ingot | Diamond | Gold Ingot |
-| A | B | A |
+{{< recipe grid="A B A | gold_ingot diamond gold_ingot | A B A" >}}
 
 Items added via the plugin can only be used for their intended purposes.
 

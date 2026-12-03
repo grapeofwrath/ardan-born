@@ -1,0 +1,36 @@
+{{- /*
+  A crafting grid drawn with item icons from static/icons/ (see tools/docs/icons).
+
+    {{< recipe grid="oak_leaves wheat oak_leaves | wheat golden_apple wheat | oak_leaves honey_bottle oak_leaves"
+               result="bread@Lembas" count="4" >}}
+
+  Rows are split by "|" and slots by spaces. A slot is an icon name, or `icon@Name_With_Underscores` to give it
+  another name (a plugin item that wears a vanilla look, "Any leaves"); "-" is an empty slot, and a single
+  capital letter (A, B) stands for an ingredient that varies. `count` is how many are made, and
+  `shapeless="true"` notes that the order doesn't matter.
+*/ -}}
+{{- define "_partials/recipe-slot.html" -}}
+{{- $slot := .slot -}}
+{{- if eq $slot "-" -}}
+<span class="recipe-slot"></span>
+{{- else if findRE `^[A-Z]$` $slot -}}
+<span class="recipe-slot recipe-letter">{{ $slot }}</span>
+{{- else -}}
+{{- $parts := split $slot "@" -}}
+{{- $icon := index $parts 0 -}}
+{{- $name := cond (gt (len $parts) 1) (replace (index $parts 1) "_" " ") (replace $icon "_" " " | title) -}}
+<span class="recipe-slot" title="{{ $name }}"><img src="{{ printf "icons/%s.png" $icon | relURL }}" alt="{{ $name }}" width="32" height="32" loading="lazy">{{ with .count }}{{ if ne . "1" }}<span class="recipe-count">{{ . }}</span>{{ end }}{{ end }}</span>
+{{- end -}}
+{{- end -}}
+<figure class="recipe">
+  <div class="recipe-grid">
+    {{- range split (.Get "grid") "|" -}}
+    {{- range split (trim . " ") " " -}}{{- if . -}}{{ partial "recipe-slot.html" (dict "slot" .) }}{{- end -}}{{- end -}}
+    {{- end -}}
+  </div>
+  {{- with .Get "result" }}
+  <span class="recipe-arrow" aria-hidden="true">→</span>
+  {{ partial "recipe-slot.html" (dict "slot" . "count" ($.Get "count" | default "1")) }}
+  {{- end }}
+  {{- if eq (.Get "shapeless") "true" }}<figcaption>In any order</figcaption>{{ end }}
+</figure>

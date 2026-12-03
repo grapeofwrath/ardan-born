@@ -5,11 +5,7 @@ About the hall of Beorn there were great hives, and the [Beornings](ancestries.m
 
 ## The making of the Honey
 
-| | | |
-|:-:|:-:|:-:|
-| Honeycomb | Honey Block | Honeycomb |
-| Gold Ingot | Diamond | Gold Ingot |
-| Honeycomb | Honey Block | Honeycomb |
+{{< recipe grid="honeycomb honey_block honeycomb | gold_ingot diamond gold_ingot | honeycomb honey_block honeycomb" result="honeycomb@Honey_of_Beorn" >}}
 
 When it is made it has the likeness of honeycomb that glints.
 

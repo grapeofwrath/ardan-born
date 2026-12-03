@@ -5,11 +5,7 @@ Golden were the leaves of the mallorn trees in Lothlórien, where many of the [S
 
 ## The making of the Leaf
 
-| | | |
-|:-:|:-:|:-:|
-| Any Leaves | String | Any Leaves |
-| Gold Ingot | Diamond | Gold Ingot |
-| Any Leaves | String | Any Leaves |
+{{< recipe grid="oak_leaves@Any_Leaves string oak_leaves@Any_Leaves | gold_ingot diamond gold_ingot | oak_leaves@Any_Leaves string oak_leaves@Any_Leaves" result="lily_pad@Mallorn_Leaf" >}}
 
 The leaves may be of any kind, and of several kinds together. When it is made it has the likeness of a lily pad.
 
