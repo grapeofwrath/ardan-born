@@ -29,7 +29,22 @@ public enum Rune {
             Material.WHEAT, Material.BONE_MEAL, Fits.HOE),
     VEIN("Vein", TextColor.color(0xC75B4A),
             "Sneak, and a whole ore vein is mined (up to 16)",
-            Material.REDSTONE, Material.IRON_INGOT, Fits.PICKAXE);
+            Material.REDSTONE, Material.IRON_INGOT, Fits.PICKAXE),
+    CLEAVING("Cleaving", TextColor.color(0xB0B8C0),
+            "Foes clad in armor take 20% more damage",
+            Material.FLINT, Material.IRON_NUGGET, Fits.AXE),
+    BREADTH("Breadth", TextColor.color(0xB8956A),
+            "Digs 3×3 in earth, sand and snow (sneak for one)",
+            Material.CLAY_BALL, Material.GRAVEL, Fits.SHOVEL),
+    ULMO("Ulmo", TextColor.color(0x3FA7B8),
+            "Treasure comes up twice as often",
+            Material.PRISMARINE_SHARD, Material.KELP, Fits.FISHING),
+    SEEKING("Seeking", TextColor.color(0xA6E08A),
+            "Arrows bend toward monsters near their path",
+            Material.FEATHER, Material.SPIDER_EYE, Fits.BOW),
+    AULE("Aulë", TextColor.color(0xE0A24A),
+            "Mends itself slowly while you carry it",
+            Material.GOLD_INGOT, Material.IRON_INGOT, Fits.ALL);
 
     private final String displayName;
     private final TextColor color;
@@ -99,5 +114,13 @@ public enum Rune {
                 Tag.ITEMS_ENCHANTABLE_CROSSBOW);
         static final List<Tag<Material>> PICKAXE = List.of(Tag.ITEMS_PICKAXES);
         static final List<Tag<Material>> HOE = List.of(Tag.ITEMS_HOES);
+        static final List<Tag<Material>> AXE = List.of(Tag.ITEMS_AXES);
+        static final List<Tag<Material>> SHOVEL = List.of(Tag.ITEMS_SHOVELS);
+        static final List<Tag<Material>> FISHING = List.of(Tag.ITEMS_ENCHANTABLE_FISHING);
+        static final List<Tag<Material>> BOW = List.of(Tag.ITEMS_ENCHANTABLE_BOW, Tag.ITEMS_ENCHANTABLE_CROSSBOW);
+        static final List<Tag<Material>> ALL = List.of(Tag.ITEMS_SWORDS, Tag.ITEMS_AXES, Tag.ITEMS_SPEARS,
+                Tag.ITEMS_ENCHANTABLE_MACE, Tag.ITEMS_ENCHANTABLE_TRIDENT, Tag.ITEMS_ENCHANTABLE_BOW,
+                Tag.ITEMS_ENCHANTABLE_CROSSBOW, Tag.ITEMS_PICKAXES, Tag.ITEMS_SHOVELS, Tag.ITEMS_HOES,
+                Tag.ITEMS_ENCHANTABLE_FISHING);
     }
 }

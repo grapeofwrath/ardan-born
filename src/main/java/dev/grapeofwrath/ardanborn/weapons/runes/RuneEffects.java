@@ -4,6 +4,8 @@ import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.Ores;
 import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.items.Effects;
+import dev.grapeofwrath.ardanborn.weapons.ArkenstonePickaxe;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
@@ -12,7 +14,18 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.Tag;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.block.TileState;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.AbstractArrow;
+import org.bukkit.entity.Enemy;
+import org.bukkit.event.player.PlayerFishEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.EntityEquipment;
+import org.bukkit.inventory.meta.Damageable;
+import org.bukkit.util.Vector;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
@@ -39,6 +52,10 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayDeque;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.HashSet;
@@ -73,15 +90,31 @@ public final class RuneEffects implements Listener {
             Material.BEETROOTS, Material.BEETROOT_SEEDS,
             Material.NETHER_WART, Material.NETHER_WART);
     private static final int VEIN_LIMIT = 16;
+    private static final double CLEAVING_BONUS = 1.2;
+    /// Ulmo: catches that may turn to treasure, and the vanilla treasures.
+    private static final Set<Material> FISH =
+            EnumSet.of(Material.COD, Material.SALMON, Material.TROPICAL_FISH, Material.PUFFERFISH);
+    private static final List<Material> TREASURE = List.of(Material.BOW, Material.BOOK, Material.FISHING_ROD,
+            Material.NAME_TAG, Material.NAUTILUS_SHELL, Material.SADDLE);
+    private static final double SEEKING_RANGE = 4;
+    private static final int SEEKING_TICKS = 60;
+    /// How far an arrow turns toward its mark each tick.
+    private static final double SEEKING_TURN = 0.2;
+    private static final long AULE_TICKS = 600;
 
     private Plugin plugin;
     /// Set while Vein breaks blocks, so those breaks don't start veins of their own.
     private static boolean veining = false;
+    /// Set while Breadth digs the blocks around, so those don't widen again.
+    private static boolean widening = false;
+    /// The face each player last started digging, which decides Breadth's 3×3 plane.
+    private final Map<UUID, BlockFace> digFace = new HashMap<>();
 
     void start(Plugin plugin) {
         this.plugin = plugin;
         Bukkit.getPluginManager().registerEvents(this, plugin);
         Bukkit.getScheduler().runTaskTimer(plugin, this::warn, 20L, 20L);
+        Bukkit.getScheduler().runTaskTimer(plugin, this::mend, AULE_TICKS, AULE_TICKS);
     }
 
     // ------------------------------------------------------------------ Westernesse and Frost (melee)
@@ -273,5 +306,152 @@ public final class RuneEffects implements Listener {
             }
         }
         return found;
+    }
+
+    // ------------------------------------------------------------------ Cleaving
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onCleave(EntityDamageByEntityEvent e) {
+        if (!(e.getEntity() instanceof LivingEntity victim) || e.getEntity() instanceof Player) return;
+        Player player = Effects.swingAttacker(e);
+        if (player == null || !Runes.has(player.getInventory().getItemInMainHand(), Rune.CLEAVING)) return;
+        if (wearsArmor(victim)) e.setDamage(e.getDamage() * CLEAVING_BONUS);
+    }
+
+    private static boolean wearsArmor(LivingEntity mob) {
+        EntityEquipment gear = mob.getEquipment();
+        if (gear == null) return false;
+        for (ItemStack piece : gear.getArmorContents()) {
+            if (piece != null && !piece.isEmpty()) return true;
+        }
+        return false;
+    }
+
+    // ------------------------------------------------------------------ Breadth
+
+    @EventHandler
+    public void onStartDig(PlayerInteractEvent e) {
+        if (e.getAction() == Action.LEFT_CLICK_BLOCK) digFace.put(e.getPlayer().getUniqueId(), e.getBlockFace());
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent e) {
+        digFace.remove(e.getPlayer().getUniqueId());
+    }
+
+    /// A Breadth shovel digs the 8 blocks around the one broken, in the plane of the face dug into. Each is
+    /// broken as if by the player, so protection, durability and drops work as normal.
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onDig(BlockBreakEvent e) {
+        if (widening) return;
+        Player player = e.getPlayer();
+        if (player.isSneaking() || !Tag.MINEABLE_SHOVEL.isTagged(e.getBlock().getType())) return;
+        if (!Runes.has(player.getInventory().getItemInMainHand(), Rune.BREADTH)) return;
+        BlockFace face = digFace.get(player.getUniqueId());
+        if (face == null) return;
+        List<Block> around = ArkenstonePickaxe.plane(e.getBlock(), face);
+        widening = true;
+        try {
+            for (Block block : around) {
+                if (!Runes.has(player.getInventory().getItemInMainHand(), Rune.BREADTH)) break; // the shovel broke
+                Material type = block.getType();
+                if (!Tag.MINEABLE_SHOVEL.isTagged(type) || type.getHardness() < 0
+                        || block.getState(false) instanceof TileState) continue;
+                player.breakBlock(block);
+            }
+        } finally {
+            widening = false;
+        }
+    }
+
+    // ------------------------------------------------------------------ Ulmo
+
+    /// A fish may become treasure instead, so that treasure comes up about twice as often as it would.
+    /// (Vanilla treasure is 5% of catches in open water, and 2.1% more for each level of Luck of the Sea.)
+    @EventHandler(ignoreCancelled = true)
+    public void onFish(PlayerFishEvent e) {
+        if (e.getState() != PlayerFishEvent.State.CAUGHT_FISH || !(e.getCaught() instanceof Item caught)) return;
+        if (!e.getHook().isInOpenWater() || !FISH.contains(caught.getItemStack().getType())) return;
+        ItemStack rod = rod(e.getPlayer());
+        if (!Runes.has(rod, Rune.ULMO)) return;
+        double treasure = 0.05 + 0.021 * rod.getEnchantmentLevel(Enchantment.LUCK_OF_THE_SEA);
+        // Of the catches that weren't already treasure, this many more become treasure.
+        double extra = treasure / (1 - treasure);
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        if (random.nextDouble() < extra) caught.setItemStack(treasure(random));
+    }
+
+    private static ItemStack rod(Player player) {
+        ItemStack main = player.getInventory().getItemInMainHand();
+        return main.getType() == Material.FISHING_ROD ? main : player.getInventory().getItemInOffHand();
+    }
+
+    /// One of the vanilla fishing treasures, enchanted and worn as vanilla makes them.
+    private static ItemStack treasure(ThreadLocalRandom random) {
+        Material type = TREASURE.get(random.nextInt(TREASURE.size()));
+        ItemStack item = ItemStack.of(type);
+        if (type == Material.BOW || type == Material.FISHING_ROD || type == Material.BOOK) {
+            item = Bukkit.getItemFactory().enchantWithLevels(item, 30, true, random);
+            if (item.getItemMeta() instanceof Damageable worn && type != Material.BOOK) {
+                worn.setDamage((int) (type.getMaxDurability() * random.nextDouble(0, 0.25)));
+                item.setItemMeta(worn);
+            }
+        }
+        return item;
+    }
+
+    // ------------------------------------------------------------------ Seeking
+
+    /// An arrow from a Seeking bow turns a little each tick toward the nearest monster within reach of its
+    /// path, until it lands or has flown for 3 seconds.
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onLoose(EntityShootBowEvent e) {
+        if (!Runes.has(e.getBow(), Rune.SEEKING) || !(e.getProjectile() instanceof AbstractArrow arrow)) return;
+        int[] ticks = {0};
+        arrow.getScheduler().runAtFixedRate(plugin, task -> {
+            if (!arrow.isValid() || arrow.isInBlock() || ++ticks[0] > SEEKING_TICKS) {
+                task.cancel();
+                return;
+            }
+            Vector velocity = arrow.getVelocity();
+            double speed = velocity.length();
+            if (speed < 0.1) return;
+            LivingEntity target = null;
+            double nearest = Double.MAX_VALUE;
+            for (Entity entity : arrow.getNearbyEntities(SEEKING_RANGE, SEEKING_RANGE, SEEKING_RANGE)) {
+                if (!(entity instanceof Enemy) || !(entity instanceof LivingEntity mob) || mob.isDead()) continue;
+                Vector to = mob.getBoundingBox().getCenter().subtract(arrow.getLocation().toVector());
+                if (to.dot(velocity) <= 0) continue; // behind it
+                double distance = to.lengthSquared();
+                if (distance < nearest) {
+                    nearest = distance;
+                    target = mob;
+                }
+            }
+            if (target == null) return;
+            Vector toward = target.getBoundingBox().getCenter().subtract(arrow.getLocation().toVector()).normalize();
+            Vector turned = velocity.clone().normalize().multiply(1 - SEEKING_TURN).add(toward.multiply(SEEKING_TURN));
+            arrow.setVelocity(turned.normalize().multiply(speed));
+        }, null, 1L, 1L);
+    }
+
+    // ------------------------------------------------------------------ Aulë
+
+    /// Every half minute, each Aulë item a player carries mends a little. Mending does the work of Aulë on
+    /// its own, so the two don't add together.
+    private void mend() {
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            ItemStack[] contents = player.getInventory().getContents();
+            for (int slot = 0; slot < contents.length; slot++) {
+                ItemStack item = contents[slot];
+                if (item == null || item.isEmpty() || !Runes.has(item, Rune.AULE)
+                        || item.getEnchantmentLevel(Enchantment.MENDING) > 0) continue;
+                if (item.getItemMeta() instanceof Damageable worn && worn.getDamage() > 0) {
+                    worn.setDamage(worn.getDamage() - 1);
+                    item.setItemMeta(worn);
+                    player.getInventory().setItem(slot, item);
+                }
+            }
+        }
     }
 }

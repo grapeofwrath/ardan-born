@@ -142,8 +142,8 @@ public final class ArkenstonePickaxe implements ToolUpgrade, Listener {
     }
 
     /// The 8 blocks around `center` in the plane facing `face`: flat when digging into a top or bottom,
-    /// upright when digging into a side.
-    private static List<Block> plane(Block center, BlockFace face) {
+    /// upright when digging into a side. Also used by the Breadth rune.
+    public static List<Block> plane(Block center, BlockFace face) {
         int[][] offsets = switch (face) {
             case UP, DOWN -> new int[][]{{1, 0, 0}, {0, 0, 1}};
             case NORTH, SOUTH -> new int[][]{{1, 0, 0}, {0, 1, 0}};
