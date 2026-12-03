@@ -5,13 +5,15 @@ Great was the strength of the Rings of Power, and anyone might take it up. But u
 
 ## Finding a ring
 
-The rings cannot be crafted. They lie hidden in the chests of ancient cities, of strongholds and of bastion remnants, for those who have the fortune to find them.
+The rings cannot be crafted. They lie hidden in the chests of ancient cities, of strongholds and of bastion remnants, for those who have the fortune to find them. Rings of the Seven lie also in the delvings of mineshafts, for they were given to the Dwarf-lords; and Rings of the Nine in the fortresses of the Nether, for their bearers serve the Enemy. And as Déagol found the One in the waters of Anduin, so a ring may come up on a fishing line cast into a river.
 
-| Ring | Chance in each chest |
-|---|---|
-| Ring of the Seven | 3% |
-| Ring of the Nine | 3% |
-| Narya, Nenya, Vilya, the One Ring | 0.5% each, and only while that ring is not already in the world ([unique](#unique-rings)) |
+| Where | Ring | Chance |
+|---|---|---|
+| Chests of ancient cities, strongholds and bastion remnants | Ring of the Seven, Ring of the Nine | 3% each |
+| Chests of ancient cities, strongholds and bastion remnants | Narya, Nenya, Vilya, the One Ring | 0.5% each, and only while that ring is not already in the world ([unique](#unique-rings)) |
+| Chests of mineshafts | Ring of the Seven | 1% |
+| Chests of nether fortresses | Ring of the Nine | 1% |
+| A catch from open water in a river | Any ring | 0.1%; a unique ring only while it is not already in the world |
 
 ## Wearing a ring
 

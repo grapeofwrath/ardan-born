@@ -17,19 +17,26 @@ import org.bukkit.loot.LootTable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
-/// Where adornments are found: in the chests of some structures (not those that hold Rings of Power), in the
-/// vaults of trial chambers, and on strong mobs slain by players.
+/// Where adornments are found: in the chests of some structures (never those that hold Rings of Power: ancient
+/// cities, strongholds, bastions, mineshafts and nether fortresses), in the vaults of trial chambers, and on
+/// strong mobs slain by players.
 public final class AdornmentLoot implements Listener {
     private static final double CHEST = 0.03;
     private static final double GREAT_MOB = 0.10;
     private static final double MOB = 0.01;
     /// Wither skeletons are easily farmed.
     private static final double WITHER_SKELETON = 0.0025;
-    private static final Set<String> CHESTS = Set.of("chests/woodland_mansion", "chests/buried_treasure",
-            "chests/desert_pyramid", "chests/jungle_temple");
+    /// Chests and the chance of an adornment in each. Ruined portals are everywhere, so theirs is lower.
+    private static final Map<String, Double> CHESTS = Map.of(
+            "chests/woodland_mansion", CHEST, "chests/buried_treasure", CHEST,
+            "chests/desert_pyramid", CHEST, "chests/jungle_temple", CHEST,
+            "chests/shipwreck_treasure", CHEST, "chests/pillager_outpost", CHEST,
+            "chests/igloo_chest", CHEST, "chests/underwater_ruin_big", CHEST,
+            "chests/ruined_portal", 0.01);
     private static final Set<String> VAULTS =
             Set.of("chests/trial_chambers/reward", "chests/trial_chambers/reward_ominous");
 
@@ -44,7 +51,7 @@ public final class AdornmentLoot implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onChest(LootGenerateEvent event) {
-        if (CHESTS.contains(event.getLootTable().getKey().getKey()) && roll(CHEST)) event.getLoot().add(any());
+        if (roll(CHESTS.getOrDefault(event.getLootTable().getKey().getKey(), 0.0))) event.getLoot().add(any());
     }
 
     /// Vaults dispense their loot rather than fill a chest.

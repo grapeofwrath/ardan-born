@@ -10,6 +10,7 @@ import dev.grapeofwrath.ardanborn.armor.ArmorSmithingListener;
 import dev.grapeofwrath.ardanborn.armor.RecipeGuardListener;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
 import dev.grapeofwrath.ardanborn.items.rings.Rings;
+import dev.grapeofwrath.ardanborn.items.Summons;
 import dev.grapeofwrath.ardanborn.mounts.Mearas;
 import dev.grapeofwrath.ardanborn.mounts.Riding;
 import dev.grapeofwrath.ardanborn.mounts.RohirrimDamage;
@@ -54,6 +55,7 @@ public final class ArdanBorn extends JavaPlugin {
         ToolUpgrades.registerAll(this);
         Runes.registerAll(this);
         Rings.registerAll(this);
+        Summons.register(this);
         Adornments.register(this);
         Set<String> ids = ArmorSets.effectIds();
         ids.addAll(ToolUpgrades.ids());

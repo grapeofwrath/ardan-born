@@ -5,11 +5,12 @@ Of the gifts and heirlooms of the Elder Days and of the War of the Ring not all 
 
 ## Finding adornments
 
-They cannot be crafted. Wherever one is found, it may be any of the six.
+They cannot be crafted. Wherever one is found, it may be any of them.
 
 | Where | Chance |
 |---|---|
-| Chests of woodland mansions, desert temples and jungle temples, and buried treasure | 3% each chest |
+| Chests of woodland mansions, desert temples, jungle temples, pillager outposts and igloos, the treasure of shipwrecks and of buried caches, and the great ruins under the sea | 3% each chest |
+| Chests of ruined portals | 1% each chest |
 | Vaults of trial chambers, ominous or not | 3% each opening |
 | Elder guardians and Wardens slain by a player | 10% |
 | Piglin brutes, and evokers that belong to no raid, slain by a player | 1% |
