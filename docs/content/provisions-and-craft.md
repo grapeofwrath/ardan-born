@@ -3,7 +3,7 @@ title: "Provisions and Craft"
 ---
 Not all the works of the Elder Days were jewels and blades. The waybread of the Elves, the ale of Bree, the salves of the Rangers and the arrows of Lórien were made by many hands, and any who has the skill may make them still. They serve all peoples alike.
 
-The recipes are shown in the recipe book: [Lembas](#lembas), [Ale of the Prancing Pony](#ale-of-the-prancing-pony), [Ranger's Salve](#rangers-salve), [Arrows of the Galadhrim](#arrows-of-the-galadhrim) and the [Staff of Radagast](#staff-of-radagast).
+The recipes are shown in the recipe book: [Lembas](#lembas), [Ale of the Prancing Pony](#ale-of-the-prancing-pony), [Ranger's Salve](#rangers-salve), [Arrows of the Galadhrim](#arrows-of-the-galadhrim), the [Staff of Radagast](#staff-of-radagast) and the [Púkel-man](#púkel-man).
 
 ## Lembas
 
@@ -49,4 +49,12 @@ Right-click an animal with it, and the animal is healed wholly and follows you f
 
 {{< recipe grid="oak_leaves@Any_Leaves feather oak_leaves@Any_Leaves | moss_block emerald moss_block | oak_leaves@Any_Leaves stick oak_leaves@Any_Leaves" result="stick@Staff_of_Radagast" >}}
 
-`custom_model_data`: `lembas`, `ale_of_the_prancing_pony`, `rangers_salve`, `arrows_of_the_galadhrim`, `staff_of_radagast`
+## Púkel-man
+
+*Squat and grim it sits, and the creatures of the dark shun it.*
+
+Set it down as you would a block, and it stands as a block of chiseled tuff. No monster is born of the darkness within 12 blocks of it, though spawners and raids are not hindered. Break it, or let it be blown apart, and it is given back; but if a piston or an enderman moves it, it is only tuff thereafter. They stack to 16.
+
+{{< recipe grid="- carved_pumpkin - | stone amethyst_block stone | stone stone stone" result="chiseled_tuff@Púkel-man" >}}
+
+`custom_model_data`: `lembas`, `ale_of_the_prancing_pony`, `rangers_salve`, `arrows_of_the_galadhrim`, `staff_of_radagast`, `pukel_man`

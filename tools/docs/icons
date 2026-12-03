@@ -6,7 +6,8 @@
 #   tools/docs/icons ~/.local/share/PrismLauncher/libraries/com/mojang/minecraft/26.3/minecraft-26.3-client.jar wheat oak_leaves
 #
 # Most icons are the item's texture, or the block's face when it has no item texture. A few are made:
-#   hay_block, honey_block   the side of the block
+#   hay_block, honey_block,
+#   lodestone                the side of the block
 #   oak_leaves, lily_pad     tinted green, as the game tints them
 #   water_bottle, ale        a potion bottle, its liquid colored
 #   green_banner             drawn, since banners have no item texture
@@ -43,7 +44,7 @@ for name in "$@"; do
     case $name in
         water_bottle) bottle '#385dc6' "$file" ;;
         ale) bottle '#c98a2b' "$file" ;;
-        hay_block|honey_block) texture "block/${name}_side" "$file" ;;
+        hay_block|honey_block|lodestone) texture "block/${name}_side" "$file" ;;
         green_banner)
             magick -size 16x16 xc:none \
                 -fill '#6b4a2b' -draw 'rectangle 2,0 13,1' \

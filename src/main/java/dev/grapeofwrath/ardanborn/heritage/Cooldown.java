@@ -57,6 +57,12 @@ public final class Cooldown {
         return true;
     }
 
+    /** Milliseconds until it is ready for this player; 0 if it is. */
+    public long remaining(Player p) {
+        Long end = until.get(p.getUniqueId());
+        return end == null ? 0 : Math.max(0, end - System.currentTimeMillis());
+    }
+
     /** Makes it ready again for this player. */
     public void reset(Player p) {
         until.remove(p.getUniqueId());
