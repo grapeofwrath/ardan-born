@@ -71,13 +71,18 @@ public final class HeritageScreen {
     }
 
     /// Opens the hub with only the layers that must still be chosen (or were lost) open. Nothing happens if
-    /// there are none.
+    /// there are none. Layers with a default the player has never chosen for themselves (Size, at first
+    /// join) are opened too, so the default can be changed rather than only taken.
     public static void openRequired(Player player) {
-        Set<Layer> open = PlayerHeritage.missing(player.getUniqueId());
-        open.addAll(PlayerHeritage.lost(player.getUniqueId()));
+        UUID id = player.getUniqueId();
+        Set<Layer> open = PlayerHeritage.missing(id);
+        open.addAll(PlayerHeritage.lost(id));
         if (open.isEmpty()) {
             Protection.end(player);
             return;
+        }
+        for (Layer layer : PlayerHeritage.enabledLayers()) {
+            if (PlayerData.chosen(id, layer) == null) open.add(layer);
         }
         open(player, open, null, false);
     }
