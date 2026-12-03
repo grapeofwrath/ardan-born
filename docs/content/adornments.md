@@ -32,9 +32,18 @@ The server offers a resource pack that draws the screen more fairly. If you decl
 |---|---|---|
 | **White Gem of Arwen** | Necklace | Darkness, Blindness and Weakness last half as long upon you, and the [Shadow](rings-of-power.md#shadow) that a worn ring adds each second is 25% less. |
 | **Emeralds of Girion** | Necklace | Villagers' prices are 15% lower, rounded to the nearest whole; but wandering traders give no discount. Emerald ore has a 25% chance to yield 1 more emerald, though not with Silk Touch. |
+| **Nauglamír** | Necklace | Below y 0 you mine 15% faster. |
+| **Elessar** | Necklace | You regain health 50% faster when your hunger is full enough to heal you. |
+| **Leaf-brooch of Lórien** | Necklace | You grow hungry 25% more slowly. |
 | **Quiver of Legolas** | Back | Your arrows fly 10% faster, and each has a 25% chance to return to you, so that it is not spent. |
 | **Sam's Pack** | Back | Food gives 50% more saturation, and cooked food has a 20% chance not to be used up. |
+| **Black Arrow of Bard** | Back | Your arrows deal 25% more damage to the Wither, the Ender Dragon, Wardens, elder guardians and ravagers. |
+| **Cloak of Tuor** | Back | You swim 30% faster, and your breath lasts twice as long under water. |
+| **Grey Cloak of Mithrandir** | Back | When you are set alight you burn for half as long, and fire and lava deal you 25% less damage. |
 | **Golden Belt of Boromir** | Belt | While you are below half health you take 15% less damage. |
 | **Sheath-belt of Andúril** | Belt | Swords have a 50% chance to lose no durability. |
+| **Girdle of Melian** | Belt | No monster is born of the darkness within 16 blocks of you; but spawners and raids are not hindered. |
+| **Barrow-blade Sheath** | Belt | The [servants](rings-of-power.md#betrayal) of a ring and the [Ringwraiths](rings-of-power.md#the-new-moon) are half as likely to give you a [Morgul wound](morgul-wound.md), and your blows and arrows deal them 20% more damage. |
+| **Burglar's Pouch** | Belt | Mobs you slay have a 10% chance to drop one more of their ordinary drops. |
 
-Cooked food is cooked beef, porkchop, chicken, mutton, rabbit, cod and salmon, and baked potatoes. Against the void and `/kill` the Belt of Boromir does not avail.
+Cooked food is cooked beef, porkchop, chicken, mutton, rabbit, cod and salmon, and baked potatoes. Against the void and `/kill` the Belt of Boromir does not avail. The Burglar's Pouch never doubles a ring, an adornment or any other relic, and the servants of a ring yield nothing to it.

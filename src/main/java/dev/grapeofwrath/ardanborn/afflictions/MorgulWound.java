@@ -1,5 +1,6 @@
 package dev.grapeofwrath.ardanborn.afflictions;
 
+import dev.grapeofwrath.ardanborn.adornments.AdornmentEffects;
 import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.items.rings.RingBearer;
@@ -145,7 +146,8 @@ public final class MorgulWound implements Listener {
         if (!enabled || !(event.getEntity() instanceof Player player)) return;
         if (event.getCause() != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
         if (!(event.getDamager() instanceof LivingEntity attacker) || !canWound(attacker)) return;
-        double odds = RingBearer.isServant(attacker) ? servantChance : chance;
+        double odds = RingBearer.isServant(attacker)
+                ? servantChance * AdornmentEffects.servantWound(player) : chance;
         if (isWounded(player) || ThreadLocalRandom.current().nextDouble() >= odds) return;
         setStage(player, 1);
     }

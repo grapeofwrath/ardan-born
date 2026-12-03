@@ -36,7 +36,9 @@ public final class Adornments implements Listener {
         dropOnDeath = plugin.getConfig().getBoolean("adornments.drop-on-death", true);
         var pm = Bukkit.getPluginManager();
         pm.registerEvents(new Adornments(), plugin);
-        pm.registerEvents(new AdornmentEffects(plugin), plugin);
+        AdornmentEffects effects = new AdornmentEffects(plugin);
+        pm.registerEvents(effects, plugin);
+        effects.start();
         pm.registerEvents(new AdornmentLoot(), plugin);
         pm.registerEvents(new AdornmentPack(), plugin);
         AdornmentScreen.register(plugin);
