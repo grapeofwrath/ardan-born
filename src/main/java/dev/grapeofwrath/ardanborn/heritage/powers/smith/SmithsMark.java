@@ -8,7 +8,13 @@ import dev.grapeofwrath.ardanborn.heritage.MoonSense;
 import dev.grapeofwrath.ardanborn.heritage.Powers;
 import dev.grapeofwrath.ardanborn.items.Notices;
 import net.kyori.adventure.text.Component;
+import dev.grapeofwrath.ardanborn.items.Effects;
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.TooltipDisplay;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Tag;
@@ -17,6 +23,7 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.inventory.CraftItemEvent;
+import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
@@ -72,6 +79,11 @@ public final class SmithsMark extends BasePower {
     /// the roll, so the preview is the same however often the grid changes.
     private static final NamespacedKey MOON_DAY = Keys.key("moonlit_day");
     private static final NamespacedKey MOON_COUNT = Keys.key("moonlit_count");
+    /// On the result-slot preview only: the item as rolled, given in its place when it's taken.
+    private static final NamespacedKey UNVEILED = Keys.key("moonlit_unveiled");
+    private static final String VEIL_LORE = "Moonlight lies upon it, unread.";
+    /// Ticks between the strikes when an item gets more than one moonlit enchantment.
+    private static final long STRIKE_GAP_TICKS = 8;
 
     public SmithsMark() {
         super(ID, "Smith's Mark",
@@ -124,7 +136,7 @@ public final class SmithsMark extends BasePower {
                     if (result == null || result.isEmpty()) return;
                     if (!underFullMoon(p) || !isToolOrWeapon(result) || forgedTonight(p) >= PER_FULL_MOON) return;
                     ItemStack marked = result.clone();
-                    if (addMoonlitEnchantment(p, marked)) e.getInventory().setResult(marked);
+                    if (addMoonlitEnchantment(p, marked)) e.getInventory().setResult(veil(marked));
                 });
         // Whoever takes a moonlit item, so the limit holds even after the Smith has changed their heritage.
         hooks.always(CraftItemEvent.class, EventPriority.HIGH, true, SmithsMark::onCraft);
@@ -140,6 +152,9 @@ public final class SmithsMark extends BasePower {
             Notices.actionBar(player, Component.text("The work of moonlight is taken singly.", NamedTextColor.GRAY));
             return;
         }
+        ItemStack revealed = unveil(e.getCurrentItem());
+        if (revealed != null) e.setCurrentItem(revealed); // taken by the click that follows the event
+        else revealed = e.getCurrentItem();
         int forged = forgedTonight(player) + 1;
         var pdc = player.getPersistentDataContainer();
         pdc.set(MOON_DAY, PersistentDataType.LONG, today(player));
@@ -148,6 +163,49 @@ public final class SmithsMark extends BasePower {
         Notices.actionBar(player, Component.text(left > 0
                 ? "The moon is upon your work. " + left + " more tonight."
                 : "The moon has no more to give this night.", NamedTextColor.AQUA));
+        strikeWorkplace(e, player, moonlitCount(revealed));
+    }
+
+    /// The preview hides its enchantments (the glint still shows) and says so; the item as rolled is
+    /// kept inside it, and handed over whole when it's taken.
+    private static ItemStack veil(ItemStack marked) {
+        ItemStack veiled = marked.clone();
+        TooltipDisplay old = veiled.getData(DataComponentTypes.TOOLTIP_DISPLAY);
+        TooltipDisplay.Builder display = TooltipDisplay.tooltipDisplay();
+        if (old != null) display.hideTooltip(old.hideTooltip()).hiddenComponents(old.hiddenComponents());
+        veiled.setData(DataComponentTypes.TOOLTIP_DISPLAY, display.addHiddenComponents(DataComponentTypes.ENCHANTMENTS).build());
+        List<Component> lore = new ArrayList<>(Objects.requireNonNullElse(veiled.lore(), List.of()));
+        lore.add(Component.text(VEIL_LORE, NamedTextColor.AQUA).decoration(TextDecoration.ITALIC, true));
+        veiled.lore(lore);
+        veiled.editPersistentDataContainer(pdc -> pdc.set(UNVEILED, PersistentDataType.BYTE_ARRAY, marked.serializeAsBytes()));
+        return veiled;
+    }
+
+    /// The item as rolled, or null if this one isn't veiled.
+    private static @Nullable ItemStack unveil(@Nullable ItemStack item) {
+        if (item == null || item.isEmpty()) return null;
+        byte[] bytes = item.getPersistentDataContainer().get(UNVEILED, PersistentDataType.BYTE_ARRAY);
+        return bytes == null ? null : ItemStack.deserializeBytes(bytes);
+    }
+
+    /// How many of an item's enchantments are above their vanilla maximum.
+    private static int moonlitCount(ItemStack item) {
+        int count = 0;
+        for (Map.Entry<Enchantment, Integer> entry : item.getEnchantments().entrySet()) {
+            if (entry.getValue() > entry.getKey().getMaxLevel()) count++;
+        }
+        return count;
+    }
+
+    /// Lightning falls on the crafting table (or on the Smith, crafting from their own grid), once for
+    /// each moonlit enchantment. Only the effect: it burns nothing and harms no one.
+    private static void strikeWorkplace(CraftItemEvent e, Player player, int strikes) {
+        Location table = e.getInventory().getType() == InventoryType.WORKBENCH ? e.getInventory().getLocation() : null;
+        Location at = table != null ? table.toCenterLocation() : player.getLocation();
+        for (int i = 0; i < strikes; i++) {
+            if (i == 0) at.getWorld().strikeLightningEffect(at);
+            else Bukkit.getScheduler().runTaskLater(Effects.plugin(), () -> at.getWorld().strikeLightningEffect(at), i * STRIKE_GAP_TICKS);
+        }
     }
 
     private static boolean isToolOrWeapon(ItemStack item) {

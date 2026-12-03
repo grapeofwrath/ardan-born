@@ -461,9 +461,10 @@ Only you can inscribe [Cirth runes](cirth-runes.md). Twice per full moon, a tool
   - Tools and weapons are pickaxes, axes, shovels, hoes, swords, spears, maces, bows, crossbows, tridents and fishing rods. Armor isn't blessed.
   - Every moonlit enchantment starts one level above its vanilla maximum and goes up to **5 levels above it**: Sharpness VI-X, Fortune IV-VIII, Unbreaking IV-VIII, Knockback III-VII, Fire Aspect III-VII. Lower levels are likelier; for Fortune, IV is 5 times as likely as VIII.
   - Quick Charge and Lure stop at V.
-  - The roll shows in the result slot before you take the item, and taking the ingredients out and putting them back gives the same roll. Each item you take rolls a new one.
+  - The result slot shows the item glinting, but hides its enchantments until you take it. Taking the ingredients out and putting them back gives the same roll. Each item you take rolls a new one.
   - **Twice per full moon.** Each moonlit item you take counts, and your action bar shows how many are left. The count is tracked on your character, so logging out or a restart doesn't reset it, and it starts over at the next full moon. After the second, crafting is ordinary until then.
   - Moonlit items must be taken one click at a time; shift-click is refused for them.
+  - Taking a moonlit item calls lightning down onto the crafting table, or onto you if you crafted in your own grid, once for each moonlit enchantment it received.
   - At nightfall your action bar names the moon's phase and how many nights remain until it is full; on a full-moon night it tells how many moonlit items are left.
   - Crafter blocks never bless an item.
 
