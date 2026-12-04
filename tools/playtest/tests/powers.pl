@@ -19,7 +19,7 @@ heritage('uruk_hai');here();mob('husk',hp=>1);r("damage \@e[tag=v,limit=1] 20 mi
 hold('scimitar_of_isengard_diamond');r("damage $P 100 minecraft:generic");mob('husk');my$h=hp($P);hit(4);near(hp($P)-$h,1,'Scimitar fury heal',.2);
 heritage('rohirrim');here();mob('evoker');near(hit(10),12,'Bane of the Dunlendings');
 sect 'eating';
-heritage('silvan');here();r("effect give $P minecraft:hunger 25 250");nap(4);r("effect clear $P");hold('minecraft:bread');my$f0=food();face(0,-30);eat();print "  lembas food $f0 -> ",food(),"\n";ok(food()==20,'Lembas fills');has($P,'regeneration','Lembas regen');
+for my$c(['silvan','warrior',4500],['human','warrior',3600],['silvan','herbalist',9000]){my($o,$k,$w)=@$c;heritage($o);class($k);here();r("effect clear $P");hold('minecraft:potion[potion_contents={potion:"minecraft:swiftness"}]');face(0,-30);eat();nap(.2);my($t)=ev($P,'speed')=~/duration: (\d+)/;near($t//0,$w,"$o $k Swiftness potion length",.02)}class('herbalist');my$f0;
 heritage('hobbit');here();r("effect give $P minecraft:hunger 25 250");nap(4);r("effect clear $P");hold('minecraft:bread');$f0=food();eat();ok(food()-$f0==6||food()==20,'Second Breakfast +1 (5+1)',"$f0 -> ".food());
 heritage('uruk_hai');here();r("effect give $P minecraft:hunger 25 250");nap(4);r("effect clear $P");hold('minecraft:spider_eye');eat();has($P,'poison','Iron Stomach no poison',0);hold('');
 heritage('human');for my$s(['mithril','bread','regeneration']){wear('mithril');here();r("effect give $P minecraft:hunger 25 250");nap(3);r("effect clear $P");hold('minecraft:bread');eat();has($P,'regeneration','Merry Heart regen')}
