@@ -300,6 +300,8 @@ Used by [Great Eagle](ancestries.md#great-eagle)
 
 Potions you drink last 25% longer. Effects with no duration, such as instant healing, are not changed.
 
+- With [Potion Master](#potion-master) the two multiply: a potion lasts twice as long, and a quarter longer again.
+
 Used by [Silvan](ancestries.md#silvan)
 
 ### Winged

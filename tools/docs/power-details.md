@@ -129,6 +129,9 @@ Never drawn: Silk Touch, Mending, Infinity, Flame, Multishot, Channeling. Only t
 ## woodland_stride
 - Woodland: any biome with *forest*, *taiga*, *jungle*, *grove* or *woods* in its name.
 
+## wine_of_dorwinion
+- With [Potion Master](#potion-master) the two multiply: a potion lasts twice as long, and a quarter longer again.
+
 ## wrath_of_the_noldor
 - Creatures of the Nether: blazes, ghasts, magma cubes, hoglins, piglins, piglin brutes.
 

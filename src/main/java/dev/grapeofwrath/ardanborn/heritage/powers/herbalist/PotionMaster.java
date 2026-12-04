@@ -3,6 +3,7 @@ package dev.grapeofwrath.ardanborn.heritage.powers.herbalist;
 import dev.grapeofwrath.ardanborn.heritage.BasePower;
 import dev.grapeofwrath.ardanborn.heritage.Hooks;
 import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.heritage.powers.silvan.WineOfDorwinion;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.ThrownPotion;
@@ -17,8 +18,10 @@ import java.util.List;
 
 /** Herbalist: their draughts are the stronger for their lore. */
 public final class PotionMaster extends BasePower {
+    public static final String ID = "potion_master";
+
     public PotionMaster() {
-        super("potion_master", "Potion Master",
+        super(ID, "Potion Master",
                 "The virtue of herbs is better known to you than to others. The potions you drink and throw are one level stronger, and last twice as long.");
     }
 
@@ -29,7 +32,7 @@ public final class PotionMaster extends BasePower {
             PotionEffect added = e.getNewEffect();
             if (added == null || e.getCause() != EntityPotionEffectEvent.Cause.POTION_DRINK) return;
             e.setCancelled(true);
-            PotionEffect stronger = strengthen(added);
+            PotionEffect stronger = strengthen(added, WineOfDorwinion.factor(p));
             p.getScheduler().run(Effects.plugin(), _ -> p.addPotionEffect(stronger), null);
         });
         // Thrown: the potion itself is made stronger, for whoever it lands on.
@@ -45,13 +48,14 @@ public final class PotionMaster extends BasePower {
                     if (effects.isEmpty()) return;
                     meta.setBasePotionType(null);
                     meta.clearCustomEffects();
-                    for (PotionEffect effect : effects) meta.addCustomEffect(strengthen(effect), true);
+                    for (PotionEffect effect : effects) meta.addCustomEffect(strengthen(effect, 1), true);
                     potion.setPotionMeta(meta);
                 });
     }
 
-    private static PotionEffect strengthen(PotionEffect effect) {
+    /// One level stronger and twice as long, and longer again by `longer` (a Silvan's Wine of Dorwinion).
+    private static PotionEffect strengthen(PotionEffect effect, double longer) {
         PotionEffect raised = effect.withAmplifier(effect.getAmplifier() + 1);
-        return effect.isInfinite() ? raised : raised.withDuration(effect.getDuration() * 2);
+        return effect.isInfinite() ? raised : raised.withDuration((int) Math.round(effect.getDuration() * 2 * longer));
     }
 }
