@@ -51,7 +51,7 @@ rohirrim:
   damage-bonus-cap: 0.60
 
 great-eagle:
-  # How many players a Great Eagle can carry at once (the Bearer power): a number, or unlimited.
+  # How many players a Great Eagle can carry at once (the Bearer power): a number, or -1 for unlimited.
   bearer-riders: 1
 
 mearas:

@@ -28,8 +28,8 @@ public final class Bearer extends BasePower {
         super(ID, "Bearer", description(riders));
     }
 
-    /// Reads the rider limit: a number, or `unlimited`. Called before the powers are made, since the
-    /// description names it.
+    /// Reads the rider limit: a number, or -1 for no limit. Called before the powers are made, since the
+    /// description names it. The older `unlimited` is still read, so configs written before -1 keep working.
     public static void loadConfig(FileConfiguration config, Logger log) {
         String value = config.getString("great-eagle.bearer-riders", "1").strip();
         if (value.equalsIgnoreCase("unlimited")) {
@@ -37,9 +37,10 @@ public final class Bearer extends BasePower {
             return;
         }
         try {
-            riders = Math.max(1, Integer.parseInt(value));
+            int limit = Integer.parseInt(value);
+            riders = limit == -1 ? UNLIMITED : Math.max(1, limit);
         } catch (NumberFormatException e) {
-            log.warning("great-eagle.bearer-riders must be a number or \"unlimited\", not \"" + value + "\"; using 1.");
+            log.warning("great-eagle.bearer-riders must be a number, or -1 for no limit, not \"" + value + "\"; using 1.");
             riders = 1;
         }
     }

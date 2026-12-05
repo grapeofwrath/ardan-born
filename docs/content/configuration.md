@@ -87,7 +87,7 @@ The heritages themselves are files in `plugins/ArdanBorn/heritages/`; see [Herit
 
 | Name | Default | Function |
 |---|---|---|
-| `bearer-riders` | `1` | How many players a Great Eagle can carry at once with [Bearer](powers.md#bearer): a number, or `unlimited`. All of them ride on the Eagle's back |
+| `bearer-riders` | `1` | How many players a Great Eagle can carry at once with [Bearer](powers.md#bearer): a number, or `-1` for no limit. All of them ride on the Eagle's back |
 
 ### Mearas
 
