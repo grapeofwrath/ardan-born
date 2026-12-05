@@ -6,6 +6,8 @@ import dev.grapeofwrath.ardanborn.items.Notices;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.NamespacedKey;
+import org.bukkit.Sound;
+import org.bukkit.SoundCategory;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataContainer;
@@ -29,6 +31,12 @@ public final class MoonSense {
         if (pdc.getOrDefault(TOLD, PersistentDataType.LONG, -1L) == night) return;
         pdc.set(TOLD, PersistentDataType.LONG, night);
         Notices.actionBar(p, Component.text(message(p, world), NamedTextColor.AQUA));
+        // Heard by this player alone: a chime, and under a full moon a deeper bell.
+        if (Powers.nightsUntilFullMoon(world) == 0) {
+            p.playSound(p.getLocation(), Sound.BLOCK_BELL_RESONATE, SoundCategory.PLAYERS, 0.6f, 0.8f);
+        } else {
+            p.playSound(p.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.PLAYERS, 1f, 0.8f);
+        }
     }
 
     private static String message(Player p, World world) {
