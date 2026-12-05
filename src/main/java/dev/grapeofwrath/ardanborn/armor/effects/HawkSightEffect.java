@@ -15,13 +15,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/// Helmet: the hostile creatures you look at are marked. Eagles also see in the dark while high in the sky.
+/// Helmet: the hostile creatures you look at are marked. An Eagle's gaze reaches twice as far, and marks for twice as
+/// long. Eagles see in the dark when high up with or without it ([dev.grapeofwrath.ardanborn.heritage.powers.great_eagle.EyesOfManwe]).
 ///
 /// The helmet is a spyglass (see [dev.grapeofwrath.ardanborn.armor.sets.ThorondorSet]), so it also zooms
 /// when held and used. That part is vanilla and needs no code.
 public final class HawkSightEffect implements SetEffect {
     private static final int RANGE = 32;
-    private static final int HIGH_ALTITUDE = 100;
+    private static final int EAGLE_RANGE = 64;
+    /// How long a mark lasts, in ticks: 5 seconds, or 10 for an Eagle.
+    private static final int MARK_TICKS = 100;
+    private static final int EAGLE_MARK_TICKS = 200;
     /// Look for a target every this many effect ticks (each is 2 game ticks).
     private static final int EVERY = 5;
 
@@ -44,7 +48,7 @@ public final class HawkSightEffect implements SetEffect {
         return List.of(
                 Component.text("Monsters glow beneath your gaze"),
                 Component.text("In the hand, it sees afar"),
-                Component.text("Eagles: on high, the dark is clear"));
+                Component.text("Eagles: farther, and for longer"));
     }
 
     @Override
@@ -52,13 +56,11 @@ public final class HawkSightEffect implements SetEffect {
         int count = counters.merge(player.getUniqueId(), 1, Integer::sum);
         if (count % EVERY != 0) return;
 
-        Entity target = player.getTargetEntity(RANGE);
+        boolean eagle = PlayerHeritage.is(player, PlayerHeritage.GREAT_EAGLE);
+        Entity target = player.getTargetEntity(eagle ? EAGLE_RANGE : RANGE);
         if (target instanceof Monster monster) {
-            monster.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 100, 0, true, false, false));
-        }
-        if (player.getLocation().getY() > HIGH_ALTITUDE && !player.isOnGround()
-                && PlayerHeritage.is(player, PlayerHeritage.GREAT_EAGLE)) {
-            player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, 320, 0, true, false, true));
+            monster.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, eagle ? EAGLE_MARK_TICKS : MARK_TICKS,
+                    0, true, false, false));
         }
     }
 

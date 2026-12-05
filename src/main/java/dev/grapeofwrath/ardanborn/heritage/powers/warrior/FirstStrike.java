@@ -1,35 +1,38 @@
 package dev.grapeofwrath.ardanborn.heritage.powers.warrior;
 
+import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.heritage.BasePower;
 import dev.grapeofwrath.ardanborn.heritage.Hooks;
 import dev.grapeofwrath.ardanborn.heritage.Powers;
-import org.bukkit.entity.Player;
+import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Mob;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.persistence.PersistentDataContainer;
+import org.bukkit.persistence.PersistentDataType;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
-
-/** Warrior. */
+/// Warrior: the first melee blow each Warrior lands on a mob deals 50% more damage. Arrows neither take nor spend it.
+///
+/// The Warriors who have struck a mob are kept on the mob itself (their UUIDs, comma-separated), so it lasts as long
+/// as the mob does, through restarts, and needs no cleaning up when it dies.
 public final class FirstStrike extends BasePower {
-    private final Map<UUID, Long> lastAttack = new HashMap<>();
+    private static final NamespacedKey STRUCK_BY = Keys.key("first_struck_by");
+    private static final double BONUS = 1.5;
 
     public FirstStrike() {
         super("first_strike", "First Strike",
-                "When for 3 seconds you have struck no blow, the next deals 50% more damage.");
+                "Your first blow against any foe falls the hardest, and deals 50% more damage.");
     }
 
     @Override
     public void hooks(Hooks hooks) {
         hooks.on(EntityDamageByEntityEvent.class, Powers::meleeBy, (p, e) -> {
-            long now = System.currentTimeMillis();
-            Long last = lastAttack.put(p.getUniqueId(), now);
-            if (last == null || now - last >= 3000) e.setDamage(e.getDamage() * 1.5);
+            if (!(e.getEntity() instanceof Mob mob)) return;
+            PersistentDataContainer data = mob.getPersistentDataContainer();
+            String struck = data.getOrDefault(STRUCK_BY, PersistentDataType.STRING, "");
+            String me = p.getUniqueId().toString();
+            if (struck.contains(me)) return;
+            data.set(STRUCK_BY, PersistentDataType.STRING, struck.isEmpty() ? me : struck + "," + me);
+            e.setDamage(e.getDamage() * BONUS);
         });
-    }
-
-    @Override
-    public void lose(Player player) {
-        lastAttack.remove(player.getUniqueId());
     }
 }

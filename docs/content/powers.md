@@ -102,6 +102,12 @@ Tools, weapons, armor, shields, elytra and fishing rods have a 40% chance to los
 
 Used by [Noldor](ancestries.md#noldor)
 
+### Eyes of Manwë
+
+Night Vision while above Y 100, flying or not. Milk removes it only briefly.
+
+Used by [Great Eagle](ancestries.md#great-eagle)
+
 ### Eyes of the Dark
 
 Night Vision while not in water. Milk removes it only briefly.
@@ -397,7 +403,7 @@ Used by [Ranger](classes.md#ranger)
 
 ### First Strike
 
-A melee hit after 3 seconds without one deals 50% more damage. Every melee hit that lands restarts the timer.
+Your first melee hit on each mob deals 50% more damage. Each Warrior gets their own first hit on a mob, and it stays spent for as long as the mob lives. Arrows and other projectiles don't count.
 
 Used by [Warrior](classes.md#warrior)
 

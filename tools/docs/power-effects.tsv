@@ -8,7 +8,7 @@ cleave	Sword and axe hits also deal half damage to one hostile mob within 2.5 bl
 deep_lore	Enchanting costs 1 fewer level, but never less than the option's slot number (1, 2 or 3). Lapis cost and enchantments don't change.
 delvers_instinct	Haste I and Night Vision below Y 50 where sky light is under 4.
 elven_wrought	Tools, weapons, armor, shields, elytra and fishing rods have a 40% chance to lose no durability when used. Stacks with Unbreaking.
-first_strike	A melee hit after 3 seconds without one deals 50% more damage. Every melee hit that lands restarts the timer.
+first_strike	Your first melee hit on each mob deals 50% more damage. Each Warrior gets their own first hit on a mob, and it stays spent for as long as the mob lives. Arrows and other projectiles don't count.
 forge_hardened	40% less damage from fire, burning, lava and magma blocks. You can still catch fire. Works alongside Fire Resistance.
 fortunate_folk	Permanent Luck I: better fishing treasure and some chest loot.
 friend_of_beasts	Wild beasts don't target you unless you strike first. Your tamed animals take half damage, and heal 1 heart every 10 seconds within 16 blocks of you.
@@ -48,6 +48,7 @@ breeder_of_the_mark	Foals you breed have speed, jump and health no lower than th
 spear_hardy	Spears deal 15% more damage, mounted or on foot.
 bane_of_the_dunlendings	Melee hits and projectiles deal 20% more damage to illagers.
 wind_borne	No fall damage. Landing on a magma block still burns.
+eyes_of_manwe	Night Vision while above Y 100, flying or not. Milk removes it only briefly.
 winged	Glide without an elytra: jump, then jump again in mid-air. You can wear a chestplate. Firework rockets give no boost unless you wear a real elytra.
 gift_of_the_winds	Double-jump while looking steeply up, or sneak while gliding, to launch about 20 blocks up. 30-second cooldown, shared by both.
 bearer	Players can right-click you to ride on your back, including while you glide: one at a time, unless the server allows more ([`great-eagle.bearer-riders`](configuration.md)). A rider takes no fall damage while carried, and has Slow Falling while carried and for 5 seconds after.

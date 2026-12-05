@@ -12,7 +12,7 @@ title: "Ancestries"
 | [Dwarf](#dwarf) | 4 |
 | [Hobbit](#hobbit) | 5 |
 | [Uruk-hai](#uruk-hai) | 4 |
-| [Great Eagle](#great-eagle) | 5 |
+| [Great Eagle](#great-eagle) | 6 |
 | [Beorning](#beorning) | 4 |
 
 ## Dúnedain
@@ -150,6 +150,7 @@ title: "Ancestries"
 | [Bearer](powers.md#bearer) | Players can right-click you to ride on your back, including while you glide: one at a time, unless the server allows more ([`great-eagle.bearer-riders`](configuration.md)). A rider takes no fall damage while carried, and has Slow Falling while carried and for 5 seconds after. |
 | [Sky-lance](powers.md#sky-lance) | Press the swap-hands key (F) with a spear in your main hand while gliding to be pushed forward, about a third as hard as a flight-1 rocket, or two thirds with [Aeglos](feather-of-thorondor.md#aeglos). No cooldown; each push costs 2 exhaustion (half a hunger point). |
 | [Wind-borne](powers.md#wind-borne) | No fall damage. Landing on a magma block still burns. |
+| [Eyes of Manwë](powers.md#eyes-of-manwë) | Night Vision while above Y 100, flying or not. Milk removes it only briefly. |
 
 ## Beorning
 

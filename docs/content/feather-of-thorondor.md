@@ -15,7 +15,7 @@ Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be join
 
 | Piece | Effect |
 |---|---|
-| Helmet | **Hawk-sight:** the hostile mobs at which you look, as far as 32 blocks away, glow for 5 seconds. The **Eagles** have Night Vision while airborne above Y 100. Anyone who holds it in hand may zoom with it. |
+| Helmet | **Hawk-sight:** the hostile mobs at which you look, as far as 32 blocks away, glow for 5 seconds. For the **Eagles** the gaze reaches 64 blocks, and the glow lasts 10 seconds. Anyone who holds it in hand may zoom with it. |
 | Chestplate | **Storm-feathers:** there is a 15% chance that a mob that strikes you is pushed back. For the **Eagles** it is 25%. |
 | Leggings | **Talon-grip:** your melee hits have a 15% chance to lift the foe about 2 blocks, unless it is a boss. For the **Eagles** it is 25%. |
 | Boots | **Updraft:** sneak in mid-air to leap again, once in 8 seconds. When the **Eagles** land from a glide, or from a fall of 3 blocks or more, a gust drives back the hostile mobs within 4 blocks, once in 8 seconds. |

@@ -11,5 +11,6 @@ powers:
   - bearer
   - sky_lance
   - wind_borne
+  - eyes_of_manwe
 # max-players: 5   # at most this many players at once; leave out for any number
 # enabled: false    # hides this heritage

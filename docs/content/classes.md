@@ -21,7 +21,7 @@ title: "Classes"
 
 | Power | What it does |
 |---|---|
-| [First Strike](powers.md#first-strike) | A melee hit after 3 seconds without one deals 50% more damage. Every melee hit that lands restarts the timer. |
+| [First Strike](powers.md#first-strike) | Your first melee hit on each mob deals 50% more damage. Each Warrior gets their own first hit on a mob, and it stays spent for as long as the mob lives. Arrows and other projectiles don't count. |
 | [Cleave](powers.md#cleave) | Sword and axe hits also deal half damage to one hostile mob within 2.5 blocks of the target. Never hits players, pets or villagers. |
 | [Hardened Veteran](powers.md#hardened-veteran) | +2 hearts and +25% knockback resistance, which stacks with netherite armor. The new hearts start empty. |
 

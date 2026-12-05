@@ -31,6 +31,7 @@ public final class HeritagePowers {
                 new dev.grapeofwrath.ardanborn.heritage.powers.fisherman.DeagolsLuck(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.fisherman.LakeTownKitchens(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.great_eagle.Bearer(),
+                new dev.grapeofwrath.ardanborn.heritage.powers.great_eagle.EyesOfManwe(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.great_eagle.GiftOfTheWinds(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.great_eagle.SkyLance(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.great_eagle.WindBorne(),
