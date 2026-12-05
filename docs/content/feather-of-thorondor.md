@@ -5,7 +5,7 @@ Mightiest of all birds was Thorondor, King of [Eagles](ancestries.md#great-eagle
 
 ## The making of the Feather
 
-{{< recipe grid="feather breeze_rod feather | gold_ingot diamond gold_ingot | feather breeze_rod feather" result="feather@Feather_of_Thorondor" >}}
+{{< recipe grid="feather spyglass feather | gold_ingot diamond gold_ingot | feather spyglass feather" result="feather@Feather_of_Thorondor" >}}
 
 When it is made it has the likeness of a feather.
 

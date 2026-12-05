@@ -53,9 +53,9 @@ public final class FeatherOfThorondor {
     public static void registerRecipe() {
         NamespacedKey key = Keys.key(ID);
         ShapedRecipe recipe = new ShapedRecipe(key, create());
-        recipe.shape("FBF", "GDG", "FBF");
+        recipe.shape("FSF", "GDG", "FSF");
         recipe.setIngredient('F', Material.FEATHER);
-        recipe.setIngredient('B', Material.BREEZE_ROD);
+        recipe.setIngredient('S', Material.SPYGLASS);
         recipe.setIngredient('G', Material.GOLD_INGOT);
         recipe.setIngredient('D', Material.DIAMOND);
         Bukkit.addRecipe(recipe);
