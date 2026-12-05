@@ -93,7 +93,7 @@ public final class SpearOfTheHavens implements ToolUpgrade, Listener {
         NamespacedKey key = Keys.key(TEMPLATE_ID);
         ShapedRecipe recipe = new ShapedRecipe(key, createTemplate());
         recipe.shape("PNP", "GDG", "PNP");
-        recipe.setIngredient('P', Material.PRISMARINE_SHARD);
+        recipe.setIngredient('P', Material.PRISMARINE_CRYSTALS);
         recipe.setIngredient('N', Material.NAUTILUS_SHELL);
         recipe.setIngredient('G', Material.GOLD_INGOT);
         recipe.setIngredient('D', Material.DIAMOND);
