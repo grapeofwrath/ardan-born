@@ -22,7 +22,7 @@ import org.bukkit.plugin.Plugin;
 import java.util.List;
 
 /// The Rangers' salve: right-click to heal 4 hearts over 4 seconds. A Morgul wound it cannot cure, but it
-/// holds the cold back for a while, as the Staff of Rest does.
+/// holds the cold back for a while, as a Healer's hands do.
 public final class RangersSalve extends LoreItem {
     private static final double HEAL_EACH_SECOND = 2;
     private static final int SECONDS = 4;

@@ -31,10 +31,10 @@ Vanilla `/give` can't create ArdanBorn items. Tab completion lists every item.
 | `hunting_bow` | A Hunting Bow |
 | `anduril_<tier>`, `spear_of_the_mark_<tier>`, `orcrist_<tier>`, `hadhafang_<tier>`, `axe_of_azaghal_<tier>`, `sting_<tier>` | That weapon, `diamond` or `netherite` |
 | `hithlain`, `net_of_the_havens`, `longbottom_pipe`, `orc_draught`, `breath_of_manwe`, `skin_changers_claw` | That artifact |
-| `rune_stone_<rune>`, e.g. `rune_stone_westernesse` | A [rune-stone](cirth-runes.md). Runes: `westernesse`, `warning`, `frost`, `delving`, `harvest`, `vein`, `cleaving`, `breadth`, `ulmo`, `seeking`, `aule` |
+| `rune_stone_<rune>`, e.g. `rune_stone_westernesse` | A [rune-stone](cirth-runes.md). Runes: `westernesse`, `warning`, `frost`, `delving`, `harvest`, `vein`, `cleaving`, `breadth`, `ulmo`, `seeking`, `aule`, `anor` |
 | `ring_<ring>`, e.g. `ring_one` | A [Ring of Power](rings-of-power.md). Rings: `seven`, `nine`, `narya`, `nenya`, `vilya`, `one`. Giving a unique ring (the Three or the One) makes that copy the current one, and any older copy crumbles |
 | `white_gem_of_arwen`, `emeralds_of_girion`, `nauglamir`, `elessar`, `leaf_brooch_of_lorien`, `quiver_of_legolas`, `sams_pack`, `black_arrow_of_bard`, `cloak_of_tuor`, `grey_cloak_of_mithrandir`, `belt_of_boromir`, `sheath_belt_of_anduril`, `girdle_of_melian`, `barrow_blade_sheath`, `burglars_pouch` | That [adornment](adornments.md) |
-| `lembas`, `ale_of_the_prancing_pony`, `rangers_salve`, `arrows_of_the_galadhrim`, `staff_of_radagast`, `pukel_man` | That item of [Provisions and Craft](provisions-and-craft.md) |
+| `lembas`, `ale_of_the_prancing_pony`, `rangers_salve`, `arrows_of_the_galadhrim`, `staff_of_radagast`, `pukel_man`, `healing_herbs`, `fish_and_chips`, `smoked_salmon`, `note_in_a_bottle` | That item of [Provisions and Craft](provisions-and-craft.md) |
 | `palantir`, `red_arrow`, `horn_of_ulumuri`, `stone_of_erech`, `dragon_helm_of_dor_lomin`, `dragon_scale_shield`, `silmaril` | That [relic](relics-of-old.md). Giving the Silmaril makes that copy the current one, and any older copy crumbles |
 | `athelas` | A sprig of [athelas](morgul-wound.md#athelas) |
 | `mirror_of_galadriel` | The [Mirror of Galadriel](heritage.md#choosing-anew) |

@@ -16,7 +16,8 @@ public final class LoreItems {
     private static final List<LoreItem> ALL = List.of(
             new Lembas(), new PrancingPonyAle(), new RangersSalve(), new GaladhrimArrows(), new StaffOfRadagast(),
             new Palantir(), new RedArrow(), new HornOfUlumuri(), new StoneOfErech(), new PukelMan(),
-            new DragonHelm(), new DragonScaleShield(), new Silmaril());
+            new DragonHelm(), new DragonScaleShield(), new Silmaril(), new HealingHerbs(), new NoteInABottle(),
+            new FishAndChips(), new SmokedSalmon());
 
     private LoreItems() {}
 
@@ -34,6 +35,14 @@ public final class LoreItems {
         Map<String, Supplier<ItemStack>> items = new LinkedHashMap<>();
         for (LoreItem item : ALL) items.put(item.id(), item::create);
         return items;
+    }
+
+    /// A new one of the lore item with this id, for powers that hand them out (a Fisherman's catch).
+    public static ItemStack create(String id) {
+        for (LoreItem item : ALL) {
+            if (item.id().equals(id)) return item.create();
+        }
+        throw new IllegalArgumentException("No lore item " + id);
     }
 
     /** Their ids, so the config can switch them off. */

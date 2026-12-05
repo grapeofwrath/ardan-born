@@ -26,6 +26,7 @@ import dev.grapeofwrath.ardanborn.heritage.PlayerData;
 import dev.grapeofwrath.ardanborn.heritage.PowerRegistry;
 import dev.grapeofwrath.ardanborn.heritage.Protection;
 import dev.grapeofwrath.ardanborn.heritage.powers.beastfriend.CallOfHuan;
+import dev.grapeofwrath.ardanborn.heritage.powers.great_eagle.Bearer;
 import dev.grapeofwrath.ardanborn.weapons.ToolUpgrades;
 import dev.grapeofwrath.ardanborn.weapons.runes.Runes;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -42,6 +43,7 @@ public final class ArdanBorn extends JavaPlugin {
         saveDefaultConfig();
         Heritages.load(this);
         PlayerHeritage.loadConfig(getConfig(), getLogger());
+        Bearer.loadConfig(getConfig(), getLogger());
         PlayerData.load(this);
         ItemPower.load(getConfig());
         Riding.register(this);

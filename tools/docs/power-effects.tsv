@@ -2,7 +2,7 @@ axe_of_durin	Axes deal 20% more damage and give Slowness I for 2 seconds.
 backstab	Melee hits from behind deal 35% more damage, or 50% more to a mob that isn't targeting you.
 bane_of_mirkwood	Arrows and thrown tridents deal 20% more damage while you're in a [woodland biome](powers.md#woodland-stride), and 50% more to spiders and cave spiders.
 battle_fury	A kill gives Speed I for 8 seconds and Strength I for 5. Killing players counts. New kills refresh the timers.
-breath_of_the_sea	Breathe underwater indefinitely.
+breath_of_the_sea	Breathe underwater indefinitely. While your eyes are underwater you have Night Vision, and you don't sink: you hang still until you jump (to rise) or sneak (to sink).
 call_of_huan	Right-click with a bone, in the air or at a block, to call Huan for 60 seconds. 3-minute cooldown, from when you call him. The bone isn't used up.
 cleave	Sword and axe hits also deal half damage to one hostile mob within 2.5 blocks of the target. Never hits players, pets or villagers.
 deep_lore	Enchanting costs 1 fewer level, but never less than the option's slot number (1, 2 or 3). Lapis cost and enchantments don't change.
@@ -14,7 +14,7 @@ fortunate_folk	Permanent Luck I: better fishing treasure and some chest loot.
 friend_of_beasts	Wild beasts don't target you unless you strike first. Your tamed animals take half damage, and heal 1 heart every 10 seconds within 16 blocks of you.
 gift_of_men	25% more experience from all sources, rounded up per orb or reward (a 1-point orb gives 2).
 green_thumb	Each second, crops within 5 blocks (2 up or down) have a 5% chance to grow a stage, and saplings and mangrove propagules a 1% chance to grow as if bone-mealed.
-hands_of_the_healer	Right-click a player with a stick named "Staff of Rest" at an anvil: they gain Regeneration II for 8 seconds, are cured of Poison and Wither, and any [Morgul wound](morgul-wound.md#treatment) is held back. 15-second cooldown. Sneak and right-click: you and players within 8 blocks heal 3 hearts, and undead within 8 blocks take 3 hearts of magic damage. 60-second cooldown.
+hands_of_the_healer	Hold [Healing Herbs](provisions-and-craft.md#healing-herbs) and right-click a player: they gain Regeneration II for 8 seconds, are cured of Poison and Wither, and any [Morgul wound](morgul-wound.md#treatment) is held back. 15-second cooldown. Sneak and right-click: you and players within 8 blocks heal 3 hearts, and undead within 8 blocks take 3 hearts of magic damage. 60-second cooldown. Each heal uses one herb.
 hardened_veteran	+2 hearts and +25% knockback resistance, which stacks with netherite armor. The new hearts start empty.
 healer_of_imladris	Instant Health, Regeneration and golden apples heal you 50% more.
 healing_presence	Every 10 seconds, you and players within 6 blocks heal 1 heart. Players at full health are skipped. Several Healers stack.
@@ -48,10 +48,9 @@ breeder_of_the_mark	Foals you breed have speed, jump and health no lower than th
 spear_hardy	Spears deal 15% more damage, mounted or on foot.
 bane_of_the_dunlendings	Melee hits and projectiles deal 20% more damage to illagers.
 wind_borne	No fall damage. Landing on a magma block still burns.
-talons_of_the_eagle	Double damage while gliding. Stacks with [Aeglos](feather-of-thorondor.md#aeglos).
 winged	Glide without an elytra: jump, then jump again in mid-air. You can wear a chestplate. Firework rockets give no boost unless you wear a real elytra.
-gift_of_the_winds	Sneak while gliding to launch about 20 blocks up. 30-second cooldown. Doesn't work from the ground.
-bearer	Players can right-click you to ride on your back, including while you glide. A rider takes no fall damage while carried, and has Slow Falling while carried and for 5 seconds after.
+gift_of_the_winds	Double-jump while looking steeply up, or sneak while gliding, to launch about 20 blocks up. 30-second cooldown, shared by both.
+bearer	Players can right-click you to ride on your back, including while you glide: one at a time, unless the server allows more ([`great-eagle.bearer-riders`](configuration.md)). A rider takes no fall damage while carried, and has Slow Falling while carried and for 5 seconds after.
 bear_strength	+10 hearts, for 20 in all.
 spoils_of_victory	Each kill adds a quarter of the creature's health to yours, up to 30 extra hearts. They wear away as you take damage, and are lost when you die.
 bee_friend	Bees don't attack when you take honey or honeycomb, with or without a campfire. Honey bottles heal you 2 hearts.
@@ -70,3 +69,7 @@ isengard_quarrier	Mine natural stone without a pickaxe, as fast as with a wooden
 swift_of_the_half_elven	+20% walking speed.
 shield_of_the_line	Arrows and other projectiles deal half their damage.
 shipwrights_hands	Mine underwater at normal speed, with no helmet enchantment.
+sky_lance	Press the swap-hands key (F) with a spear in your main hand while gliding to be pushed forward, about a third as hard as a flight-1 rocket, or two thirds with [Aeglos](feather-of-thorondor.md#aeglos). No cooldown; each push costs 2 exhaustion (half a hunger point).
+deagols_luck	Half your junk catches become fish. In open water, 15% of your fish catches are an extra by biome (rivers, oceans, swamps), treasure comes up twice as often (four times with the [Rune of Ulmo](cirth-runes.md)), and [rings](rings-of-power.md) come out of rivers three times as often. In oceans, 3% of fish catches are a [Note in a Bottle](provisions-and-craft.md#note-in-a-bottle).
+lake_town_kitchens	Only you can craft [Fish and Chips](provisions-and-craft.md#fish-and-chips) and [Smoked Salmon](provisions-and-craft.md#smoked-salmon).
+bright_fish_of_the_south	A tropical fish in your off-hand is bait: bites come 10 seconds sooner, and one is used per catch. Eating a tropical fish gives Dolphin's Grace and Water Breathing for 30 seconds. With a water bucket in your off-hand, a tropical fish you catch comes up alive in it, as one of the 22 named varieties.

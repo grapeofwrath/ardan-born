@@ -80,7 +80,7 @@ title: "Ancestries"
 | [Shipwright's Hands](powers.md#shipwrights-hands) | Mine underwater at normal speed, with no helmet enchantment. |
 | [Pearls of Alqualondë](powers.md#pearls-of-alqualondë) | Luck I while holding a fishing rod in either hand. Each catch has a 25% chance to be doubled. Stacks with Luck of the Sea. |
 | [Tide's Fury](powers.md#tides-fury) | Melee and trident hits, thrown included, deal 25% more damage while you're in water or rain. Stacks with the [Spear of the Havens](pearl-of-osse.md#spear-of-the-havens). |
-| [Breath of the Sea](powers.md#breath-of-the-sea) | Breathe underwater indefinitely. |
+| [Breath of the Sea](powers.md#breath-of-the-sea) | Breathe underwater indefinitely. While your eyes are underwater you have Night Vision, and you don't sink: you hang still until you jump (to rise) or sneak (to sink). |
 | [Sea's Vigor](powers.md#seas-vigor) | +2 hearts while in water or rain. They start empty and are lost, with any health in them, when you leave. |
 
 ## Peredhil
@@ -146,9 +146,9 @@ title: "Ancestries"
 | Power | What it does |
 |---|---|
 | [Winged](powers.md#winged) | Glide without an elytra: jump, then jump again in mid-air. You can wear a chestplate. Firework rockets give no boost unless you wear a real elytra. |
-| [Gift of the Winds](powers.md#gift-of-the-winds) | Sneak while gliding to launch about 20 blocks up. 30-second cooldown. Doesn't work from the ground. |
-| [Bearer](powers.md#bearer) | Players can right-click you to ride on your back, including while you glide. A rider takes no fall damage while carried, and has Slow Falling while carried and for 5 seconds after. |
-| [Talons of the Eagle](powers.md#talons-of-the-eagle) | Double damage while gliding. Stacks with [Aeglos](feather-of-thorondor.md#aeglos). |
+| [Gift of the Winds](powers.md#gift-of-the-winds) | Double-jump while looking steeply up, or sneak while gliding, to launch about 20 blocks up. 30-second cooldown, shared by both. |
+| [Bearer](powers.md#bearer) | Players can right-click you to ride on your back, including while you glide: one at a time, unless the server allows more ([`great-eagle.bearer-riders`](configuration.md)). A rider takes no fall damage while carried, and has Slow Falling while carried and for 5 seconds after. |
+| [Sky-lance](powers.md#sky-lance) | Press the swap-hands key (F) with a spear in your main hand while gliding to be pushed forward, about a third as hard as a flight-1 rocket, or two thirds with [Aeglos](feather-of-thorondor.md#aeglos). No cooldown; each push costs 2 exhaustion (half a hunger point). |
 | [Wind-borne](powers.md#wind-borne) | No fall damage. Landing on a magma block still burns. |
 
 ## Beorning

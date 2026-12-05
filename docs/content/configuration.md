@@ -25,6 +25,8 @@ race-items:
   disabled: []
 rohirrim:
   damage-bonus-cap: 0.60
+great-eagle:
+  bearer-riders: 1
 mearas:
   chance: 0.02
   shadowfax-chance: 0.20
@@ -80,6 +82,12 @@ The heritages themselves are files in `plugins/ArdanBorn/heritages/`; see [Herit
 | Name | Default | Function |
 |---|---|---|
 | `damage-bonus-cap` | `0.60` | The most that Charge of the Mark, Spear-hardy, the [Spear of the Mark](banner-of-the-mark.md#spear-of-the-mark) and Death! can add to melee damage together (0.60 is 60%). Item power is applied before the cap |
+
+### Great Eagle
+
+| Name | Default | Function |
+|---|---|---|
+| `bearer-riders` | `1` | How many players a Great Eagle can carry at once with [Bearer](powers.md#bearer): a number, or `unlimited`. All of them ride on the Eagle's back |
 
 ### Mearas
 

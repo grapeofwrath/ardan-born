@@ -13,6 +13,7 @@ title: "Classes"
 | [Beastfriend](#beastfriend) | 2 |
 | [Herbalist](#herbalist) | 2 |
 | [Smith](#smith) | 2 |
+| [Fisherman](#fisherman) | 3 |
 
 ## Warrior
 
@@ -68,7 +69,7 @@ title: "Classes"
 
 | Power | What it does |
 |---|---|
-| [Staff of Rest](powers.md#staff-of-rest) | Right-click a player with a stick named "Staff of Rest" at an anvil: they gain Regeneration II for 8 seconds, are cured of Poison and Wither, and any [Morgul wound](morgul-wound.md#treatment) is held back. 15-second cooldown. Sneak and right-click: you and players within 8 blocks heal 3 hearts, and undead within 8 blocks take 3 hearts of magic damage. 60-second cooldown. |
+| [Hands of the Healer](powers.md#hands-of-the-healer) | Hold [Healing Herbs](provisions-and-craft.md#healing-herbs) and right-click a player: they gain Regeneration II for 8 seconds, are cured of Poison and Wither, and any [Morgul wound](morgul-wound.md#treatment) is held back. 15-second cooldown. Sneak and right-click: you and players within 8 blocks heal 3 hearts, and undead within 8 blocks take 3 hearts of magic damage. 60-second cooldown. Each heal uses one herb. |
 | [Healing Presence](powers.md#healing-presence) | Every 10 seconds, you and players within 6 blocks heal 1 heart. Players at full health are skipped. Several Healers stack. |
 
 ## Loremaster
@@ -106,3 +107,13 @@ title: "Classes"
 |---|---|
 | [Mending Craft](powers.md#mending-craft) | The item in your main hand and each worn armor piece regain 1 durability every 10 seconds. Stacks with Mending. |
 | [Smith's Mark](powers.md#smiths-mark) | Only you can inscribe [Cirth runes](cirth-runes.md). Twice per full moon, a tool or weapon you craft under open sky gains an enchantment up to 5 levels above its usual maximum. |
+
+## Fisherman
+
+**Icon:** `fishing_rod` · **File:** `fisherman.yml`
+
+| Power | What it does |
+|---|---|
+| [Déagol's Luck](powers.md#déagols-luck) | Half your junk catches become fish. In open water, 15% of your fish catches are an extra by biome (rivers, oceans, swamps), treasure comes up twice as often (four times with the [Rune of Ulmo](cirth-runes.md)), and [rings](rings-of-power.md) come out of rivers three times as often. In oceans, 3% of fish catches are a [Note in a Bottle](provisions-and-craft.md#note-in-a-bottle). |
+| [Lake-town Kitchens](powers.md#lake-town-kitchens) | Only you can craft [Fish and Chips](provisions-and-craft.md#fish-and-chips) and [Smoked Salmon](provisions-and-craft.md#smoked-salmon). |
+| [Bright Fish of the South](powers.md#bright-fish-of-the-south) | A tropical fish in your off-hand is bait: bites come 10 seconds sooner, and one is used per catch. Eating a tropical fish gives Dolphin's Grace and Water Breathing for 30 seconds. With a water bucket in your off-hand, a tropical fish you catch comes up alive in it, as one of the 22 named varieties. |

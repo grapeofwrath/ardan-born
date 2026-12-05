@@ -14,11 +14,30 @@ Each section starts with `## <power key>`; everything until the next `## ` is co
 ## bane_of_mirkwood
 - The two bonuses stack: ×1.8 against a spider in woodland.
 
+## bright_fish_of_the_south
+- Bait works while the fish is in your off-hand as you cast; one is used for each catch, fish or not.
+- A live catch uses the water bucket: it becomes the bucket of fish. Bait and a live catch can't happen together, since both use the off-hand.
+- The meal works for any tropical fish, raw from the water or from a bucket.
+
 ## call_of_huan
 - A tamed wolf, 1.5× size: 30 hearts, 4 hearts of bite damage, +20% speed, 50% knockback resistance.
 - Leaves early if you log out, die or call him again. Not saved with the world.
 - Can't be fed, bred or dyed. Right-click with an empty hand to sit or stand. Drops nothing.
 - Bones still tame ordinary wolves. The cooldown shows on your action bar.
+
+## deagols_luck
+- Junk is rerolled anywhere you fish; the extras, treasure and Notes in a Bottle need [open water](https://minecraft.wiki/w/Fishing#Open_water), as vanilla treasure does.
+- Only fish are turned into extras, a Note or treasure; treasure and junk stay as they are.
+- Extras, one roll of 15% of fish catches, by the biome where the hook lies:
+
+  | Biome | Extras (chance among them) |
+  |---|---|
+  | Rivers | clay ball 1-3 (40%), gold nugget 1-3 (30%), flint 1-2 (30%) |
+  | Oceans | prismarine shard 1-2 (25%), kelp 1-3 (25%), prismarine crystals 1-2 (20%), sea pickle 1-2 (20%), sponge (8%), Heart of the Sea (2%) |
+  | Swamps and mangrove swamps | slime ball 1-2 (40%), mangrove propagule (30%), glow ink sac (30%) |
+
+- None of the extras are in vanilla's fishing loot. Other biomes have no extras.
+- A [Rune of Anor](cirth-runes.md) cooks the cod and salmon, and dries the kelp.
 
 ## delvers_instinct
 - Night Vision lasts 16 seconds after you leave.
@@ -36,14 +55,15 @@ Each section starts with `## <power key>`; everything until the next `## ` is co
 - Wheat takes about 2-3 minutes from seed to ripe.
 
 ## hands_of_the_healer
-- The staff must be in your main hand, and isn't used up. Capitals in its name don't matter. The two cooldowns are separate and show on your action bar.
+- The herbs must be in your main hand. The two cooldowns are separate and show on your action bar. A herb is used only when a heal happens, not while a cooldown is running.
 - Holding back a Morgul wound restarts its timer; it doesn't cure it. Once every 10 minutes per wounded player, by any Healer.
 - Sneak and right-click works at anything, and doesn't cure Poison or Wither.
 - [Healer of Imladris](#healer-of-imladris) raises the heal to 4.5 hearts for a Peredhil.
-- `custom_model_data` for resource packs: `staff_of_rest`. The anvil adds it, as does the first use of a staff that lacks it. Naming the stick anything else takes it off.
+- Healing a Great Eagle doesn't climb onto its back.
+- Unsneaked right-click at the air or a block heals you 1 heart, as it does for anyone.
 
 ## healer_of_imladris
-- Any source: beacons, [Star of Eärendil](#star-of-eärendil), [Staff of Rest](#staff-of-rest), [Healing Presence](#healing-presence).
+- Any source: beacons, [Star of Eärendil](#star-of-eärendil), [Hands of the Healer](#hands-of-the-healer), [Healing Presence](#healing-presence).
 - Not natural regeneration from hunger.
 
 ## healing_presence
@@ -97,6 +117,12 @@ Each extra one is drawn from what's left, skipping any that clash with what the 
 | Very rare | 1 | Fortune, Looting |
 
 Never drawn: Silk Touch, Mending, Infinity, Flame, Multishot, Channeling. Only those that fit the item count, so the odds depend on the item. For a diamond pickaxe the choices are Efficiency (10), Unbreaking (5) and Fortune (1): 63% Efficiency, 31% Unbreaking, 6% Fortune.
+
+## sky_lance
+- Any spear works, of any material, in the main hand.
+- The hand swap doesn't happen while you push. On the ground, or without a spear, the key swaps hands as normal.
+- Right-click charges the spear as normal, and costs no hunger.
+- A push can't bring you past 2 blocks per tick.
 
 ## songs_of_power
 - "Allies" below means you and every player within 24 blocks.

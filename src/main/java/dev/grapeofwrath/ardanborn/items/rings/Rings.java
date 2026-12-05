@@ -2,6 +2,8 @@ package dev.grapeofwrath.ardanborn.items.rings;
 
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
+import dev.grapeofwrath.ardanborn.heritage.powers.fisherman.DeagolsLuck;
 import dev.grapeofwrath.ardanborn.items.UniqueRelics;
 import dev.grapeofwrath.ardanborn.weapons.ToolUpgrade;
 import io.papermc.paper.datacomponent.DataComponentTypes;
@@ -167,7 +169,9 @@ public final class Rings implements Listener {
         if (!hook.isInOpenWater()) return;
         String biome = hook.getLocation().getBlock().getBiome().getKey().getKey();
         if (!biome.endsWith("river")) return;
-        if (ThreadLocalRandom.current().nextDouble() >= RIVER_CHANCE) return;
+        // A Fisherman has Déagol's luck, who found the One Ring in the Anduin.
+        double chance = RIVER_CHANCE * (PlayerHeritage.has(event.getPlayer(), DeagolsLuck.ID) ? DeagolsLuck.RING_FACTOR : 1);
+        if (ThreadLocalRandom.current().nextDouble() >= chance) return;
         List<RingType> free = new ArrayList<>();
         for (RingType type : RingType.values()) {
             if (!type.unique() || !UniqueRelics.exists(type.id())) free.add(type);

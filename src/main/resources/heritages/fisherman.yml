@@ -1,0 +1,13 @@
+name: Fisherman
+layer: class
+order: 11
+icon: fishing_rod
+description: >-
+  Upon the Long Lake the men of Esgaroth cast their nets, and in the Anduin Déagol fished and found what he did
+  not seek. To those who know the waters, the waters give more.
+powers:
+  - deagols_luck
+  - lake_town_kitchens
+  - bright_fish_of_the_south
+# max-players: 5   # at most this many players at once; leave out for any number
+# enabled: false    # hides this heritage

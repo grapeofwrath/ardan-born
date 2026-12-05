@@ -47,7 +47,7 @@ Used by [Beorning](ancestries.md#beorning)
 
 ### Bearer
 
-Players can right-click you to ride on your back, including while you glide. A rider takes no fall damage while carried, and has Slow Falling while carried and for 5 seconds after.
+Players can right-click you to ride on your back, including while you glide: one at a time, unless the server allows more ([`great-eagle.bearer-riders`](configuration.md)). A rider takes no fall damage while carried, and has Slow Falling while carried and for 5 seconds after.
 
 Used by [Great Eagle](ancestries.md#great-eagle)
 
@@ -59,7 +59,7 @@ Used by [Beorning](ancestries.md#beorning)
 
 ### Breath of the Sea
 
-Breathe underwater indefinitely.
+Breathe underwater indefinitely. While your eyes are underwater you have Night Vision, and you don't sink: you hang still until you jump (to rise) or sneak (to sink).
 
 Used by [Teleri](ancestries.md#teleri)
 
@@ -130,7 +130,7 @@ Used by [Dúnedain](ancestries.md#dúnedain)
 
 ### Gift of the Winds
 
-Sneak while gliding to launch about 20 blocks up. 30-second cooldown. Doesn't work from the ground.
+Double-jump while looking steeply up, or sneak while gliding, to launch about 20 blocks up. 30-second cooldown, shared by both.
 
 Used by [Great Eagle](ancestries.md#great-eagle)
 
@@ -138,7 +138,7 @@ Used by [Great Eagle](ancestries.md#great-eagle)
 
 Instant Health, Regeneration and golden apples heal you 50% more.
 
-- Any source: beacons, [Star of Eärendil](#star-of-eärendil), [Staff of Rest](#staff-of-rest), [Healing Presence](#healing-presence).
+- Any source: beacons, [Star of Eärendil](#star-of-eärendil), [Hands of the Healer](#hands-of-the-healer), [Healing Presence](#healing-presence).
 - Not natural regeneration from hunger.
 
 Used by [Peredhil](ancestries.md#peredhil)
@@ -226,6 +226,17 @@ Mine underwater at normal speed, with no helmet enchantment.
 
 Used by [Teleri](ancestries.md#teleri)
 
+### Sky-lance
+
+Press the swap-hands key (F) with a spear in your main hand while gliding to be pushed forward, about a third as hard as a flight-1 rocket, or two thirds with [Aeglos](feather-of-thorondor.md#aeglos). No cooldown; each push costs 2 exhaustion (half a hunger point).
+
+- Any spear works, of any material, in the main hand.
+- The hand swap doesn't happen while you push. On the ground, or without a spear, the key swaps hands as normal.
+- Right-click charges the spear as normal, and costs no hunger.
+- A push can't bring you past 2 blocks per tick.
+
+Used by [Great Eagle](ancestries.md#great-eagle)
+
 ### Soft-footed
 
 Sculk sensors and shriekers don't detect you walking, landing, eating or drinking.
@@ -263,12 +274,6 @@ Used by [Peredhil](ancestries.md#peredhil)
 +20% walking speed.
 
 Used by [Peredhil](ancestries.md#peredhil)
-
-### Talons of the Eagle
-
-Double damage while gliding. Stacks with [Aeglos](feather-of-thorondor.md#aeglos).
-
-Used by [Great Eagle](ancestries.md#great-eagle)
 
 ### Tide's Fury
 
@@ -338,6 +343,16 @@ Melee hits from behind deal 35% more damage, or 50% more to a mob that isn't tar
 
 Used by [Burglar](classes.md#burglar)
 
+### Bright Fish of the South
+
+A tropical fish in your off-hand is bait: bites come 10 seconds sooner, and one is used per catch. Eating a tropical fish gives Dolphin's Grace and Water Breathing for 30 seconds. With a water bucket in your off-hand, a tropical fish you catch comes up alive in it, as one of the 22 named varieties.
+
+- Bait works while the fish is in your off-hand as you cast; one is used for each catch, fish or not.
+- A live catch uses the water bucket: it becomes the bucket of fish. Bait and a live catch can't happen together, since both use the off-hand.
+- The meal works for any tropical fish, raw from the water or from a bucket.
+
+Used by [Fisherman](classes.md#fisherman)
+
 ### Call of Huan
 
 Right-click with a bone, in the air or at a block, to call Huan for 60 seconds. 3-minute cooldown, from when you call him. The bone isn't used up.
@@ -354,6 +369,25 @@ Used by [Beastfriend](classes.md#beastfriend)
 Sword and axe hits also deal half damage to one hostile mob within 2.5 blocks of the target. Never hits players, pets or villagers.
 
 Used by [Warrior](classes.md#warrior)
+
+### Déagol's Luck
+
+Half your junk catches become fish. In open water, 15% of your fish catches are an extra by biome (rivers, oceans, swamps), treasure comes up twice as often (four times with the [Rune of Ulmo](cirth-runes.md)), and [rings](rings-of-power.md) come out of rivers three times as often. In oceans, 3% of fish catches are a [Note in a Bottle](provisions-and-craft.md#note-in-a-bottle).
+
+- Junk is rerolled anywhere you fish; the extras, treasure and Notes in a Bottle need [open water](https://minecraft.wiki/w/Fishing#Open_water), as vanilla treasure does.
+- Only fish are turned into extras, a Note or treasure; treasure and junk stay as they are.
+- Extras, one roll of 15% of fish catches, by the biome where the hook lies:
+
+  | Biome | Extras (chance among them) |
+  |---|---|
+  | Rivers | clay ball 1-3 (40%), gold nugget 1-3 (30%), flint 1-2 (30%) |
+  | Oceans | prismarine shard 1-2 (25%), kelp 1-3 (25%), prismarine crystals 1-2 (20%), sea pickle 1-2 (20%), sponge (8%), Heart of the Sea (2%) |
+  | Swamps and mangrove swamps | slime ball 1-2 (40%), mangrove propagule (30%), glow ink sac (30%) |
+
+- None of the extras are in vanilla's fishing loot. Other biomes have no extras.
+- A [Rune of Anor](cirth-runes.md) cooks the cod and salmon, and dries the kelp.
+
+Used by [Fisherman](classes.md#fisherman)
 
 ### Endless Quiver
 
@@ -386,6 +420,19 @@ Each second, crops within 5 blocks (2 up or down) have a 5% chance to grow a sta
 
 Used by [Herbalist](classes.md#herbalist)
 
+### Hands of the Healer
+
+Hold [Healing Herbs](provisions-and-craft.md#healing-herbs) and right-click a player: they gain Regeneration II for 8 seconds, are cured of Poison and Wither, and any [Morgul wound](morgul-wound.md#treatment) is held back. 15-second cooldown. Sneak and right-click: you and players within 8 blocks heal 3 hearts, and undead within 8 blocks take 3 hearts of magic damage. 60-second cooldown. Each heal uses one herb.
+
+- The herbs must be in your main hand. The two cooldowns are separate and show on your action bar. A herb is used only when a heal happens, not while a cooldown is running.
+- Holding back a Morgul wound restarts its timer; it doesn't cure it. Once every 10 minutes per wounded player, by any Healer.
+- Sneak and right-click works at anything, and doesn't cure Poison or Wither.
+- [Healer of Imladris](#healer-of-imladris) raises the heal to 4.5 hearts for a Peredhil.
+- Healing a Great Eagle doesn't climb onto its back.
+- Unsneaked right-click at the air or a block heals you 1 heart, as it does for anyone.
+
+Used by [Healer](classes.md#healer)
+
 ### Hardened Veteran
 
 +2 hearts and +25% knockback resistance, which stacks with netherite armor. The new hearts start empty.
@@ -409,6 +456,12 @@ The last mob your arrow hit glows for 60 seconds, through walls, and takes 20% m
 - Never marks players.
 
 Used by [Ranger](classes.md#ranger)
+
+### Lake-town Kitchens
+
+Only you can craft [Fish and Chips](provisions-and-craft.md#fish-and-chips) and [Smoked Salmon](provisions-and-craft.md#smoked-salmon).
+
+Used by [Fisherman](classes.md#fisherman)
 
 ### Light of the Staff
 
@@ -519,18 +572,6 @@ Sound a goat horn to play its song, within 24 blocks. 90-second cooldown shared 
 | Dream | Lullaby of Lúthien | Monsters within 10 blocks: Slowness IV for 5s, and they forget who they were chasing |
 
 Used by [Minstrel](classes.md#minstrel)
-
-### Staff of Rest
-
-Right-click a player with a stick named "Staff of Rest" at an anvil: they gain Regeneration II for 8 seconds, are cured of Poison and Wither, and any [Morgul wound](morgul-wound.md#treatment) is held back. 15-second cooldown. Sneak and right-click: you and players within 8 blocks heal 3 hearts, and undead within 8 blocks take 3 hearts of magic damage. 60-second cooldown.
-
-- The staff must be in your main hand, and isn't used up. Capitals in its name don't matter. The two cooldowns are separate and show on your action bar.
-- Holding back a Morgul wound restarts its timer; it doesn't cure it. Once every 10 minutes per wounded player, by any Healer.
-- Sneak and right-click works at anything, and doesn't cure Poison or Wither.
-- [Healer of Imladris](#healer-of-imladris) raises the heal to 4.5 hearts for a Peredhil.
-- `custom_model_data` for resource packs: `staff_of_rest`. The anvil adds it, as does the first use of a staff that lacks it. Naming the stick anything else takes it off.
-
-Used by [Healer](classes.md#healer)
 
 ### Stillness of Mind
 

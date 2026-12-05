@@ -44,7 +44,10 @@ public enum Rune {
             Material.FEATHER, Material.SPIDER_EYE, Fits.BOW),
     AULE("Aulë", TextColor.color(0xE0A24A),
             "Mends itself slowly while you carry it",
-            Material.GOLD_INGOT, Material.IRON_INGOT, Fits.ALL);
+            Material.GOLD_INGOT, Material.IRON_INGOT, Fits.ALL),
+    ANOR("Anor", TextColor.color(0xF2B33D),
+            "Cod and salmon come up cooked, and kelp dried",
+            Material.CHARCOAL, Material.BLAZE_POWDER, Fits.FISHING);
 
     private final String displayName;
     private final TextColor color;

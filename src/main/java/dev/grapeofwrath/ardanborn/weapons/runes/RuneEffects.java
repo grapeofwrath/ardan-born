@@ -3,7 +3,9 @@ package dev.grapeofwrath.ardanborn.weapons.runes;
 import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.Ores;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.heritage.powers.fisherman.DeagolsLuck;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.weapons.ArkenstonePickaxe;
 import net.kyori.adventure.text.Component;
@@ -92,8 +94,13 @@ public final class RuneEffects implements Listener {
     private static final int VEIN_LIMIT = 16;
     private static final double CLEAVING_BONUS = 1.2;
     /// Ulmo: catches that may turn to treasure, and the vanilla treasures.
-    private static final Set<Material> FISH =
-            EnumSet.of(Material.COD, Material.SALMON, Material.TROPICAL_FISH, Material.PUFFERFISH);
+    private static final Set<Material> FISH = EnumSet.of(Material.COD, Material.SALMON, Material.TROPICAL_FISH,
+            Material.PUFFERFISH, Material.COOKED_COD, Material.COOKED_SALMON);
+    /// Anor: what each catch becomes.
+    private static final Map<Material, Material> COOKED = Map.of(
+            Material.COD, Material.COOKED_COD,
+            Material.SALMON, Material.COOKED_SALMON,
+            Material.KELP, Material.DRIED_KELP);
     private static final List<Material> TREASURE = List.of(Material.BOW, Material.BOOK, Material.FISHING_ROD,
             Material.NAME_TAG, Material.NAUTILUS_SHELL, Material.SADDLE);
     private static final double SEEKING_RANGE = 4;
@@ -364,19 +371,35 @@ public final class RuneEffects implements Listener {
         }
     }
 
-    // ------------------------------------------------------------------ Ulmo
+    // ------------------------------------------------------------------ Anor
 
-    /// A fish may become treasure instead, so that treasure comes up about twice as often as it would.
+    /// Cod and salmon come up cooked, and kelp dried. Runs after Déagol's Luck has chosen the catch, and
+    /// before treasure is rolled (which takes cooked fish as readily as raw).
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onFishCooked(PlayerFishEvent e) {
+        if (e.getState() != PlayerFishEvent.State.CAUGHT_FISH || !(e.getCaught() instanceof Item caught)) return;
+        if (!Runes.has(rod(e.getPlayer()), Rune.ANOR)) return;
+        ItemStack catchStack = caught.getItemStack();
+        Material cooked = COOKED.get(catchStack.getType());
+        if (cooked != null) caught.setItemStack(catchStack.withType(cooked));
+    }
+
+    // ------------------------------------------------------------------ Ulmo (and Déagol's Luck)
+
+    /// A fish may become treasure instead, so that treasure comes up about twice as often as it would: with
+    /// the Rune of Ulmo, and again for a Fisherman (Déagol's Luck), so four times with both.
     /// (Vanilla treasure is 5% of catches in open water, and 2.1% more for each level of Luck of the Sea.)
     @EventHandler(ignoreCancelled = true)
     public void onFish(PlayerFishEvent e) {
         if (e.getState() != PlayerFishEvent.State.CAUGHT_FISH || !(e.getCaught() instanceof Item caught)) return;
         if (!e.getHook().isInOpenWater() || !FISH.contains(caught.getItemStack().getType())) return;
         ItemStack rod = rod(e.getPlayer());
-        if (!Runes.has(rod, Rune.ULMO)) return;
+        int times = (Runes.has(rod, Rune.ULMO) ? 2 : 1)
+                * (PlayerHeritage.has(e.getPlayer(), DeagolsLuck.ID) ? 2 : 1);
+        if (times == 1) return;
         double treasure = 0.05 + 0.021 * rod.getEnchantmentLevel(Enchantment.LUCK_OF_THE_SEA);
         // Of the catches that weren't already treasure, this many more become treasure.
-        double extra = treasure / (1 - treasure);
+        double extra = (times - 1) * treasure / (1 - treasure);
         ThreadLocalRandom random = ThreadLocalRandom.current();
         if (random.nextDouble() < extra) caught.setItemStack(treasure(random));
     }

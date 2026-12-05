@@ -50,6 +50,10 @@ rohirrim:
   # together (0.60 = 60%).
   damage-bonus-cap: 0.60
 
+great-eagle:
+  # How many players a Great Eagle can carry at once (the Bearer power): a number, or unlimited.
+  bearer-riders: 1
+
 mearas:
   # Chance that a horse is one of the Mearas: a foal bred by one of the Rohirrim, or a wild horse in the plains
   # (0.02 = 2%). Each horse is rolled once.

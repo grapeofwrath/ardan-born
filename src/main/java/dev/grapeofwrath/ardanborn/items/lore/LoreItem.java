@@ -80,7 +80,7 @@ public abstract class LoreItem implements Listener {
         for (String line : flavor()) {
             lore.addLine(Component.text(line, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, true));
         }
-        if (!flavor().isEmpty()) lore.addLine(Component.empty());
+        if (!flavor().isEmpty() && !uses().isEmpty()) lore.addLine(Component.empty());
         for (String line : uses()) lore.addLine(ToolUpgrade.lore(line, NamedTextColor.BLUE));
         item.setData(DataComponentTypes.LORE, lore.build());
         finish(item);

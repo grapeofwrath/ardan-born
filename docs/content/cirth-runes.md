@@ -20,6 +20,7 @@ The Cirth were the runes of the Dwarves, and of the Elves of Beleriand. Any may 
 | Ulmo | {{< item prismarine_shard >}} | {{< item kelp >}} |
 | Seeking | {{< item feather >}} | {{< item spider_eye >}} |
 | Aulë | {{< item gold_ingot >}} | {{< item iron_ingot >}} |
+| Anor | {{< item charcoal >}} | {{< item blaze_powder >}} |
 
 The recipes are shaped, and are shown in the recipe book. Rune-stones have the likeness of amethyst shards that glint, and they cannot be used in other recipes.
 
@@ -56,9 +57,10 @@ When an item can hold no more, a new rune takes the place of the oldest. Diamond
 | **Vein** | Pickaxes | Mine an ore while sneaking, and the connected ore of the same kind is broken with it, up to 16 more blocks. |
 | **Cleaving** | Axes | Foes that wear armor take 20% more damage from your blows. |
 | **Breadth** | Shovels | Dirt, sand, gravel, snow, clay and all else a shovel is meant for is dug 3×3, in the face you dig into. Sneak to dig a single block. |
-| **Ulmo** | Fishing rods | Treasure comes up from open water about twice as often. |
+| **Ulmo** | Fishing rods | Treasure comes up from open water about twice as often, and four times as often for a [Fisherman](classes.md#fisherman). |
 | **Seeking** | Bows, crossbows | Your arrows bend toward the nearest monster within 4 blocks ahead of them. |
 | **Aulë** | Every weapon and tool that takes a rune | While you carry it, it mends 1 durability every 30 seconds. On a tool with Mending it does nothing. |
+| **Anor** | Fishing rods | Cod and salmon come up cooked, and kelp dried. |
 
 ### Details
 
@@ -67,6 +69,7 @@ When an item can hold no more, a new rune takes the place of the oldest. Diamond
 - **Vein** breaks each block as though you had mined it. Protection plugins, Fortune, Silk Touch, Delving and the [Ring of the Seven](rings-of-power.md#the-rings) all apply, and each block costs durability. If the pickaxe breaks, it goes no further.
 - **Breadth** digs each block as though you had dug it, and costs durability for each; it never breaks a chest or other block that holds things, and stops if the shovel breaks.
 - **Ulmo** turns a fish into one of the treasures of the sea (an enchanted bow, book or fishing rod, a name tag, a nautilus shell or a saddle). It does not bring up [rings](rings-of-power.md#finding-a-ring) more often.
+- **Anor** cooks what is caught, whatever brought it up: a [Fisherman's](powers.md#déagols-luck) kelp is dried as well. A fishing rod holds one rune, and so it bears Anor or Ulmo, not both.
 - **Seeking** guides an arrow for 3 seconds of flight, or until it lands.
 - **Cleaving** counts only armor that is worn, not the natural hide of a beast.
 

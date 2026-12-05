@@ -48,6 +48,12 @@ public final class Winged extends BasePower {
             if (!e.isFlying()) return;
             e.setCancelled(true);
             if (p.isOnGround()) return;
+            // Looking up as they leap again: the winds bear them up first, and they glide from there.
+            if (!p.isGliding() && p.getLocation().getPitch() <= GiftOfTheWinds.LOOK_UP_PITCH
+                    && GiftOfTheWinds.tryLift(p)) {
+                p.setGliding(true);
+                return;
+            }
             p.setGliding(!p.isGliding());
         });
         // Vanilla ends a glide at once when no elytra is worn: keep it up until the ground.
