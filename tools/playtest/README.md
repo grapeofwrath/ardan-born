@@ -39,6 +39,7 @@ perl tools/playtest/tests/items.pl
 | `rings.pl` | Rings of Power, betrayal, the Morgul wound |
 | `adornments.pl` | The adornments screen, wearing, death, effects and loot (about 15 minutes) |
 | `lore.pl` | The 1.1 additions: new adornments, runes, provisions and relics, and the new loot places (about 20 minutes) |
+| `fisher.pl` | The 1.2 additions: Teleri underwater, the Great Eagle's lift and Sky-lance, the Fisherman, the new items and the Rune of Anor (about 10 minutes) |
 
 - Run one at a time, and leave the client alone meanwhile: they move its mouse. Each ends with the counts and a list of failures.
 - They erase the tester's inventory and kill nearby mobs, and raise the tester's health to 400 so that hits can be measured.
