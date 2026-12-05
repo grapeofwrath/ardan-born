@@ -32,9 +32,9 @@ jobs:
 
       - name: Check generated pages are up to date
         run: |
-          perl tools/docs/generate.pl
+          python3 tools/docs/generate.py
           if ! git diff --exit-code docs/content; then
-            echo "::error::docs/content is out of date. Run 'perl tools/docs/generate.pl' and commit the result."
+            echo "::error::docs/content is out of date. Run 'python3 tools/docs/generate.py' and commit the result."
             exit 1
           fi
 

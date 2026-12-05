@@ -2,10 +2,10 @@
 
 The [docs site](https://grapeofwrath.github.io/ardan-born/) is a [Hugo](https://gohugo.io) site in `docs/`, with its own templates (no theme) and [Pagefind](https://pagefind.app) for search. Its **Ancestries**, **Classes**, **Sizes** and **Powers** pages are generated from the plugin itself. The other pages in `docs/content/` are edited by hand.
 
-The generator needs only `perl` (with the core `JSON::PP` module). Hugo and Pagefind are in the Nix dev shell.
+The generator needs only `python3` (3.9 or newer, no packages). Python, Hugo and Pagefind are in the Nix dev shell.
 
 ```sh
-perl tools/docs/generate.pl   # rewrites docs/content/{ancestries,classes,sizes,powers}.md
+python3 tools/docs/generate.py   # rewrites docs/content/{ancestries,classes,sizes,powers}.md
 hugo server -s docs           # preview at http://localhost:1313/ardan-born/ (search needs a full build, below)
 git add docs tools/docs && git commit
 ```

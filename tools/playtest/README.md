@@ -16,7 +16,7 @@ tools/playtest/stop
 - The client is a separate Prism instance, `ardan-test`. `run/` and your own instance are not touched.
 - Aim with `rcon 'execute as ClaudeTester at @s run tp @s ~ ~ ~ <yaw> <pitch>'`; click with `input click 1` (left) or `input click 3` (right).
 - Screen is 854x480, so screenshot pixels are mouse coordinates.
-- First join: the resource pack is offered, then the heritage screen opens. The tests set a heritage by command first (`setup` in `Playtest.pm`), which closes it.
+- First join: the resource pack is offered, then the heritage screen opens. The tests set a heritage by command first (`setup` in `playtest.py`), which closes it.
 - For healing tests: `rcon 'gamerule natural_health_regeneration false'`. Escape with no menu open pauses the game, and clicks do nothing until it is closed.
 
 ## Tests
@@ -24,23 +24,24 @@ tools/playtest/stop
 With the server and client running, in the playtest shell:
 
 ```
-perl tools/playtest/tests/items.pl
+python3 tools/playtest/tests/items.py
 ```
 
 | Script | Covers |
 |---|---|
-| `items.pl` | Every item by command, every recipe, recipe and fuel guards |
-| `smithing.pl` | Every smithing upgrade at a real table, rune inscription |
-| `armor.pl` | Armor piece and full-set effects (about 20 minutes) |
-| `weapons.pl` | Weapon bonuses, barding, Cleave |
-| `powers.pl` | Ancestry and class powers, food |
-| `heritage.pl` | Heritage commands, and powers checked by attribute, damage, food and effect |
-| `artifacts.pl` | Artifacts used by right-click, the Arkenstone pickaxe |
-| `rings.pl` | Rings of Power, betrayal, the Morgul wound |
-| `adornments.pl` | The adornments screen, wearing, death, effects and loot (about 15 minutes) |
-| `lore.pl` | The 1.1 additions: new adornments, runes, provisions and relics, and the new loot places (about 20 minutes) |
-| `fisher.pl` | The 1.2 additions: Teleri underwater, the Great Eagle's lift and Sky-lance, the Fisherman, the new items and the Rune of Anor (about 10 minutes) |
+| `items.py` | Every item by command, every recipe, recipe and fuel guards |
+| `smithing.py` | Every smithing upgrade at a real table, rune inscription |
+| `armor.py` | Armor piece and full-set effects (about 20 minutes) |
+| `weapons.py` | Weapon bonuses, barding, Cleave |
+| `powers.py` | Ancestry and class powers, food |
+| `heritage.py` | Heritage commands, and powers checked by attribute, damage, food and effect |
+| `artifacts.py` | Artifacts used by right-click, the Arkenstone pickaxe |
+| `rings.py` | Rings of Power, betrayal, the Morgul wound |
+| `adornments.py` | The adornments screen, wearing, death, effects and loot (about 15 minutes) |
+| `lore.py` | The 1.1 additions: new adornments, runes, provisions and relics, and the new loot places (about 20 minutes) |
+| `fisher.py` | The 1.2 additions: Teleri underwater, the Great Eagle's lift and Sky-lance, the Fisherman, the new items and the Rune of Anor (about 10 minutes) |
 
+- Each script starts with `from playtest import *` (`tests/playtest.py`: RCON, the client and the checks). Two helpers differ in name from the commands they run, since `in` and `class` are Python keywords: `xdo` sends xdotool actions and `set_class` sets the class.
 - Run one at a time, and leave the client alone meanwhile: they move its mouse. Each ends with the counts and a list of failures.
 - They erase the tester's inventory and kill nearby mobs, and raise the tester's health to 400 so that hits can be measured.
 - `/damage ... by` raises the same events as a real hit, but some damage types then have the cause `CUSTOM`. Where the cause matters, use the real thing (TNT, magma, a thrown potion).

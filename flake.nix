@@ -16,7 +16,7 @@
       in
       {
         devShells.default = pkgs.mkShell {
-          packages = [ jdk gradle pkgs.git pkgs.hugo pkgs.pagefind ];
+          packages = [ jdk gradle pkgs.git pkgs.hugo pkgs.pagefind pkgs.python3 ];
 
           JAVA_HOME = "${jdk}/lib/openjdk";
 
@@ -30,7 +30,7 @@
 
         # Tools for tools/playtest: a hidden display, input, screenshots and RCON.
         devShells.playtest = pkgs.mkShell {
-          packages = [ jdk gradle pkgs.xvfb pkgs.xdotool pkgs.imagemagick pkgs.mcrcon pkgs.perl ];
+          packages = [ jdk gradle pkgs.xvfb pkgs.xdotool pkgs.imagemagick pkgs.mcrcon pkgs.python3 ];
 
           JAVA_HOME = "${jdk}/lib/openjdk";
 
