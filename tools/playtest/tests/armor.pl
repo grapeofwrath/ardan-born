@@ -46,6 +46,23 @@ for my$o('human','great_eagle'){my$own=$o ne'human';heritage($o);wear('thorondor
  my$n=0;for(1..60){mob('husk');r("data merge entity \@e[tag=v,limit=1] {NoAI:0b}","attribute \@e[tag=v,limit=1] minecraft:movement_speed base set 0");r("damage $P 6 minecraft:mob_attack by \@e[tag=v,limit=1]");nap(.12);my@m=motion();my$p=r('data get entity @e[tag=v,limit=1] Pos[2]');my($z)=$p=~/data: ([\d.]+)d/;$n++if$z>4.6;nap(.4);heal()unless$_%20}prop($n/60,$own?.25:.15,60,"$o Storm-feathers push");
  lift($own?.25:.15,"$o Talon-grip lift");
  r("kill \@e[type=!player]");nap(1.5);mob('husk');r("tp $P 0.5 -60 0.5 0 0");nap(.8);has('@e[tag=v,limit=1]','glowing',"$o Hawk-sight glow")}
+# Updraft: the Eagles' landing gust (husks 2.5 blocks off, counted when thrown past 3.5), and the leap for anyone.
+sub ring{r("kill \@e[type=!player]");mob('husk',x=>$_->[0],z=>$_->[1],keep=>1)for['0.5','3'],['3','0.5'],['-2','0.5'];r("execute as \@e[tag=v] run data merge entity \@s {NoAI:0b}","execute as \@e[tag=v] run attribute \@s minecraft:movement_speed base set 0");nap(.3)}
+sub thrown{r("tp $P 0.5 $_[0] 0.5 0 0");nap(2.5);my$o=r("execute positioned 0.5 -60 0.5 if entity \@e[tag=v,distance=3.5..]");$o=~/count: (\d+)/i?$1:0}
+sub ypos{my$o=r("data get entity $P Pos[1]");$o=~/data: (-?[\d.]+)/?$1:undef}
+for my$o('human','great_eagle'){my$own=$o ne'human';heritage($o);wear('thorondor','feet');r("kill \@e[type=!player]","tp $P 0.5 -60 0.5 0 0");nap(9);my$t=now();
+ ring();my$c=thrown(-50);ok($c==($own?3:0),"$o Updraft gust on a 10-block landing","thrown $c of 3");
+ r("tp $P 0.5 -45 0.5 0 0");nap(.5);my$y0=ypos();sneak(1);nap(.3);my$y1=ypos();sneak(0);nap(2);ok(defined$y1&&$y1>$y0-1.5,"$o Updraft leap","y $y0 then $y1");
+ next unless$own;
+ ring();$c=thrown(-50);ok($c==0,"$o no Updraft gust within 8s","thrown $c of 3");
+ since($t,8.5);ring();$c=thrown(-58);ok($c==0,"$o no Updraft gust from a 2-block drop","thrown $c of 3");
+ r("kill \@e[type=!player]");thrown(-50);ring();$c=thrown(-50);ok($c==3,"$o a landing with no foes spends no Updraft gust","thrown $c of 3");
+ # A shallow glide keeps the fall distance at 1, so only the glide counts. The husks are summoned about the tester just before landing.
+ nap(8.5);r("kill \@e[type=!player]","tp $P 0.5 -50 0.5 0 5");nap(.3);in('keydown space sleep 0.1 keyup space sleep 0.15 keydown space sleep 0.1 keyup space');nap(.6);
+ my$g=r("data get entity $P FallFlying")=~/1b/;my$fd;my$placed=0;my$nbt='{Tags:["v"],PersistenceRequired:1b,Silent:1b,attributes:[{id:"minecraft:movement_speed",base:0},{id:"minecraft:knockback_resistance",base:0}]}';
+ for(1..200){my$y=ypos();last unless defined$y;if(!$placed&&$y<-58.6){($fd)=r("data get entity $P fall_distance")=~/data: ([\d.]+)/;r(map{"execute at $P run summon husk $_ $nbt"}'~ -60 ~3','~2.5 -60 ~','~-2.5 -60 ~');$placed=1}last if$placed&&$y<=-59.99;nap(.03)}
+ nap(1.5);($c)=r("execute at $P if entity \@e[tag=v,distance=3.6..]")=~/count: (\d+)/i;$c//=0;ok($g&&$c==3,"$o Updraft gust on a glide landing",'glided '.($g?'yes':'no').", fall distance ".($fd//'?').", thrown $c of 3")}
+r("kill \@e[type=!player]");wear();here();
 sect 'lorien';
 for my$o('human','silvan'){my$own=$o ne'human';for my$bi('plains','forest'){r("fillbiome -20 -61 -20 20 -50 20 minecraft:$bi");heritage($o);wear('lorien');here();
  near(attr('step_height'),1.1,"$o Bough-runner step");
