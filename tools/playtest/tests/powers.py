@@ -97,6 +97,28 @@ near(hurt(20, "fall"), 0, "Leaf-walker fall")
 r("setblock 0 -61 0 grass_block")
 heal()
 near(hurt(20, "fall"), 20, "control fall off leaves")
+
+
+def climbed(block):
+    """How far the tester rises in 1.5 s holding forward against a column of block at z 2."""
+    r(f"fill 0 -60 2 0 -54 2 {block}")
+    here()
+    y0 = num(r(f"data get entity {P} Pos[1]"), r"data: (-?[\d.]+)")
+    xdo("keydown w")
+    nap(1.5)
+    y1 = num(r(f"data get entity {P} Pos[1]"), r"data: (-?[\d.]+)")
+    xdo("keyup w")
+    r("fill 0 -60 2 0 -54 2 air")
+    nap(2)
+    heal()
+    return (y1 or 0) - (y0 or 0)
+
+
+for block in ("oak_log", "stone", "glass"):
+    ok(climbed(block) > 1.5, f"Tree-climber climbs {block}")
+heritage("human")
+ok(climbed("stone") < .5, "control: a human does not climb")
+here()
 heritage("teleri")
 here()
 r("weather rain")

@@ -18,7 +18,7 @@ Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be join
 | Helmet | **Ore-sense:** sneak and right-click with any pickaxe, and the ores within 8 blocks (12 in netherite) glow through the stone for 10 seconds, to your eyes alone. It may be done once in 60 seconds. For the **Dwarves** it reaches 4 blocks further. |
 | Chestplate | **Unmoved:** you have 40% knockback resistance, and take 25% less damage from explosions. In deep and unlit places, below Y 50 and out of the sky's light, the **Dwarves** take 15% less damage. |
 | Leggings | **Dwarf-march:** sprinting in deep and unlit places costs no hunger. The **Dwarves** have Haste II for 5 seconds after mining an ore. |
-| Boots | **Snowtread:** you walk upon powder snow and do not sink, unless you sneak, and you are immune to freezing. The **Dwarves** have also **Mountain Stride**, and step up full blocks without jumping; and in netherite they go 10% faster on natural stone and deepslate. |
+| Boots | **Snowtread:** you walk upon powder snow and do not sink, unless you sneak, and you are immune to freezing. In deep and unlit places, below Y 50 and out of the sky's light, the **Dwarves** take half damage from falls; and in netherite they go 10% faster on natural stone and deepslate. |
 | Full set | **Durin's Wealth:** there is a 10% chance that a mined ore drops double, though not with Silk Touch. For the **Dwarves** it is 15%. |
 
 ### The boots

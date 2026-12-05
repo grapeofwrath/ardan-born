@@ -18,7 +18,7 @@ Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be join
 | Helmet | **Far-sighted:** arrows that hit from 20 or more blocks away deal 10% more damage, and those of the **Silvan Elves** 20% more. |
 | Chestplate | **Elusive:** there is a 10% chance that the melee hit or projectile of a mob misses you, and 15% in [woodland](powers.md#woodland-stride). If you are of the **Silvan Elves**, the attacker is tangled with Slowness II for 3 seconds. |
 | Leggings | **Leaf-light:** after an arrow hit you have Speed I for 3 seconds. In woodland the **Silvan Elves** have Speed II. |
-| Boots | **Bough-runner:** you step up full blocks without jumping. In woodland the **Silvan Elves** have Jump Boost I. |
+| Boots | **Bough-runner:** in [woodland](powers.md#woodland-stride) falls deal half their damage to you, and sprinting costs no hunger. In woodland the **Silvan Elves** have Jump Boost I. |
 | Full set | **Galadhrim Volley:** an arrow hit has a 15% chance to strike a second monster within 8 blocks for half the damage. For the **Silvan Elves** it is 25%. |
 
 ### The Cloak of Lórien

@@ -1,5 +1,6 @@
 package dev.grapeofwrath.ardanborn.armor;
 
+import dev.grapeofwrath.ardanborn.weapons.runes.Runes;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -26,7 +27,7 @@ public final class ArmorSmithingListener implements Listener {
             boolean valid = base != null && ArmorTier.of(base.getType()) != null
                     && !CustomArmor.isSetPiece(base)
                     && (addition == null || addition.isEmpty());
-            event.setResult(valid ? CustomArmor.apply(base.asOne(), set) : null);
+            event.setResult(valid ? Runes.withRuneLore(CustomArmor.apply(base.asOne(), set)) : null);
             return;
         }
 
@@ -42,14 +43,14 @@ public final class ArmorSmithingListener implements Listener {
             ItemStack upgraded = base.asOne();
             CustomArmor.applyTierStats(upgraded, ArmorTier.NETHERITE, slot);
             CustomArmor.updateDefaultDye(upgraded, CustomArmor.setOf(upgraded), ArmorTier.DIAMOND, ArmorTier.NETHERITE);
-            event.setResult(CustomArmor.refresh(upgraded));
+            event.setResult(Runes.withRuneLore(CustomArmor.refresh(upgraded)));
             return;
         }
 
         // Vanilla upgrades (netherite) copy our data onto the result; update its name and lore.
         ItemStack result = event.getResult();
         if (CustomArmor.isSetPiece(result)) {
-            event.setResult(CustomArmor.refresh(result.clone()));
+            event.setResult(Runes.withRuneLore(CustomArmor.refresh(result.clone())));
         }
     }
 }

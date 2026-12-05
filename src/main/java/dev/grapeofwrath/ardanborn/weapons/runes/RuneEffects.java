@@ -17,6 +17,8 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.Tag;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.TileState;
@@ -108,6 +110,9 @@ public final class RuneEffects implements Listener {
     /// How far an arrow turns toward its mark each tick.
     private static final double SEEKING_TURN = 0.2;
     private static final long AULE_TICKS = 600;
+    /// Ascent: added to the step height (vanilla 0.6), so the wearer walks up a full block.
+    private static final NamespacedKey ASCENT_KEY = Keys.key("rune_ascent");
+    private static final double ASCENT_STEP = 0.5;
 
     private Plugin plugin;
     /// Set while Vein breaks blocks, so those breaks don't start veins of their own.
@@ -122,6 +127,17 @@ public final class RuneEffects implements Listener {
         Bukkit.getPluginManager().registerEvents(this, plugin);
         Bukkit.getScheduler().runTaskTimer(plugin, this::warn, 20L, 20L);
         Bukkit.getScheduler().runTaskTimer(plugin, this::mend, AULE_TICKS, AULE_TICKS);
+        Bukkit.getScheduler().runTaskTimer(plugin, this::ascend, 10L, 10L);
+    }
+
+    // ------------------------------------------------------------------ Ascent (boots)
+
+    private void ascend() {
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            boolean worn = Runes.has(player.getInventory().getBoots(), Rune.ASCENT);
+            Effects.modifier(player, Attribute.STEP_HEIGHT, ASCENT_KEY, worn ? ASCENT_STEP : 0,
+                    AttributeModifier.Operation.ADD_NUMBER);
+        }
     }
 
     // ------------------------------------------------------------------ Westernesse and Frost (melee)
@@ -344,6 +360,7 @@ public final class RuneEffects implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent e) {
         digFace.remove(e.getPlayer().getUniqueId());
+        Effects.modifier(e.getPlayer(), Attribute.STEP_HEIGHT, ASCENT_KEY, 0, AttributeModifier.Operation.ADD_NUMBER);
     }
 
     /// A Breadth shovel digs the 8 blocks around the one broken, in the plane of the face dug into. Each is

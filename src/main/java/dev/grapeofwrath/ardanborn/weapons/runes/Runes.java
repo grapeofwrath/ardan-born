@@ -2,6 +2,8 @@ package dev.grapeofwrath.ardanborn.weapons.runes;
 
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.armor.ArmorSets;
+import dev.grapeofwrath.ardanborn.armor.ArmorTier;
+import dev.grapeofwrath.ardanborn.armor.CustomArmor;
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
 import dev.grapeofwrath.ardanborn.heritage.powers.smith.SmithsMark;
 import dev.grapeofwrath.ardanborn.weapons.ToolUpgrade;
@@ -37,7 +39,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-/// Cirth runes: rune-stones anyone can craft, which only a Smith can inscribe onto a weapon or tool at a
+/// Cirth runes: rune-stones anyone can craft, which only a Smith can inscribe onto a weapon, tool or boots at a
 /// smithing table (rune-stone + item + lapis). Netherite items hold two runes, everything else one; when
 /// an item is full, a new rune replaces the oldest.
 ///
@@ -145,9 +147,11 @@ public final class Runes implements Listener {
         return on(item).contains(rune);
     }
 
-    /** Netherite items hold two runes; everything else holds one. */
-    public static int slots(Material material) {
-        return material.name().startsWith("NETHERITE_") ? 2 : 1;
+    /// Netherite items hold two runes; everything else holds one. Set pieces built on another material
+    /// (the leather-based Arkenstone boots) count by their stored tier.
+    public static int slots(ItemStack item) {
+        if (CustomArmor.tierOf(item) == ArmorTier.NETHERITE) return 2;
+        return item.getType().name().startsWith("NETHERITE_") ? 2 : 1;
     }
 
     /// A copy of `item` with `rune` added (replacing the oldest rune if the item is full), or null if the
@@ -156,7 +160,7 @@ public final class Runes implements Listener {
         if (!rune.fits(item.getType())) return null;
         List<Rune> runes = new ArrayList<>(on(item));
         if (runes.contains(rune)) return null;
-        while (runes.size() >= slots(item.getType())) runes.removeFirst();
+        while (runes.size() >= slots(item)) runes.removeFirst();
         runes.add(rune);
         ItemStack result = item.clone();
         List<String> ids = runes.stream().map(Rune::id).toList();
@@ -188,6 +192,12 @@ public final class Runes implements Listener {
         } else {
             item.setData(DataComponentTypes.LORE, ItemLore.lore(lines));
         }
+    }
+
+    /// [#refreshLore] for use inline: returns `item` (null passes through).
+    public static @Nullable ItemStack withRuneLore(@Nullable ItemStack item) {
+        if (item != null && !item.isEmpty()) refreshLore(item);
+        return item;
     }
 
     private static String linePrefix(Rune rune) {

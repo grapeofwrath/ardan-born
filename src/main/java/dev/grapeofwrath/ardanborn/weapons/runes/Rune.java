@@ -8,7 +8,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Locale;
 
-/// The Cirth runes a Smith can inscribe onto weapons and tools. Their effects live in [RuneEffects].
+/// The Cirth runes a Smith can inscribe onto weapons, tools and boots. Their effects live in [RuneEffects].
 ///
 /// The [#id()] is stored on items, so never rename an enum constant once released.
 public enum Rune {
@@ -47,7 +47,10 @@ public enum Rune {
             Material.GOLD_INGOT, Material.IRON_INGOT, Fits.ALL),
     ANOR("Anor", TextColor.color(0xF2B33D),
             "Cod and salmon come up cooked, and kelp dried",
-            Material.CHARCOAL, Material.BLAZE_POWDER, Fits.FISHING);
+            Material.CHARCOAL, Material.BLAZE_POWDER, Fits.FISHING),
+    ASCENT("Ascent", TextColor.color(0xCFE6F5),
+            "You step up full blocks",
+            Material.FEATHER, Material.RABBIT_HIDE, Fits.BOOTS);
 
     private final String displayName;
     private final TextColor color;
@@ -121,6 +124,7 @@ public enum Rune {
         static final List<Tag<Material>> SHOVEL = List.of(Tag.ITEMS_SHOVELS);
         static final List<Tag<Material>> FISHING = List.of(Tag.ITEMS_ENCHANTABLE_FISHING);
         static final List<Tag<Material>> BOW = List.of(Tag.ITEMS_ENCHANTABLE_BOW, Tag.ITEMS_ENCHANTABLE_CROSSBOW);
+        static final List<Tag<Material>> BOOTS = List.of(Tag.ITEMS_FOOT_ARMOR);
         static final List<Tag<Material>> ALL = List.of(Tag.ITEMS_SWORDS, Tag.ITEMS_AXES, Tag.ITEMS_SPEARS,
                 Tag.ITEMS_ENCHANTABLE_MACE, Tag.ITEMS_ENCHANTABLE_TRIDENT, Tag.ITEMS_ENCHANTABLE_BOW,
                 Tag.ITEMS_ENCHANTABLE_CROSSBOW, Tag.ITEMS_PICKAXES, Tag.ITEMS_SHOVELS, Tag.ITEMS_HOES,

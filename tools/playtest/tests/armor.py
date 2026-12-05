@@ -207,11 +207,14 @@ for o in ("human", "dwarf"):
     here()
     near(attr("knockback_resistance"), .4, f"{o} Unmoved kb")
     near(tnt() / tnt0, .75, f"{o} Unmoved TNT", .05)
-    near(attr("step_height"), 1.1 if own else .6, f"{o} Snowtread step")
+    near(attr("step_height"), .6, f"{o} Snowtread no step-up")
     here()
     box()
     heal()
     near(hurt(10, "generic"), 8.5 if own else 10, f"{o} Unmoved in deep")
+    heal()
+    # Unmoved's 15% in the deep stacks with Snowtread's half for Dwarves.
+    near(hurt(10, "fall"), 4.25 if own else 10, f"{o} Snowtread deep fall")
     unbox()
     r("fill 0 -61 0 0 -61 0 stone")
     wear("arkenstone:netherite")
@@ -424,7 +427,19 @@ for o in ("human", "silvan"):
         heritage(o)
         wear("lorien")
         here()
-        near(attr("step_height"), 1.1, f"{o} Bough-runner step")
+        near(attr("step_height"), .6, f"{o} Bough-runner no step-up")
+        heal()
+        near(hurt(10, "fall"), 5 if biome == "forest" else 10, f"{o} Bough-runner {biome} fall")
+        if not own:
+            def exh():
+                return num(r(f"data get entity {P} foodExhaustionLevel"), r"data: ([\d.]+)") or 0
+            e0 = exh()
+            xdo("keydown ctrl keydown w")
+            nap(2)
+            xdo("keyup w keyup ctrl")
+            ex = (exh() - e0) % 4  # exhaustion wraps at 4
+            ok(ex < .05 if biome == "forest" else ex > .1, f"{o} Bough-runner {biome} sprint hunger", ex)
+            here()
         n = 0
         for i in range(1, 81):
             mob("husk")

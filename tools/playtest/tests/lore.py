@@ -119,7 +119,7 @@ def rings(table, rounds):
 sect("give")
 for item in """nauglamir elessar leaf_brooch_of_lorien black_arrow_of_bard cloak_of_tuor grey_cloak_of_mithrandir
  girdle_of_melian barrow_blade_sheath burglars_pouch rune_stone_cleaving rune_stone_breadth rune_stone_ulmo
- rune_stone_seeking rune_stone_aule lembas ale_of_the_prancing_pony rangers_salve arrows_of_the_galadhrim
+ rune_stone_seeking rune_stone_aule rune_stone_ascent lembas ale_of_the_prancing_pony rangers_salve arrows_of_the_galadhrim
  staff_of_radagast pukel_man palantir red_arrow horn_of_ulumuri stone_of_erech dragon_helm_of_dor_lomin boots_of_beren
  dragon_scale_shield""".split():
     r(f"clear {P}")
@@ -131,7 +131,8 @@ r(f"clear {P}")
 # ------------------------------------------------------------------ craft
 sect("craft")
 runes = {"cleaving": ("flint", "iron_nugget"), "breadth": ("clay_ball", "gravel"), "ulmo": ("prismarine_shard", "kelp"),
-         "seeking": ("feather", "spider_eye"), "aule": ("gold_ingot", "iron_ingot")}
+         "seeking": ("feather", "spider_eye"), "aule": ("gold_ingot", "iron_ingot"),
+         "ascent": ("feather", "rabbit_hide")}
 for name in sorted(runes):
     a, b = runes[name]
     o = grid(["ABA", "BXB", "ABA"], {"A": a, "B": b, "X": "amethyst_shard"})
@@ -250,6 +251,18 @@ d2 = num(r(f'data get entity {P} Inventory[{{Slot:15b}}].components."minecraft:d
 ok(d1 is not None and d1 < 10, "Aule mends in 30 s", f"damage {d1 if d1 is not None else '?'}")
 ok((d2 or 0) == 10, "Aule idle with Mending", f"damage {d2 if d2 is not None else '?'}")
 r(f"clear {P}")
+for boots in (runed("diamond_boots", "ascent"), runed("leather_boots", "ascent")):
+    r(f"item replace entity {P} armor.feet with {boots}")
+    nap(.7)
+    near(attr("step_height"), 1.1, f"Ascent on {boots.split('[')[0]}")
+r(f"ardanborn give {P} arkenstone_netherite_boots", f"item replace entity {P} armor.feet from entity {P} hotbar.0",
+  f"item replace entity {P} hotbar.0 with air",
+  f'item modify entity {P} armor.feet {{type:"minecraft:set_custom_data",tag:{{PublicBukkitValues:{{"ardanborn:runes":["ascent"]}}}}}}')
+nap(.7)
+near(attr("step_height"), 1.1, "Ascent on Arkenstone netherite boots")
+r(f"clear {P}")
+nap(.7)
+near(attr("step_height"), .6, "Ascent gone with the boots")
 
 # ------------------------------------------------------------------ provisions
 sect("provisions")

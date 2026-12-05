@@ -295,6 +295,16 @@ Used by [Teleri](ancestries.md#teleri)
 
 Used by [Hobbit](ancestries.md#hobbit)
 
+### Tree-climber
+
+Walk into any solid block and you climb it as up a ladder. Sneak to hold on.
+
+- Any solid block, in any world: wood, stone, earth, glass and leaves alike.
+- Face the wall and hold forward to climb, at the speed of a ladder. Falls are forgotten while you climb or hold on.
+- Not while flying, gliding, swimming or riding.
+
+Used by [Silvan](ancestries.md#silvan)
+
 ### Undying Body
 
 Immune to Poison and Hunger from every source.

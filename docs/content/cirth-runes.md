@@ -1,7 +1,7 @@
 ---
 title: "Cirth Runes"
 ---
-The Cirth were the runes of the Dwarves, and of the Elves of Beleriand. Any may craft a rune-stone, but only a [Smith](classes.md#smith) has the skill to inscribe it; and once inscribed, the rune serves whoever holds the weapon or tool.
+The Cirth were the runes of the Dwarves, and of the Elves of Beleriand. Any may craft a rune-stone, but only a [Smith](classes.md#smith) has the skill to inscribe it; and once inscribed, the rune serves whoever holds the weapon or tool, or wears the boots.
 
 ## The making of rune-stones
 
@@ -21,6 +21,7 @@ The Cirth were the runes of the Dwarves, and of the Elves of Beleriand. Any may 
 | Seeking | {{< item feather >}} | {{< item spider_eye >}} |
 | Aulë | {{< item gold_ingot >}} | {{< item iron_ingot >}} |
 | Anor | {{< item charcoal >}} | {{< item blaze_powder >}} |
+| Ascent | {{< item feather >}} | {{< item rabbit_hide >}} |
 
 The recipes are shaped, and are shown in the recipe book. Rune-stones have the likeness of amethyst shards that glint, and they cannot be used in other recipes.
 
@@ -31,7 +32,7 @@ At a smithing table the Smith sets these things, and the rune-stone and the lapi
 | Slot | Item |
 |---|---|
 | Template | Rune-stone |
-| Middle | Weapon or tool |
+| Middle | Weapon, tool or boots |
 | Last | 1 lapis lazuli |
 
 The item keeps its enchantments, damage and name, and any race-item upgrade; and an item that bears a rune may still become a [race item](race-items.md#armorweaponstools), and keeps its rune. The runes are written at the end of its tooltip.
@@ -40,7 +41,7 @@ The item keeps its enchantments, damage and name, and any race-item upgrade; and
 
 | Item | Runes |
 |---|---|
-| Netherite | 2, and never two of the same |
+| Netherite, with the netherite boots of the race armors | 2, and never two of the same |
 | All else, with bows, crossbows, tridents and maces | 1 |
 
 When an item can hold no more, a new rune takes the place of the oldest. Diamond that is upgraded to netherite keeps its rune, and has room for a second.
@@ -61,6 +62,7 @@ When an item can hold no more, a new rune takes the place of the oldest. Diamond
 | **Seeking** | Bows, crossbows | Your arrows bend toward the nearest monster within 4 blocks ahead of them. |
 | **Aulë** | Every weapon and tool that takes a rune | While you carry it, it mends 1 durability every 30 seconds. On a tool with Mending it does nothing. |
 | **Anor** | Fishing rods | Cod and salmon come up cooked, and kelp dried. |
+| **Ascent** | Boots, and the boots of the race armors | You step up full blocks without jumping. |
 
 ### Details
 
@@ -72,5 +74,6 @@ When an item can hold no more, a new rune takes the place of the oldest. Diamond
 - **Anor** cooks what is caught, whatever brought it up: a [Fisherman's](powers.md#déagols-luck) kelp is dried as well. A fishing rod holds one rune, and so it bears Anor or Ulmo, not both.
 - **Seeking** guides an arrow for 3 seconds of flight, or until it lands.
 - **Cleaving** counts only armor that is worn, not the natural hide of a beast.
+- **Ascent** avails only while the boots are worn.
 
 `custom_model_data`: `rune_stone_<rune>`, e.g. `rune_stone_westernesse`

@@ -12,5 +12,6 @@ powers:
   - woodland_stride
   - wine_of_dorwinion
   - leaf_walker
+  - tree_climber
 # max-players: 5   # at most this many players at once; leave out for any number
 # enabled: false    # hides this heritage

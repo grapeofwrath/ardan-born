@@ -77,6 +77,11 @@ Each section starts with `## <power key>`; everything until the next `## ` is co
 ## leaf_walker
 - Any leaves, including azalea and mangrove. You can't pass through them.
 
+## tree_climber
+- Any solid block, in any world: wood, stone, earth, glass and leaves alike.
+- Face the wall and hold forward to climb, at the speed of a ladder. Falls are forgotten while you climb or hold on.
+- Not while flying, gliding, swimming or riding.
+
 ## light_of_the_staff
 - Ignores armor, and gets no melee bonuses. Kills count as yours.
 - The cooldown shows on your action bar.

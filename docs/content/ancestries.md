@@ -6,7 +6,7 @@ title: "Ancestries"
 | [Dúnedain](#dúnedain) | 4 |
 | [Rohirrim](#rohirrim) | 4 |
 | [Noldor](#noldor) | 5 |
-| [Silvan](#silvan) | 5 |
+| [Silvan](#silvan) | 6 |
 | [Teleri](#teleri) | 5 |
 | [Peredhil](#peredhil) | 5 |
 | [Dwarf](#dwarf) | 4 |
@@ -68,6 +68,7 @@ title: "Ancestries"
 | [Woodland Stride](powers.md#woodland-stride) | Speed I in woodland biomes and for 3 seconds after leaving. |
 | [Wine of Dorwinion](powers.md#wine-of-dorwinion) | Potions you drink last 25% longer. Effects with no duration, such as instant healing, are not changed. |
 | [Leaf-walker](powers.md#leaf-walker) | No fall damage landing on leaves. Speed II and Jump Boost II while on leaves and for 2 seconds after. |
+| [Tree-climber](powers.md#tree-climber) | Walk into any solid block and you climb it as up a ladder. Sneak to hold on. |
 
 ## Teleri
 

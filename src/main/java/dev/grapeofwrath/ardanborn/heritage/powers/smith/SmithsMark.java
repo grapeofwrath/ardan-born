@@ -87,7 +87,7 @@ public final class SmithsMark extends BasePower {
 
     public SmithsMark() {
         super(ID, "Smith's Mark",
-                "You alone may inscribe the Cirth upon weapons and tools. And twice in each full moon, a tool or weapon that you forge beneath its open sky gains an enchantment beyond its usual maximum, by up to 5 levels. At each nightfall you know the moon, and how many nights remain until it is full.");
+                "You alone may inscribe the Cirth upon weapons, tools and boots. And twice in each full moon, a tool or weapon that you forge beneath its open sky gains an enchantment beyond its usual maximum, by up to 5 levels. At each nightfall you know the moon, and how many nights remain until it is full.");
     }
 
     @Override
