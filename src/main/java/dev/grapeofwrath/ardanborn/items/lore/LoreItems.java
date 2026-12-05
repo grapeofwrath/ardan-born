@@ -16,8 +16,8 @@ public final class LoreItems {
     private static final List<LoreItem> ALL = List.of(
             new Lembas(), new PrancingPonyAle(), new RangersSalve(), new GaladhrimArrows(), new StaffOfRadagast(),
             new Palantir(), new RedArrow(), new HornOfUlumuri(), new StoneOfErech(), new PukelMan(),
-            new DragonHelm(), new DragonScaleShield(), new Silmaril(), new HealingHerbs(), new NoteInABottle(),
-            new FishAndChips(), new SmokedSalmon());
+            new DragonHelm(), new DragonScaleShield(), new BootsOfBeren(), new Silmaril(), new HealingHerbs(),
+            new NoteInABottle(), new FishAndChips(), new SmokedSalmon());
 
     private LoreItems() {}
 

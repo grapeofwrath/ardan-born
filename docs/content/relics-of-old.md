@@ -11,6 +11,7 @@ Many things of power were wrought in the Elder Days and in the ages after, and w
 | [Stone of Erech](#stone-of-erech) | Chests of ancient cities, 1%; ominous vaults of trial chambers, 1% | Yes |
 | [Dragon-helm of Dor-lómin](#dragon-helm-of-dor-lómin) | The Wither slain by a player, 10%; the Ender Dragon, 5%; chests of ancient cities and the treasure of end cities and bastion remnants, 0.5% | No |
 | [Dragon-scale Shield](#dragon-scale-shield) | The Ender Dragon slain by a player, 10%; treasure of bastion remnants, 0.5% | No |
+| [Boots of Beren](#boots-of-beren) | Chests of ancient cities and vaults of trial chambers, ominous or not, 1%; chests of woodland mansions, 0.5% | No |
 | [Silmaril](#silmaril) | Treasure of end cities, 0.5%; elder guardians slain by a player, 0.5%; only while it is not in the world | No |
 
 ## Palantír
@@ -57,6 +58,12 @@ It is a helmet of netherite in all but name, and may be mended, enchanted and tr
 
 It is a shield, and may be mended and enchanted as one. An arrow that it turns flies back at the one who loosed it, with the same force, and cannot be picked up again; and fire and blasts that it takes wear it but half as much.
 
+## Boots of Beren
+
+*In these he went unheard, even into the halls of Angband.*
+
+They are boots of leather, and may be mended, enchanted, dyed and trimmed as any; but no race template may be set upon them. While you wear them you go as lightly as the [Hobbits](ancestries.md#hobbit) and the [Silvan](ancestries.md#silvan) Elves, being [Soft-footed](powers.md#soft-footed): sculk sensors and shriekers do not hear you walk or land, nor eat or drink. To those peoples, who are Soft-footed already, they give nothing more.
+
 ## Silmaril
 
 *In it the light of the Two Trees lives, and it burns the unholy.*
@@ -65,4 +72,4 @@ Of the jewels of Fëanor there is but one in the world, and it is kept as the [u
 
 Held in either hand, its light is about you, so that you see in the dark; and every undead thing within 8 blocks is set aflame. But it burns the hands of those who serve the dark: the [Uruk-hai](ancestries.md#uruk-hai) who hold it take a heart of fire damage each second.
 
-`custom_model_data`: `palantir`, `red_arrow`, `horn_of_ulumuri`, `stone_of_erech`, `dragon_helm_of_dor_lomin`, `dragon_scale_shield`, `silmaril`
+`custom_model_data`: `palantir`, `red_arrow`, `horn_of_ulumuri`, `stone_of_erech`, `dragon_helm_of_dor_lomin`, `dragon_scale_shield`, `boots_of_beren`, `silmaril`

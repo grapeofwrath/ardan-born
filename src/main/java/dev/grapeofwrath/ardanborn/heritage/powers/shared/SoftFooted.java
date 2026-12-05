@@ -8,9 +8,14 @@ import org.bukkit.event.block.BlockReceiveGameEvent;
 
 import java.util.Set;
 
-/** Hobbits and Silvan Elves: they go so lightly that they are seldom heard. */
+/** Hobbits and Silvan Elves: they go so lightly that they are seldom heard. The Boots of Beren give it to anyone. */
 public final class SoftFooted extends BasePower {
     private static final Set<GameEvent> QUIET = Set.of(GameEvent.STEP, GameEvent.HIT_GROUND, GameEvent.EAT, GameEvent.DRINK);
+
+    /// Whether the sculk is kept from hearing this sound of a soft-footed player.
+    public static boolean muffles(GameEvent event) {
+        return QUIET.contains(event);
+    }
 
     public SoftFooted() {
         super("soft_footed", "Soft-footed",

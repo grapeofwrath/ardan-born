@@ -120,7 +120,7 @@ sect("give")
 for item in """nauglamir elessar leaf_brooch_of_lorien black_arrow_of_bard cloak_of_tuor grey_cloak_of_mithrandir
  girdle_of_melian barrow_blade_sheath burglars_pouch rune_stone_cleaving rune_stone_breadth rune_stone_ulmo
  rune_stone_seeking rune_stone_aule lembas ale_of_the_prancing_pony rangers_salve arrows_of_the_galadhrim
- staff_of_radagast pukel_man palantir red_arrow horn_of_ulumuri stone_of_erech dragon_helm_of_dor_lomin
+ staff_of_radagast pukel_man palantir red_arrow horn_of_ulumuri stone_of_erech dragon_helm_of_dor_lomin boots_of_beren
  dragon_scale_shield""".split():
     r(f"clear {P}")
     o = r(f"ardanborn give {P} {item}")
@@ -408,6 +408,41 @@ nap(61)
 ok(held("silmaril") == 0, "released Silmaril crumbles")
 r(f"clear {P}", f"item replace entity {P} hotbar.0 with air")
 
+# ------------------------------------------------------------------ Boots of Beren
+sect("boots of beren")
+r("kill @e[type=!player]", f"clear {P}")
+
+
+def heard(boots):
+    """Walks the tester toward a sculk sensor 8 blocks off; True if it stirs."""
+    r(f"clear {P}", "setblock 0 -60 6 air")
+    if boots:
+        r(f"ardanborn give {P} boots_of_beren", f"item replace entity {P} armor.feet from entity {P} hotbar.0",
+          f"item replace entity {P} hotbar.0 with air")
+    r(f"tp {P} 0.5 -60 -1.5 0 0")
+    nap(1)
+    r("setblock 0 -60 6 sculk_sensor")
+    nap(2.5)  # past anything it heard being set down
+    xdo("keydown w")
+    stirred = False
+    for _ in range(10):
+        nap(.1)
+        if not re.search(r"(?i)passed", r("execute if block 0 -60 6 sculk_sensor[sculk_sensor_phase=inactive]")):
+            stirred = True
+    xdo("keyup w")
+    nap(.5)
+    r("setblock 0 -60 6 air", f"clear {P}")
+    return stirred
+
+
+heritage("human")
+ok(heard(False), "control: the sculk hears a human walk")
+ok(not heard(True), "Boots of Beren: the sculk does not hear their wearer walk")
+heritage("hobbit")
+ok(not heard(False), "Soft-footed: the sculk does not hear a Hobbit walk")
+heritage("human")
+here()
+
 # ------------------------------------------------------------------ shield
 sect("shield")
 here()
@@ -451,6 +486,10 @@ mx = fillchests("chests/abandoned_mineshaft", 2)
 ok(mx["adornment"] == 0, "no adornments in mineshafts")
 lb = fillchests("chests/stronghold_corridor", 1, "lembas")
 prop(lb["lembas"] / 500, .1, 500, f"Lembas in strongholds ({lb['lembas']})")
+bb = fillchests("chests/ancient_city", 3, "boots_of_beren")
+prop(bb["boots_of_beren"] / 1500, .01, 1500, f"Boots of Beren in ancient cities ({bb['boots_of_beren']})")
+bb = fillchests("chests/woodland_mansion", 3, "boots_of_beren")
+prop(bb["boots_of_beren"] / 1500, .005, 1500, f"Boots of Beren in woodland mansions ({bb['boots_of_beren']})")
 k = 80
 for _ in range(k):
     mob("elder_guardian", hp=1, max=1)
