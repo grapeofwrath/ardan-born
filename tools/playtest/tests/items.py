@@ -13,7 +13,7 @@ for s in "arkenstone alqualonde thorondor lorien mithril gondolin citadel imladr
         ids += [f"{s}_{t}_{p}" for p in ("helmet", "chestplate", "leggings", "boots")]
 ids += """arkenstone pearl_of_osse feather_of_thorondor honey_of_beorn light_of_the_trees mallorn_leaf star_of_elendil
  evenstar mathom white_hand banner_of_the_mark spear_of_the_havens aeglos_diamond aeglos_netherite
- arkenstone_pickaxe_diamond hunting_bow phial_of_galadriel horn_of_gondor miruvor scimitar_of_isengard_diamond
+ arkenstone_pickaxe_diamond hunting_bow phial_of_galadriel horn_of_gondor miruvor bridle_of_asfaloth map_of_moon_letters scimitar_of_isengard_diamond
  axe_of_azaghal_diamond net_of_the_havens breath_of_manwe bow_of_the_galadhrim hithlain sting_diamond longbottom_pipe
  orcrist_diamond anduril_diamond hadhafang_diamond orc_draught skin_changers_claw spear_of_the_mark_diamond
  barding_of_the_mark_diamond athelas ring_seven ring_nine""".split()

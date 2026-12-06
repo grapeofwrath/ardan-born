@@ -1,12 +1,12 @@
 name: Herbalist
 layer: class
 order: 9
-icon: brewing_stand
+icon: wheat
 description: >-
-  They know the virtue of every leaf. Strong are the draughts of their brewing, and in their keeping green things
-  grow apace.
+  They know the virtue of every leaf. In their keeping green things grow apace, and the fields give back more
+  than was sown.
 powers:
-  - potion_master
   - green_thumb
+  - bountiful_harvest
 # max-players: 5   # at most this many players at once; leave out for any number
 # enabled: false    # hides this heritage

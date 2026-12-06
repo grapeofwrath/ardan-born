@@ -1,7 +1,7 @@
 ---
 title: "Evenstar"
 ---
-White as starlight was the jewel of Undómiel, who was of the [Peredhil](ancestries.md#peredhil). From it are made the Imladris armor, the sword Hadhafang, and the cordial Miruvor.
+White as starlight was the jewel of Undómiel, who was of the [Peredhil](ancestries.md#peredhil). From it are made the Imladris armor, the sword Hadhafang, and the Bridle of Asfaloth.
 
 ## The making of the Evenstar
 
@@ -30,16 +30,15 @@ Hadhafang is made from a [sword](race-items.md#armorweaponstools) of diamond or 
 | Anyone | With each kill you are healed 1 heart. |
 | Peredhil | While you ride it deals 15% more damage. |
 
-## Miruvor
+## Bridle of Asfaloth
 
-The cordial is made from a [honey bottle](race-items.md#armorweaponstools), and one Evenstar makes one draught.
+Swift was Asfaloth, the white horse of Glorfindel, and the waters of Bruinen did not stay him. The bridle is made from a [saddle](race-items.md#armorweaponstools), and the horse that wears it runs and leaps the better.
 
-| Who | Effect when it is drunk |
+| Who | Effect |
 |---|---|
-| Anyone | Your hunger is filled, you have Regeneration II for 8 seconds, and you are cured of Slowness, Weakness and Mining Fatigue. |
-| Anyone | Your [Shadow](rings-of-power.md#shadow) is lowered by 15. |
-| Anyone | A [Morgul wound](morgul-wound.md#treatment) is eased by one stage, and one of the first stage is cured. |
-| Anyone | As with any honey bottle, Poison is cured and the bottle is returned to you. |
-| Peredhil | Regeneration II lasts for 16 seconds. |
+| Anyone | A horse wearing it has 15% more speed and 20% more jump strength. |
+| Peredhil | In deep water the horse swims up and does not throw you. You may still get down by sneaking. |
 
-`custom_model_data`: `evenstar`, `miruvor`, `imladris`, `hadhafang`
+The cordial Miruvor was once made from the Evenstar; now only an [Apothecary](classes.md#apothecary) knows its making, and it is found among the [Provisions and Craft](provisions-and-craft.md#miruvor). Draughts made in the old way keep their virtue.
+
+`custom_model_data`: `evenstar`, `imladris`, `hadhafang`, `bridle_of_asfaloth`

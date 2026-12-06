@@ -1,0 +1,103 @@
+package dev.grapeofwrath.ardanborn.weapons;
+
+import dev.grapeofwrath.ardanborn.Keys;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
+import dev.grapeofwrath.ardanborn.items.ItemPower;
+import dev.grapeofwrath.ardanborn.mounts.Riding;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.entity.AbstractHorse;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDismountEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.plugin.Plugin;
+import org.bukkit.util.Vector;
+
+import java.util.List;
+
+/// The Bridle of Asfaloth, Glorfindel's horse that outran the Nazgûl to the Ford of Bruinen: a saddle that makes
+/// the horse wearing it swifter and a better leaper. Under one of the Peredhil it bears its rider through
+/// deep water, and does not throw them.
+public final class BridleOfAsfaloth extends RaceItem implements Listener {
+    private static final NamespacedKey SPEED = Keys.key("bridle_of_asfaloth_speed");
+    private static final NamespacedKey JUMP = Keys.key("bridle_of_asfaloth_jump");
+    private static final double SPEED_BONUS = 0.15;
+    private static final double JUMP_BONUS = 0.20;
+    private static final long CHECK_TICKS = 20;
+    /// How hard a bridled horse under one of the Peredhil swims upward each tick while in water.
+    private static final double SWIM_UP = 0.08;
+
+    public BridleOfAsfaloth() {
+        super("bridle_of_asfaloth", "Bridle of Asfaloth", Template.of(RaceTemplate.EVENSTAR),
+                PlayerHeritage.PEREDHIL, List.of(Material.SADDLE));
+    }
+
+    @Override
+    protected List<String> flavor() {
+        return List.of("Swift was Asfaloth, and the waters of Bruinen did not stay him.");
+    }
+
+    @Override
+    protected List<String> lines() {
+        return List.of("The horse that bears it runs and leaps the better");
+    }
+
+    @Override
+    protected List<String> ownLines() {
+        return List.of("Peredhil: carried through deep water");
+    }
+
+    public void start(Plugin plugin) {
+        // Speed and jump: kept up to date on every ridden horse, and taken off when the bridle is.
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            for (Player player : Bukkit.getOnlinePlayers()) {
+                AbstractHorse mount = Riding.mount(player);
+                if (mount == null) continue;
+                boolean bridled = wears(mount);
+                set(mount, Attribute.MOVEMENT_SPEED, SPEED, bridled ? SPEED_BONUS : 0);
+                set(mount, Attribute.JUMP_STRENGTH, JUMP, bridled ? JUMP_BONUS : 0);
+            }
+        }, CHECK_TICKS, CHECK_TICKS);
+        // The ford: a Peredhil's bridled horse swims up instead of sinking.
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            for (Player player : Bukkit.getOnlinePlayers()) {
+                AbstractHorse mount = Riding.mount(player);
+                if (mount == null || !mount.isInWater() || !wears(mount) || !own(player)) continue;
+                Vector velocity = mount.getVelocity();
+                if (velocity.getY() < SWIM_UP) mount.setVelocity(velocity.setY(SWIM_UP));
+            }
+        }, 1L, 1L);
+    }
+
+    /// The game throws a rider off a horse that goes under; not a Peredhil from a bridled one. Sneaking still
+    /// gets off.
+    @EventHandler(ignoreCancelled = true)
+    public void onDismount(EntityDismountEvent event) {
+        if (!(event.getEntity() instanceof Player rider) || !(event.getDismounted() instanceof AbstractHorse horse)) return;
+        if (!event.isCancellable() || rider.isSneaking() || !horse.isInWater()) return;
+        if (horse.isValid() && !rider.isDead() && wears(horse) && own(rider)) event.setCancelled(true);
+    }
+
+    private boolean wears(AbstractHorse horse) {
+        return ItemPower.enabled(id) && horse.getEquipment() != null
+                && is(horse.getEquipment().getItem(EquipmentSlot.SADDLE));
+    }
+
+    /// Adds, or for 0 removes, a transient modifier that scales the attribute.
+    private static void set(AbstractHorse horse, Attribute attribute, NamespacedKey key, double amount) {
+        AttributeInstance instance = horse.getAttribute(attribute);
+        if (instance == null) return;
+        AttributeModifier current = instance.getModifier(key);
+        if (current == null ? amount == 0 : current.getAmount() == amount) return;
+        if (current != null) instance.removeModifier(key);
+        if (amount != 0) {
+            instance.addTransientModifier(new AttributeModifier(key, amount, AttributeModifier.Operation.ADD_SCALAR));
+        }
+    }
+}

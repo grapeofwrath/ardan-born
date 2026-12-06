@@ -5,7 +5,7 @@ import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.items.rings.RingBearer;
 import dev.grapeofwrath.ardanborn.heritage.Powers;
-import dev.grapeofwrath.ardanborn.weapons.Miruvor;
+import dev.grapeofwrath.ardanborn.items.lore.Miruvor;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;

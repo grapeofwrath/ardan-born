@@ -1,4 +1,4 @@
-package dev.grapeofwrath.ardanborn.heritage.powers.herbalist;
+package dev.grapeofwrath.ardanborn.heritage.powers.apothecary;
 
 import dev.grapeofwrath.ardanborn.heritage.BasePower;
 import dev.grapeofwrath.ardanborn.heritage.Hooks;
@@ -16,7 +16,7 @@ import org.bukkit.potion.PotionType;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Herbalist: their draughts are the stronger for their lore. */
+/** Apothecary: their draughts are the stronger for their lore. */
 public final class PotionMaster extends BasePower {
     public static final String ID = "potion_master";
 

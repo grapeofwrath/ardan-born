@@ -80,8 +80,9 @@ public final class Powers {
         return (8 - moonPhase(world)) % 8;
     }
 
-    private static final String[] MOON_PHASES = {"full", "waning gibbous", "last quarter", "waning crescent",
-            "dark", "waxing crescent", "first quarter", "waxing gibbous"};
+    /// Each reads after "the moon is", so the quarters say "at its".
+    private static final String[] MOON_PHASES = {"full", "waning gibbous", "at its last quarter", "waning crescent",
+            "dark", "waxing crescent", "at its first quarter", "waxing gibbous"};
 
     public static String moonPhaseName(World world) {
         return MOON_PHASES[moonPhase(world)];

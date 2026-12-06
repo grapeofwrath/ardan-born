@@ -14,7 +14,7 @@ upgrades = [("pearl_of_osse", "trident", "spear_of_the_havens"), ("feather_of_th
             ("arkenstone", "netherite_axe", "axe_of_azaghal"), ("honey_of_beorn", "bow", "hunting_bow"),
             ("honey_of_beorn", "flint", "skin_changers_claw"), ("light_of_the_trees", "glass_bottle", "phial_of_galadriel"),
             ("light_of_the_trees", "netherite_sword", "orcrist"), ("star_of_elendil", "goat_horn", "horn_of_gondor"),
-            ("star_of_elendil", "diamond_sword", "anduril"), ("evenstar", "honey_bottle", "miruvor"),
+            ("star_of_elendil", "diamond_sword", "anduril"), ("evenstar", "saddle", "bridle_of_asfaloth"),
             ("evenstar", "diamond_sword", "hadhafang"), ("white_hand", "diamond_sword", "scimitar_of_isengard"),
             ("white_hand", "glass_bottle", "orc_draught"), ("pearl_of_osse", "lead", "net_of_the_havens"),
             ("mallorn_leaf", "bow", "bow_of_the_galadhrim"), ("mallorn_leaf", "lead", "hithlain"),

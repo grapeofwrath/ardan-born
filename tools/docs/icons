@@ -9,7 +9,9 @@
 #   hay_block, honey_block,
 #   lodestone                the side of the block
 #   oak_leaves, lily_pad     tinted green, as the game tints them
-#   water_bottle, ale        a potion bottle, its liquid colored
+#   water_bottle, ale,
+#   regeneration_potion      a potion bottle, its liquid colored
+#   compass                  the first frame of the needle's turning
 #   green_banner             drawn, since banners have no item texture
 set -euo pipefail
 
@@ -44,6 +46,8 @@ for name in "$@"; do
     case $name in
         water_bottle) bottle '#385dc6' "$file" ;;
         ale) bottle '#c98a2b' "$file" ;;
+        regeneration_potion) bottle '#cd5cab' "$file" ;;
+        compass) texture item/compass_00 "$file" ;;
         hay_block|honey_block|lodestone) texture "block/${name}_side" "$file" ;;
         green_banner)
             magick -size 16x16 xc:none \

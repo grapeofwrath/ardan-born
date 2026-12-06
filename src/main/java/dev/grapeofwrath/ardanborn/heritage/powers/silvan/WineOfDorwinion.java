@@ -3,7 +3,7 @@ package dev.grapeofwrath.ardanborn.heritage.powers.silvan;
 import dev.grapeofwrath.ardanborn.heritage.BasePower;
 import dev.grapeofwrath.ardanborn.heritage.Hooks;
 import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
-import dev.grapeofwrath.ardanborn.heritage.powers.herbalist.PotionMaster;
+import dev.grapeofwrath.ardanborn.heritage.powers.apothecary.PotionMaster;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityPotionEffectEvent;
 import org.bukkit.potion.PotionEffect;

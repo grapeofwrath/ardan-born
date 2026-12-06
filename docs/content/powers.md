@@ -198,7 +198,7 @@ Used by [Dwarf](ancestries.md#dwarf)
 At night in the Overworld (time 13000-23000): Strength I. Gibbous moon (either): also Speed I. Full moon: Strength II, Speed I and Resistance I.
 
 - The sky needn't be visible.
-- At nightfall your action bar names the moon's phase and how many nights remain until it is full.
+- At nightfall your action bar names the moon's phase and how many nights remain until it is full. Anyone can learn the same at any hour by looking at a clock in an item frame.
 
 Used by [Beorning](ancestries.md#beorning)
 
@@ -359,6 +359,16 @@ Melee hits from behind deal 35% more damage, or 50% more to a mob that isn't tar
 
 Used by [Burglar](classes.md#burglar)
 
+### Bountiful Harvest
+
+Ripe crops you break or pick drop 50% more: wheat, carrots, potatoes, beetroots, nether wart, cocoa beans, sweet berries and glow berries.
+
+- Half of each drop is added, any half counted by chance: 1 wheat gives 1 or 2, 3 carrots give 4 or 5.
+- Seeds and poisonous potatoes aren't raised, nor unripe crops.
+- Not melons or pumpkins: a placed one can't be told from a grown one.
+
+Used by [Herbalist](classes.md#herbalist)
+
 ### Bright Fish of the South
 
 A tropical fish in your off-hand is bait: bites come 10 seconds sooner, and one is used per catch. Eating a tropical fish gives Dolphin's Grace and Water Breathing for 30 seconds. With a water bucket in your off-hand, a tropical fish you catch comes up alive in it, as one of the 22 named varieties.
@@ -385,6 +395,12 @@ Used by [Beastfriend](classes.md#beastfriend)
 Sword and axe hits also deal half damage to one hostile mob within 2.5 blocks of the target. Never hits players, pets or villagers.
 
 Used by [Warrior](classes.md#warrior)
+
+### Cordial of Imladris
+
+Only you can craft [Miruvor](provisions-and-craft.md#miruvor).
+
+Used by [Apothecary](classes.md#apothecary)
 
 ### Déagol's Luck
 
@@ -498,7 +514,7 @@ Used by [Smith](classes.md#smith)
 
 Potions you drink or throw are one level stronger and last twice as long.
 
-Used by [Herbalist](classes.md#herbalist)
+Used by [Apothecary](classes.md#apothecary)
 
 ### Quiet Steps
 
@@ -536,7 +552,7 @@ Only you can inscribe [Cirth runes](cirth-runes.md). Twice per full moon, a tool
   - **Twice per full moon.** Each moonlit item you take counts, and your action bar shows how many are left. The count is tracked on your character, so logging out or a restart doesn't reset it, and it starts over at the next full moon. After the second, crafting is ordinary until then.
   - Moonlit items must be taken one click at a time; shift-click is refused for them.
   - Taking a moonlit item calls lightning down onto the crafting table, or onto you if you crafted in your own grid, once for each moonlit enchantment it received.
-  - At nightfall your action bar names the moon's phase and how many nights remain until it is full; on a full-moon night it tells how many moonlit items are left.
+  - At nightfall your action bar names the moon's phase and how many nights remain until it is full; on a full-moon night it tells how many moonlit items are left. Anyone can learn the phase at any hour by looking at a clock in an item frame.
   - Crafter blocks never bless an item.
 
 **How many enchantments**
@@ -588,6 +604,16 @@ Sound a goat horn to play its song, within 24 blocks. 90-second cooldown shared 
 | Dream | Lullaby of Lúthien | Monsters within 10 blocks: Slowness IV for 5s, and they forget who they were chasing |
 
 Used by [Minstrel](classes.md#minstrel)
+
+### Sparing Hand
+
+When a brewing stand you last loaded finishes a brew, there's a 33% chance the ingredient isn't used up.
+
+- A stand belongs to whoever last closed it with an ingredient in it. Loading by hopper doesn't change that, so a hopper-fed stand you set going keeps the bonus.
+- You must be online when the brew finishes.
+- The ingredient is put back only if its slot is empty or holds the same item.
+
+Used by [Apothecary](classes.md#apothecary)
 
 ### Stillness of Mind
 

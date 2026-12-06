@@ -8,6 +8,9 @@ public final class HeritagePowers {
 
     public static List<Power> all() {
         return List.of(
+                new dev.grapeofwrath.ardanborn.heritage.powers.apothecary.CordialOfImladris(),
+                new dev.grapeofwrath.ardanborn.heritage.powers.apothecary.PotionMaster(),
+                new dev.grapeofwrath.ardanborn.heritage.powers.apothecary.SparingHand(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.beastfriend.CallOfHuan(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.beastfriend.FriendOfBeasts(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.beorning.BearStrength(),
@@ -38,8 +41,8 @@ public final class HeritagePowers {
                 new dev.grapeofwrath.ardanborn.heritage.powers.great_eagle.Winged(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.healer.HealingPresence(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.healer.HandsOfTheHealer(),
+                new dev.grapeofwrath.ardanborn.heritage.powers.herbalist.BountifulHarvest(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.herbalist.GreenThumb(),
-                new dev.grapeofwrath.ardanborn.heritage.powers.herbalist.PotionMaster(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.hobbit.BagginsPocket(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.hobbit.FortunateFolk(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.hobbit.SecondBreakfast(),

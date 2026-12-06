@@ -22,9 +22,9 @@ Vanilla `/give` can't create ArdanBorn items. Tab completion lists every item.
 | `horn_of_gondor` | A Horn of Gondor |
 | `barding_of_the_mark_diamond`, `barding_of_the_mark_netherite` | A Barding of the Mark |
 | `phial_of_galadriel` | A Phial of Galadriel |
+| `bridle_of_asfaloth` | A Bridle of Asfaloth |
 | `bow_of_the_galadhrim` | A Bow of the Galadhrim |
 | `spear_of_the_havens` | A Spear of the Havens |
-| `miruvor` | A draught of Miruvor |
 | `arkenstone_pickaxe_diamond`, `arkenstone_pickaxe_netherite` | An Arkenstone Pickaxe |
 | `scimitar_of_isengard_diamond`, `scimitar_of_isengard_netherite` | A Scimitar of Isengard |
 | `aeglos_diamond`, `aeglos_netherite` | Aeglos |
@@ -34,7 +34,7 @@ Vanilla `/give` can't create ArdanBorn items. Tab completion lists every item.
 | `rune_stone_<rune>`, e.g. `rune_stone_westernesse` | A [rune-stone](cirth-runes.md). Runes: `westernesse`, `warning`, `frost`, `delving`, `harvest`, `vein`, `cleaving`, `breadth`, `ulmo`, `seeking`, `aule`, `anor` |
 | `ring_<ring>`, e.g. `ring_one` | A [Ring of Power](rings-of-power.md). Rings: `seven`, `nine`, `narya`, `nenya`, `vilya`, `one`. Giving a unique ring (the Three or the One) makes that copy the current one, and any older copy crumbles |
 | `white_gem_of_arwen`, `emeralds_of_girion`, `nauglamir`, `elessar`, `leaf_brooch_of_lorien`, `quiver_of_legolas`, `sams_pack`, `black_arrow_of_bard`, `cloak_of_tuor`, `grey_cloak_of_mithrandir`, `belt_of_boromir`, `sheath_belt_of_anduril`, `girdle_of_melian`, `barrow_blade_sheath`, `burglars_pouch` | That [adornment](adornments.md) |
-| `lembas`, `ale_of_the_prancing_pony`, `rangers_salve`, `arrows_of_the_galadhrim`, `staff_of_radagast`, `pukel_man`, `healing_herbs`, `fish_and_chips`, `smoked_salmon`, `note_in_a_bottle` | That item of [Provisions and Craft](provisions-and-craft.md) |
+| `lembas`, `ale_of_the_prancing_pony`, `rangers_salve`, `arrows_of_the_galadhrim`, `staff_of_radagast`, `pukel_man`, `healing_herbs`, `fish_and_chips`, `smoked_salmon`, `note_in_a_bottle`, `miruvor`, `map_of_moon_letters` | That item of [Provisions and Craft](provisions-and-craft.md) |
 | `palantir`, `red_arrow`, `horn_of_ulumuri`, `stone_of_erech`, `dragon_helm_of_dor_lomin`, `dragon_scale_shield`, `boots_of_beren`, `silmaril` | That [relic](relics-of-old.md). Giving the Silmaril makes that copy the current one, and any older copy crumbles |
 | `athelas` | A sprig of [athelas](morgul-wound.md#athelas) |
 | `mirror_of_galadriel` | The [Mirror of Galadriel](heritage.md#choosing-anew) |

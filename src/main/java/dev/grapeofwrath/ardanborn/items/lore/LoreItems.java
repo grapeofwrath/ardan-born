@@ -17,7 +17,7 @@ public final class LoreItems {
             new Lembas(), new PrancingPonyAle(), new RangersSalve(), new GaladhrimArrows(), new StaffOfRadagast(),
             new Palantir(), new RedArrow(), new HornOfUlumuri(), new StoneOfErech(), new PukelMan(),
             new DragonHelm(), new DragonScaleShield(), new BootsOfBeren(), new Silmaril(), new HealingHerbs(),
-            new NoteInABottle(), new FishAndChips(), new SmokedSalmon());
+            new NoteInABottle(), new FishAndChips(), new SmokedSalmon(), new Miruvor(), new MapOfMoonLetters());
 
     private LoreItems() {}
 

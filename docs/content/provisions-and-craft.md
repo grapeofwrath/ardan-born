@@ -3,7 +3,7 @@ title: "Provisions and Craft"
 ---
 Not all the works of the Elder Days were jewels and blades. The waybread of the Elves, the ale of Bree, the salves of the Rangers and the arrows of Lórien were made by many hands, and any who has the skill may make them still. They serve all peoples alike.
 
-The recipes are shown in the recipe book: [Lembas](#lembas), [Ale of the Prancing Pony](#ale-of-the-prancing-pony), [Ranger's Salve](#rangers-salve), [Healing Herbs](#healing-herbs), [Arrows of the Galadhrim](#arrows-of-the-galadhrim), the [Staff of Radagast](#staff-of-radagast) and the [Púkel-man](#púkel-man). Yet the kitchens of Lake-town keep their own, and only a [Fisherman](classes.md#fisherman) makes [Fish and Chips](#fish-and-chips) and [Smoked Salmon](#smoked-salmon), or draws a [Note in a Bottle](#note-in-a-bottle) out of the sea.
+The recipes are shown in the recipe book: [Lembas](#lembas), [Ale of the Prancing Pony](#ale-of-the-prancing-pony), [Ranger's Salve](#rangers-salve), [Healing Herbs](#healing-herbs), [Arrows of the Galadhrim](#arrows-of-the-galadhrim), the [Staff of Radagast](#staff-of-radagast) and the [Púkel-man](#púkel-man). So too is the [Map of Moon-letters](#map-of-moon-letters). Yet the kitchens of Lake-town keep their own, and only a [Fisherman](classes.md#fisherman) makes [Fish and Chips](#fish-and-chips) and [Smoked Salmon](#smoked-salmon), or draws a [Note in a Bottle](#note-in-a-bottle) out of the sea; and the cordial [Miruvor](#miruvor) is made by an [Apothecary](classes.md#apothecary) alone.
 
 ## Lembas
 
@@ -101,4 +101,27 @@ It cannot be crafted. A Fisherman fishing in the open water of any ocean draws o
 
 It searches as far as a cartographer does (100 chunks), and if nothing of that kind lies so near it tries another, up to three kinds. If none is found, the note is kept, and *The ink has run, and the note cannot yet be read.* It has the likeness of a glass bottle, and stacks to 16.
 
-`custom_model_data`: `lembas`, `ale_of_the_prancing_pony`, `rangers_salve`, `arrows_of_the_galadhrim`, `staff_of_radagast`, `pukel_man`, `healing_herbs`, `fish_and_chips`, `smoked_salmon`, `note_in_a_bottle`
+## Miruvor
+
+*Of its making the Elves do not speak.*
+
+The cordial of Imladris is made only by an Apothecary (see [Cordial of Imladris](powers.md#cordial-of-imladris)); for any other the grid stays empty. Any potion of Regeneration will serve, of whatever strength or length. It stacks to 16.
+
+| Effect when it is drunk |
+|---|
+| Your hunger is filled, you have Regeneration II for 8 seconds, and you are cured of Slowness, Weakness and Mining Fatigue. |
+| Your [Shadow](rings-of-power.md#shadow) is lowered by 15. |
+| A [Morgul wound](morgul-wound.md#treatment) is eased by one stage, and one of the first stage is cured. |
+| As with any honey bottle, Poison is cured and the bottle is returned to you. |
+
+{{< recipe grid="honey_bottle pink_petals@Healing_Herbs regeneration_potion@Potion_of_Regeneration" result="honey_bottle@Miruvor" shapeless="true" >}}
+
+## Map of Moon-letters
+
+*Moon-letters are rune-letters, but you cannot see them.*
+
+A map written in moon-letters and bound to a compass. By day, or under a roof, its letters cannot be read; but at night under the open sky in the Overworld, right-click it and it points the way to the nearest village, and tells how far it lies and in which direction. Under a full moon, sneak and right-click, and it seeks the nearer of trial chambers or an ancient city instead. It searches as far as `/locate` does (100 chunks), and after each search it rests for 5 minutes, whether anything was found or not.
+
+{{< recipe grid="compass map glow_ink_sac amethyst_shard" result="compass@Map_of_Moon-letters" shapeless="true" >}}
+
+`custom_model_data`: `lembas`, `ale_of_the_prancing_pony`, `rangers_salve`, `arrows_of_the_galadhrim`, `staff_of_radagast`, `pukel_man`, `healing_herbs`, `fish_and_chips`, `smoked_salmon`, `note_in_a_bottle`, `miruvor`, `map_of_moon_letters`

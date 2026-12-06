@@ -14,6 +14,11 @@ Each section starts with `## <power key>`; everything until the next `## ` is co
 ## bane_of_mirkwood
 - The two bonuses stack: ×1.8 against a spider in woodland.
 
+## bountiful_harvest
+- Half of each drop is added, any half counted by chance: 1 wheat gives 1 or 2, 3 carrots give 4 or 5.
+- Seeds and poisonous potatoes aren't raised, nor unripe crops.
+- Not melons or pumpkins: a placed one can't be told from a grown one.
+
 ## bright_fish_of_the_south
 - Bait works while the fish is in your off-hand as you cast; one is used for each catch, fish or not.
 - A live catch uses the water bucket: it becomes the bucket of fish. Bait and a live catch can't happen together, since both use the off-hand.
@@ -77,6 +82,11 @@ Each section starts with `## <power key>`; everything until the next `## ` is co
 ## leaf_walker
 - Any leaves, including azalea and mangrove. You can't pass through them.
 
+## sparing_hand
+- A stand belongs to whoever last closed it with an ingredient in it. Loading by hopper doesn't change that, so a hopper-fed stand you set going keeps the bonus.
+- You must be online when the brew finishes.
+- The ingredient is put back only if its slot is empty or holds the same item.
+
 ## tree_climber
 - Any solid block, in any world: wood, stone, earth, glass and leaves alike.
 - Face the wall and hold forward to climb, at the speed of a ladder. Falls are forgotten while you climb or hold on.
@@ -88,7 +98,7 @@ Each section starts with `## <power key>`; everything until the next `## ` is co
 
 ## moonbound
 - The sky needn't be visible.
-- At nightfall your action bar names the moon's phase and how many nights remain until it is full.
+- At nightfall your action bar names the moon's phase and how many nights remain until it is full. Anyone can learn the same at any hour by looking at a clock in an item frame.
 
 ## smiths_mark
 - **Under a full moon:** craft at night in the Overworld, with nothing at all overhead.
@@ -99,7 +109,7 @@ Each section starts with `## <power key>`; everything until the next `## ` is co
   - **Twice per full moon.** Each moonlit item you take counts, and your action bar shows how many are left. The count is tracked on your character, so logging out or a restart doesn't reset it, and it starts over at the next full moon. After the second, crafting is ordinary until then.
   - Moonlit items must be taken one click at a time; shift-click is refused for them.
   - Taking a moonlit item calls lightning down onto the crafting table, or onto you if you crafted in your own grid, once for each moonlit enchantment it received.
-  - At nightfall your action bar names the moon's phase and how many nights remain until it is full; on a full-moon night it tells how many moonlit items are left.
+  - At nightfall your action bar names the moon's phase and how many nights remain until it is full; on a full-moon night it tells how many moonlit items are left. Anyone can learn the phase at any hour by looking at a clock in an item frame.
   - Crafter blocks never bless an item.
 
 **How many enchantments**

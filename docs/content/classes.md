@@ -14,6 +14,7 @@ title: "Classes"
 | [Herbalist](#herbalist) | 2 |
 | [Smith](#smith) | 2 |
 | [Fisherman](#fisherman) | 3 |
+| [Apothecary](#apothecary) | 3 |
 
 ## Warrior
 
@@ -92,12 +93,12 @@ title: "Classes"
 
 ## Herbalist
 
-**Icon:** `brewing_stand` · **File:** `herbalist.yml`
+**Icon:** `wheat` · **File:** `herbalist.yml`
 
 | Power | What it does |
 |---|---|
-| [Potion Master](powers.md#potion-master) | Potions you drink or throw are one level stronger and last twice as long. |
 | [Green Thumb](powers.md#green-thumb) | Each second, crops within 5 blocks (2 up or down) have a 5% chance to grow a stage, and saplings and mangrove propagules a 1% chance to grow as if bone-mealed. |
+| [Bountiful Harvest](powers.md#bountiful-harvest) | Ripe crops you break or pick drop 50% more: wheat, carrots, potatoes, beetroots, nether wart, cocoa beans, sweet berries and glow berries. |
 
 ## Smith
 
@@ -117,3 +118,13 @@ title: "Classes"
 | [Déagol's Luck](powers.md#déagols-luck) | Half your junk catches become fish. In open water, 15% of your fish catches are an extra by biome (rivers, oceans, swamps), treasure comes up twice as often (four times with the [Rune of Ulmo](cirth-runes.md)), and [rings](rings-of-power.md) come out of rivers three times as often. In oceans, 3% of fish catches are a [Note in a Bottle](provisions-and-craft.md#note-in-a-bottle). |
 | [Lake-town Kitchens](powers.md#lake-town-kitchens) | Only you can craft [Fish and Chips](provisions-and-craft.md#fish-and-chips) and [Smoked Salmon](provisions-and-craft.md#smoked-salmon). |
 | [Bright Fish of the South](powers.md#bright-fish-of-the-south) | A tropical fish in your off-hand is bait: bites come 10 seconds sooner, and one is used per catch. Eating a tropical fish gives Dolphin's Grace and Water Breathing for 30 seconds. With a water bucket in your off-hand, a tropical fish you catch comes up alive in it, as one of the 22 named varieties. |
+
+## Apothecary
+
+**Icon:** `brewing_stand` · **File:** `apothecary.yml`
+
+| Power | What it does |
+|---|---|
+| [Potion Master](powers.md#potion-master) | Potions you drink or throw are one level stronger and last twice as long. |
+| [Sparing Hand](powers.md#sparing-hand) | When a brewing stand you last loaded finishes a brew, there's a 33% chance the ingredient isn't used up. |
+| [Cordial of Imladris](powers.md#cordial-of-imladris) | Only you can craft [Miruvor](provisions-and-craft.md#miruvor). |

@@ -40,7 +40,7 @@ Shadow is numbered from 0 to 100, and it is not lost by logging out. While any l
 |---|---|
 | While a ring is on | It rises at the rate of that ring. |
 | While no ring is on | It falls by 1 every 10 seconds, so that from 100 to 0 is about 17 minutes. |
-| [Miruvor](evenstar.md#miruvor) | It falls by 15. |
+| [Miruvor](provisions-and-craft.md#miruvor) | It falls by 15. |
 | [Longbottom Pipe](mathom.md#longbottom-pipe) | It falls by 5. |
 
 | Shadow | Stage | What befalls |

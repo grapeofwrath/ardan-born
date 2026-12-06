@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
 public final class ToolUpgrades implements Listener {
     private static final List<ToolUpgrade> UPGRADES = List.of(
             new SpearOfTheHavens(), new Aeglos(), new ArkenstonePickaxe(), new HuntingBow(),
-            new PhialOfGaladriel(), new HornOfGondor(), new Miruvor(), new ScimitarOfIsengard(),
+            new PhialOfGaladriel(), new HornOfGondor(), new BridleOfAsfaloth(), new ScimitarOfIsengard(),
             new AxeOfAzaghal(), new NetOfTheHavens(), new BreathOfManwe(), new BowOfTheGaladhrim(), new Hithlain(),
             new Sting(), new LongbottomPipe(), new Orcrist(), new Anduril(), new Hadhafang(), new OrcDraught(),
             new SkinChangersClaw(), new SpearOfTheMark(), new BardingOfTheMark());
@@ -50,6 +50,7 @@ public final class ToolUpgrades implements Listener {
             if (upgrade instanceof PhialOfGaladriel phial) phial.start(plugin);
             if (upgrade instanceof HornOfGondor horn) horn.start(plugin);
             if (upgrade instanceof BardingOfTheMark barding) barding.start(plugin);
+            if (upgrade instanceof BridleOfAsfaloth bridle) bridle.start(plugin);
         }
         Bukkit.getPluginManager().registerEvents(new ToolUpgrades(), plugin);
     }

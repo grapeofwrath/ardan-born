@@ -5,7 +5,7 @@ import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.Ores;
 import dev.grapeofwrath.ardanborn.adornments.AdornmentEffects;
-import dev.grapeofwrath.ardanborn.weapons.Miruvor;
+import dev.grapeofwrath.ardanborn.items.lore.Miruvor;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
