@@ -26,7 +26,6 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -41,13 +40,13 @@ import java.util.Map;
 import java.util.UUID;
 
 /// Helmet: sneak and right-click with a pickaxe to sense the ores around you. They glow through the
-/// stone for you alone, for 30 seconds or until you step away. Mined ore stops glowing. Dwarves sense further.
+/// stone for you alone for 10 seconds, however you stand, look or move. Mined ore stops glowing. Dwarves sense further.
 public final class OreSenseEffect implements SetEffect, Listener {
     private static final int DIAMOND_RADIUS = 8;
     private static final int NETHERITE_RADIUS = 12;
     private static final int DWARF_BONUS = 4;
     private static final int MAX_MARKS = 256;
-    private static final long SHOW_TICKS = 600;
+    private static final long SHOW_TICKS = 200;
     private static final long COOLDOWN_MS = 60_000;
 
     private static final Map<Material, Color> COLORS = Map.ofEntries(
@@ -177,13 +176,6 @@ public final class OreSenseEffect implements SetEffect, Listener {
                 if (mark != null) mark.remove();
             }
         }
-    }
-
-    // Looking around is fine; stepping away ends the sense.
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onMove(PlayerMoveEvent event) {
-        if (active.isEmpty() || !event.hasChangedPosition()) return;
-        clear(event.getPlayer().getUniqueId());
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
