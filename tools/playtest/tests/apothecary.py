@@ -91,6 +91,31 @@ speed = r("attribute @e[tag=h,limit=1] minecraft:movement_speed modifier value g
 ok("0.15" not in speed, "plain saddle: no bonus", speed)
 unhorse()
 
+
+def ford(ancestry):
+    """Rides a bridled horse into a pool 9 deep for 6 seconds; whether the rider is still on, and the horse's height."""
+    heritage(ancestry)
+    # Built up from the ground: the flat world ends at -64.
+    r("kill @e[tag=h]", "fill 18 -61 18 28 -51 28 glass", "fill 19 -60 19 27 -52 27 water")
+    hold("bridle_of_asfaloth")
+    r('summon horse 23.5 -60 23.5 {Tags:["h"],Tame:1b,Health:30f}',
+      f"item replace entity @e[tag=h,limit=1] saddle from entity {P} hotbar.0",
+      f"tp {P} 23.5 -59 23.5", f"ride {P} mount @e[tag=h,limit=1]")
+    nap(6)
+    on = "passed" in r(f"execute as {P} on vehicle if entity @s[tag=h]")
+    y = num(r("data get entity @e[tag=h,limit=1] Pos[1]"), r"data: (-?[\d.]+)")
+    r(f"ride {P} dismount", "kill @e[tag=h]", "fill 18 -61 18 28 -51 28 air", "fill 18 -61 18 28 -61 28 grass_block")
+    here()
+    return on, y
+
+
+on, y = ford("peredhil")
+ok(on, "Peredhil kept on a bridled horse in deep water")
+ok(y is not None and y > -57, "and the horse swims up", f"y {y}")
+on, _ = ford("human")
+ok(not on, "anyone else is thrown, as in vanilla")
+heritage("human")
+
 # ------------------------------------------------------------------ Map of Moon-letters
 sect("Map of Moon-letters")
 
