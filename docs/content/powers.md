@@ -404,10 +404,10 @@ Used by [Apothecary](classes.md#apothecary)
 
 ### Déagol's Luck
 
-Half your junk catches become fish. In open water, 15% of your fish catches are an extra by biome (rivers, oceans, swamps), treasure comes up twice as often (four times with the [Rune of Ulmo](cirth-runes.md)), and [rings](rings-of-power.md) come out of rivers three times as often. In oceans, 3% of fish catches are a [Note in a Bottle](provisions-and-craft.md#note-in-a-bottle).
+Half your junk catches become fish. In open water, 15% of your fish catches are an extra by biome (rivers, oceans, swamps), treasure comes up twice as often (four times with the [Rune of Ulmo](cirth-runes.md)), and [rings](rings-of-power.md) come out of rivers three times as often. In oceans, 3% of fish catches are a [Note in a Bottle](provisions-and-craft.md#note-in-a-bottle). Under a full moon and open sky, 10% of fish catches are enchanted books, and a third of these hold an enchantment up to 5 levels above its maximum (twice per full moon).
 
 - Junk is rerolled anywhere you fish; the extras, treasure and Notes in a Bottle need [open water](https://minecraft.wiki/w/Fishing#Open_water), as vanilla treasure does.
-- Only fish are turned into extras, a Note or treasure; treasure and junk stay as they are.
+- Only fish are turned into extras, full-moon books, a Note or treasure; treasure and junk stay as they are.
 - Extras, one roll of 15% of fish catches, by the biome where the hook lies:
 
   | Biome | Extras (chance among them) |
@@ -418,6 +418,20 @@ Half your junk catches become fish. In open water, 15% of your fish catches are 
 
 - None of the extras are in vanilla's fishing loot. Other biomes have no extras.
 - A [Rune of Anor](cirth-runes.md) cooks the cod and salmon, and dries the kelp.
+- **Under a full moon:** fish at night in the Overworld, with nothing at all above you, and your hook in open water.
+  - 10% of fish catches become enchanted books, rolled before the extras and Notes. A third of these hold one enchantment from 1 to 5 levels above its vanilla maximum, lower levels likelier; the rest are the books vanilla treasure gives.
+  - Quick Charge, Lure and Swift Sneak stop at V. Depth Strider is never drawn, as nothing above III does more.
+  - **Twice per full moon.** After the second, the books are ordinary until the next full moon. The count is kept on your character, so logging out or a restart doesn't reset it, and it is apart from the Smith's.
+  - Lightning falls on your bobber when an above-max book comes up. It burns nothing and harms no one.
+  - At nightfall your action bar names the moon's phase and how many nights remain until it is full; on a full-moon night it tells how many above-max books are left.
+  - An anvil keeps levels above the maximum, and never costs more than 39 levels for them.
+
+  | Rarity | Weight (chance each) | Enchantments |
+  |---|---|---|
+  | Common | 10 (5.9%) | Efficiency, Sharpness, Power, Quick Charge, Impaling, Density, Lunge, Lure, Protection |
+  | Uncommon | 5 (3.0%) | Unbreaking, Smite, Bane of Arthropods, Knockback, Punch, Piercing, Loyalty, Breach, Luck of the Sea, Fire Protection, Feather Falling, Projectile Protection |
+  | Rare | 2 (1.2%) | Fire Aspect, Sweeping Edge, Riptide, Wind Burst, Blast Protection, Respiration, Frost Walker |
+  | Very rare | 1 (0.6%) | Fortune, Looting, Thorns, Soul Speed, Swift Sneak |
 
 Used by [Fisherman](classes.md#fisherman)
 
@@ -554,6 +568,7 @@ Only you can inscribe [Cirth runes](cirth-runes.md). Twice per full moon, a tool
   - Taking a moonlit item calls lightning down onto the crafting table, or onto you if you crafted in your own grid, once for each moonlit enchantment it received.
   - At nightfall your action bar names the moon's phase and how many nights remain until it is full; on a full-moon night it tells how many moonlit items are left. Anyone can learn the phase at any hour by looking at a clock in an item frame.
   - Crafter blocks never bless an item.
+  - An anvil keeps moonlit levels, also when merging with a book or item of the same enchantment, and never costs more than 39 levels for them.
 
 **How many enchantments**
 

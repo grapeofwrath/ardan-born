@@ -1,6 +1,7 @@
 package dev.grapeofwrath.ardanborn.heritage;
 
 import dev.grapeofwrath.ardanborn.Keys;
+import dev.grapeofwrath.ardanborn.heritage.powers.fisherman.DeagolsLuck;
 import dev.grapeofwrath.ardanborn.heritage.powers.smith.SmithsMark;
 import dev.grapeofwrath.ardanborn.items.Notices;
 import net.kyori.adventure.text.Component;
@@ -13,9 +14,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 
-/// Those whose powers answer to the moon (Smith's Mark, Moonbound) are told at nightfall what moon is rising and how
+import java.util.ArrayList;
+import java.util.List;
+
+/// Those whose powers answer to the moon (Smith's Mark, Déagol's Luck, Moonbound) are told at nightfall what moon is rising and how
 /// many nights remain until it is full. Once a night: the night is kept on the player, and shared by both powers, so
-/// one who has both is told once.
+/// one who has several is told once.
 public final class MoonSense {
     private static final NamespacedKey TOLD = Keys.key("moon_told");
     private static final String BEORNING_POWER = "moonbound";
@@ -46,16 +50,27 @@ public final class MoonSense {
                     + (nights == 1 ? "Full tomorrow night." : "Full in " + nights + " nights.");
         }
         boolean beorning = PlayerHeritage.has(p, BEORNING_POWER);
-        String bear = "The moon is full, and the bear awakes.";
-        if (!SmithsMark.isSmith(p)) return bear;
-        int left = SmithsMark.moonlitLeftTonight(p);
-        String forge = switch (left) {
-            case 0 -> beorning ? "The moon has no more to give your work this night."
-                    : "The moon is full, but it has no more to give your work this night.";
+        boolean smith = SmithsMark.isSmith(p);
+        boolean fisherman = DeagolsLuck.isFisherman(p);
+        int works = smith ? SmithsMark.moonlitLeftTonight(p) : -1;
+        int books = fisherman ? DeagolsLuck.booksLeftTonight(p) : -1;
+        // A single gift, already spent, with no bear to speak first.
+        if (!beorning && smith != fisherman && (works == 0 || books == 0)) {
+            return smith ? "The moon is full, but it has no more to give your work this night."
+                    : "The moon is full, but the water has no more to give this night.";
+        }
+        List<String> lines = new ArrayList<>();
+        lines.add(beorning ? "The moon is full, and the bear awakes." : "The moon is full.");
+        if (smith) lines.add(switch (works) {
+            case 0 -> "The moon has no more to give your work this night.";
             case 1 -> "One work of moonlight remains to you tonight.";
-            default -> (left == 2 ? "Two" : String.valueOf(left)) + " works of moonlight remain to you tonight.";
-        };
-        if (beorning) return bear + " " + forge;
-        return left == 0 ? forge : "The moon is full. " + forge;
+            default -> (works == 2 ? "Two" : String.valueOf(works)) + " works of moonlight remain to you tonight.";
+        });
+        if (fisherman) lines.add(switch (books) {
+            case 0 -> "The water has no more to give this night.";
+            case 1 -> "One book of moonlight remains to you in the water tonight.";
+            default -> (books == 2 ? "Two" : String.valueOf(books)) + " books of moonlight remain to you in the water tonight.";
+        });
+        return String.join(" ", lines);
     }
 }

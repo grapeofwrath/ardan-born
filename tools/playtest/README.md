@@ -41,6 +41,7 @@ python3 tools/playtest/tests/items.py
 | `lore.py` | The 1.1 additions: new adornments, runes, provisions and relics, and the new loot places (about 20 minutes) |
 | `fisher.py` | The 1.2 additions: Teleri underwater, the Great Eagle's lift and Sky-lance, the Fisherman, the new items and the Rune of Anor (about 10 minutes) |
 | `apothecary.py` | The Apothecary's Sparing Hand, Bountiful Harvest, the Bridle of Asfaloth and the Map of Moon-letters (about 5 minutes) |
+| `moon.py` | The Fisherman's full-moon books, and the anvil keeping levels above the maximum (about 10 minutes) |
 
 - Each script starts with `from playtest import *` (`tests/playtest.py`: RCON, the client and the checks). Two helpers differ in name from the commands they run, since `in` and `class` are Python keywords: `xdo` sends xdotool actions and `set_class` sets the class.
 - Run one at a time, and leave the client alone meanwhile: they move its mouse. Each ends with the counts and a list of failures.

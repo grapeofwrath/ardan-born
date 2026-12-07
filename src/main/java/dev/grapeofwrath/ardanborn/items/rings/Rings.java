@@ -2,6 +2,7 @@ package dev.grapeofwrath.ardanborn.items.rings;
 
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
+import dev.grapeofwrath.ardanborn.heritage.MoonlitEnchantments;
 import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import dev.grapeofwrath.ardanborn.heritage.powers.fisherman.DeagolsLuck;
 import dev.grapeofwrath.ardanborn.items.UniqueRelics;
@@ -165,6 +166,7 @@ public final class Rings implements Listener {
     public void onFish(PlayerFishEvent event) {
         if (event.getState() != PlayerFishEvent.State.CAUGHT_FISH) return;
         if (!(event.getCaught() instanceof Item caught)) return;
+        if (MoonlitEnchantments.isAboveMax(caught.getItemStack())) return; // a Fisherman's moonlit book stays
         FishHook hook = event.getHook();
         if (!hook.isInOpenWater()) return;
         String biome = hook.getLocation().getBlock().getBiome().getKey().getKey();

@@ -1,16 +1,29 @@
 package dev.grapeofwrath.ardanborn.heritage.powers.fisherman;
 
+import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.heritage.BasePower;
 import dev.grapeofwrath.ardanborn.heritage.Hooks;
+import dev.grapeofwrath.ardanborn.heritage.MoonSense;
+import dev.grapeofwrath.ardanborn.heritage.MoonlitEnchantments;
+import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
+import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
 import dev.grapeofwrath.ardanborn.items.lore.LoreItems;
 import dev.grapeofwrath.ardanborn.items.lore.NoteInABottle;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.FishHook;
 import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.EnchantmentStorageMeta;
+import org.bukkit.persistence.PersistentDataType;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -20,7 +33,8 @@ import java.util.concurrent.ThreadLocalRandom;
 /// Fisherman: it was a fisherman, Déagol, who drew the One Ring out of the Anduin.
 ///
 /// Here: half the junk comes back as fish, and in open water some fish are something of the water instead
-/// (and in the sea, now and then, a Note in a Bottle). Treasure twice as often is rolled with the Rune of
+/// (and in the sea, now and then, a Note in a Bottle). Under a full moon some are enchanted books, and twice that
+/// night a book holds an enchantment beyond its maximum. Treasure twice as often is rolled with the Rune of
 /// Ulmo in RuneEffects, and rings from rivers three times as often in Rings. Runs first of the fishing
 /// handlers, so the Rune of Anor cooks what this brings up.
 public final class DeagolsLuck extends BasePower {
@@ -30,6 +44,15 @@ public final class DeagolsLuck extends BasePower {
     private static final double JUNK_TO_FISH = 0.5;
     private static final double EXTRA_CHANCE = 0.15;
     private static final double NOTE_CHANCE = 0.03;
+    /// Under a full moon: how many fish catches are books, and how many of those are moonlit.
+    private static final double BOOK_CHANCE = 0.10;
+    private static final double MOONLIT_BOOK_CHANCE = 1.0 / 3;
+    /// Moonlit books a player may catch each full moon.
+    public static final int BOOKS_PER_FULL_MOON = 2;
+    /// Kept on the player, so relogging or a restart doesn't reset the count: the day of the full moon they last
+    /// caught a moonlit book under, and how many that night.
+    private static final NamespacedKey BOOK_DAY = Keys.key("moonlit_book_day");
+    private static final NamespacedKey BOOK_COUNT = Keys.key("moonlit_book_count");
 
     /// Vanilla's fishing junk. A fishing rod is junk only if it's unenchanted (else it's treasure).
     private static final Set<Material> JUNK = EnumSet.of(Material.LILY_PAD, Material.LEATHER_BOOTS,
@@ -54,12 +77,27 @@ public final class DeagolsLuck extends BasePower {
 
     public DeagolsLuck() {
         super(ID, "Déagol's Luck",
-                "It was a fisherman who drew the One Ring out of the Anduin. In open water 15% of your catches are something of the water where your hook lies. Treasure comes up twice as often, half the junk returns as fish, and rings come out of the rivers three times as often. In the open sea, 3% of your catches are a Note in a Bottle.");
+                "It was a fisherman who drew the One Ring out of the Anduin. In open water 15% of your catches are something of the water where your hook lies. Treasure comes up twice as often, half the junk returns as fish, and rings come out of the rivers three times as often. In the open sea, 3% of your catches are a Note in a Bottle. And on the night of a full moon, beneath the open sky, 10% of your catches are enchanted books, and a third of these hold an enchantment beyond its usual maximum by up to 5 levels, though the moon gives no more than two such books in a night.");
+    }
+
+    @Override
+    public void tick(Player p) {
+        MoonSense.tellAtNightfall(p);
+    }
+
+    /** Whether a player has Déagol's Luck (the Fisherman class). */
+    public static boolean isFisherman(Player player) {
+        return PlayerHeritage.has(player, ID);
+    }
+
+    /** Moonlit books this player may still catch tonight. */
+    public static int booksLeftTonight(Player p) {
+        return Math.max(0, BOOKS_PER_FULL_MOON - caughtTonight(p));
     }
 
     @Override
     public void hooks(Hooks hooks) {
-        hooks.on(PlayerFishEvent.class, EventPriority.LOWEST, true, PlayerFishEvent::getPlayer, (_, e) -> {
+        hooks.on(PlayerFishEvent.class, EventPriority.LOWEST, true, PlayerFishEvent::getPlayer, (p, e) -> {
             if (e.getState() != PlayerFishEvent.State.CAUGHT_FISH || !(e.getCaught() instanceof Item caught)) return;
             ThreadLocalRandom random = ThreadLocalRandom.current();
             ItemStack catchStack = caught.getItemStack();
@@ -69,6 +107,12 @@ public final class DeagolsLuck extends BasePower {
             }
             FishHook hook = e.getHook();
             if (!hook.isInOpenWater() || !FISH.contains(catchStack.getType())) return;
+            if (MoonlitEnchantments.underFullMoon(p) && random.nextDouble() < BOOK_CHANCE) {
+                boolean moonlit = booksLeftTonight(p) > 0 && random.nextDouble() < MOONLIT_BOOK_CHANCE;
+                caught.setItemStack(moonlit ? moonlitBook(random) : ordinaryBook(random));
+                if (moonlit) onMoonlitBook(p, hook);
+                return;
+            }
             String biome = hook.getLocation().getBlock().getBiome().getKey().getKey();
             if (biome.contains("ocean") && ItemPower.enabled(NoteInABottle.ID) && random.nextDouble() < NOTE_CHANCE) {
                 caught.setItemStack(LoreItems.create(NoteInABottle.ID));
@@ -82,6 +126,45 @@ public final class DeagolsLuck extends BasePower {
             Extra extra = pick(extras, random);
             caught.setItemStack(ItemStack.of(extra.type(), random.nextInt(1, extra.max() + 1)));
         });
+    }
+
+    private static long today(Player p) {
+        return p.getWorld().getFullTime() / 24000L;
+    }
+
+    private static int caughtTonight(Player p) {
+        var pdc = p.getPersistentDataContainer();
+        Long day = pdc.get(BOOK_DAY, PersistentDataType.LONG);
+        if (day == null || day != today(p)) return 0;
+        return pdc.getOrDefault(BOOK_COUNT, PersistentDataType.INTEGER, 0);
+    }
+
+    /// Counts the book toward tonight's limit, and lightning falls on the bobber: only the effect, it burns
+    /// nothing and harms no one.
+    private static void onMoonlitBook(Player p, FishHook hook) {
+        int caught = caughtTonight(p) + 1;
+        var pdc = p.getPersistentDataContainer();
+        pdc.set(BOOK_DAY, PersistentDataType.LONG, today(p));
+        pdc.set(BOOK_COUNT, PersistentDataType.INTEGER, caught);
+        int left = BOOKS_PER_FULL_MOON - caught;
+        Notices.actionBar(p, Component.text(left > 0
+                ? "The moon is upon the water. " + left + " more tonight."
+                : "The moon has no more to give the water this night.", NamedTextColor.AQUA));
+        hook.getWorld().strikeLightningEffect(hook.getLocation());
+    }
+
+    /// A book of one enchantment from the moonlit table, 1 to 5 levels above its maximum.
+    private static ItemStack moonlitBook(ThreadLocalRandom random) {
+        Enchantment chosen = MoonlitEnchantments.drawAny(random);
+        ItemStack book = ItemStack.of(Material.ENCHANTED_BOOK);
+        book.editMeta(EnchantmentStorageMeta.class,
+                meta -> meta.addStoredEnchant(chosen, MoonlitEnchantments.rollLevel(random, chosen), true));
+        return book;
+    }
+
+    /// A book as vanilla fishing treasure makes them.
+    private static ItemStack ordinaryBook(ThreadLocalRandom random) {
+        return Bukkit.getItemFactory().enchantWithLevels(ItemStack.of(Material.BOOK), 30, true, random);
     }
 
     private static boolean isJunk(ItemStack item) {

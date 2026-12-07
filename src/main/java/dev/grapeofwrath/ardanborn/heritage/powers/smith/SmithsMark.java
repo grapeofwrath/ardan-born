@@ -5,7 +5,7 @@ import dev.grapeofwrath.ardanborn.heritage.BasePower;
 import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import dev.grapeofwrath.ardanborn.heritage.Hooks;
 import dev.grapeofwrath.ardanborn.heritage.MoonSense;
-import dev.grapeofwrath.ardanborn.heritage.Powers;
+import dev.grapeofwrath.ardanborn.heritage.MoonlitEnchantments;
 import dev.grapeofwrath.ardanborn.items.Notices;
 import net.kyori.adventure.text.Component;
 import dev.grapeofwrath.ardanborn.items.Effects;
@@ -18,7 +18,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Tag;
-import org.bukkit.World;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
@@ -30,7 +29,6 @@ import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -46,31 +44,8 @@ public final class SmithsMark extends BasePower {
             Tag.ITEMS_ENCHANTABLE_MACE, Tag.ITEMS_ENCHANTABLE_TRIDENT, Tag.ITEMS_ENCHANTABLE_LUNGE,
             Tag.ITEMS_ENCHANTABLE_FISHING);
 
-    /// The full-moon enchantments and how likely each is: 10 common, 5 uncommon, 2 rare, 1 very rare.
-    /// Only enchantments with levels are here (no Silk Touch, Mending, Infinity…), since every one is
-    /// rolled above its vanilla maximum. Only those that fit the crafted item are drawn from.
-    private static final Map<Enchantment, Integer> WEIGHTS = new LinkedHashMap<>();
-    static {
-        for (Enchantment e : List.of(Enchantment.EFFICIENCY, Enchantment.SHARPNESS, Enchantment.POWER,
-                Enchantment.QUICK_CHARGE, Enchantment.IMPALING, Enchantment.DENSITY, Enchantment.LUNGE,
-                Enchantment.LURE)) WEIGHTS.put(e, 10);
-        for (Enchantment e : List.of(Enchantment.UNBREAKING, Enchantment.SMITE, Enchantment.BANE_OF_ARTHROPODS,
-                Enchantment.KNOCKBACK, Enchantment.PUNCH, Enchantment.PIERCING, Enchantment.LOYALTY,
-                Enchantment.BREACH, Enchantment.LUCK_OF_THE_SEA)) WEIGHTS.put(e, 5);
-        for (Enchantment e : List.of(Enchantment.FIRE_ASPECT, Enchantment.SWEEPING_EDGE, Enchantment.RIPTIDE,
-                Enchantment.WIND_BURST)) WEIGHTS.put(e, 2);
-        for (Enchantment e : List.of(Enchantment.FORTUNE, Enchantment.LOOTING)) WEIGHTS.put(e, 1);
-    }
-
     /// How many enchantments a moonlit item gets, by weight: usually one, rarely two, very rarely three.
     private static final int[] COUNT_WEIGHTS = {0, 89, 10, 1};
-
-    /// Moonlit levels run from one above the vanilla maximum up to this many above it.
-    private static final int LEVELS_ABOVE_MAX = 5;
-    /// Lower tops where higher levels break the item: Quick Charge above V can't load a crossbow, and
-    /// Lure that high stops fish biting.
-    private static final Map<Enchantment, Integer> LEVEL_CAPS = Map.of(
-            Enchantment.QUICK_CHARGE, 5, Enchantment.LURE, 5);
 
     /// Moonlit items a player may forge each full moon.
     private static final int PER_FULL_MOON = 2;
@@ -119,11 +94,7 @@ public final class SmithsMark extends BasePower {
 
     /// Whether an item carries a moonlit enchantment: any level above the vanilla maximum.
     private static boolean isMoonlit(@Nullable ItemStack item) {
-        if (item == null || item.isEmpty()) return false;
-        for (Map.Entry<Enchantment, Integer> entry : item.getEnchantments().entrySet()) {
-            if (entry.getValue() > entry.getKey().getMaxLevel()) return true;
-        }
-        return false;
+        return MoonlitEnchantments.isAboveMax(item);
     }
 
     /// Runs after RecipeGuardListener, which may have cleared the result. Changing the result slot
@@ -134,7 +105,7 @@ public final class SmithsMark extends BasePower {
                 e -> e.getView().getPlayer() instanceof Player p ? p : null, (p, e) -> {
                     ItemStack result = e.getInventory().getResult();
                     if (result == null || result.isEmpty()) return;
-                    if (!underFullMoon(p) || !isToolOrWeapon(result) || forgedTonight(p) >= PER_FULL_MOON) return;
+                    if (!MoonlitEnchantments.underFullMoon(p) || !isToolOrWeapon(result) || forgedTonight(p) >= PER_FULL_MOON) return;
                     ItemStack marked = result.clone();
                     if (addMoonlitEnchantment(p, marked)) e.getInventory().setResult(veil(marked));
                 });
@@ -163,7 +134,7 @@ public final class SmithsMark extends BasePower {
         Notices.actionBar(player, Component.text(left > 0
                 ? "The moon is upon your work. " + left + " more tonight."
                 : "The moon has no more to give this night.", NamedTextColor.AQUA));
-        strikeWorkplace(e, player, moonlitCount(revealed));
+        strikeWorkplace(e, player, MoonlitEnchantments.aboveMaxCount(revealed));
     }
 
     /// The preview hides its enchantments (the glint still shows) and says so; the item as rolled is
@@ -188,15 +159,6 @@ public final class SmithsMark extends BasePower {
         return bytes == null ? null : ItemStack.deserializeBytes(bytes);
     }
 
-    /// How many of an item's enchantments are above their vanilla maximum.
-    private static int moonlitCount(ItemStack item) {
-        int count = 0;
-        for (Map.Entry<Enchantment, Integer> entry : item.getEnchantments().entrySet()) {
-            if (entry.getValue() > entry.getKey().getMaxLevel()) count++;
-        }
-        return count;
-    }
-
     /// Lightning falls on the crafting table (or on the Smith, crafting from their own grid), once for
     /// each moonlit enchantment. Only the effect: it burns nothing and harms no one.
     private static void strikeWorkplace(CraftItemEvent e, Player player, int strikes) {
@@ -215,28 +177,16 @@ public final class SmithsMark extends BasePower {
         return false;
     }
 
-    /// Night of a full moon in the Overworld, with nothing between you and the sky.
-    private static boolean underFullMoon(Player p) {
-        World world = p.getWorld();
-        if (world.getEnvironment() != World.Environment.NORMAL) return false;
-        long time = world.getTime();
-        if (time < 13000 || time > 23000) return false;
-        if (Powers.moonPhase(world) != 0) return false; // phase 0 = full moon
-        return p.getLocation().getBlock().getLightFromSky() == 15;
-    }
-
     private static boolean addMoonlitEnchantment(Player p, ItemStack item) {
         Random random = new Random(Objects.hash(p.getUniqueId(), today(p), item.getType(), forgedTonight(p)));
 
-        int wanted = pickWeighted(random, COUNT_WEIGHTS);
+        int wanted = MoonlitEnchantments.pickWeighted(random, COUNT_WEIGHTS);
         boolean added = false;
         for (int i = 0; i < wanted; i++) {
             Enchantment chosen = drawEnchantment(random, item);
             if (chosen == null) break; // nothing else fits
-            int min = chosen.getMaxLevel() + 1;
-            int max = Math.min(chosen.getMaxLevel() + LEVELS_ABOVE_MAX, LEVEL_CAPS.getOrDefault(chosen, Integer.MAX_VALUE));
             // Unsafe: these levels are beyond what the game allows normally.
-            item.addUnsafeEnchantment(chosen, min + pickWeighted(random, descendingWeights(max - min + 1)));
+            item.addUnsafeEnchantment(chosen, MoonlitEnchantments.rollLevel(random, chosen));
             added = true;
         }
         return added;
@@ -247,7 +197,7 @@ public final class SmithsMark extends BasePower {
     private static @Nullable Enchantment drawEnchantment(Random random, ItemStack item) {
         List<Enchantment> options = new ArrayList<>();
         List<Integer> weights = new ArrayList<>();
-        for (Map.Entry<Enchantment, Integer> entry : WEIGHTS.entrySet()) {
+        for (Map.Entry<Enchantment, Integer> entry : MoonlitEnchantments.WEIGHTS.entrySet()) {
             Enchantment ench = entry.getKey();
             if (!ench.canEnchantItem(item) || item.getEnchantmentLevel(ench) > ench.getMaxLevel()) continue;
             boolean conflicts = item.getEnchantments().keySet().stream()
@@ -257,26 +207,6 @@ public final class SmithsMark extends BasePower {
             weights.add(entry.getValue());
         }
         if (options.isEmpty()) return null;
-        return options.get(pickWeighted(random, weights.stream().mapToInt(Integer::intValue).toArray()));
-    }
-
-    /// The index of one entry, each as likely as its weight.
-    private static int pickWeighted(Random random, int[] weights) {
-        int total = 0;
-        for (int w : weights) total += w;
-        int roll = random.nextInt(total);
-        for (int i = 0; i < weights.length; i++) {
-            roll -= weights[i];
-            if (roll < 0) return i;
-        }
-        return weights.length - 1;
-    }
-
-    /// Weights n, n-1 … 1, so the lowest level is likeliest. E.g. Fortune IV–VIII: IV is 5 times as
-    /// likely as VIII.
-    private static int[] descendingWeights(int n) {
-        int[] weights = new int[n];
-        for (int i = 0; i < n; i++) weights[i] = n - i;
-        return weights;
+        return options.get(MoonlitEnchantments.pickWeighted(random, weights.stream().mapToInt(Integer::intValue).toArray()));
     }
 }
