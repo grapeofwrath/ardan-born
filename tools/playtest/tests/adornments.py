@@ -373,27 +373,47 @@ r("kill @e[tag=v]")
 sect("loot")
 bare()
 r("kill @e[type=item]", f"tp {P} 0.5 -60 0.5", "gamerule max_block_modifications 100000")
-total = 0
-rounds = 6
-for _ in range(rounds):
-    r('fill 8 -60 8 17 -51 12 chest{LootTable:"minecraft:chests/desert_pyramid"}')
-    r("fill 8 -60 8 17 -51 12 air destroy")
-    nap(1)
-    total += cnt('@e[type=item,nbt={Item:{id:"minecraft:nautilus_shell"}}]')
-    r("kill @e[type=item]")
-prop(total / (500 * rounds), .03, 500 * rounds, f"desert temple chests ({total})")
-r('fill 8 -60 8 17 -51 12 chest{LootTable:"minecraft:chests/simple_dungeon"}', "fill 8 -60 8 17 -51 12 air destroy")
-nap(1)
-ok(cnt('@e[type=item,nbt={Item:{id:"minecraft:nautilus_shell",components:{"minecraft:custom_data":{}}}}]') == 0,
-   "none in dungeons")
-r("kill @e[type=item]")
-for kind, p, kills in (("elder_guardian", .1, 120), ("wither_skeleton", .0025, 300), ("evoker", .01, 300)):
+def chests(table, rounds):
+    """Adornments from rounds of 500 chests of a loot table."""
+    total = 0
+    for _ in range(rounds):
+        r(f'fill 8 -60 8 17 -51 12 chest{{LootTable:"minecraft:{table}"}}')
+        r("fill 8 -60 8 17 -51 12 air destroy")
+        nap(1)
+        total += cnt('@e[type=item,nbt={Item:{id:"minecraft:nautilus_shell",components:{"minecraft:custom_data":{}}}}]')
+        r("kill @e[type=item]")
+    return total
+
+
+for table, p, rounds in (("chests/desert_pyramid", .12, 3), ("chests/simple_dungeon", .06, 3),
+                         ("chests/end_city_treasure", .10, 2)):
+    got = chests(table, rounds)
+    prop(got / (500 * rounds), p, 500 * rounds, f"{table} ({got})")
+ok(chests("chests/village/village_plains_house", 1) == 0, "none in village houses")
+for kind, p, kills, nbt in (("elder_guardian", .35, 120, ""), ("wither_skeleton", .01, 400, ""),
+                            ("evoker", .08, 200, ""), ("pillager", .06, 300, ",PatrolLeader:1b"),
+                            ("pillager", 0, 100, ""), ("vindicator", .03, 300, ""), ("breeze", .03, 300, ""),
+                            ("skeleton", 0, 100, "")):
     for _ in range(kills):
-        mob(kind, hp=1, max=1)
+        mob(kind, hp=1, max=1, nbt=nbt)
         r(f"damage @e[tag=v,limit=1] 1000 minecraft:player_attack by {P}")
     nap(1.5)
-    got = cnt('@e[type=item,nbt={Item:{id:"minecraft:nautilus_shell"}}]') + inv()
-    prop(got / kills, p, kills, f"{kind} ({got} of {kills})")
+    got = cnt('@e[type=item,nbt={Item:{id:"minecraft:nautilus_shell",components:{"minecraft:custom_data":{}}}}]') + inv()
+    if p:
+        prop(got / kills, p, kills, f"{kind}{' leader' if nbt else ''} ({got} of {kills})")
+    else:
+        ok(got == 0, f"{kind} not leading a patrol: none ({got} of {kills})")
     r("kill @e[type=item]", f"kill @e[type={kind}]", f"clear {P}", "kill @e[type=vex]")
+# Skeleton horsemen: a skeleton riding a skeleton horse.
+kills = 150
+for _ in range(kills):
+    r("kill @e[tag=v]")
+    r('summon skeleton_horse 0.5 -60 4.5 {Tags:["v"],NoAI:1b,Silent:1b,Passengers:[{id:"minecraft:skeleton",'
+      'Tags:["v","rider"],NoAI:1b,Silent:1b,Health:1f}]}')
+    r(f"damage @e[tag=rider,limit=1] 1000 minecraft:player_attack by {P}")
+nap(1.5)
+got = cnt('@e[type=item,nbt={Item:{id:"minecraft:nautilus_shell",components:{"minecraft:custom_data":{}}}}]') + inv()
+prop(got / kills, .10, kills, f"skeleton horsemen ({got} of {kills})")
+r("kill @e[type=item]", "kill @e[tag=v]")
 r(f"clear {P}")
 summary()

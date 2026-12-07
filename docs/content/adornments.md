@@ -9,12 +9,20 @@ They cannot be crafted. Wherever one is found, it may be any of them.
 
 | Where | Chance |
 |---|---|
-| Chests of woodland mansions, desert temples, jungle temples, pillager outposts and igloos, the treasure of shipwrecks and of buried caches, and the great ruins under the sea | 3% each chest |
-| Chests of ruined portals | 1% each chest |
-| Vaults of trial chambers, ominous or not | 3% each opening |
-| Elder guardians and Wardens slain by a player | 10% |
-| Piglin brutes, and evokers that belong to no raid, slain by a player | 1% |
-| Wither skeletons slain by a player | 0.25% |
+| Chests of woodland mansions, desert temples, jungle temples, pillager outposts and igloos, the treasure of shipwrecks and of buried caches, and the great ruins under the sea | 12% each chest |
+| Treasure chests of end cities | 10% each chest |
+| Chests of ruined portals, dungeons and the small ruins under the sea | 6% each chest |
+| Vaults of trial chambers | 12% each opening |
+| Ominous vaults of trial chambers | 15% each opening |
+| Suspicious sand and gravel, brushed | 4% each block |
+| The Ender Dragon, slain by a player | 75% |
+| The Wither, slain by a player | 50% |
+| Elder guardians and Wardens slain by a player | 35% |
+| Skeleton horsemen (the riders of a skeleton horse trap) slain by a player | 10% |
+| Piglin brutes, and evokers that belong to no raid, slain by a player | 8% |
+| The leaders of pillager patrols, slain by a player | 6% |
+| Vindicators that belong to no raid, and breezes, slain by a player | 3% |
+| Wither skeletons slain by a player | 1% |
 
 The [servants](rings-of-power.md#betrayal) sent by a ring leave none behind.
 
