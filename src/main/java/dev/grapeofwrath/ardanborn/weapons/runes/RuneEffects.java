@@ -12,6 +12,7 @@ import dev.grapeofwrath.ardanborn.weapons.ArkenstonePickaxe;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
+import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -108,10 +109,16 @@ public final class RuneEffects implements Listener {
             Material.KELP, Material.DRIED_KELP);
     private static final List<Material> TREASURE = List.of(Material.BOW, Material.BOOK, Material.FISHING_ROD,
             Material.NAME_TAG, Material.NAUTILUS_SHELL, Material.SADDLE);
-    private static final double SEEKING_RANGE = 4;
+    /// Seeking: an arrow feels for monsters all around it this close...
+    private static final double SEEKING_NEAR = 4;
+    /// ...and further off within a cone along its path, as far as it will fly in this many ticks. A
+    /// full-draw arrow moves 3 blocks a tick, so a fixed short reach gave it only a tick or two to turn.
+    private static final double SEEKING_LOOKAHEAD_TICKS = 4;
+    /// Cosine of the cone's half-angle (35°).
+    private static final double SEEKING_CONE = Math.cos(Math.toRadians(35));
     private static final int SEEKING_TICKS = 60;
     /// How far an arrow turns toward its mark each tick.
-    private static final double SEEKING_TURN = 0.2;
+    private static final double SEEKING_TURN = 0.3;
     private static final long AULE_TICKS = 600;
     /// Ascent: added to the step height (vanilla 0.6), so the wearer walks up a full block.
     private static final NamespacedKey ASCENT_KEY = Keys.key("rune_ascent");
@@ -501,8 +508,8 @@ public final class RuneEffects implements Listener {
 
     // ------------------------------------------------------------------ Seeking
 
-    /// An arrow from a Seeking bow turns a little each tick toward the nearest monster within reach of its
-    /// path, until it lands or has flown for 3 seconds.
+    /// An arrow from a Seeking bow turns a little each tick toward the nearest monster it can see near or
+    /// ahead along its path, until it lands or has flown for 3 seconds.
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onLoose(EntityShootBowEvent e) {
         if (!Runes.has(e.getBow(), Rune.SEEKING) || !(e.getProjectile() instanceof AbstractArrow arrow)) return;
@@ -515,20 +522,28 @@ public final class RuneEffects implements Listener {
             Vector velocity = arrow.getVelocity();
             double speed = velocity.length();
             if (speed < 0.1) return;
+            Location from = arrow.getLocation();
+            Vector heading = velocity.clone().multiply(1 / speed);
+            double reach = Math.max(SEEKING_NEAR, speed * SEEKING_LOOKAHEAD_TICKS);
             LivingEntity target = null;
+            Vector toTarget = null;
             double nearest = Double.MAX_VALUE;
-            for (Entity entity : arrow.getNearbyEntities(SEEKING_RANGE, SEEKING_RANGE, SEEKING_RANGE)) {
+            for (Entity entity : arrow.getNearbyEntities(reach, reach, reach)) {
                 if (!(entity instanceof Enemy) || !(entity instanceof LivingEntity mob) || mob.isDead()) continue;
-                Vector to = mob.getBoundingBox().getCenter().subtract(arrow.getLocation().toVector());
-                if (to.dot(velocity) <= 0) continue; // behind it
-                double distance = to.lengthSquared();
-                if (distance < nearest) {
-                    nearest = distance;
-                    target = mob;
-                }
+                Vector to = mob.getBoundingBox().getCenter().subtract(from.toVector());
+                double distance = to.length();
+                if (distance < 1e-3 || distance > reach || distance >= nearest) continue;
+                double cos = to.dot(heading) / distance;
+                if (cos <= 0) continue; // behind it
+                if (distance > SEEKING_NEAR && cos < SEEKING_CONE) continue; // far off and too wide of the path
+                // Don't bend into a wall toward a monster behind it.
+                if (arrow.getWorld().rayTraceBlocks(from, to, distance, FluidCollisionMode.NEVER, true) != null) continue;
+                nearest = distance;
+                target = mob;
+                toTarget = to;
             }
             if (target == null) return;
-            Vector toward = target.getBoundingBox().getCenter().subtract(arrow.getLocation().toVector()).normalize();
+            Vector toward = toTarget.normalize();
             Vector turned = velocity.clone().normalize().multiply(1 - SEEKING_TURN).add(toward.multiply(SEEKING_TURN));
             arrow.setVelocity(turned.normalize().multiply(speed));
         }, null, 1L, 1L);
