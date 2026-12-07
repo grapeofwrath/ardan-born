@@ -31,6 +31,7 @@ import org.bukkit.entity.PiglinAbstract;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.WitherSkeleton;
 import org.bukkit.entity.memory.MemoryKey;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -124,6 +125,8 @@ public final class RingBearer implements Listener {
     private final Map<UUID, Long> lastFailed = new HashMap<>();
     /// Until when each player's clicks are ignored, having just taken the One Ring off.
     private final Map<UUID, Long> settling = new HashMap<>();
+    /// The tick in which each player's last main-hand right-click was taken by something else.
+    private final Map<UUID, Integer> mainHandUsed = new HashMap<>();
     /// Seconds since each Vilya bearer's last healing pulse.
     private final Map<UUID, Integer> vilyaPulse = new HashMap<>();
     /// Seconds each player has spent under the Eye (carrying the One Ring in the Nether), this visit.
@@ -166,12 +169,27 @@ public final class RingBearer implements Listener {
         player.getPersistentDataContainer().set(WORN, PersistentDataType.BOOLEAN, worn);
     }
 
+    /// A right-click sends the main hand's use and then the off-hand's. When something takes the main hand's
+    /// (Ore-sense, say, with a pickaxe), the same click must not put the ring on or off as well.
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onMainHandUse(PlayerInteractEvent event) {
+        if (event.getHand() != EquipmentSlot.HAND) return;
+        if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        if (event.useItemInHand() != Event.Result.DENY || Rings.typeOf(event.getItem()) != null) return;
+        mainHandUsed.put(event.getPlayer().getUniqueId(), Bukkit.getCurrentTick());
+    }
+
     @EventHandler
     public void onToggle(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         RingType type = Rings.typeOf(event.getItem());
         if (type == null) return;
         Player player = event.getPlayer();
+        if (event.getHand() == EquipmentSlot.OFF_HAND
+                && mainHandUsed.getOrDefault(player.getUniqueId(), -1) == Bukkit.getCurrentTick()) {
+            event.setCancelled(true);
+            return;
+        }
         event.setCancelled(true);
         if (event.getHand() != EquipmentSlot.OFF_HAND) {
             Notices.actionBar(player, Component.text("The ring is worn from the off-hand.", NamedTextColor.GRAY));
@@ -415,6 +433,7 @@ public final class RingBearer implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         lastFailed.remove(event.getPlayer().getUniqueId());
         settling.remove(event.getPlayer().getUniqueId());
+        mainHandUsed.remove(event.getPlayer().getUniqueId());
         BossBar bar = bars.remove(event.getPlayer().getUniqueId());
         if (bar != null) event.getPlayer().hideBossBar(bar);
     }

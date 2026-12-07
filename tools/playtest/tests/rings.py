@@ -103,4 +103,44 @@ if pdc("morgul_stage") is not None:
     rc()
     ok(pdc("morgul_stage") is None, "Athelas cures")
 r(f"clear {P}")
+
+sect("ring and Ore-sense")
+# One right-click is sent for each hand. When Ore-sense takes the main hand's, the ring in the off-hand stays as it was.
+heritage("dwarf")
+wear("arkenstone", "head")
+hold("minecraft:diamond_pickaxe")
+xdo("key 1")
+r(f"ardanborn give {P} ring_seven")
+r(f"item replace entity {P} weapon.offhand from entity {P} hotbar.1", f"item replace entity {P} hotbar.1 with air")
+
+
+def sense():
+    """Sneak-right-clicks with the pickaxe over a diamond ore; returns the ore marked and the ring worn before and after."""
+    r("kill @e[type=block_display]")
+    here()
+    face(0, 60)
+    r("setblock 2 -62 0 diamond_ore")
+    before = pdc("ring_worn") or 0
+    sneak(True)
+    nap(.4)
+    rc()
+    nap(.6)
+    sneak(False)
+    nap(.5)
+    return cnt("@e[type=block_display]"), before, pdc("ring_worn") or 0
+
+
+marked, before, after = sense()
+ok(marked >= 1, "Ore-sense with a ring off in the off-hand", f"marks {marked}")
+ok(before == after == 0, "the ring stays off", f"{before}->{after}")
+hold(None)
+face(0, -40)
+rc()
+ok(pdc("ring_worn") == 1, "the ring still goes on with an empty main hand")
+hold("minecraft:diamond_pickaxe")
+nap(60.5)  # Ore-sense's cooldown
+marked, before, after = sense()
+ok(marked >= 1, "Ore-sense with the ring on", f"marks {marked}")
+ok(before == after == 1, "the ring stays on", f"{before}->{after}")
+r("setblock 2 -62 0 dirt", "kill @e[type=block_display]", f"clear {P}")
 summary()
