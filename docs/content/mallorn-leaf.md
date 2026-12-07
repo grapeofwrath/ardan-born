@@ -18,7 +18,7 @@ Any [armor](race-items.md#armorweaponstools) of diamond or netherite may be join
 | Helmet | **Far-sighted:** arrows that hit from 20 or more blocks away deal 10% more damage, and those of the **Silvan Elves** 20% more. |
 | Chestplate | **Elusive:** there is a 10% chance that the melee hit or projectile of a mob misses you, and 15% in [woodland](powers.md#woodland-stride). If you are of the **Silvan Elves**, the attacker is tangled with Slowness II for 3 seconds. |
 | Leggings | **Leaf-light:** after an arrow hit you have Speed I for 3 seconds. In woodland the **Silvan Elves** have Speed II. |
-| Boots | **Bough-runner:** in [woodland](powers.md#woodland-stride) falls deal half their damage to you, and sprinting costs no hunger. In woodland the **Silvan Elves** have Jump Boost I. |
+| Boots | **Bough-runner:** falls deal half their damage to you, and in [woodland](powers.md#woodland-stride) sprinting costs no hunger. The **Silvan Elves** may sneak while in the air to gain Slow Falling for 3 seconds, once each time they leave the ground. |
 | Full set | **Galadhrim Volley:** an arrow hit has a 15% chance to strike a second monster within 8 blocks for half the damage. For the **Silvan Elves** it is 25%. |
 
 ### The Cloak of Lórien
@@ -40,7 +40,7 @@ The rope is made from a [lead](race-items.md#armorweaponstools).
 
 | Who | Effect |
 |---|---|
-| Anyone | Right-click a block within 16 blocks and you are drawn to it, and your next fall within 4 seconds does you no harm. It may not be used again until 10 seconds have passed. |
-| Silvan | It reaches 24 blocks, and may be used again after 6 seconds. |
+| Anyone | Right-click a block within 16 blocks, with the rope in either hand, and you are drawn to it, and your next fall within 4 seconds does you no harm. There is no cooldown, but each pull costs 1 hunger point (taken from saturation first, as sprinting does), and the rope fails you when your hunger is at 3 shanks or less. |
+| Silvan | It reaches 24 blocks, and each pull costs half a hunger point. |
 
 `custom_model_data`: `mallorn_leaf`, `lorien`, `bow_of_the_galadhrim`, `hithlain`

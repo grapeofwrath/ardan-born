@@ -93,6 +93,24 @@ z = r(f"data get entity {P} Pos[2]")
 print(f"  Hithlain pulled to {z} (from 0.5; wall at 8)")
 m = re.search(r"data: ([\d.]+)", z)
 ok(m is not None and float(m.group(1)) > 3, "Hithlain pulls")
+here()
+r(f"item replace entity {P} weapon.offhand from entity {P} hotbar.0", f"item replace entity {P} hotbar.0 with minecraft:iron_sword")
+face(0, -20)
+
+
+def fed():
+    """Hunger and saturation together, which a pull lowers by its cost."""
+    food = num(r(f"data get entity {P} foodLevel"), r"data: ([\d.]+)") or 0
+    return food + (num(r(f"data get entity {P} foodSaturationLevel"), r"data: ([\d.]+)") or 0)
+
+
+f0 = fed()
+rc()  # straight after the last pull: there is no cooldown
+nap(1)
+near(f0 - fed(), 1, "Hithlain costs 1 hunger point", .15)
+m = re.search(r"data: ([\d.]+)", r(f"data get entity {P} Pos[2]"))
+ok(m is not None and float(m.group(1)) > 3, "Hithlain pulls from the off-hand, a sword in the main")
+r(f"item replace entity {P} weapon.offhand with air")
 r("fill -2 -60 8 2 -54 8 air")
 here()
 hold("athelas")

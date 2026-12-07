@@ -429,7 +429,15 @@ for o in ("human", "silvan"):
         here()
         near(attr("step_height"), .6, f"{o} Bough-runner no step-up")
         heal()
-        near(hurt(10, "fall"), 5 if biome == "forest" else 10, f"{o} Bough-runner {biome} fall")
+        near(hurt(10, "fall"), 5, f"{o} Bough-runner {biome} fall")
+        if biome == "plains":
+            r(f"effect clear {P}", f"tp {P} 0.5 -40 0.5")
+            nap(.3)
+            sneak(True)
+            sneak(False)
+            has(P, "slow_falling", f"{o} Bough-runner sneak in the air", 1 if own else 0)
+            nap(4)
+            here()
         if not own:
             def exh():
                 return num(r(f"data get entity {P} foodExhaustionLevel"), r"data: ([\d.]+)") or 0
