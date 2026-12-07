@@ -50,7 +50,10 @@ public enum Rune {
             Material.CHARCOAL, Material.BLAZE_POWDER, Fits.FISHING),
     ASCENT("Ascent", TextColor.color(0xCFE6F5),
             "You step up full blocks",
-            Material.FEATHER, Material.RABBIT_HIDE, Fits.BOOTS);
+            Material.FEATHER, Material.RABBIT_HIDE, Fits.BOOTS),
+    GREENWOOD("Greenwood", TextColor.color(0x6FA84F),
+            "You climb walls as ladders; sneak to hold fast",
+            Material.VINE, Material.STICK, Fits.BOOTS);
 
     private final String displayName;
     private final TextColor color;

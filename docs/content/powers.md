@@ -102,6 +102,17 @@ Tools, weapons, armor, shields, elytra and fishing rods have a 40% chance to los
 
 Used by [Noldor](ancestries.md#noldor)
 
+### Elvenking's Arrows
+
+An arrow you shoot that hits a mob has a 25% chance to come back to your inventory, tipped and spectral arrows included.
+
+- Only arrows that could be picked up come back: never those from Infinity, a Ranger's [Endless Quiver](#endless-quiver) or a crossbow's extra Multishot arrows.
+- Players and armor stands don't count as mobs.
+- An arrow that comes back can't also be picked up where it lands. A Piercing arrow comes back at most once.
+- If your inventory is full, it drops at your feet.
+
+Used by [Silvan](ancestries.md#silvan)
+
 ### Eyes of Manwë
 
 Night Vision while above Y 100, flying or not. Milk removes it only briefly.
@@ -113,6 +124,16 @@ Used by [Great Eagle](ancestries.md#great-eagle)
 Night Vision while not in water. Milk removes it only briefly.
 
 Used by [Uruk-hai](ancestries.md#uruk-hai)
+
+### Feast of Starlight
+
+When you eat at night in the Overworld with open sky overhead, your food gives 2 more saturation, and you and players within 8 blocks gain Regeneration I for 10 seconds.
+
+- Any food or drink that fills hunger counts. Glass overhead counts as open sky; leaves don't, as for [Star of Eärendil](#star-of-eärendil).
+- Saturation never rises above your hunger level, as in vanilla.
+- Regeneration I is given to every player within 8 blocks, Silvan or not. A stronger Regeneration they already have is kept.
+
+Used by [Silvan](ancestries.md#silvan)
 
 ### Forge-hardened
 
@@ -295,16 +316,6 @@ Used by [Teleri](ancestries.md#teleri)
 
 Used by [Hobbit](ancestries.md#hobbit)
 
-### Tree-climber
-
-Walk into any solid block and you climb it as up a ladder. Sneak to hold on.
-
-- Any solid block, in any world: wood, stone, earth, glass and leaves alike.
-- Face the wall and hold forward to climb, at the speed of a ladder. Falls are forgotten while you climb or hold on.
-- Not while flying, gliding, swimming or riding.
-
-Used by [Silvan](ancestries.md#silvan)
-
 ### Undying Body
 
 Immune to Poison and Hunger from every source.
@@ -316,14 +327,6 @@ Used by [Noldor](ancestries.md#noldor), [Peredhil](ancestries.md#peredhil)
 No fall damage. Landing on a magma block still burns.
 
 Used by [Great Eagle](ancestries.md#great-eagle)
-
-### Wine of Dorwinion
-
-Potions you drink last 25% longer. Effects with no duration, such as instant healing, are not changed.
-
-- With [Potion Master](#potion-master) the two multiply: a potion lasts twice as long, and a quarter longer again.
-
-Used by [Silvan](ancestries.md#silvan)
 
 ### Winged
 

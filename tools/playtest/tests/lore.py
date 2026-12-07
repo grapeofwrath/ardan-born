@@ -119,7 +119,7 @@ def rings(table, rounds):
 sect("give")
 for item in """nauglamir elessar leaf_brooch_of_lorien black_arrow_of_bard cloak_of_tuor grey_cloak_of_mithrandir
  girdle_of_melian barrow_blade_sheath burglars_pouch rune_stone_cleaving rune_stone_breadth rune_stone_ulmo
- rune_stone_seeking rune_stone_aule rune_stone_ascent lembas ale_of_the_prancing_pony rangers_salve arrows_of_the_galadhrim
+ rune_stone_seeking rune_stone_aule rune_stone_ascent rune_stone_greenwood lembas ale_of_the_prancing_pony rangers_salve arrows_of_the_galadhrim
  staff_of_radagast pukel_man palantir red_arrow horn_of_ulumuri stone_of_erech dragon_helm_of_dor_lomin boots_of_beren
  dragon_scale_shield""".split():
     r(f"clear {P}")
@@ -132,7 +132,7 @@ r(f"clear {P}")
 sect("craft")
 runes = {"cleaving": ("flint", "iron_nugget"), "breadth": ("clay_ball", "gravel"), "ulmo": ("prismarine_shard", "kelp"),
          "seeking": ("feather", "spider_eye"), "aule": ("gold_ingot", "iron_ingot"),
-         "ascent": ("feather", "rabbit_hide")}
+         "ascent": ("feather", "rabbit_hide"), "greenwood": ("vine", "stick")}
 for name in sorted(runes):
     a, b = runes[name]
     o = grid(["ABA", "BXB", "ABA"], {"A": a, "B": b, "X": "amethyst_shard"})
@@ -263,6 +263,46 @@ near(attr("step_height"), 1.1, "Ascent on Arkenstone netherite boots")
 r(f"clear {P}")
 nap(.7)
 near(attr("step_height"), .6, "Ascent gone with the boots")
+
+
+def climbed(block):
+    """How far the tester rises in 1.5 s holding forward against a column of block at z 2."""
+    r(f"fill 0 -60 2 0 -54 2 {block}")
+    here()
+    y0 = num(r(f"data get entity {P} Pos[1]"), r"data: (-?[\d.]+)")
+    xdo("keydown w")
+    nap(1.5)
+    y1 = num(r(f"data get entity {P} Pos[1]"), r"data: (-?[\d.]+)")
+    xdo("keyup w")
+    r("fill 0 -60 2 0 -54 2 air")
+    nap(2)
+    heal()
+    return (y1 or 0) - (y0 or 0)
+
+
+r(f"item replace entity {P} armor.feet with {runed('diamond_boots', 'greenwood')}")
+for block in ("oak_log", "stone", "glass"):
+    ok(climbed(block) > 1.5, f"Greenwood climbs {block}")
+# A doorway with its door open is walked through, not climbed.
+r(f"item replace entity {P} armor.feet with {runed('diamond_boots', 'greenwood')}",
+  "fill -2 -60 2 2 -57 2 stone", "fill 0 -60 2 0 -59 2 air",
+  "setblock 0 -60 2 oak_door[half=lower,facing=south,open=true,hinge=left]",
+  "setblock 0 -59 2 oak_door[half=upper,facing=south,open=true,hinge=left]")
+here()
+xdo("keydown w")
+nap(1.2)
+xdo("keyup w")
+pos = r(f"data get entity {P} Pos")
+ys = re.findall(r"(-?[\d.]+)d", pos)
+ok(len(ys) == 3 and float(ys[1]) < -59.5 and float(ys[2]) > 3, "Greenwood walks through an open door", pos[-60:])
+r("fill -2 -60 2 2 -57 2 air")
+r(f"item replace entity {P} armor.feet with {runed('diamond_boots', 'ascent')}")
+ok(climbed("stone") < .5, "control: no climbing without Greenwood")
+heritage("silvan")
+r(f"item replace entity {P} armor.feet with air")
+ok(climbed("stone") < .5, "the Silvan no longer climb")
+heritage("human")
+r(f"clear {P}")
 
 # ------------------------------------------------------------------ provisions
 sect("provisions")

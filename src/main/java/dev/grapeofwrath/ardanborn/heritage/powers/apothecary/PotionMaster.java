@@ -3,7 +3,6 @@ package dev.grapeofwrath.ardanborn.heritage.powers.apothecary;
 import dev.grapeofwrath.ardanborn.heritage.BasePower;
 import dev.grapeofwrath.ardanborn.heritage.Hooks;
 import dev.grapeofwrath.ardanborn.heritage.Powers;
-import dev.grapeofwrath.ardanborn.heritage.powers.silvan.WineOfDorwinion;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.ThrownPotion;
@@ -32,7 +31,7 @@ public final class PotionMaster extends BasePower {
             PotionEffect added = e.getNewEffect();
             if (added == null || e.getCause() != EntityPotionEffectEvent.Cause.POTION_DRINK) return;
             e.setCancelled(true);
-            PotionEffect stronger = strengthen(added, WineOfDorwinion.factor(p));
+            PotionEffect stronger = strengthen(added);
             p.getScheduler().run(Effects.plugin(), _ -> p.addPotionEffect(stronger), null);
         });
         // Thrown: the potion itself is made stronger, for whoever it lands on.
@@ -48,14 +47,14 @@ public final class PotionMaster extends BasePower {
                     if (effects.isEmpty()) return;
                     meta.setBasePotionType(null);
                     meta.clearCustomEffects();
-                    for (PotionEffect effect : effects) meta.addCustomEffect(strengthen(effect, 1), true);
+                    for (PotionEffect effect : effects) meta.addCustomEffect(strengthen(effect), true);
                     potion.setPotionMeta(meta);
                 });
     }
 
-    /// One level stronger and twice as long, and longer again by `longer` (a Silvan's Wine of Dorwinion).
-    private static PotionEffect strengthen(PotionEffect effect, double longer) {
+    /// One level stronger and twice as long.
+    private static PotionEffect strengthen(PotionEffect effect) {
         PotionEffect raised = effect.withAmplifier(effect.getAmplifier() + 1);
-        return effect.isInfinite() ? raised : raised.withDuration((int) Math.round(effect.getDuration() * 2 * longer));
+        return effect.isInfinite() ? raised : raised.withDuration(effect.getDuration() * 2);
     }
 }

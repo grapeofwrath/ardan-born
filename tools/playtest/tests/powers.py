@@ -99,25 +99,40 @@ heal()
 near(hurt(20, "fall"), 20, "control fall off leaves")
 
 
-def climbed(block):
-    """How far the tester rises in 1.5 s holding forward against a column of block at z 2."""
-    r(f"fill 0 -60 2 0 -54 2 {block}")
-    here()
-    y0 = num(r(f"data get entity {P} Pos[1]"), r"data: (-?[\d.]+)")
-    xdo("keydown w")
-    nap(1.5)
-    y1 = num(r(f"data get entity {P} Pos[1]"), r"data: (-?[\d.]+)")
-    xdo("keyup w")
-    r("fill 0 -60 2 0 -54 2 air")
-    nap(2)
-    heal()
-    return (y1 or 0) - (y0 or 0)
+def feast():
+    """Eats bread while hungry; returns whether Regeneration followed."""
+    for _ in range(4):  # saturation goes first, so drain until the bread can be eaten
+        r(f"effect clear {P}", f"effect give {P} minecraft:hunger 2 100")
+        nap(2.3)
+        r(f"effect clear {P}")
+        if (food() or 20) < 18:
+            break
+    hold("minecraft:bread")
+    xdo("key 1")
+    face(0, 0)
+    eat()
+    return ev(P, "regeneration")
 
 
-for block in ("oak_log", "stone", "glass"):
-    ok(climbed(block) > 1.5, f"Tree-climber climbs {block}")
-heritage("human")
-ok(climbed("stone") < .5, "control: a human does not climb")
+r("time set midnight")
+ok(feast(), "Feast of Starlight: Regeneration at night under the sky")
+r("time set noon")
+ok(not feast(), "no feast by day")
+hold(None)
+
+# Elvenking's Arrows: arrows shot by the tester (as Owner) at a mob; about a quarter come back.
+uuid = re.search(r"\[I;[^\]]*\]", r(f"data get entity {P} UUID")).group(0)
+r(f"clear {P}", "fill -2 -60 3 2 -55 3 air")
+v1("husk", nbt=",NoGravity:1b")
+n = 40
+for _ in range(n):
+    r(f"summon arrow 0.5 -59 2.6 {{Owner:{uuid},pickup:1b,Motion:[0.0,0.0,1.5],damage:0.1}}")
+    nap(0.6)
+nap(0.5)
+back = num(r(f"clear {P} minecraft:arrow"), r"Removed (\d+) item") or 0
+prop(back / n, 0.25, n, "Elvenking's Arrows: a quarter come back")
+r("kill @e[type=!player]")
+
 here()
 heritage("teleri")
 here()
@@ -168,7 +183,7 @@ mob("evoker")
 near(hit(10), 12, "Bane of the Dunlendings")
 
 sect("eating")
-for o, k, want in (("silvan", "warrior", 4500), ("human", "warrior", 3600), ("silvan", "herbalist", 9000)):
+for o, k, want in (("silvan", "warrior", 3600), ("human", "warrior", 3600), ("silvan", "apothecary", 7200)):
     heritage(o)
     set_class(k)
     here()

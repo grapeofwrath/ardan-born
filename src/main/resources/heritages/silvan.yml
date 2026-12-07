@@ -10,8 +10,8 @@ powers:
   - soft_footed
   - bane_of_mirkwood
   - woodland_stride
-  - wine_of_dorwinion
+  - feast_of_starlight
   - leaf_walker
-  - tree_climber
+  - elvenkings_arrows
 # max-players: 5   # at most this many players at once; leave out for any number
 # enabled: false    # hides this heritage

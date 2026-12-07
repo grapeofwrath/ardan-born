@@ -22,6 +22,7 @@ The Cirth were the runes of the Dwarves, and of the Elves of Beleriand. Any may 
 | Aulë | {{< item gold_ingot >}} | {{< item iron_ingot >}} |
 | Anor | {{< item charcoal >}} | {{< item blaze_powder >}} |
 | Ascent | {{< item feather >}} | {{< item rabbit_hide >}} |
+| Greenwood | {{< item vine >}} | {{< item stick >}} |
 
 The recipes are shaped, and are shown in the recipe book. Rune-stones have the likeness of amethyst shards that glint, and they cannot be used in other recipes.
 
@@ -63,6 +64,7 @@ When an item can hold no more, a new rune takes the place of the oldest. Diamond
 | **Aulë** | Every weapon and tool that takes a rune | While you carry it, it mends 1 durability every 30 seconds. On a tool with Mending it does nothing. |
 | **Anor** | Fishing rods | Cod and salmon come up cooked, and kelp dried. |
 | **Ascent** | Boots, and the boots of the race armors | You step up full blocks without jumping. |
+| **Greenwood** | Boots, and the boots of the race armors | Walk into any wall and you climb it as up a ladder. Sneak to hold fast. |
 
 ### Details
 
@@ -75,5 +77,6 @@ When an item can hold no more, a new rune takes the place of the oldest. Diamond
 - **Seeking** guides an arrow for 3 seconds of flight, or until it lands.
 - **Cleaving** counts only armor that is worn, not the natural hide of a beast.
 - **Ascent** avails only while the boots are worn.
+- **Greenwood** was once the gift of the [Silvan Elves](ancestries.md#silvan) alone. Any solid block may be climbed: wood, stone, earth, glass and leaves alike. Face the wall and hold forward to climb, at the speed of a ladder; falls are forgotten while you climb or hold fast. It avails only while the boots are worn, and not while flying, gliding, swimming or riding.
 
 `custom_model_data`: `rune_stone_<rune>`, e.g. `rune_stone_westernesse`

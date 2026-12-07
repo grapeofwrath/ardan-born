@@ -1,5 +1,6 @@
 package dev.grapeofwrath.ardanborn.weapons.runes;
 
+import com.destroystokyo.paper.event.server.ServerTickStartEvent;
 import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.Ores;
@@ -17,6 +18,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.Tag;
+import org.bukkit.World;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.block.Block;
@@ -29,6 +31,7 @@ import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.meta.Damageable;
+import org.bukkit.util.BoundingBox;
 import org.bukkit.util.Vector;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.entity.Entity;
@@ -113,6 +116,10 @@ public final class RuneEffects implements Listener {
     /// Ascent: added to the step height (vanilla 0.6), so the wearer walks up a full block.
     private static final NamespacedKey ASCENT_KEY = Keys.key("rune_ascent");
     private static final double ASCENT_STEP = 0.5;
+    /// Greenwood: upward speed while climbing, in blocks per tick (a ladder's), and how far ahead of the feet a
+    /// wall is felt.
+    private static final double CLIMB_SPEED = 0.2;
+    private static final double CLIMB_REACH = 0.45;
 
     private Plugin plugin;
     /// Set while Vein breaks blocks, so those breaks don't start veins of their own.
@@ -138,6 +145,58 @@ public final class RuneEffects implements Listener {
             Effects.modifier(player, Attribute.STEP_HEIGHT, ASCENT_KEY, worn ? ASCENT_STEP : 0,
                     AttributeModifier.Operation.ADD_NUMBER);
         }
+    }
+
+    // ------------------------------------------------------------------ Greenwood (boots)
+
+    /// Every tick, not on a timer like Ascent, so the climb is smooth.
+    @EventHandler
+    public void onTickStart(ServerTickStartEvent e) {
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (Runes.has(player.getInventory().getBoots(), Rune.GREENWOOD)) climb(player);
+        }
+    }
+
+    /// Facing a wall, forward climbs it as a ladder and sneaking holds on.
+    private static void climb(Player player) {
+        if (player.isDead() || player.isFlying() || player.isGliding() || player.isInsideVehicle()
+                || player.isSwimming() || !againstWall(player)) return;
+        Vector velocity = player.getVelocity();
+        if (player.isSneaking()) {
+            if (!player.getLocation().subtract(0, 0.05, 0).getBlock().isPassable()) return; // standing
+            velocity.setY(Math.max(velocity.getY(), 0));
+        } else if (player.getCurrentInput().isForward()) {
+            velocity.setY(Math.max(velocity.getY(), CLIMB_SPEED));
+        } else {
+            return;
+        }
+        player.setVelocity(velocity);
+        player.setFallDistance(0);
+    }
+
+    /// Something the player would bump into just ahead of them, between their feet and their head. Blocks are
+    /// judged by their collision shape, not by being solid: an open door, gate or trapdoor is solid but is
+    /// passed through, and must not be climbed when walking through a doorway.
+    private static boolean againstWall(Player player) {
+        Vector ahead = player.getLocation().getDirection().setY(0);
+        if (ahead.lengthSquared() < 1.0E-4) return false;
+        BoundingBox body = player.getBoundingBox();
+        ahead.normalize().multiply(CLIMB_REACH - body.getWidthX() / 2);
+        // Raised off the ground, so the floor and carpets don't count.
+        BoundingBox probe = body.clone().shift(ahead).expand(0, -0.1, 0, 0, 0, 0);
+        World world = player.getWorld();
+        for (int x = (int) Math.floor(probe.getMinX()); x <= (int) Math.floor(probe.getMaxX()); x++) {
+            for (int y = (int) Math.floor(probe.getMinY()); y <= (int) Math.floor(probe.getMaxY()); y++) {
+                for (int z = (int) Math.floor(probe.getMinZ()); z <= (int) Math.floor(probe.getMaxZ()); z++) {
+                    Block block = world.getBlockAt(x, y, z);
+                    if (block.isPassable()) continue;
+                    for (BoundingBox part : block.getCollisionShape().getBoundingBoxes()) {
+                        if (part.shift(x, y, z).overlaps(probe)) return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     // ------------------------------------------------------------------ Westernesse and Frost (melee)

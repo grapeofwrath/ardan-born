@@ -101,11 +101,6 @@ Each section starts with `## <power key>`; everything until the next `## ` is co
 - You must be online when the brew finishes.
 - The ingredient is put back only if its slot is empty or holds the same item.
 
-## tree_climber
-- Any solid block, in any world: wood, stone, earth, glass and leaves alike.
-- Face the wall and hold forward to climb, at the speed of a ladder. Falls are forgotten while you climb or hold on.
-- Not while flying, gliding, swimming or riding.
-
 ## light_of_the_staff
 - Ignores armor, and gets no melee bonuses. Kills count as yours.
 - The cooldown shows on your action bar.
@@ -185,8 +180,16 @@ Never drawn: Silk Touch, Mending, Infinity, Flame, Multishot, Channeling. Only t
 ## woodland_stride
 - Woodland: any biome with *forest*, *taiga*, *jungle*, *grove* or *woods* in its name.
 
-## wine_of_dorwinion
-- With [Potion Master](#potion-master) the two multiply: a potion lasts twice as long, and a quarter longer again.
+## feast_of_starlight
+- Any food or drink that fills hunger counts. Glass overhead counts as open sky; leaves don't, as for [Star of Eärendil](#star-of-eärendil).
+- Saturation never rises above your hunger level, as in vanilla.
+- Regeneration I is given to every player within 8 blocks, Silvan or not. A stronger Regeneration they already have is kept.
+
+## elvenkings_arrows
+- Only arrows that could be picked up come back: never those from Infinity, a Ranger's [Endless Quiver](#endless-quiver) or a crossbow's extra Multishot arrows.
+- Players and armor stands don't count as mobs.
+- An arrow that comes back can't also be picked up where it lands. A Piercing arrow comes back at most once.
+- If your inventory is full, it drops at your feet.
 
 ## wrath_of_the_noldor
 - Creatures of the Nether: blazes, ghasts, magma cubes, hoglins, piglins, piglin brutes.
