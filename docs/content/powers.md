@@ -228,7 +228,7 @@ Used by [Hobbit](ancestries.md#hobbit)
 
 ### Shipwright's Hands
 
-Mine underwater at normal speed, with no helmet enchantment.
+Mine underwater at normal speed, even while floating, with no helmet enchantment.
 
 Used by [Teleri](ancestries.md#teleri)
 

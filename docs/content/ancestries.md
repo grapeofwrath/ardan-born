@@ -78,7 +78,7 @@ title: "Ancestries"
 
 | Power | What it does |
 |---|---|
-| [Shipwright's Hands](powers.md#shipwrights-hands) | Mine underwater at normal speed, with no helmet enchantment. |
+| [Shipwright's Hands](powers.md#shipwrights-hands) | Mine underwater at normal speed, even while floating, with no helmet enchantment. |
 | [Pearls of Alqualondë](powers.md#pearls-of-alqualondë) | Luck I while holding a fishing rod in either hand. Each catch has a 25% chance to be doubled. Stacks with Luck of the Sea. |
 | [Tide's Fury](powers.md#tides-fury) | Melee and trident hits, thrown included, deal 25% more damage while you're in water or rain. Stacks with the [Spear of the Havens](pearl-of-osse.md#spear-of-the-havens). |
 | [Breath of the Sea](powers.md#breath-of-the-sea) | Breathe underwater indefinitely. While your eyes are underwater you have Night Vision, and you don't sink: you hang still until you jump (to rise) or sneak (to sink). |

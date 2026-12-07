@@ -70,7 +70,7 @@ soft_footed	Sculk sensors and shriekers don't detect you walking, landing, eatin
 isengard_quarrier	Mine natural stone without a pickaxe, as fast as with a wooden one, and still get its drop: stone, deepslate, tuff, granite, diorite, andesite, sandstones, blackstone, netherrack.
 swift_of_the_half_elven	+20% walking speed.
 shield_of_the_line	Arrows and other projectiles deal half their damage.
-shipwrights_hands	Mine underwater at normal speed, with no helmet enchantment.
+shipwrights_hands	Mine underwater at normal speed, even while floating, with no helmet enchantment.
 sky_lance	Press the swap-hands key (F) with a spear in your main hand while gliding to be pushed forward, about a third as hard as a flight-1 rocket, or two thirds with [Aeglos](feather-of-thorondor.md#aeglos). No cooldown; each push costs 2 exhaustion (half a hunger point).
 deagols_luck	Half your junk catches become fish. In open water, 15% of your fish catches are an extra by biome (rivers, oceans, swamps), treasure comes up twice as often (four times with the [Rune of Ulmo](cirth-runes.md)), and [rings](rings-of-power.md) come out of rivers three times as often. In oceans, 3% of fish catches are a [Note in a Bottle](provisions-and-craft.md#note-in-a-bottle). Under a full moon and open sky, 10% of fish catches are enchanted books, and a third of these hold an enchantment up to 5 levels above its maximum (twice per full moon).
 lake_town_kitchens	Only you can craft [Fish and Chips](provisions-and-craft.md#fish-and-chips) and [Smoked Salmon](provisions-and-craft.md#smoked-salmon).
