@@ -8,6 +8,7 @@ import dev.grapeofwrath.ardanborn.armor.ArmorEffectManager;
 import dev.grapeofwrath.ardanborn.armor.ArmorSets;
 import dev.grapeofwrath.ardanborn.armor.ArmorSmithingListener;
 import dev.grapeofwrath.ardanborn.armor.RecipeGuardListener;
+import dev.grapeofwrath.ardanborn.items.GrindstoneGuard;
 import dev.grapeofwrath.ardanborn.items.MoonlitAnvil;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
 import dev.grapeofwrath.ardanborn.items.rings.Rings;
@@ -58,6 +59,7 @@ public final class ArdanBorn extends JavaPlugin {
         pm.registerEvents(new ArmorSmithingListener(), this);
         pm.registerEvents(new RecipeGuardListener(), this);
         pm.registerEvents(new MoonlitAnvil(), this);
+        pm.registerEvents(new GrindstoneGuard(), this);
         ToolUpgrades.registerAll(this);
         Runes.registerAll(this);
         Rings.registerAll(this);

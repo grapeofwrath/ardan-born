@@ -12,6 +12,7 @@ tools/playtest/shot /tmp/shot.png
 tools/playtest/stop
 ```
 
+- The server is Purpur, as the live server is (`purpurBuild` in `build.gradle.kts`; the jar is downloaded to `build/purpur/` and checked by md5). Purpur's own settings are in `run-test/purpur.yml`; after editing it, `rcon 'purpur reload'`.
 - The server runs in `run-test/` (git-ignored; it holds a random RCON password) in offline mode. It listens only on 127.0.0.1. Delete `run-test/` for a fresh world.
 - The client is a separate Prism instance, `ardan-test`. `run/` and your own instance are not touched.
 - Aim with `rcon 'execute as ClaudeTester at @s run tp @s ~ ~ ~ <yaw> <pitch>'`; click with `input click 1` (left) or `input click 3` (right).
@@ -30,7 +31,7 @@ python3 tools/playtest/tests/items.py
 | Script | Covers |
 |---|---|
 | `items.py` | Every item by command, every recipe, recipe and fuel guards |
-| `smithing.py` | Every smithing upgrade at a real table, rune inscription |
+| `smithing.py` | Every smithing upgrade at a real table, rune inscription, the grindstone under Purpur's `remove-attributes` |
 | `armor.py` | Armor piece and full-set effects (about 20 minutes) |
 | `weapons.py` | Weapon bonuses, barding, Cleave |
 | `powers.py` | Ancestry and class powers, food |

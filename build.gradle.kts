@@ -1,4 +1,6 @@
 import xyz.jpenilla.runpaper.task.RunServer
+import java.security.MessageDigest
+import java.net.URI
 
 plugins {
     java
@@ -10,6 +12,10 @@ version = "1.4.1"
 
 val paperVersion = "26.3.build.256-stable"
 val minecraftVersion = "26.3"
+// The playtest server runs Purpur, as the live server does.
+val purpurBuild = "2661"
+val purpurMd5 = "555bf273fec88a7d0912c4de918b1f3f"
+val purpurJar = layout.buildDirectory.file("purpur/purpur-$minecraftVersion-$purpurBuild.jar")
 
 repositories {
     mavenCentral()
@@ -47,10 +53,29 @@ tasks {
         jvmArgs("-Dcom.mojang.eula.agree=true")
     }
 
-    // Server for Claude's own playtests, in ./run-test. Start it with tools/playtest/server.
+    val downloadPurpur by registering {
+        description = "Downloads the Purpur server jar for the playtest server."
+        val out = purpurJar
+        val url = "https://api.purpurmc.org/v2/purpur/$minecraftVersion/$purpurBuild/download"
+        val md5 = purpurMd5
+        val build = purpurBuild
+        outputs.file(out)
+        doLast {
+            val file = out.get().asFile
+            file.parentFile.mkdirs()
+            val bytes = URI(url).toURL().openStream().use { it.readBytes() }
+            val got = MessageDigest.getInstance("MD5").digest(bytes).joinToString("") { "%02x".format(it) }
+            check(got == md5) { "Purpur $build md5 is $got, expected $md5" }
+            file.writeBytes(bytes)
+        }
+    }
+
+    // Server for Claude's own playtests, in ./run-test, on Purpur. Start it with tools/playtest/server.
     register<RunServer>("runTestServer") {
         group = "run paper"
-        description = "Runs the loopback-only playtest server in ./run-test."
+        description = "Runs the loopback-only Purpur playtest server in ./run-test."
+        dependsOn(downloadPurpur)
+        serverJar(purpurJar)
         minecraftVersion(minecraftVersion)
         runDirectory = layout.projectDirectory.dir("run-test")
         pluginJars(jar.flatMap { it.archiveFile })

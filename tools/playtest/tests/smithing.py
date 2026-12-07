@@ -1,4 +1,4 @@
-# Every smithing upgrade, at a real table with the client, and rune inscription.
+# Every smithing upgrade, at a real table with the client, rune inscription, and the grindstone.
 from playtest import *
 
 setup()
@@ -65,5 +65,84 @@ smith("rune_stone_ascent", "arkenstone_diamond_boots", "minecraft:lapis_lazuli")
 ok(holds('minecraft:leather_boots[minecraft:custom_data~{PublicBukkitValues:{"ardanborn:armor_set":"arkenstone",'
          '"ardanborn:runes":["ascent"]}}]'), "Smith inscribes Ascent on Arkenstone boots")
 set_class("herbalist")
-r(f"clear {P}")
+
+sect("grindstone")
+# Purpur's grindstone.remove-attributes strips custom data, attributes, model data and dye from the result. Our
+# items get theirs back; a vanilla item shows the setting is on.
+PURPUR = ROOT / "run-test/purpur.yml"
+purpur_was = PURPUR.read_text()
+PURPUR.write_text(re.sub(r"(\n    grindstone:\n(?:      .*\n)*?      remove-attributes: )false", r"\1true", purpur_was))
+r("purpur reload")
+
+
+def to_first(predicate):
+    """Moves the first item matching `predicate` to hotbar.0 and empties every other slot."""
+    found = next(i for i in range(36)
+                 if re.search(r"(?i)passed", r(f"execute if items entity {P} container.{i} {predicate}")))
+    if found:
+        r(f"item replace entity {P} hotbar.0 from entity {P} container.{found}")
+    r(*(f"item replace entity {P} container.{i} with air" for i in range(1, 36)))
+
+
+to_first("minecraft:leather_boots[minecraft:custom_data]")
+
+
+def comp(slot, component):
+    """A component of the item in a hotbar slot (from 0), or None when it has none."""
+    out = r(f'data get entity {P} Inventory[{{Slot:{slot}b}}].components."{component}"')
+    return None if re.search(r"(?i)found no elements", out) else out
+
+
+def grind(slots=1):
+    """Grinds the first one or two hotbar items at a real grindstone; the result lands in the inventory."""
+    r("setblock 0 -60 2 grindstone[face=floor]", f"tp {P} 0.5 -60 0.5 0 35")
+    nap(0.4)
+    xdo("key 9")
+    nap(0.2)
+    xdo("click 3")
+    nap(0.7)
+    for i in range(1, slots + 1):
+        slot(i)
+        nap(0.3)
+    xdo("keydown shift mousemove 525 158 sleep 0.3 click 1 sleep 0.3 keyup shift")
+    nap(0.3)
+    xdo("key Escape")
+    nap(0.4)
+    r("setblock 0 -60 2 air")
+    to_first("*")  # the result, the only item left
+
+
+def enchant(enchantment, name):
+    """Enchants the item in hotbar.0, holding it first."""
+    xdo("key 1")
+    nap(0.4)
+    ok("Applied" in r(f"enchant {P} minecraft:{enchantment} 2"), f"{name} enchanted")
+
+
+enchant("unbreaking", "runed boots")
+dye, mods = comp(0, "minecraft:dyed_color"), comp(0, "minecraft:attribute_modifiers")
+grind()
+ok(comp(0, "minecraft:enchantments") is None, "the grindstone takes the enchantment")
+ok(holds('minecraft:leather_boots[minecraft:custom_data~{PublicBukkitValues:{"ardanborn:armor_set":"arkenstone",'
+         '"ardanborn:runes":["ascent"]}}]'), "boots keep their set and rune")
+ok(comp(0, "minecraft:dyed_color") == dye and dye is not None, "boots keep their dye")
+ok(comp(0, "minecraft:attribute_modifiers") == mods and mods is not None, "boots keep their tier's armor")
+
+r(f"clear {P}", f"ardanborn give {P} arkenstone_diamond_helmet", f"ardanborn give {P} arkenstone_diamond_helmet")
+enchant("protection", "Arkenstone helmet")
+r(f"item modify entity {P} hotbar.0 {{function:\"minecraft:set_damage\",damage:0.5}}",
+  f"item modify entity {P} hotbar.1 {{function:\"minecraft:set_damage\",damage:0.5}}")
+grind(2)
+ok(holds('minecraft:diamond_helmet[minecraft:custom_data~{PublicBukkitValues:{"ardanborn:armor_set":"arkenstone"}}]'),
+   "two helmets ground together keep the set")
+ok(comp(0, "minecraft:custom_model_data") is not None, "and their model data")
+ok(comp(0, "!minecraft:attribute_modifiers") is None, "and their armor")
+ok(comp(0, "minecraft:enchantments") is None, "but not the enchantment")
+
+r(f"clear {P}", f"give {P} minecraft:diamond_helmet")
+enchant("protection", "vanilla helmet")
+grind()
+ok(comp(0, "!minecraft:attribute_modifiers") is not None, "a vanilla helmet loses its armor (the setting is on)")
+PURPUR.write_text(purpur_was)
+r("purpur reload", f"clear {P}")
 summary()
