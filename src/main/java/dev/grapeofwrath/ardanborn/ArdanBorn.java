@@ -33,9 +33,13 @@ import dev.grapeofwrath.ardanborn.heritage.powers.great_eagle.Bearer;
 import dev.grapeofwrath.ardanborn.weapons.ToolUpgrades;
 import dev.grapeofwrath.ardanborn.weapons.runes.Runes;
 import dev.grapeofwrath.ardanborn.items.rings.RingBearer;
+import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.Set;
 
 /// ArdanBorn: Tolkien heritages (ancestry, class and size) and their powers, race items, armor sets, rings and
@@ -92,8 +96,12 @@ public final class ArdanBorn extends JavaPlugin {
 
     /// `/ardanborn reload`: reads config.yml again and applies it without a restart. The heritage files in
     /// heritages/ are not reread. Online players' powers are worked out again, in case a layer or default changed.
-    public void reloadSettings() {
+    ///
+    /// The file is parsed first: if it isn't valid YAML, nothing changes and the error is thrown, since Bukkit's
+    /// own reloadConfig would quietly put every setting back to its default.
+    public void reloadSettings() throws IOException, InvalidConfigurationException {
         saveDefaultConfig();
+        new YamlConfiguration().load(new File(getDataFolder(), "config.yml"));
         reloadConfig();
         PlayerHeritage.loadConfig(getConfig(), getLogger());
         Bearer.loadConfig(getConfig(), getLogger());

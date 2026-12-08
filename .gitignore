@@ -22,3 +22,6 @@ docs/.hugo_build.lock
 
 # python
 __pycache__/
+
+# playtest log, overwritten each playtest
+tools/playtest/latest-log.md

@@ -27,10 +27,12 @@ import io.papermc.paper.plugin.bootstrap.PluginBootstrap;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -73,7 +75,11 @@ public final class ArdanBornBootstrap implements PluginBootstrap {
                     var sender = ctx.getSource().getSender();
                     try {
                         JavaPlugin.getPlugin(ArdanBorn.class).reloadSettings();
-                    } catch (RuntimeException e) {
+                    } catch (InvalidConfigurationException e) {
+                        sender.sendMessage(Component.text("config.yml is not valid YAML, so nothing was changed. "
+                                + "Fix it and reload again:\n" + e.getMessage(), NamedTextColor.RED));
+                        return 0;
+                    } catch (IOException | RuntimeException e) {
                         JavaPlugin.getPlugin(ArdanBorn.class).getLogger().log(Level.SEVERE, "Could not reload config.yml", e);
                         sender.sendMessage(Component.text("Could not reload config.yml: " + e.getMessage(), NamedTextColor.RED));
                         return 0;
