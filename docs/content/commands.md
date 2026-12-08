@@ -7,6 +7,7 @@ title: "Commands"
 | `/heritage` | Everyone | Shows your [heritage](heritage.md) and its powers |
 | `/pocket` | Hobbits | Opens [Baggins' Pocket](powers.md#baggins-pocket) |
 | `/ardanborn` | Everyone | Shows the plugin version |
+| `/ardanborn reload` | Ops (permission `ardanborn.reload`) | Applies an edited `config.yml` without a restart. See [Configuration](configuration.md) |
 | `/ardanborn give <players> <item> [amount]` | Ops (permission `ardanborn.give`) | Gives ArdanBorn items |
 | `/ardanborn ring release <ring>` | Ops (permission `ardanborn.rings`) | Sends a unique Ring of Power, or the Silmaril, back into the loot pool |
 | `/heritage info`, `choose`, `set`, `give-mirror` | Ops (permission `ardanborn.heritage`) | See [below](#heritage). Also `/ardanborn heritage ...` |

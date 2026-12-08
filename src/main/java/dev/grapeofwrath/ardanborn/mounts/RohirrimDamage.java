@@ -21,8 +21,13 @@ public final class RohirrimDamage implements Listener {
     private RohirrimDamage() {}
 
     public static void register(Plugin plugin) {
-        cap = Math.max(0, plugin.getConfig().getDouble("rohirrim.damage-bonus-cap", 0.6));
+        loadConfig(plugin);
         Bukkit.getPluginManager().registerEvents(new RohirrimDamage(), plugin);
+    }
+
+    /// Reads `rohirrim.damage-bonus-cap`, on start and on reload.
+    public static void loadConfig(Plugin plugin) {
+        cap = Math.max(0, plugin.getConfig().getDouble("rohirrim.damage-bonus-cap", 0.6));
     }
 
     /// `bonus` gives the player's present bonus to melee damage, e.g. 0.2 for +20%, or 0.

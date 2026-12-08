@@ -3,7 +3,7 @@ title: "Configuration"
 ---
 ## ArdanBorn settings
 
-`plugins/ArdanBorn/config.yml` is created the first time the server starts. Restart the server after you change it. If an older file is missing a setting, the default is used.
+`plugins/ArdanBorn/config.yml` is created the first time the server starts. After you change it, run `/ardanborn reload` (or restart the server) to apply it. Horses already rolled for the Mearas and wounds already in progress keep what they have; new ones use the new settings. The heritage files in `heritages/` still need a restart. If an older file is missing a setting, the default is used.
 
 ```yaml
 heritage:

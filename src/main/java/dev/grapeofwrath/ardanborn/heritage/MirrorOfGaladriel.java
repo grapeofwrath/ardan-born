@@ -40,6 +40,12 @@ public final class MirrorOfGaladriel implements Listener {
 
     public static void register(Plugin plugin) {
         plugin.getServer().getPluginManager().registerEvents(new MirrorOfGaladriel(), plugin);
+        updateRecipe();
+    }
+
+    /// Adds or removes the recipe as `heritage.mirror-recipe` says, on start and on reload.
+    public static void updateRecipe() {
+        Bukkit.removeRecipe(RECIPE);
         if (!PlayerHeritage.mirrorRecipe()) return;
         // Leaves and Light are matched by their item id, so older copies with other lore still count.
         ShapedRecipe recipe = new ShapedRecipe(RECIPE, create());

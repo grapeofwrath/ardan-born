@@ -134,10 +134,15 @@ public final class RingBearer implements Listener {
 
     void start(Plugin plugin) {
         this.plugin = plugin;
-        rate = Math.clamp(plugin.getConfig().getDouble("rings.shadow-rate", 1.0), 0.1, 2.0);
+        loadConfig(plugin);
         Bukkit.getScheduler().runTaskTimer(plugin, this::tickAll, 20L, 20L);
         Miruvor.onDrink(player -> addShadow(player, -15));
         RingwraithHunts.start(plugin);
+    }
+
+    /// Reads `rings.shadow-rate`, on start and on reload.
+    public static void loadConfig(Plugin plugin) {
+        rate = Math.clamp(plugin.getConfig().getDouble("rings.shadow-rate", 1.0), 0.1, 2.0);
     }
 
     // ------------------------------------------------------------------ Shadow

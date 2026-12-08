@@ -1,4 +1,5 @@
-# ArdanBorn settings. Delete a setting (or the whole file) to get its default back.
+# ArdanBorn settings. Delete a setting (or the whole file) to get its default back. Apply changes with
+# /ardanborn reload, or restart the server.
 
 heritage:
   # Each player has one heritage in each layer that is on. A layer with a default never holds a player back;

@@ -29,6 +29,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -36,6 +37,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
+import java.util.logging.Level;
 
 /// Runs before the server finishes starting. Use for commands, registry edits and datapack discovery.
 public final class ArdanBornBootstrap implements PluginBootstrap {
@@ -51,6 +53,7 @@ public final class ArdanBornBootstrap implements PluginBootstrap {
                                 .sendRichMessage("<gold>ArdanBorn</gold> <gray>v" + version);
                         return Command.SINGLE_SUCCESS;
                     })
+                    .then(reloadCommand())
                     .then(giveCommand())
                     .then(ringCommand())
                     .then(HeritageCommands.heritage("heritage"))
@@ -60,6 +63,24 @@ public final class ArdanBornBootstrap implements PluginBootstrap {
                     "Your heritage: ancestry, class and size");
             event.registrar().register(HeritageCommands.pocket().build(), "Open Baggins' Pocket");
         });
+    }
+
+    /// `/ardanborn reload`: applies an edited config.yml without a restart.
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> reloadCommand() {
+        return Commands.literal("reload")
+                .requires(source -> source.getSender().hasPermission("ardanborn.reload"))
+                .executes(ctx -> {
+                    var sender = ctx.getSource().getSender();
+                    try {
+                        JavaPlugin.getPlugin(ArdanBorn.class).reloadSettings();
+                    } catch (RuntimeException e) {
+                        JavaPlugin.getPlugin(ArdanBorn.class).getLogger().log(Level.SEVERE, "Could not reload config.yml", e);
+                        sender.sendMessage(Component.text("Could not reload config.yml: " + e.getMessage(), NamedTextColor.RED));
+                        return 0;
+                    }
+                    sender.sendMessage(Component.text("ArdanBorn config reloaded. Check the console for warnings.", NamedTextColor.GRAY));
+                    return Command.SINGLE_SUCCESS;
+                });
     }
 
     /// `/ardanborn give <targets> <item> [amount]`. Custom items are vanilla items with plugin data,

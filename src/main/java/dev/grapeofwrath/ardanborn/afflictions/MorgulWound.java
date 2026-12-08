@@ -66,15 +66,17 @@ public final class MorgulWound implements Listener {
     /// Those wounded by dying under the Eye, to be told so when they respawn.
     private static final Set<UUID> woundedByTheEye = new HashSet<>();
 
+    /// Reads `morgul-wound`, on start and on reload. A wound already in progress keeps its current stage's time.
+    public static void loadConfig(ConfigurationSection config) {
+        enabled = config.getBoolean("morgul-wound.enabled", true);
+        chance = config.getDouble("morgul-wound.chance", 0.10);
+        servantChance = config.getDouble("morgul-wound.servant-chance", 0.20);
+        minLevel = config.getInt("morgul-wound.min-level", 30);
+        stageMs = Math.max(1, config.getLong("morgul-wound.stage-minutes", 3)) * 60_000;
+    }
+
     public static void register(Plugin plugin) {
-        ConfigurationSection config = plugin.getConfig().getConfigurationSection("morgul-wound");
-        if (config != null) {
-            enabled = config.getBoolean("enabled", true);
-            chance = config.getDouble("chance", 0.10);
-            servantChance = config.getDouble("servant-chance", 0.20);
-            minLevel = config.getInt("min-level", 30);
-            stageMs = Math.max(1, config.getLong("stage-minutes", 3)) * 60_000;
-        }
+        loadConfig(plugin.getConfig());
         MorgulWound wound = new MorgulWound();
         Bukkit.getPluginManager().registerEvents(wound, plugin);
         Bukkit.getScheduler().runTaskTimer(plugin, wound::tickAll, 20L, 20L);

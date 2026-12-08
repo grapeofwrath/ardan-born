@@ -79,9 +79,9 @@ public final class Mearas implements Listener {
 
     private final Plugin plugin;
     private final File file;
-    private final double chance;
-    private final double shadowfaxChance;
-    private final double foalChance;
+    private double chance;
+    private double shadowfaxChance;
+    private double foalChance;
     private final Cooldown cooldown = new Cooldown();
 
     // The living, claimed Shadowfax; null when there is none.
@@ -95,6 +95,15 @@ public final class Mearas implements Listener {
     private Mearas(Plugin plugin) {
         this.plugin = plugin;
         this.file = new File(plugin.getDataFolder(), "shadowfax.yml");
+        readConfig();
+    }
+
+    /// Reads `mearas`, on start and on reload. Horses already rolled keep what they are.
+    public static void loadConfig() {
+        if (instance != null) instance.readConfig();
+    }
+
+    private void readConfig() {
         this.chance = Math.clamp(plugin.getConfig().getDouble("mearas.chance", 0.05), 0, 1);
         this.foalChance = Math.clamp(plugin.getConfig().getDouble("mearas.foal-chance", 0.10), 0, 1);
         this.shadowfaxChance = Math.clamp(plugin.getConfig().getDouble("mearas.shadowfax-chance", 0.2), 0, 1);

@@ -33,7 +33,7 @@ public final class Adornments implements Listener {
 
     public static void register(JavaPlugin plugin) {
         Adornments.plugin = plugin;
-        dropOnDeath = plugin.getConfig().getBoolean("adornments.drop-on-death", true);
+        loadConfig();
         var pm = Bukkit.getPluginManager();
         pm.registerEvents(new Adornments(), plugin);
         AdornmentEffects effects = new AdornmentEffects(plugin);
@@ -42,6 +42,11 @@ public final class Adornments implements Listener {
         pm.registerEvents(new AdornmentLoot(), plugin);
         pm.registerEvents(new AdornmentPack(), plugin);
         AdornmentScreen.register(plugin);
+    }
+
+    /// Reads `adornments.drop-on-death`, on start and on reload.
+    public static void loadConfig() {
+        dropOnDeath = plugin.getConfig().getBoolean("adornments.drop-on-death", true);
     }
 
     /** The adornments' ids, for the config. */

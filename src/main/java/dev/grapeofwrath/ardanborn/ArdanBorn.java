@@ -32,6 +32,8 @@ import dev.grapeofwrath.ardanborn.heritage.powers.beastfriend.CallOfHuan;
 import dev.grapeofwrath.ardanborn.heritage.powers.great_eagle.Bearer;
 import dev.grapeofwrath.ardanborn.weapons.ToolUpgrades;
 import dev.grapeofwrath.ardanborn.weapons.runes.Runes;
+import dev.grapeofwrath.ardanborn.items.rings.RingBearer;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Set;
@@ -67,11 +69,7 @@ public final class ArdanBorn extends JavaPlugin {
         LoreItems.registerAll(this);
         MoonClock.register(this);
         Adornments.register(this);
-        Set<String> ids = ArmorSets.effectIds();
-        ids.addAll(ToolUpgrades.ids());
-        ids.addAll(Adornments.ids());
-        ids.addAll(LoreItems.ids());
-        ItemPower.warnUnknown(ids, getLogger());
+        ItemPower.warnUnknown(itemIds(), getLogger());
         MorgulWound.register(this);
         Athelas.register(this);
         armorEffects.start();
@@ -82,6 +80,36 @@ public final class ArdanBorn extends JavaPlugin {
         MirrorOfGaladriel.register(this);
         pm.registerEvents(new Protection(), this);
         pm.registerEvents(new JoinFlow(this), this);
+    }
+
+    private static Set<String> itemIds() {
+        Set<String> ids = ArmorSets.effectIds();
+        ids.addAll(ToolUpgrades.ids());
+        ids.addAll(Adornments.ids());
+        ids.addAll(LoreItems.ids());
+        return ids;
+    }
+
+    /// `/ardanborn reload`: reads config.yml again and applies it without a restart. The heritage files in
+    /// heritages/ are not reread. Online players' powers are worked out again, in case a layer or default changed.
+    public void reloadSettings() {
+        saveDefaultConfig();
+        reloadConfig();
+        PlayerHeritage.loadConfig(getConfig(), getLogger());
+        Bearer.loadConfig(getConfig(), getLogger());
+        ItemPower.load(getConfig());
+        ItemPower.warnUnknown(itemIds(), getLogger());
+        RohirrimDamage.loadConfig(this);
+        Mearas.loadConfig();
+        MorgulWound.loadConfig(getConfig());
+        RingBearer.loadConfig(this);
+        Adornments.loadConfig();
+        AdornmentPack.load(this);
+        MirrorOfGaladriel.updateRecipe();
+        for (Player player : getServer().getOnlinePlayers()) {
+            PowerRegistry.refresh(player);
+            player.updateCommands();
+        }
     }
 
     @Override
