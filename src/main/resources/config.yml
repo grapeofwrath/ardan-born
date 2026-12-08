@@ -55,9 +55,12 @@ great-eagle:
   bearer-riders: 1
 
 mearas:
-  # Chance that a horse is one of the Mearas: a foal bred by one of the Rohirrim, or a wild horse in the plains
-  # (0.02 = 2%). Each horse is rolled once.
-  chance: 0.02
+  # Chance that a horse is one of the Mearas: a foal bred by one with Breeder of the Mark, or a wild horse in the
+  # plains (0.05 = 5%). Each horse is rolled once.
+  chance: 0.05
+  # Chance, for each parent that is a Meara, that a foal is one of the Mearas, whoever breeds it (0.10 = 10%, so
+  # 20% when both parents are Mearas). Breeder of the Mark takes the better of this and the chance above.
+  foal-chance: 0.10
   # Chance that a new Meara is Shadowfax, while there is no Shadowfax in the world (0.20 = 20%).
   shadowfax-chance: 0.20
 

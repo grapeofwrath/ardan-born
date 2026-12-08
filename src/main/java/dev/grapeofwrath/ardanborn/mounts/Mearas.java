@@ -10,8 +10,11 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.attribute.Attribute;
@@ -27,9 +30,12 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason;
 import org.bukkit.event.entity.EntityBreedEvent;
+import org.bukkit.event.entity.EntityMountEvent;
 import org.bukkit.event.entity.EntityRemoveEvent;
 import org.bukkit.event.entity.EntityTameEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -45,6 +51,9 @@ import java.util.concurrent.ThreadLocalRandom;
 /// The Mearas: rare white horses, bred by the Rohirrim or found wild in the plains; and Shadowfax, their
 /// lord, of whom there is one in the world.
 ///
+/// Anyone may tame a Meara by breaking it in; one of the Rohirrim tames it the moment they mount. Shadowfax
+/// must first be given a golden apple, by anyone, before he can be tamed at all.
+///
 /// Shadowfax's place is taken once he is tamed, or at birth if he is bred. A wild one doesn't take it, or
 /// one nobody ever found would keep him from the world. When the place is taken, any other untamed
 /// Shadowfax becomes an ordinary Meara as soon as it is loaded.
@@ -53,6 +62,8 @@ public final class Mearas implements Listener {
     private static final NamespacedKey KIND = Keys.key("meara");
     /// On a horse whose one roll has been made.
     private static final NamespacedKey ROLLED = Keys.key("meara_rolled");
+    /// On a wild Shadowfax who has been given a golden apple, and may now be tamed.
+    private static final NamespacedKey FED = Keys.key("shadowfax_fed");
     private static final String MEARA = "meara";
     private static final String SHADOWFAX = "shadowfax";
 
@@ -70,6 +81,7 @@ public final class Mearas implements Listener {
     private final File file;
     private final double chance;
     private final double shadowfaxChance;
+    private final double foalChance;
     private final Cooldown cooldown = new Cooldown();
 
     // The living, claimed Shadowfax; null when there is none.
@@ -83,7 +95,8 @@ public final class Mearas implements Listener {
     private Mearas(Plugin plugin) {
         this.plugin = plugin;
         this.file = new File(plugin.getDataFolder(), "shadowfax.yml");
-        this.chance = Math.clamp(plugin.getConfig().getDouble("mearas.chance", 0.02), 0, 1);
+        this.chance = Math.clamp(plugin.getConfig().getDouble("mearas.chance", 0.05), 0, 1);
+        this.foalChance = Math.clamp(plugin.getConfig().getDouble("mearas.foal-chance", 0.10), 0, 1);
         this.shadowfaxChance = Math.clamp(plugin.getConfig().getDouble("mearas.shadowfax-chance", 0.2), 0, 1);
     }
 
@@ -173,7 +186,7 @@ public final class Mearas implements Listener {
     }
 
     /// Makes the horse's one roll. True if it became Shadowfax.
-    private boolean roll(Horse horse) {
+    private boolean roll(Horse horse, double chance) {
         horse.getPersistentDataContainer().set(ROLLED, PersistentDataType.BOOLEAN, true);
         if (ThreadLocalRandom.current().nextDouble() >= chance) return false;
         boolean lord = shadowfax == null && ThreadLocalRandom.current().nextDouble() < shadowfaxChance;
@@ -199,15 +212,20 @@ public final class Mearas implements Listener {
         if (found != null) found.setBaseValue(value);
     }
 
-    /// After Breeder of the Mark has set the foal's qualities, which a Meara's replace.
+    /// After Breeder of the Mark has set the foal's qualities, which a Meara's replace. Each Meara parent
+    /// gives any breeder `foalChance`; Breeder of the Mark takes the better of that and `chance`.
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBreed(EntityBreedEvent event) {
         if (!(event.getEntity() instanceof Horse foal)) return;
-        if (!(event.getBreeder() instanceof Player breeder) || !BreederOfTheMark.has(breeder)) {
+        int mearas = (kind(event.getMother()) != null ? 1 : 0) + (kind(event.getFather()) != null ? 1 : 0);
+        double odds = event.getBreeder() instanceof Player p
+                ? Math.min(1, Math.max(BreederOfTheMark.has(p) ? chance : 0, mearas * foalChance))
+                : 0;
+        if (odds <= 0 || !(event.getBreeder() instanceof Player breeder)) {
             foal.getPersistentDataContainer().set(ROLLED, PersistentDataType.BOOLEAN, true);
             return;
         }
-        if (roll(foal)) {
+        if (roll(foal, odds)) {
             foal.setTamed(true);
             foal.setOwner(breeder);
             claim(foal, breeder);
@@ -221,24 +239,62 @@ public final class Mearas implements Listener {
         if (horse.isTamed() || horse.getPersistentDataContainer().has(ROLLED)) return;
         if (NOT_WILD.contains(horse.getEntitySpawnReason())) return;
         Biome biome = horse.getLocation().getBlock().getBiome();
-        if (biome == Biome.PLAINS || biome == Biome.SUNFLOWER_PLAINS) roll(horse);
+        if (biome == Biome.PLAINS || biome == Biome.SUNFLOWER_PLAINS) roll(horse, chance);
+    }
+
+    private static boolean unfed(Horse horse) {
+        return SHADOWFAX.equals(kind(horse)) && !horse.getPersistentDataContainer().has(FED);
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onTame(EntityTameEvent event) {
-        if (!(event.getEntity() instanceof Horse horse) || kind(horse) == null) return;
-        if (event.getOwner() instanceof Player player && PlayerHeritage.is(player, PlayerHeritage.ROHIRRIM)) return;
+        if (!(event.getEntity() instanceof Horse horse) || !unfed(horse)) return;
         event.setCancelled(true);
         if (event.getOwner() instanceof Player player) {
-            Notices.actionBar(player, Component.text("The Mearas suffer none to tame them save the Rohirrim.", NamedTextColor.GOLD));
+            Notices.actionBar(player, Component.text("Shadowfax will bear no master ere he is given a golden apple.", NamedTextColor.GOLD));
         }
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onTamed(EntityTameEvent event) {
-        if (!(event.getEntity() instanceof Horse horse) || !SHADOWFAX.equals(kind(horse))) return;
-        if (event.getOwner() instanceof Player player && shadowfax == null) claim(horse, player);
+        if (event.getEntity() instanceof Horse horse) tamed(horse, event.getOwner() instanceof Player p ? p : null);
+    }
+
+    private void tamed(Horse horse, @Nullable Player master) {
+        if (!SHADOWFAX.equals(kind(horse))) return;
+        if (master != null && shadowfax == null) claim(horse, master);
         else humble(horse);
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onFeed(PlayerInteractEntityEvent event) {
+        if (!(event.getRightClicked() instanceof Horse horse) || horse.isTamed() || !unfed(horse)) return;
+        Player player = event.getPlayer();
+        ItemStack item = player.getInventory().getItem(event.getHand());
+        if (item.getType() != Material.GOLDEN_APPLE) return;
+        event.setCancelled(true);
+        if (player.getGameMode() != GameMode.CREATIVE) item.subtract();
+        horse.getPersistentDataContainer().set(FED, PersistentDataType.BOOLEAN, true);
+        horse.getWorld().playSound(horse.getLocation(), Sound.ENTITY_HORSE_EAT, 1f, 1f);
+        horse.getWorld().spawnParticle(Particle.HEART, horse.getLocation().add(0, 1.8, 0), 4, 0.4, 0.2, 0.4, 0);
+        Notices.actionBar(player, Component.text("Shadowfax has taken the golden apple, and will suffer a master now.", NamedTextColor.GOLD));
+    }
+
+    /// One of the Rohirrim tames a Meara the moment they mount it.
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onMount(EntityMountEvent event) {
+        if (!(event.getMount() instanceof Horse horse) || !(event.getEntity() instanceof Player player)) return;
+        if (horse.isTamed() || kind(horse) == null || unfed(horse)) return;
+        if (!PlayerHeritage.is(player, PlayerHeritage.ROHIRRIM)) return;
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!horse.isValid() || horse.isTamed() || !horse.getPassengers().contains(player)) return;
+            if (!new EntityTameEvent(horse, player).callEvent()) return;
+            horse.setTamed(true);
+            horse.setOwner(player);
+            tamed(horse, player);
+            horse.getWorld().playSound(horse.getLocation(), Sound.ENTITY_HORSE_AMBIENT, 1f, 1.2f);
+            horse.getWorld().spawnParticle(Particle.HEART, horse.getLocation().add(0, 1.8, 0), 6, 0.5, 0.3, 0.5, 0);
+        });
     }
 
     /// He is gone only if he is nowhere a tick later: passing between worlds is not death.

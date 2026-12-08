@@ -43,7 +43,7 @@ The barding is made from horse armor of diamond or netherite, and a horse wears 
 
 ## The Mearas
 
-Of all horses the Mearas were the noblest, and they would be tamed by none save the Rohirrim. White is their coat, and their name is written in gold.
+Of all horses the Mearas were the noblest, and though any rider may in time break one in, to the Rohirrim they yield at once. White is their coat, and their name is written in gold.
 
 | | Meara | Shadowfax |
 |---|---|---|
@@ -52,13 +52,16 @@ Of all horses the Mearas were the noblest, and they would be tamed by none save 
 | Jump, over the highest of common horses | None | 10% stronger |
 | Size | That of a horse | 1.15 times a horse |
 
-- Each wild horse of the plains and sunflower plains has a [2%](configuration.md#mearas) chance to be one of them, and so has each foal bred by one who has [Breeder of the Mark](powers.md#breeder-of-the-mark). The foals of Mearas have no better chance than others.
+- Each wild horse of the plains and sunflower plains has a [5%](configuration.md#mearas) chance to be one of them, and so has each foal bred by one who has [Breeder of the Mark](powers.md#breeder-of-the-mark).
+- The blood of the Mearas runs true: whoever breeds it, a foal has a 10% chance to be a Meara for each parent that is one, and 20% when both are. Breeder of the Mark takes the better of the two chances.
+- Anyone may tame a Meara by riding it until it accepts them, as with any horse. One of the Rohirrim tames it the moment they mount.
 - Once a Meara is tame, anyone may ride it.
 
 ### Shadowfax
 
 Chief of the Mearas was Shadowfax, and a Meara has a 20% chance to be he. There is but one in the world, and while he lives no other may appear; yet a wild Shadowfax is not counted until he is tamed, and when one is claimed any other that is wild becomes a common Meara.
 
+- No one may tame a wild Shadowfax, not even the Rohirrim, until he has been given a golden apple. Anyone may give it to him, and it is consumed.
 - If he is bred, he belongs to his breeder from birth.
 - His owner may sneak and swap hands (F by default), and he comes from as far as 128 blocks in the same world, though not while anyone rides him or before he is grown. He may be called again after 10 seconds.
 

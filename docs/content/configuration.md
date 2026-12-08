@@ -28,7 +28,8 @@ rohirrim:
 great-eagle:
   bearer-riders: 1
 mearas:
-  chance: 0.02
+  chance: 0.05
+  foal-chance: 0.10
   shadowfax-chance: 0.20
 adornments:
   drop-on-death: true
@@ -93,7 +94,8 @@ The heritages themselves are files in `plugins/ArdanBorn/heritages/`; see [Herit
 
 | Name | Default | Function |
 |---|---|---|
-| `chance` | `0.02` | Chance that an eligible foal or wild horse is one of the Mearas (0.02 is 2%). Each horse is rolled once |
+| `chance` | `0.05` | Chance that a wild horse of the plains, or a foal bred by one with Breeder of the Mark, is one of the Mearas (0.05 is 5%). Each horse is rolled once |
+| `foal-chance` | `0.10` | Chance, for each parent that is a Meara, that a foal is one of the Mearas, whoever breeds it (so 20% when both are). Breeder of the Mark takes the better of this and `chance` |
 | `shadowfax-chance` | `0.20` | Chance that a new Meara is Shadowfax, while there is none in the world |
 
 ### Adornments
