@@ -28,45 +28,52 @@ import org.bukkit.loot.LootTable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
-/// Where adornments are found: in the chests of some structures (never those that hold Rings of Power: ancient
-/// cities, strongholds, bastions, mineshafts and nether fortresses), in the vaults of trial chambers, in
-/// suspicious sand and gravel, and on strong mobs slain by players.
+/// Where adornments are found: in every loot chest of the world (those that hold Rings of Power too), most often
+/// in the treasure chests of great structures; in the vaults of trial chambers, in suspicious sand and gravel,
+/// and on strong mobs slain by players.
 public final class AdornmentLoot implements Listener {
-    private static final double CHEST = 0.12;
-    /// Ruined portals and small ocean ruins are everywhere, and dungeons common, so theirs is lower.
-    private static final double COMMON_CHEST = 0.06;
-    private static final double END_CITY = 0.10;
-    private static final double VAULT = 0.12;
-    private static final double OMINOUS_VAULT = 0.15;
+    /// The treasure chests of great structures.
+    private static final double TREASURE = 0.20;
+    /// Every other loot chest: villages, ruined portals, dungeons, mineshafts, corridors and the like, which are
+    /// many.
+    private static final double CHEST = 0.10;
+    private static final double VAULT = 0.20;
+    private static final double OMINOUS_VAULT = 0.25;
     /// Each brushed block; a site has many.
-    private static final double ARCHAEOLOGY = 0.04;
-    private static final double DRAGON = 0.75;
-    private static final double WITHER = 0.5;
+    private static final double ARCHAEOLOGY = 0.06;
+    private static final double DRAGON = 1.0;
+    private static final double WITHER = 0.75;
     /// Elder guardians (three to a monument) and Wardens.
-    private static final double GREAT_MOB = 0.35;
+    private static final double GREAT_MOB = 0.50;
     /// Piglin brutes and lone evokers: they never spawn again where they were.
-    private static final double MOB = 0.08;
+    private static final double MOB = 0.12;
     /// A skeleton horse trap, struck by lightning in a storm.
-    private static final double HORSEMAN = 0.10;
+    private static final double HORSEMAN = 0.15;
     /// Patrols come often.
-    private static final double PATROL_LEADER = 0.06;
+    private static final double PATROL_LEADER = 0.10;
     /// Vindicators of the mansions, and breezes, whose trial spawners wait long between waves.
-    private static final double LESSER = 0.03;
+    private static final double LESSER = 0.05;
     /// Wither skeletons are easily farmed.
-    private static final double WITHER_SKELETON = 0.01;
-    /// Chests and the chance of an adornment in each.
-    private static final Map<String, Double> CHESTS = Map.ofEntries(
-            Map.entry("chests/woodland_mansion", CHEST), Map.entry("chests/buried_treasure", CHEST),
-            Map.entry("chests/desert_pyramid", CHEST), Map.entry("chests/jungle_temple", CHEST),
-            Map.entry("chests/shipwreck_treasure", CHEST), Map.entry("chests/pillager_outpost", CHEST),
-            Map.entry("chests/igloo_chest", CHEST), Map.entry("chests/underwater_ruin_big", CHEST),
-            Map.entry("chests/end_city_treasure", END_CITY),
-            Map.entry("chests/ruined_portal", COMMON_CHEST), Map.entry("chests/underwater_ruin_small", COMMON_CHEST),
-            Map.entry("chests/simple_dungeon", COMMON_CHEST));
+    private static final double WITHER_SKELETON = 0.02;
+    /// Treasure chests; any other table under `chests/` has [#CHEST].
+    private static final Set<String> TREASURES = Set.of(
+            "chests/woodland_mansion", "chests/buried_treasure", "chests/desert_pyramid", "chests/jungle_temple",
+            "chests/shipwreck_treasure", "chests/pillager_outpost", "chests/igloo_chest",
+            "chests/underwater_ruin_big", "chests/end_city_treasure", "chests/ancient_city",
+            "chests/stronghold_library", "chests/bastion_treasure");
     private static final Map<String, Double> VAULTS = Map.of(
             "chests/trial_chambers/reward", VAULT, "chests/trial_chambers/reward_ominous", OMINOUS_VAULT);
+
+    /// The chance of an adornment in a chest of this table. The bonus chest is no find, and the vaults' tables
+    /// are left to [#onVault].
+    private static double chest(String table) {
+        if (!table.startsWith("chests/") || table.equals("chests/spawn_bonus_chest")
+                || table.startsWith("chests/trial_chambers/reward")) return 0;
+        return TREASURES.contains(table) ? TREASURE : CHEST;
+    }
 
     private static boolean roll(double chance) {
         return ThreadLocalRandom.current().nextDouble() < chance;
@@ -79,7 +86,7 @@ public final class AdornmentLoot implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onChest(LootGenerateEvent event) {
-        if (roll(CHESTS.getOrDefault(event.getLootTable().getKey().getKey(), 0.0))) event.getLoot().add(any());
+        if (roll(chest(event.getLootTable().getKey().getKey()))) event.getLoot().add(any());
     }
 
     /// Vaults dispense their loot rather than fill a chest.

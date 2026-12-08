@@ -385,14 +385,16 @@ def chests(table, rounds):
     return total
 
 
-for table, p, rounds in (("chests/desert_pyramid", .12, 3), ("chests/simple_dungeon", .06, 3),
-                         ("chests/end_city_treasure", .10, 2)):
+for table, p, rounds in (("chests/desert_pyramid", .20, 2), ("chests/end_city_treasure", .20, 2),
+                         ("chests/ancient_city", .20, 2), ("chests/simple_dungeon", .10, 2),
+                         ("chests/village/village_plains_house", .10, 2), ("chests/abandoned_mineshaft", .10, 2),
+                         ("chests/nether_bridge", .10, 2)):
     got = chests(table, rounds)
     prop(got / (500 * rounds), p, 500 * rounds, f"{table} ({got})")
-ok(chests("chests/village/village_plains_house", 1) == 0, "none in village houses")
-for kind, p, kills, nbt in (("elder_guardian", .35, 120, ""), ("wither_skeleton", .01, 400, ""),
-                            ("evoker", .08, 200, ""), ("pillager", .06, 300, ",PatrolLeader:1b"),
-                            ("pillager", 0, 100, ""), ("vindicator", .03, 300, ""), ("breeze", .03, 300, ""),
+ok(chests("chests/spawn_bonus_chest", 1) == 0, "none in the bonus chest")
+for kind, p, kills, nbt in (("elder_guardian", .50, 120, ""), ("wither_skeleton", .02, 400, ""),
+                            ("evoker", .12, 200, ""), ("pillager", .10, 300, ",PatrolLeader:1b"),
+                            ("pillager", 0, 100, ""), ("vindicator", .05, 300, ""), ("breeze", .05, 300, ""),
                             ("skeleton", 0, 100, "")):
     for _ in range(kills):
         mob(kind, hp=1, max=1, nbt=nbt)
@@ -413,7 +415,7 @@ for _ in range(kills):
     r(f"damage @e[tag=rider,limit=1] 1000 minecraft:player_attack by {P}")
 nap(1.5)
 got = cnt('@e[type=item,nbt={Item:{id:"minecraft:nautilus_shell",components:{"minecraft:custom_data":{}}}}]') + inv()
-prop(got / kills, .10, kills, f"skeleton horsemen ({got} of {kills})")
+prop(got / kills, .15, kills, f"skeleton horsemen ({got} of {kills})")
 r("kill @e[type=item]", "kill @e[tag=v]")
 r(f"clear {P}")
 summary()
