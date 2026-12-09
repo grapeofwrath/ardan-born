@@ -64,8 +64,8 @@ public final class HornOfUlumuri extends LoreItem {
         recipe.setIngredient('G', Material.GOAT_HORN);
         recipe.setIngredient('H', Material.HEART_OF_THE_SEA);
         addRecipe(recipe, key);
-        LoreLoot.chest(LoreLoot.table("chests/underwater_ruin_big"), this::create, 0.02);
-        LoreLoot.chest(LoreLoot.table("chests/shipwreck_treasure"), this::create, 0.02);
+        LoreLoot.chest(LoreLoot.table("chests/underwater_ruin_big"), this::create, 0.10);
+        LoreLoot.chest(LoreLoot.table("chests/shipwreck_treasure"), this::create, 0.10);
         LoreLoot.mob(EntityType.ELDER_GUARDIAN, this::create, 0.15);
     }
 

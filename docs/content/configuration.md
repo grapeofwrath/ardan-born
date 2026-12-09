@@ -33,7 +33,10 @@ mearas:
   shadowfax-chance: 0.20
 adornments:
   drop-on-death: true
-  resource-pack: true
+  resource-pack: trueresource-pack:
+  custom-models: false
+  url: ""
+  sha1: ""
 ```
 
 ### Heritage
@@ -104,6 +107,18 @@ The heritages themselves are files in `plugins/ArdanBorn/heritages/`; see [Herit
 |---|---|---|
 | `drop-on-death` | `true` | Whether worn adornments drop when a player dies, as armor does. The `keep_inventory` game rule still applies |
 | `resource-pack` | `true` | Offers players the resource pack of the adornments screen as they join. Without it the screen is plain, and works the same |
+
+### Resource pack
+
+ArdanBorn's items are vanilla items underneath, and by default they look like them. With your own item pack they can have looks of their own, and set armor can look its own when worn. Every [release](https://github.com/grapeofwrath/ardan-born/releases) comes with a base pack to draw on, `ardanborn-base-pack-<version>.zip`, built by `tools/pack/base` in the source: every item and worn set with its own copy of the vanilla textures, under ArdanBorn's own names, so that no other pack can clash with it. Its `ITEMS.md` says which texture belongs to which item, and `/ardanborn models` lists the items it covers.
+
+| Name | Default | Function |
+|---|---|---|
+| `custom-models` | `false` | Draws items and worn set armor from the pack below. Every player must accept the pack, for without it the items have no texture and set armor is unseen. Items change wherever they are: in inventories and chests, in frames, on the ground, and on mobs and armor stands. They change back if this is turned off |
+| `url` | `""` | Where players download the item pack. Needed when `custom-models` is on; without it the setting stays off |
+| `sha1` | `""` | The pack's SHA-1, as `sha1sum` prints it. Without it the client downloads the pack again on every join |
+
+Banners and shields are drawn by the game itself and keep their vanilla look.
 
 ## Players
 

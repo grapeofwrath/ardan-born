@@ -52,7 +52,7 @@ final class AdornmentScreen implements Listener {
     /// On the button and on the items that fill unused slots. They never leave the screen.
     private static final NamespacedKey MARK = Keys.key("screen_item");
     private static final Adornment.Slot[] SLOTS = Adornment.Slot.values();
-    private static final int[] COLUMNS = {2, 4, 6};
+    private static final int[] COLUMNS = {0, 2, 4, 6, 8};
     private static final int OFF_HAND = 40;
 
     private final Plugin plugin;
@@ -112,7 +112,7 @@ final class AdornmentScreen implements Listener {
             Component title = pack
                     ? Component.text("", NamedTextColor.WHITE).font(Key.key(Keys.NAMESPACE, "screen"))
                             .append(Component.text("Adornments", NamedTextColor.DARK_GRAY).font(Key.key("minecraft", "default")))
-                    : Component.text("Necklace, back and belt");
+                    : Component.text("Circlet, necklace, back, belt and token");
             this.inventory = Bukkit.createInventory(this, 9, title);
             draw();
         }

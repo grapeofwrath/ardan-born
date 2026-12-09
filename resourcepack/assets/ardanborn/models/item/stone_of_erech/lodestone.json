@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "ardanborn:item/stone_of_erech_top",
+    "side": "ardanborn:item/stone_of_erech_side"
+  }
+}

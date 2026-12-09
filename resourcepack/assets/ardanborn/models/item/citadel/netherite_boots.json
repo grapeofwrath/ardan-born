@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ardanborn:item/citadel_netherite_boots"
+  }
+}

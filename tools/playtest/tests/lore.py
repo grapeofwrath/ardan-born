@@ -540,9 +540,9 @@ ok(mx["adornment"] == 0, "no adornments in mineshafts")
 lb = fillchests("chests/stronghold_corridor", 1, "lembas")
 prop(lb["lembas"] / 500, .1, 500, f"Lembas in strongholds ({lb['lembas']})")
 bb = fillchests("chests/ancient_city", 3, "boots_of_beren")
-prop(bb["boots_of_beren"] / 1500, .01, 1500, f"Boots of Beren in ancient cities ({bb['boots_of_beren']})")
+prop(bb["boots_of_beren"] / 1500, .05, 1500, f"Boots of Beren in ancient cities ({bb['boots_of_beren']})")
 bb = fillchests("chests/woodland_mansion", 3, "boots_of_beren")
-prop(bb["boots_of_beren"] / 1500, .005, 1500, f"Boots of Beren in woodland mansions ({bb['boots_of_beren']})")
+prop(bb["boots_of_beren"] / 1500, .05, 1500, f"Boots of Beren in woodland mansions ({bb['boots_of_beren']})")
 k = 80
 for _ in range(k):
     mob("elder_guardian", hp=1, max=1)

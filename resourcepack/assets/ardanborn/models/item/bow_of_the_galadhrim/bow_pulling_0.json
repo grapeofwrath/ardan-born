@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "ardanborn:item/bow_of_the_galadhrim_pulling_0"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ardanborn:item/barding_of_the_mark_netherite_horse_armor"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ardanborn:item/dragon_helm_of_dor_lomin"
+  }
+}

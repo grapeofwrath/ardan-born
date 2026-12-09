@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ardanborn:item/light_of_the_trees"
+  }
+}

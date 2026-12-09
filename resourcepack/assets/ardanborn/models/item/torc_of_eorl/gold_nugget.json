@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ardanborn:item/torc_of_eorl"
+  }
+}

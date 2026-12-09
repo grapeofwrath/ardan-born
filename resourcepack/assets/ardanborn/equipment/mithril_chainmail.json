@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "ardanborn:mithril_chainmail"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "ardanborn:mithril_chainmail"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "ardanborn:mithril_chainmail"
+      }
+    ]
+  }
+}

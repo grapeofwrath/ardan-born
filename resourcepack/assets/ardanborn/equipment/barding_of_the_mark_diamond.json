@@ -1,0 +1,37 @@
+{
+  "layers": {
+    "horse_body": [
+      {
+        "texture": "ardanborn:barding_of_the_mark_diamond"
+      }
+    ],
+    "humanoid": [
+      {
+        "texture": "ardanborn:barding_of_the_mark_diamond"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "ardanborn:barding_of_the_mark_diamond"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "ardanborn:barding_of_the_mark_diamond"
+      }
+    ],
+    "nautilus_body": [
+      {
+        "texture": "ardanborn:barding_of_the_mark_diamond"
+      }
+    ]
+  },
+  "trim_overrides": [
+    {
+      "palette": "minecraft:trim/diamond_darker",
+      "when": {
+        "material": "minecraft:diamond"
+      }
+    }
+  ]
+}

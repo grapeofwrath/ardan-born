@@ -19,20 +19,21 @@ public enum RingType {
                     "Monsters beyond 8 blocks see you not")),
     NARYA("Narya, the Ring of Fire", TextColor.color(0xE2513A), Material.GOLD_NUGGET, 0.1, true,
             "Red is its stone, and hearts are warmed by it.",
-            List.of("Fire does not harm you, and your blows", "set foes alight; you and players within",
-                    "8 blocks have Strength I")),
+            List.of("Fire and frost do not harm you, and", "your blows set foes alight; you and",
+                    "players within 8 blocks have Strength I;", "blazes and magma cubes let you be")),
     NENYA("Nenya, the Ring of Adamant", TextColor.color(0xE4ECF2), Material.IRON_NUGGET, 0.1, true,
             "White is its stone, and it keeps what it guards.",
-            List.of("Water Breathing, Dolphin's Grace and", "Resistance I are yours, and your gear",
-                    "loses no durability")),
+            List.of("Water Breathing, Dolphin's Grace and", "Resistance I are yours, your gear",
+                    "loses no durability, and what grows", "within 16 blocks grows faster")),
     VILYA("Vilya, the Ring of Air", TextColor.color(0x4C7BE0), Material.GOLD_NUGGET, 0.1, true,
             "Blue is its stone, and it is chief of the Three.",
-            List.of("You have Speed I and Slow Falling,", "and with players within 8 blocks",
-                    "heal 1 heart every 5s")),
+            List.of("You have Speed I and Jump Boost I,", "with players within 8 blocks you heal",
+                    "1 heart every 5s, and firework", "flights last twice as long")),
     ONE("The One Ring", TextColor.color(0xF5C542), Material.GOLD_NUGGET, 0.75, true,
             "It answers to one master, and not to you.",
-            List.of("Strength II and Resistance I are yours,", "monsters beyond 6 blocks see you not,",
-                    "and you are Deathless (+40 Shadow)"));
+            List.of("Strength II, Resistance I, Regeneration I", "and Night Vision are yours; you are unseen,",
+                    "and monsters beyond 6 blocks see you not;", "you are Deathless (+40 Shadow); and at",
+                    "times a monster near you turns on its kin"));
 
     private final String displayName;
     private final TextColor color;

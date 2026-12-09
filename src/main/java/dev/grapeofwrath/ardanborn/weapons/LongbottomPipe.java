@@ -32,6 +32,12 @@ public final class LongbottomPipe extends Artifact {
                 PlayerHeritage.HOBBIT, Material.STICK);
     }
 
+    /// It is made from a stick, but looks like a pipe more than a stick does.
+    @Override
+    protected Material look() {
+        return Material.BRUSH;
+    }
+
     @Override
     protected List<String> flavor() {
         return List.of("Small comfort, yet the dark has no answer.");

@@ -57,6 +57,7 @@ public final class ArdanBornBootstrap implements PluginBootstrap {
                     })
                     .then(reloadCommand())
                     .then(giveCommand())
+                    .then(modelsCommand())
                     .then(ringCommand())
                     .then(HeritageCommands.heritage("heritage"))
                     .build();
@@ -141,6 +142,60 @@ public final class ArdanBornBootstrap implements PluginBootstrap {
                                             + " is back in the loot pool. Any existing copy will crumble.", NamedTextColor.GRAY));
                                     return Command.SINGLE_SUCCESS;
                                 })));
+    }
+
+    /// `/ardanborn models`: writes `item-models.json` to the plugin folder, listing every item with the vanilla
+    /// model it shows and its `custom_model_data` strings, for those who make resource packs
+    /// (`tools/pack/base` builds the base pack from it).
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> modelsCommand() {
+        return Commands.literal("models")
+                .requires(source -> source.getSender().hasPermission("ardanborn.give"))
+                .executes(ctx -> {
+                    var sender = ctx.getSource().getSender();
+                    JavaPlugin plugin = JavaPlugin.getPlugin(ArdanBorn.class);
+                    com.google.gson.JsonArray list = new com.google.gson.JsonArray();
+                    for (var entry : giveableItems().entrySet()) {
+                        // Making a unique ring or the Silmaril records it as in the world, so that it
+                        // could no longer be found: those are described without being made.
+                        RingType ring = RingType.byId(entry.getKey().replaceFirst("^ring_", ""));
+                        ItemStack item;
+                        if (entry.getKey().startsWith("ring_") && ring != null && ring.unique()) {
+                            item = ItemStack.of(ring.look());
+                            item.setData(DataComponentTypes.CUSTOM_MODEL_DATA, io.papermc.paper.datacomponent.item
+                                    .CustomModelData.customModelData().addString(entry.getKey()).build());
+                        } else if (entry.getKey().equals(Silmaril.ID)) {
+                            item = ItemStack.of(org.bukkit.Material.PRISMARINE_CRYSTALS);
+                            item.setData(DataComponentTypes.ITEM_MODEL, org.bukkit.Material.END_CRYSTAL.getKey());
+                            item.setData(DataComponentTypes.CUSTOM_MODEL_DATA, io.papermc.paper.datacomponent.item
+                                    .CustomModelData.customModelData().addString(Silmaril.ID).build());
+                        } else {
+                            item = entry.getValue().get();
+                        }
+                        var model = item.getData(DataComponentTypes.ITEM_MODEL);
+                        var data = item.getData(DataComponentTypes.CUSTOM_MODEL_DATA);
+                        com.google.gson.JsonObject row = new com.google.gson.JsonObject();
+                        row.addProperty("id", entry.getKey());
+                        row.addProperty("item", item.getType().getKey().toString());
+                        row.addProperty("model", (model != null ? model : item.getType().getKey()).toString());
+                        com.google.gson.JsonArray strings = new com.google.gson.JsonArray();
+                        if (data != null) data.strings().forEach(strings::add);
+                        row.add("custom_model_data", strings);
+                        var worn = item.getData(DataComponentTypes.EQUIPPABLE);
+                        if (worn != null && worn.assetId() != null) row.addProperty("equipment", worn.assetId().toString());
+                        list.add(row);
+                    }
+                    java.nio.file.Path out = plugin.getDataFolder().toPath().resolve("item-models.json");
+                    try {
+                        java.nio.file.Files.createDirectories(out.getParent());
+                        java.nio.file.Files.writeString(out,
+                                new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(list));
+                    } catch (IOException e) {
+                        sender.sendMessage(Component.text("Could not write " + out + ": " + e.getMessage(), NamedTextColor.RED));
+                        return 0;
+                    }
+                    sender.sendMessage(Component.text("Wrote " + list.size() + " items to " + out, NamedTextColor.GRAY));
+                    return Command.SINGLE_SUCCESS;
+                });
     }
 
     /// Every plugin item obtainable by command: race templates, armor pieces, and tools and weapons.

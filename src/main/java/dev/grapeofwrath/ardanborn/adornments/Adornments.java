@@ -39,6 +39,12 @@ public final class Adornments implements Listener {
         AdornmentEffects effects = new AdornmentEffects(plugin);
         pm.registerEvents(effects, plugin);
         effects.start();
+        CircletEffects circlets = new CircletEffects(plugin);
+        pm.registerEvents(circlets, plugin);
+        circlets.start();
+        TokenEffects tokens = new TokenEffects(plugin);
+        pm.registerEvents(tokens, plugin);
+        tokens.start();
         pm.registerEvents(new AdornmentLoot(), plugin);
         pm.registerEvents(new AdornmentPack(), plugin);
         AdornmentScreen.register(plugin);

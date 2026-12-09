@@ -75,8 +75,8 @@ public final class StoneOfErech extends LoreItem {
         recipe.setIngredient('L', Material.LODESTONE);
         recipe.setIngredient('E', Material.ECHO_SHARD);
         addRecipe(recipe, key);
-        LoreLoot.chest(LoreLoot.tables("chests/ancient_city"), this::create, 0.01);
-        LoreLoot.vault(LoreLoot.table("chests/trial_chambers/reward_ominous"), this::create, 0.01);
+        LoreLoot.chest(LoreLoot.tables("chests/ancient_city"), this::create, 0.05);
+        LoreLoot.vault(LoreLoot.table("chests/trial_chambers/reward_ominous"), this::create, 0.05);
     }
 
     /// Which night it is, counted by the world's days, so that it can be called once in each.

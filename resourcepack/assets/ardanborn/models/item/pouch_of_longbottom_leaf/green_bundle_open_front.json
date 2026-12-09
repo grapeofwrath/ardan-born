@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/template_bundle_open_front",
+  "textures": {
+    "layer0": "ardanborn:item/pouch_of_longbottom_leaf_open_front"
+  }
+}

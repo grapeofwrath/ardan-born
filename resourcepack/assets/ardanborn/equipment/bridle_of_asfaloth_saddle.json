@@ -1,0 +1,54 @@
+{
+  "layers": {
+    "camel_husk_saddle": [
+      {
+        "texture": "ardanborn:bridle_of_asfaloth_saddle"
+      }
+    ],
+    "camel_saddle": [
+      {
+        "texture": "ardanborn:bridle_of_asfaloth_saddle"
+      }
+    ],
+    "donkey_saddle": [
+      {
+        "texture": "ardanborn:bridle_of_asfaloth_saddle"
+      }
+    ],
+    "horse_saddle": [
+      {
+        "texture": "ardanborn:bridle_of_asfaloth_saddle"
+      }
+    ],
+    "mule_saddle": [
+      {
+        "texture": "ardanborn:bridle_of_asfaloth_saddle"
+      }
+    ],
+    "nautilus_saddle": [
+      {
+        "texture": "ardanborn:bridle_of_asfaloth_saddle"
+      }
+    ],
+    "pig_saddle": [
+      {
+        "texture": "ardanborn:bridle_of_asfaloth_saddle"
+      }
+    ],
+    "skeleton_horse_saddle": [
+      {
+        "texture": "ardanborn:bridle_of_asfaloth_saddle"
+      }
+    ],
+    "strider_saddle": [
+      {
+        "texture": "ardanborn:bridle_of_asfaloth_saddle"
+      }
+    ],
+    "zombie_horse_saddle": [
+      {
+        "texture": "ardanborn:bridle_of_asfaloth_saddle"
+      }
+    ]
+  }
+}

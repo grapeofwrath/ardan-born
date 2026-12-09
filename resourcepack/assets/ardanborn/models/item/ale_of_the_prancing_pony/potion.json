@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ardanborn:item/ale_of_the_prancing_pony_overlay",
+    "layer1": "ardanborn:item/ale_of_the_prancing_pony"
+  }
+}

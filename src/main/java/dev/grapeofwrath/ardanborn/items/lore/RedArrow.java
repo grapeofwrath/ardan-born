@@ -29,7 +29,7 @@ import java.util.List;
 public final class RedArrow extends LoreItem {
     private static final int WOLVES = 4;
     private static final long STAY_TICKS = 2400;
-    private static final double CHEST_CHANCE = 0.05;
+    private static final double CHEST_CHANCE = 0.15;
 
     public RedArrow() {
         super("red_arrow", "Red Arrow", TextColor.color(0xD04030), ItemRarity.RARE, Material.PRISMARINE_CRYSTALS,

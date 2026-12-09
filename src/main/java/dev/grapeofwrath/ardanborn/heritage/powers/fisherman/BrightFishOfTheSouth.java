@@ -28,6 +28,8 @@ public final class BrightFishOfTheSouth extends BasePower {
     /// Lure II takes 10 seconds off the wait for a bite.
     private static final int BAIT_TICKS = 200;
     private static final int MEAL_TICKS = 600; // 30 seconds
+    /// The bait is spent only on a moonlit book, and then only at this chance.
+    private static final double BAIT_SPENT_CHANCE = 0.20;
 
     private record Variety(Pattern pattern, DyeColor body, DyeColor patternColor) {}
 
@@ -58,7 +60,7 @@ public final class BrightFishOfTheSouth extends BasePower {
 
     public BrightFishOfTheSouth() {
         super(ID, "Bright Fish of the South",
-                "The bright fish of the southern seas serve you well. Held in your off-hand they are bait, and fish bite much faster, one being spent with each catch. Eaten, they give Dolphin's Grace and Water Breathing for 30 seconds. And with a water bucket in your off-hand, those you catch come up alive within it.");
+                "The bright fish of the southern seas serve you well. Held in your off-hand they are bait, and fish bite much faster; and seldom is one spent, but only when the moon gives up a book beyond its maximum, and then at a chance of 20%. Eaten, they give Dolphin's Grace and Water Breathing for 30 seconds. And with a water bucket in your off-hand, those you catch come up alive within it.");
     }
 
     @Override
@@ -76,7 +78,11 @@ public final class BrightFishOfTheSouth extends BasePower {
             if (e.getState() != PlayerFishEvent.State.CAUGHT_FISH) return;
             ItemStack offHand = p.getInventory().getItemInOffHand();
             if (offHand.getType() == Material.TROPICAL_FISH) {
-                if (p.getGameMode() != GameMode.CREATIVE) offHand.subtract();
+                if (p.getGameMode() != GameMode.CREATIVE && e.getCaught() instanceof Item caught
+                        && DeagolsLuck.isMoonlitCatch(caught)
+                        && ThreadLocalRandom.current().nextDouble() < BAIT_SPENT_CHANCE) {
+                    offHand.subtract();
+                }
                 return;
             }
             if (offHand.getType() == Material.WATER_BUCKET && e.getCaught() instanceof Item caught

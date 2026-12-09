@@ -4,7 +4,7 @@ from playtest import *
 setup()
 heritage("human")
 r("gamerule keep_inventory true", f"attribute {P} minecraft:max_health base set 20", f"effect clear {P}")
-X = {"necklace": 2, "back": 4, "belt": 6}
+X = {"circlet": 0, "necklace": 2, "back": 4, "belt": 6, "token": 8}
 IT = {"necklace": "white_gem_of_arwen", "back": "quiver_of_legolas", "belt": "belt_of_boromir"}
 T, H = 159, 340  # screen rows: the adornment slots, and the hotbar
 
@@ -55,7 +55,7 @@ def bare():
         shift_cl(column, 159)
     shut()
     r(f"clear {P}")
-    ok(not worn("necklace") and not worn("back") and not worn("belt"), "stripped")
+    ok(not any(worn(s) for s in X), "stripped")
 
 
 def wearit(item):

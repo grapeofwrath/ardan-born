@@ -20,7 +20,7 @@ Each section starts with `## <power key>`; everything until the next `## ` is co
 - Not melons or pumpkins: a placed one can't be told from a grown one.
 
 ## bright_fish_of_the_south
-- Bait works while the fish is in your off-hand as you cast; one is used for each catch, fish or not.
+- Bait works while the fish is in your off-hand as you cast. Only a moonlit book can use it up (20% chance); ordinary full-moon books, fish and everything else never do. Creative mode never uses it.
 - A live catch uses the water bucket: it becomes the bucket of fish. Bait and a live catch can't happen together, since both use the off-hand.
 - The meal works for any tropical fish, raw from the water or from a bucket.
 

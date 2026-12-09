@@ -1,0 +1,37 @@
+{
+  "layers": {
+    "horse_body": [
+      {
+        "texture": "ardanborn:mithril_diamond"
+      }
+    ],
+    "humanoid": [
+      {
+        "texture": "ardanborn:mithril_diamond"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "ardanborn:mithril_diamond"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "ardanborn:mithril_diamond"
+      }
+    ],
+    "nautilus_body": [
+      {
+        "texture": "ardanborn:mithril_diamond"
+      }
+    ]
+  },
+  "trim_overrides": [
+    {
+      "palette": "minecraft:trim/diamond_darker",
+      "when": {
+        "material": "minecraft:diamond"
+      }
+    }
+  ]
+}

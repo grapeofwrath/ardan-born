@@ -2,8 +2,23 @@ package dev.grapeofwrath.ardanborn.adornments;
 
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
+import dev.grapeofwrath.ardanborn.items.Buffs;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
+import dev.grapeofwrath.ardanborn.items.Notices;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Sound;
+import org.bukkit.SoundCategory;
+import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.block.data.Ageable;
+import org.bukkit.entity.AbstractHorse;
+import org.bukkit.entity.Monster;
+import org.bukkit.event.entity.EntityDismountEvent;
+import org.bukkit.event.entity.EntityTargetEvent;
+import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
+import org.bukkit.event.player.PlayerExpChangeEvent;
+import org.bukkit.persistence.PersistentDataType;
 import dev.grapeofwrath.ardanborn.items.Summons;
 import dev.grapeofwrath.ardanborn.items.rings.RingBearer;
 import io.papermc.paper.datacomponent.DataComponentTypes;
@@ -50,6 +65,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -95,6 +111,31 @@ public final class AdornmentEffects implements Listener {
     private static final NamespacedKey SWIM_KEY = Keys.key("tuor_swim");
     private static final NamespacedKey BREATH_KEY = Keys.key("tuor_breath");
     private static final NamespacedKey BURNING_KEY = Keys.key("mithrandir_burning");
+    private static final double LESS_BLAST = 0.3;
+    private static final double MORE_EXPERIENCE = 0.2;
+    private static final double HORSE_SPEED = 0.15;
+    private static final double HORSE_HEAL = 1; // half a heart
+    private static final int HORSE_HEAL_SECONDS = 4;
+    private static final NamespacedKey TORC_KEY = Keys.key("eorl_speed");
+    /// Unseen beyond this while sneaking; the Burglar's Unseen makes it shorter (see Unseen).
+    private static final double CLOAK_RANGE = 8;
+    private static final double LESS_PROJECTILE = 0.2;
+    private static final double FIRMER = 0.25;
+    private static final NamespacedKey KNOCKBACK_KEY = Keys.key("oakenshield_knockback");
+    private static final NamespacedKey HORN_KEY = Keys.key("boromir_horn_ready");
+    private static final long HORN_COOLDOWN_MS = 5 * 60 * 1000;
+    private static final double HORN_RANGE = 32;
+    private static final int HORN_TICKS = 200;
+    /// Renewed each second while in water or rain; Regeneration I heals half a heart each 2.5 seconds.
+    private static final int GOLDBERRY_TICKS = 60;
+    private static final double TOOL_NO_WEAR_CHANCE = 0.3;
+    private static final double HARVEST_CHANCE = 0.2;
+    /// Fully grown crops, and what they yield.
+    private static final Map<Material, Material> CROPS = Map.of(Material.WHEAT, Material.WHEAT,
+            Material.CARROTS, Material.CARROT, Material.POTATOES, Material.POTATO,
+            Material.BEETROOTS, Material.BEETROOT, Material.NETHER_WART, Material.NETHER_WART,
+            Material.COCOA, Material.COCOA_BEANS, Material.SWEET_BERRY_BUSH, Material.SWEET_BERRIES,
+            Material.TORCHFLOWER_CROP, Material.TORCHFLOWER_SEEDS, Material.PITCHER_CROP, Material.PITCHER_POD);
 
     private final Plugin plugin;
     /// While a shortened effect is being given, so that it isn't shortened again.
@@ -252,6 +293,16 @@ public final class AdornmentEffects implements Listener {
         boolean grey = Adornments.wears(player, Adornment.GREY_CLOAK_OF_MITHRANDIR);
         Effects.scale(player, Attribute.BURNING_TIME, BURNING_KEY,
                 grey ? -(1 - ItemPower.reduction(Adornment.GREY_CLOAK_OF_MITHRANDIR.id(), SHORTER_BURNING)) : 0);
+
+        boolean oak = Adornments.wears(player, Adornment.OAKENSHIELD);
+        Effects.modifier(player, Attribute.KNOCKBACK_RESISTANCE, KNOCKBACK_KEY,
+                oak ? ItemPower.amount(Adornment.OAKENSHIELD.id(), FIRMER) : 0, AttributeModifier.Operation.ADD_NUMBER);
+
+        torc(player);
+
+        if (player.isInWaterOrRain() && Adornments.wears(player, Adornment.BELT_OF_GOLDBERRY)) {
+            Buffs.grant(player, PotionEffectType.REGENERATION, GOLDBERRY_TICKS, 0, Adornment.BELT_OF_GOLDBERRY.id(), false);
+        }
     }
 
     // ------------------------------------------------------------------ Elessar
@@ -339,5 +390,130 @@ public final class AdornmentEffects implements Listener {
         }
         if (ordinary.isEmpty()) return;
         event.getDrops().add(ordinary.get(ThreadLocalRandom.current().nextInt(ordinary.size())).asOne());
+    }
+
+    // ------------------------------------------------------------------ Dragon-scale of Smaug
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBlast(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player player)
+                || (event.getCause() != EntityDamageEvent.DamageCause.BLOCK_EXPLOSION
+                && event.getCause() != EntityDamageEvent.DamageCause.ENTITY_EXPLOSION)
+                || !Adornments.wears(player, Adornment.DRAGON_SCALE_OF_SMAUG)) return;
+        event.setDamage(event.getDamage() * ItemPower.reduction(Adornment.DRAGON_SCALE_OF_SMAUG.id(), LESS_BLAST));
+    }
+
+    // ------------------------------------------------------------------ Gems of Eregion
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onExperience(PlayerExpChangeEvent event) {
+        if (event.getAmount() <= 0 || !Adornments.wears(event.getPlayer(), Adornment.GEMS_OF_EREGION)) return;
+        double more = event.getAmount() * ItemPower.bonus(Adornment.GEMS_OF_EREGION.id(), MORE_EXPERIENCE);
+        int whole = (int) more;
+        // The fraction as a chance, so that small orbs gain too.
+        if (ThreadLocalRandom.current().nextDouble() < more - whole) whole++;
+        event.setAmount(whole);
+    }
+
+    // ------------------------------------------------------------------ Torc of Eorl
+
+    /// Run each second from [#attributes]: the speed goes on the horse while its rider wears the torc.
+    private static void torc(Player player) {
+        boolean riding = player.getVehicle() instanceof AbstractHorse && Adornments.wears(player, Adornment.TORC_OF_EORL);
+        if (!(player.getVehicle() instanceof AbstractHorse horse)) return;
+        scaleOf(horse, Attribute.MOVEMENT_SPEED, TORC_KEY,
+                riding ? ItemPower.amount(Adornment.TORC_OF_EORL.id(), HORSE_SPEED) : 0);
+        if (riding && Bukkit.getCurrentTick() / 20 % HORSE_HEAL_SECONDS == 0) {
+            Effects.heal(horse, ItemPower.amount(Adornment.TORC_OF_EORL.id(), HORSE_HEAL));
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onDismount(EntityDismountEvent event) {
+        if (event.getDismounted() instanceof AbstractHorse horse) scaleOf(horse, Attribute.MOVEMENT_SPEED, TORC_KEY, 0);
+    }
+
+    /// As [Effects#scale], for any creature.
+    private static void scaleOf(LivingEntity entity, Attribute attribute, NamespacedKey key, double amount) {
+        AttributeInstance instance = entity.getAttribute(attribute);
+        if (instance == null) return;
+        AttributeModifier current = instance.getModifier(key);
+        if (current == null ? amount == 0 : current.getAmount() == amount) return;
+        if (current != null) instance.removeModifier(key);
+        if (amount != 0) {
+            instance.addTransientModifier(new AttributeModifier(key, amount, AttributeModifier.Operation.ADD_SCALAR));
+        }
+    }
+
+    // ------------------------------------------------------------------ Elven Cloak of Lórien
+
+    /// Unseen (the Burglar's power) reads the cloak as well, for its shorter range.
+    @EventHandler(ignoreCancelled = true)
+    public void onNotice(EntityTargetLivingEntityEvent event) {
+        if (!(event.getTarget() instanceof Player player) || !player.isSneaking()
+                || !(event.getEntity() instanceof Monster monster)
+                || event.getReason() == EntityTargetEvent.TargetReason.TARGET_ATTACKED_ENTITY
+                || event.getReason() == EntityTargetEvent.TargetReason.CUSTOM
+                || !monster.getWorld().equals(player.getWorld())
+                || !Adornments.wears(player, Adornment.ELVEN_CLOAK_OF_LORIEN)) return;
+        if (monster.getLocation().distanceSquared(player.getLocation()) > CLOAK_RANGE * CLOAK_RANGE) event.setCancelled(true);
+    }
+
+    // ------------------------------------------------------------------ Oakenshield
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onShot(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player player) || event.getCause() != EntityDamageEvent.DamageCause.PROJECTILE
+                || !Adornments.wears(player, Adornment.OAKENSHIELD)) return;
+        event.setDamage(event.getDamage() * ItemPower.reduction(Adornment.OAKENSHIELD.id(), LESS_PROJECTILE));
+    }
+
+    // ------------------------------------------------------------------ Horn of Boromir
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onNearDeath(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player player)) return;
+        double left = player.getHealth() - event.getFinalDamage();
+        if (left <= 0 || left >= Effects.maxHealth(player) / 3 || !Adornments.wears(player, Adornment.HORN_OF_BOROMIR)) return;
+        long now = System.currentTimeMillis();
+        var pdc = player.getPersistentDataContainer();
+        if (now < pdc.getOrDefault(HORN_KEY, PersistentDataType.LONG, 0L)) return;
+        pdc.set(HORN_KEY, PersistentDataType.LONG, now + HORN_COOLDOWN_MS);
+        player.getWorld().playSound(player.getLocation(), Sound.EVENT_RAID_HORN, SoundCategory.PLAYERS, 4, 1.2f);
+        for (Player ally : Effects.company(player, HORN_RANGE)) {
+            Buffs.grant(ally, PotionEffectType.SPEED, HORN_TICKS, 0, Adornment.HORN_OF_BOROMIR.id(), true);
+            Buffs.grant(ally, PotionEffectType.STRENGTH, HORN_TICKS, 0, Adornment.HORN_OF_BOROMIR.id(), true);
+            Notices.actionBar(ally, Component.text("The Horn of Boromir is blown!", NamedTextColor.GOLD));
+        }
+    }
+
+    // ------------------------------------------------------------------ Tool-belt of Telchar
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onToolWear(PlayerItemDamageEvent event) {
+        Material type = event.getItem().getType();
+        if ((Tag.ITEMS_PICKAXES.isTagged(type) || Tag.ITEMS_AXES.isTagged(type) || Tag.ITEMS_SHOVELS.isTagged(type)
+                || Tag.ITEMS_HOES.isTagged(type))
+                && Adornments.wears(event.getPlayer(), Adornment.TOOL_BELT_OF_TELCHAR)
+                && ItemPower.roll(Adornment.TOOL_BELT_OF_TELCHAR.id(), TOOL_NO_WEAR_CHANCE)) event.setCancelled(true);
+    }
+
+    // ------------------------------------------------------------------ Pouch of Longbottom Leaf
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onHarvest(BlockDropItemEvent event) {
+        Material crop = CROPS.get(event.getBlockState().getType());
+        if (crop == null || !(event.getBlockState().getBlockData() instanceof Ageable grown)
+                || grown.getAge() < grown.getMaximumAge()
+                || !Adornments.wears(event.getPlayer(), Adornment.POUCH_OF_LONGBOTTOM_LEAF)
+                || !ItemPower.roll(Adornment.POUCH_OF_LONGBOTTOM_LEAF.id(), HARVEST_CHANCE)) return;
+        for (Item drop : event.getItems()) {
+            ItemStack stack = drop.getItemStack();
+            if (stack.getType() == crop && !CustomItems.isCustom(stack) && stack.getAmount() < stack.getMaxStackSize()) {
+                stack.add();
+                drop.setItemStack(stack);
+                return;
+            }
+        }
     }
 }

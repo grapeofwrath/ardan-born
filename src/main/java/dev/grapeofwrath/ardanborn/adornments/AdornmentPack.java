@@ -26,7 +26,7 @@ import java.util.UUID;
 /// The zip is published with the docs (docs/static/pack) and also lies in the jar, only so that its hash can be
 /// worked out. Never change a published zip: give it a new name, since older versions still ask for it.
 public final class AdornmentPack implements Listener {
-    private static final String FILE = "adornments-1.zip";
+    private static final String FILE = "adornments-2.zip";
     private static final String URL = "https://grapeofwrath.github.io/ardan-born/pack/" + FILE;
     private static final UUID ID = UUID.fromString("5d0c7a52-3f0e-4e0b-9a6c-2b8f4a1d6e01");
     private static final Set<UUID> LOADED = new HashSet<>();

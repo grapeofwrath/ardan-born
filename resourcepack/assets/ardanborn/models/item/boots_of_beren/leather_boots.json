@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ardanborn:item/boots_of_beren",
+    "layer1": "ardanborn:item/boots_of_beren_overlay"
+  }
+}

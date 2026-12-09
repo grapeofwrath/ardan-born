@@ -79,6 +79,7 @@ public final class ArdanBorn extends JavaPlugin {
         armorEffects.start();
 
         AdornmentPack.load(this);
+        dev.grapeofwrath.ardanborn.items.CustomModels.register(this);
         HeritageScreen.start(this);
         PowerRegistry.start(this, HeritagePowers.all());
         MirrorOfGaladriel.register(this);
@@ -113,6 +114,7 @@ public final class ArdanBorn extends JavaPlugin {
         RingBearer.loadConfig(this);
         Adornments.loadConfig();
         AdornmentPack.load(this);
+        dev.grapeofwrath.ardanborn.items.CustomModels.load(this);
         MirrorOfGaladriel.updateRecipe();
         for (Player player : getServer().getOnlinePlayers()) {
             PowerRegistry.refresh(player);

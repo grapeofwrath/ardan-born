@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "ardanborn:item/horn_of_gondor/goat_horn"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "ardanborn:item/horn_of_gondor/tooting_goat_horn"
+    },
+    "property": "minecraft:using_item"
+  }
+}

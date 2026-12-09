@@ -25,12 +25,16 @@ Take the ring in your off-hand and right-click to put it on, and right-click aga
 |---|---|---|
 | **Ring of the Seven** | Ores yield as though your tool has 2 more levels of Fortune, and at times 1-3 gold nuggets besides. With each ore mined greed adds 0.8 Shadow. | 0.2 |
 | **Ring of the Nine** | **Deathless:** a lethal hit leaves you with 1 heart, at the price of 40 Shadow. **Wraith-world:** monsters more than 8 blocks away do not perceive you. | 0.55 |
-| **Narya**, the Ring of Fire | You have Fire Resistance, and your melee hits set your foes alight; and you and all players within 8 blocks have Strength I. | 0.1 |
-| **Nenya**, the Ring of Adamant | You have Water Breathing, Dolphin's Grace and Resistance I, and your gear loses no durability. | 0.1 |
-| **Vilya**, the Ring of Air | You have Speed I and Slow Falling, and every 5 seconds you and all players within 8 blocks are healed of 1 heart of harm. | 0.1 |
-| **The One Ring** | You have Strength II and Resistance I; monsters more than 6 blocks away do not perceive you; and you are Deathless, at the same price of 40 Shadow. | 0.75 |
+| **Narya**, the Ring of Fire | You have Fire Resistance, and powder snow does not freeze you; your melee hits set your foes alight; blazes and magma cubes do not attack you unless you strike them first; and you and all players within 8 blocks have Strength I. | 0.1 |
+| **Nenya**, the Ring of Adamant | You have Water Breathing, Dolphin's Grace and Resistance I, and your gear loses no durability. Crops within 16 blocks of you have a 50% chance to grow a second stage each time they grow, and saplings within 16 blocks grow twice as fast. | 0.1 |
+| **Vilya**, the Ring of Air | You have Speed I and Jump Boost I; every 5 seconds you and all players within 8 blocks are healed of 1 heart of harm; and a firework that drives your elytra flies twice as long. | 0.1 |
+| **The One Ring** | You have Strength II, Resistance I, Regeneration I and Night Vision, and you are invisible; monsters more than 6 blocks away do not perceive you, though you wear armor; you are Deathless, at the same price of 40 Shadow; and every 10 seconds one monster within 12 blocks of you is turned upon the monster nearest it, and lets players be for 10 seconds. | 0.75 |
 
-Ores taken with Silk Touch are not multiplied. Deathless is of no avail against the void or `/kill`. And though monsters may not perceive you, one that you have struck can still strike back.
+Ores taken with Silk Touch are not multiplied. Invisibility is given by the One Ring alone; other things that hide you, as the Burglar's craft or an [Elven Cloak](adornments.md#the-adornments), only shorten the distance at which monsters perceive you, and the rings' own distance is not shortened by them. Deathless is of no avail against the void or `/kill`. And though monsters may not perceive you, one that you have struck can still strike back.
+
+### Buffs that stack
+
+When two things give you the same buff at once, as the Strength of Narya and that of the [Horn of Gondor](star-of-elendil.md#horn-of-gondor) or the [Horn of Boromir](adornments.md#the-adornments), it is one level higher while both last; but stacking never raises a buff above II. This holds for the rings, the horns and the adornments, and not for potions.
 
 ## Shadow
 

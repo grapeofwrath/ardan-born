@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "ardanborn:item/arkenstone_pickaxe_netherite_pickaxe"
+  }
+}

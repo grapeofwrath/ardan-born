@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""Builds the base resource pack in resourcepack/: every ArdanBorn item gets its own copy of its vanilla model and
+textures, and every set piece its own worn look, all under the ardanborn namespace, so that no other pack can clash
+with it. Nothing looks different until a texture is changed. The server uses it with
+`resource-pack.custom-models: true` (see config.yml); off, the pack does nothing.
+
+    tools/pack/base [item-models.json] [client.jar]
+
+item-models.json comes from `/ardanborn models` (run it on the playtest server first; the default path is that
+server's). The client jar defaults to Prism's 26.3.
+
+Models and textures that already exist in resourcepack/ are never overwritten, so it is safe to run again after
+items are added. The item definitions in assets/ardanborn/items/ are written anew each time: edit the models and
+textures, not those. The zip, with ITEMS.md as its guide, is written to build/ardanborn-base-pack-<version>.zip and goes with
+each release.
+"""
+import copy
+import re
+import json
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PACK = ROOT / "resourcepack"
+MODELS = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "run-test/plugins/ArdanBorn/item-models.json"
+JAR = Path(sys.argv[2]) if len(sys.argv) > 2 else \
+    Path.home() / ".local/share/PrismLauncher/libraries/com/mojang/minecraft/26.3/minecraft-26.3-client.jar"
+FORMAT = 97  # 26.3, as tools/pack/build
+
+jar = zipfile.ZipFile(JAR)
+
+
+def vanilla(path):
+    try:
+        return jar.read(path)
+    except KeyError:
+        return None
+
+
+def vanilla_json(path):
+    data = vanilla(path)
+    return json.loads(data) if data is not None else None
+
+
+def strip(ref):
+    """'minecraft:item/x' or 'item/x' -> 'item/x'."""
+    return ref.split(":", 1)[1] if ":" in ref else ref
+
+
+def own_textures(model_path):
+    """The item textures a vanilla item model draws (following its parents), or None when it isn't a plain
+    item model whose textures live under item/ (block models and the like are left to vanilla)."""
+    textures = {}
+    path = model_path
+    while path:
+        model = vanilla_json(f"assets/minecraft/models/{path}.json")
+        if model is None:
+            return None
+        for key, value in model.get("textures", {}).items():
+            textures.setdefault(key, value)
+        parent = model.get("parent")
+        if parent is None:
+            break
+        parent = strip(parent)
+        if parent in ("item/generated", "item/handheld", "item/handheld_rod", "item/handheld_mace",
+                      "builtin/generated"):
+            break
+        if not parent.startswith("item/"):
+            return None
+        path = parent
+    refs = {k: strip(v) for k, v in textures.items() if not v.startswith("#")}
+    # Flat items may borrow a block's texture (a fern, a lily pad): copied all the same.
+    if not refs or not all(v.startswith(("item/", "block/")) for v in refs.values()):
+        return None
+    return refs
+
+
+written = {"models": 0, "textures": 0, "kept": 0}
+
+
+def write_new(path, data):
+    if path.exists():
+        written["kept"] += 1
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return True
+
+
+# How many vanilla models each custom model data string is used with (an armor set: one per piece).
+MODELS_OF = {}
+# Each texture name given, and the vanilla texture it was copied from.
+NAMED = {}
+
+
+def texture_name(cmd, item, tex):
+    """A texture's file name, after the ArdanBorn item: its id alone when it is a single item with one texture
+    (rune_stone_anor), the part after it when there are more (bow_of_the_galadhrim_pulling_0, box_of_lorien_earth_top),
+    and the vanilla piece too when one id covers several items (lorien_diamond_helmet)."""
+    base = cmd if MODELS_OF.get(cmd, 1) == 1 else f"{cmd}_{item}"
+    name = tex.split("/", 1)[1]
+    if name == item:
+        if NAMED.setdefault(base, tex) != tex:
+            sys.exit(f"texture name {base} would be used for both {NAMED[base]} and {tex}")
+        return base
+    if name.startswith(item + "_"):
+        result = f"{base}_{name[len(item) + 1:]}"
+    else:
+        result = f"{base}_{name}"
+    # Two different vanilla textures must never land on one name.
+    if NAMED.setdefault(result, tex) != tex:
+        sys.exit(f"texture name {result} would be used for both {NAMED[result]} and {tex}")
+    return result
+
+
+def own_model(model_ref, cmd, item):
+    """Copies a vanilla item model for one ArdanBorn item, with its textures, and returns the new reference;
+    or the vanilla reference when the model can't be retextured this way."""
+    path = strip(model_ref)
+    if path.startswith("block/"):
+        return own_block_model(path, cmd, item) or model_ref
+    if not path.startswith("item/"):
+        return model_ref
+    refs = own_textures(path)
+    if refs is None:
+        return model_ref
+    name = path.split("/", 1)[1]
+    model = vanilla_json(f"assets/minecraft/models/{path}.json")
+    new = {"parent": model.get("parent", "minecraft:item/generated"), "textures": {}}
+    for key, value in model.items():
+        if key not in ("parent", "textures"):
+            new[key] = value
+    for key, tex in refs.items():
+        tex_name = texture_name(cmd, item, tex)
+        new["textures"][key] = f"ardanborn:item/{tex_name}"
+        png = vanilla(f"assets/minecraft/textures/{tex}.png")
+        if png is not None and write_new(PACK / f"assets/ardanborn/textures/item/{tex_name}.png", png):
+            written["textures"] += 1
+        meta = vanilla(f"assets/minecraft/textures/{tex}.png.mcmeta")
+        if meta is not None:
+            write_new(PACK / f"assets/ardanborn/textures/item/{tex_name}.png.mcmeta", meta)
+    if write_new(PACK / f"assets/ardanborn/models/item/{cmd}/{name}.json",
+                 (json.dumps(new, indent=2) + "\n").encode()):
+        written["models"] += 1
+    return f"ardanborn:item/{cmd}/{name}"
+
+
+def own_block_model(path, cmd, item):
+    """A block-shaped item (a barrel, a lodestone): its block model copied, with its own textures."""
+    model = vanilla_json(f"assets/minecraft/models/{path}.json")
+    if model is None or not model.get("textures"):
+        return None
+    name = path.split("/", 1)[1]
+    new = copy.deepcopy(model)
+    for key, value in model["textures"].items():
+        if value.startswith("#"):
+            continue
+        tex = strip(value)
+        tex_name = texture_name(cmd, item, tex)
+        png = vanilla(f"assets/minecraft/textures/{tex}.png")
+        if png is None:
+            return None
+        new["textures"][key] = f"ardanborn:item/{tex_name}"
+        if write_new(PACK / f"assets/ardanborn/textures/item/{tex_name}.png", png):
+            written["textures"] += 1
+    if write_new(PACK / f"assets/ardanborn/models/item/{cmd}/{name}.json", (json.dumps(new, indent=2) + "\n").encode()):
+        written["models"] += 1
+    return f"ardanborn:item/{cmd}/{name}"
+
+
+def own_equipment(cmd, asset):
+    """A set piece's worn look: the vanilla equipment asset copied as ardanborn:<cmd>_<asset>, with its textures."""
+    name = strip(asset)
+    source = vanilla_json(f"assets/minecraft/equipment/{name}.json")
+    if source is None:
+        return None
+    new = copy.deepcopy(source)
+    for layer, entries in new.get("layers", {}).items():
+        for entry in entries:
+            tex = strip(entry["texture"])
+            entry["texture"] = f"ardanborn:{cmd}_{tex}"
+            png = vanilla(f"assets/minecraft/textures/entity/equipment/{layer}/{tex}.png")
+            if png is not None and write_new(
+                    PACK / f"assets/ardanborn/textures/entity/equipment/{layer}/{cmd}_{tex}.png", png):
+                written["textures"] += 1
+    write_new(PACK / f"assets/ardanborn/equipment/{cmd}_{name}.json", (json.dumps(new, indent=2) + "\n").encode())
+    return f"ardanborn:{cmd}_{name}"
+
+
+def retarget(node, cmd, item):
+    """A copy of a vanilla item-model tree, with every plain model pointed at this item's own copy."""
+    node = copy.deepcopy(node)
+
+    def walk(n):
+        if isinstance(n, dict):
+            if n.get("type") in ("minecraft:model", "model") and isinstance(n.get("model"), str):
+                n["model"] = own_model(n["model"], cmd, item)
+            for v in n.values():
+                walk(v)
+        elif isinstance(n, list):
+            for v in n:
+                walk(v)
+
+    walk(node)
+    return node
+
+
+rows = json.loads(MODELS.read_text())
+by_model = {}
+worn = {}
+for row in rows:
+    if not row["custom_model_data"]:
+        continue
+    by_model.setdefault(row["model"], {}).setdefault(row["custom_model_data"][0], []).append(row["id"])
+    if row.get("equipment", "").startswith("minecraft:"):
+        worn.setdefault((row["custom_model_data"][0], row["equipment"]), []).append(row["id"])
+
+for model_key, cases in by_model.items():
+    for cmd in cases:
+        MODELS_OF[cmd] = MODELS_OF.get(cmd, 0) + 1
+
+# Earlier versions of this script hooked into vanilla's own item definitions; those are gone now.
+old = PACK / "assets/minecraft/items"
+if old.exists():
+    for f in old.glob("*.json"):
+        f.unlink()
+    old.rmdir()
+
+special = []
+index = []
+for model_key, cases in sorted(by_model.items()):
+    name = strip(model_key)
+    definition = vanilla_json(f"assets/minecraft/items/{name}.json")
+    if definition is None:
+        print(f"no vanilla item definition for {model_key}; skipped {sorted(cases)}")
+        continue
+    for cmd, ids in sorted(cases.items()):
+        out = {k: v for k, v in definition.items() if k != "model"}
+        out["model"] = retarget(definition["model"], cmd, name)
+        if out["model"] == definition["model"]:
+            special.append(f"{cmd} ({name}): {', '.join(ids)}")
+        index.append(f"| `{cmd}` | `{name}` | `ardanborn:{cmd}/{name}` | {', '.join(f'`{i}`' for i in ids)} |")
+        target = PACK / f"assets/ardanborn/items/{cmd}/{name}.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(out, indent=2) + "\n")
+
+equipment = []
+for (cmd, asset), ids in sorted(worn.items()):
+    made = own_equipment(cmd, asset)
+    if made:
+        equipment.append(f"| `{made}` | `{asset}` | {', '.join(f'`{i}`' for i in ids)} |")
+
+(PACK / "pack.mcmeta").write_text(json.dumps(
+    {"pack": {"description": "ArdanBorn items (base)", "min_format": FORMAT, "max_format": FORMAT}}, indent=2) + "\n")
+
+readme = PACK / "ITEMS.md"
+readme.write_text(
+    "# Items in the base pack\n\n"
+    "## Drawing\n\n"
+    "- Put the zip in your `resourcepacks` folder and turn it on. Everything looks vanilla until a texture is changed.\n"
+    "- Draw over the copies, keeping each file's name and size: item icons are 16x16 (bigger is fine if it stays"
+    " square, e.g. 32x32), worn armor and barding keep the size of the vanilla sheet they were copied from.\n"
+    "- Unzip it, edit, and zip the `assets` folder and `pack.mcmeta` together again to try a change in game"
+    " (F3+T reloads packs).\n"
+    "- On a server the textures show only with `resource-pack.custom-models: true`; in your own copy of the pack"
+    " you see them anywhere the server has that on. Send finished files back by their path.\n\n"
+    "## Items\n\n"
+    "Generated by `tools/pack/base`. Each item's textures are in `assets/ardanborn/textures/item/`, named after the item"
+    " (`rune_stone_anor.png`, `lorien_diamond_helmet.png`) and copied from vanilla: edit those. Models are beside them in `assets/ardanborn/models/item/`. The server shows them"
+    " with `resource-pack.custom-models: true`.\n\n"
+    "| Custom model data | Vanilla model | Item model | Items |\n|---|---|---|---|\n" + "\n".join(index) + "\n\n"
+    "## Worn armor\n\nHow a piece looks when worn: `assets/ardanborn/textures/entity/equipment/<layer>/<name>.png`"
+    " (`humanoid` for most pieces, `humanoid_leggings` for leggings, `horse_body` for barding).\n\n"
+    "| Worn look | Copied from | Items |\n|---|---|---|\n" + "\n".join(equipment) + "\n\n"
+    "## Left to vanilla\n\nThese are drawn by vanilla's special renderers (banners and shields), which a texture can't change. Their item"
+    " definitions are here, so a custom model can be put in their place:\n\n"
+    + ("\n".join(f"- {s}" for s in special) if special else "- none") + "\n")
+
+version = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "build.gradle.kts").read_text(), re.M).group(1)
+zip_path = ROOT / f"build/ardanborn-base-pack-{version}.zip"
+zip_path.parent.mkdir(exist_ok=True)
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+    for f in sorted(PACK.rglob("*")):
+        if f.is_file():
+            z.write(f, f.relative_to(PACK))
+print(f"{len(rows)} items, {len(by_model)} vanilla models; new: {written['models']} models, "
+      f"{written['textures']} textures; kept {written['kept']} existing files; {len(special)} left to vanilla")
+print(f"zip: {zip_path}")

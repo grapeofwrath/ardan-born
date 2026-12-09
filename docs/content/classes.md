@@ -44,7 +44,7 @@ title: "Classes"
 |---|---|
 | [Backstab](powers.md#backstab) | Melee hits from behind deal 35% more damage, or 50% more to a mob that isn't targeting you. |
 | [Quiet Steps](powers.md#quiet-steps) | Speed I while sneaking. |
-| [Unseen](powers.md#unseen) | While you sneak, hostile mobs more than 6 blocks away don't notice you. |
+| [Unseen](powers.md#unseen) | While you sneak, hostile mobs more than 6 blocks away don't notice you, or more than 4 blocks away while you wear the [Elven Cloak of Lórien](adornments.md#the-adornments). |
 
 ## Minstrel
 
@@ -115,9 +115,9 @@ title: "Classes"
 
 | Power | What it does |
 |---|---|
-| [Déagol's Luck](powers.md#déagols-luck) | Half your junk catches become fish. In open water, 15% of your fish catches are an extra by biome (rivers, oceans, swamps), treasure comes up twice as often (four times with the [Rune of Ulmo](cirth-runes.md)), and [rings](rings-of-power.md) come out of rivers three times as often. In oceans, 3% of fish catches are a [Note in a Bottle](provisions-and-craft.md#note-in-a-bottle). Under a full moon and open sky, 10% of fish catches are enchanted books, and a third of these hold an enchantment up to 5 levels above its maximum (twice per full moon). |
+| [Déagol's Luck](powers.md#déagols-luck) | Half your junk catches become fish. In warm oceans 25% of cod and salmon catches are tropical fish instead, and in lukewarm oceans 12%. In open water, 15% of your fish catches are an extra by biome (rivers, oceans, swamps), treasure comes up twice as often (four times with the [Rune of Ulmo](cirth-runes.md)), and [rings](rings-of-power.md) come out of rivers three times as often. In oceans, 3% of fish catches are a [Note in a Bottle](provisions-and-craft.md#note-in-a-bottle). Under a full moon and open sky, 10% of fish catches are enchanted books, and a third of these hold an enchantment up to 5 levels above its maximum (twice per full moon). |
 | [Lake-town Kitchens](powers.md#lake-town-kitchens) | Only you can craft [Fish and Chips](provisions-and-craft.md#fish-and-chips) and [Smoked Salmon](provisions-and-craft.md#smoked-salmon). |
-| [Bright Fish of the South](powers.md#bright-fish-of-the-south) | A tropical fish in your off-hand is bait: bites come 10 seconds sooner, and one is used per catch. Eating a tropical fish gives Dolphin's Grace and Water Breathing for 30 seconds. With a water bucket in your off-hand, a tropical fish you catch comes up alive in it, as one of the 22 named varieties. |
+| [Bright Fish of the South](powers.md#bright-fish-of-the-south) | A tropical fish in your off-hand is bait: bites come 10 seconds sooner. A fish is used up only when you catch a moonlit book (one above its maximum level), and then only 20% of the time. Eating a tropical fish gives Dolphin's Grace and Water Breathing for 30 seconds. With a water bucket in your off-hand, a tropical fish you catch comes up alive in it, as one of the 22 named varieties. |
 
 ## Apothecary
 

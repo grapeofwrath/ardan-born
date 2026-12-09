@@ -1,6 +1,8 @@
 package dev.grapeofwrath.ardanborn.items.rings;
 
+import dev.grapeofwrath.ardanborn.items.Buffs;
 import dev.grapeofwrath.ardanborn.items.Effects;
+import dev.grapeofwrath.ardanborn.items.Growth;
 import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.Keys;
 import dev.grapeofwrath.ardanborn.Ores;
@@ -127,8 +129,25 @@ public final class RingBearer implements Listener {
     private final Map<UUID, Long> settling = new HashMap<>();
     /// The tick in which each player's last main-hand right-click was taken by something else.
     private final Map<UUID, Integer> mainHandUsed = new HashMap<>();
+    /// How many ticks apart one click's main-hand and off-hand halves may arrive.
+    private static final int SAME_CLICK_TICKS = 2;
     /// Seconds since each Vilya bearer's last healing pulse.
     private final Map<UUID, Integer> vilyaPulse = new HashMap<>();
+    /// Seconds since each Nenya bearer last hastened the saplings about them.
+    private final Map<UUID, Integer> nenyaPulse = new HashMap<>();
+    /// Seconds since each bearer of the One Ring last turned a monster upon another.
+    private final Map<UUID, Integer> dominionPulse = new HashMap<>();
+    /// Monsters turned by the One Ring, and the tick until which they leave players be.
+    private static final Map<UUID, Integer> dominated = new HashMap<>();
+    private static final int SIGHT_TICKS = 260;
+    /// On a blaze or magma cube struck by Narya's bearer, which may then fight back.
+    private static final String PROVOKED = "ardanborn_narya_provoked";
+    private static final double NENYA_RANGE = 16;
+    private static final double NENYA_CROP_CHANCE = 0.5;
+    private static final int DOMINION_EVERY_SECONDS = 10;
+    private static final double DOMINION_RANGE = 12;
+    private static final double DOMINION_VICTIM_RANGE = 16;
+    private static final int DOMINION_TICKS = 200;
     /// Seconds each player has spent under the Eye (carrying the One Ring in the Nether), this visit.
     private final Map<UUID, Integer> eyeSeconds = new HashMap<>();
 
@@ -172,6 +191,7 @@ public final class RingBearer implements Listener {
 
     private static void setWorn(Player player, boolean worn) {
         player.getPersistentDataContainer().set(WORN, PersistentDataType.BOOLEAN, worn);
+        if (!worn) unsight(player);
     }
 
     /// A right-click sends the main hand's use and then the off-hand's. When something takes the main hand's
@@ -190,8 +210,9 @@ public final class RingBearer implements Listener {
         RingType type = Rings.typeOf(event.getItem());
         if (type == null) return;
         Player player = event.getPlayer();
+        // The two hands' clicks may reach the server a tick apart; a new click can't come sooner than 4 ticks.
         if (event.getHand() == EquipmentSlot.OFF_HAND
-                && mainHandUsed.getOrDefault(player.getUniqueId(), -1) == Bukkit.getCurrentTick()) {
+                && Bukkit.getCurrentTick() - mainHandUsed.getOrDefault(player.getUniqueId(), -100) <= SAME_CLICK_TICKS) {
             event.setCancelled(true);
             return;
         }
@@ -439,12 +460,34 @@ public final class RingBearer implements Listener {
         lastFailed.remove(event.getPlayer().getUniqueId());
         settling.remove(event.getPlayer().getUniqueId());
         mainHandUsed.remove(event.getPlayer().getUniqueId());
+        nenyaPulse.remove(event.getPlayer().getUniqueId());
+        dominionPulse.remove(event.getPlayer().getUniqueId());
+        Buffs.forget(event.getPlayer().getUniqueId());
         BossBar bar = bars.remove(event.getPlayer().getUniqueId());
         if (bar != null) event.getPlayer().hideBossBar(bar);
     }
 
     private static void effect(LivingEntity target, PotionEffectType type, int amplifier) {
-        target.addPotionEffect(new PotionEffect(type, 60, amplifier, true, false, true));
+        effect(target, type, amplifier, "ring");
+    }
+
+    /// Through [Buffs], so that a ring's buff and another source's stack.
+    private static void effect(LivingEntity target, PotionEffectType type, int amplifier, String source) {
+        Buffs.grant(target, type, 60, amplifier, source, false);
+    }
+
+    /// Night Vision under 10 seconds flickers, so the ring gives it longer and takes it back when it comes off.
+    private static void sight(Player player) {
+        player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, SIGHT_TICKS, 0, true, false, true));
+    }
+
+    /// Takes back what only the One Ring gives, when a ring comes off: the effects it gave are ambient and
+    /// without particles, unlike a potion's or a beacon's.
+    private static void unsight(Player player) {
+        for (PotionEffectType type : List.of(PotionEffectType.NIGHT_VISION, PotionEffectType.INVISIBILITY)) {
+            PotionEffect effect = player.getPotionEffect(type);
+            if (effect != null && effect.isAmbient() && !effect.hasParticles()) player.removePotionEffect(type);
+        }
     }
 
     private void applyPowers(Player player, RingType ring) {
@@ -452,18 +495,24 @@ public final class RingBearer implements Listener {
             case NARYA -> {
                 effect(player, PotionEffectType.FIRE_RESISTANCE, 0);
                 for (Entity near : player.getNearbyEntities(8, 4, 8)) {
-                    if (near instanceof Player ally) effect(ally, PotionEffectType.STRENGTH, 0);
+                    if (near instanceof Player ally) effect(ally, PotionEffectType.STRENGTH, 0, "narya");
                 }
                 effect(player, PotionEffectType.STRENGTH, 0);
+                player.setFreezeTicks(0);
             }
             case NENYA -> {
                 effect(player, PotionEffectType.WATER_BREATHING, 0);
                 effect(player, PotionEffectType.DOLPHINS_GRACE, 0);
                 effect(player, PotionEffectType.RESISTANCE, 0);
+                int seconds = nenyaPulse.merge(player.getUniqueId(), 1, Integer::sum);
+                if (seconds >= Growth.PULSE_SECONDS) {
+                    nenyaPulse.put(player.getUniqueId(), 0);
+                    Growth.hastenSaplings(player.getLocation(), NENYA_RANGE);
+                }
             }
             case VILYA -> {
                 effect(player, PotionEffectType.SPEED, 0);
-                effect(player, PotionEffectType.SLOW_FALLING, 0);
+                effect(player, PotionEffectType.JUMP_BOOST, 0);
                 int seconds = vilyaPulse.merge(player.getUniqueId(), 1, Integer::sum);
                 if (seconds >= 5) {
                     vilyaPulse.put(player.getUniqueId(), 0);
@@ -476,11 +525,43 @@ public final class RingBearer implements Listener {
             case ONE -> {
                 effect(player, PotionEffectType.STRENGTH, 1);
                 effect(player, PotionEffectType.RESISTANCE, 0);
+                effect(player, PotionEffectType.REGENERATION, 0);
+                player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 60, 0, true, false, true));
+                sight(player);
+                int seconds = dominionPulse.merge(player.getUniqueId(), 1, Integer::sum);
+                if (seconds >= DOMINION_EVERY_SECONDS) {
+                    dominionPulse.put(player.getUniqueId(), 0);
+                    dominion(player);
+                }
             }
             default -> {
                 // The Seven and the Nine act through events.
             }
         }
+    }
+
+    /// The One Ring: a monster near the bearer turns on the monster nearest to it, and leaves players be awhile.
+    private static void dominion(Player player) {
+        List<Mob> near = new java.util.ArrayList<>();
+        for (Entity entity : player.getNearbyEntities(DOMINION_RANGE, DOMINION_RANGE / 2, DOMINION_RANGE)) {
+            if (entity instanceof Monster monster && !(entity instanceof org.bukkit.entity.Boss)
+                    && !isServant(entity) && !monster.isDead()) near.add(monster);
+        }
+        if (near.size() < 2) return;
+        Mob turned = near.get(ThreadLocalRandom.current().nextInt(near.size()));
+        LivingEntity victim = null;
+        double best = DOMINION_VICTIM_RANGE * DOMINION_VICTIM_RANGE;
+        for (Mob other : near) {
+            double distance = other.getLocation().distanceSquared(turned.getLocation());
+            if (other != turned && distance < best) {
+                best = distance;
+                victim = other;
+            }
+        }
+        if (victim == null) return;
+        dominated.put(turned.getUniqueId(), Bukkit.getCurrentTick() + DOMINION_TICKS);
+        turned.setTarget(victim);
+        turned.getWorld().spawnParticle(Particle.SMOKE, turned.getEyeLocation(), 8, 0.2, 0.2, 0.2, 0.01);
     }
 
     private static void mend(Player target) {
@@ -639,11 +720,25 @@ public final class RingBearer implements Listener {
     /// The wraith-world (the Nine and the One): monsters far off don't notice you.
     @EventHandler(ignoreCancelled = true)
     public void onTarget(EntityTargetLivingEntityEvent event) {
-        if (!(event.getEntity() instanceof Monster monster) || isServant(monster)) return;
         if (!(event.getTarget() instanceof Player player)) return;
+        Integer until = dominated.get(event.getEntity().getUniqueId());
+        if (until != null) {
+            if (until > Bukkit.getCurrentTick()) {
+                event.setCancelled(true); // under the One Ring's dominion
+                return;
+            }
+            dominated.remove(event.getEntity().getUniqueId());
+        }
         EntityTargetEvent.TargetReason reason = event.getReason();
         if (reason == EntityTargetEvent.TargetReason.TARGET_ATTACKED_ENTITY
                 || reason == EntityTargetEvent.TargetReason.CUSTOM) return;
+        // Narya: the creatures of fire let its bearer be, unless struck.
+        if ((event.getEntity() instanceof org.bukkit.entity.Blaze || event.getEntity() instanceof org.bukkit.entity.MagmaCube)
+                && worn(player) == RingType.NARYA && !event.getEntity().getScoreboardTags().contains(PROVOKED)) {
+            event.setCancelled(true);
+            return;
+        }
+        if (!(event.getEntity() instanceof Monster monster) || isServant(monster)) return;
         RingType ring = worn(player);
         if (ring == null || ring.wraithRange() <= 0) return;
         if (!monster.getWorld().equals(player.getWorld())) return;
@@ -659,6 +754,53 @@ public final class RingBearer implements Listener {
         if (event.getCause() != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
         if (worn(player) != RingType.NARYA) return;
         event.getEntity().setFireTicks(Math.max(event.getEntity().getFireTicks(), 80));
+    }
+
+    /// Narya: blazes and magma cubes harm its bearer only once struck. Magma cubes hurt by touch, without ever
+    /// taking a target, so their blows are stopped here as well as their targeting.
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onFireCreature(EntityDamageByEntityEvent event) {
+        Entity damager = event.getDamager() instanceof org.bukkit.entity.Projectile shot
+                && shot.getShooter() instanceof Entity shooter ? shooter : event.getDamager();
+        boolean fiery = damager instanceof org.bukkit.entity.Blaze || damager instanceof org.bukkit.entity.MagmaCube;
+        if (!fiery) {
+            // Struck by the bearer: that creature may now fight back.
+            Entity target = event.getEntity();
+            if ((target instanceof org.bukkit.entity.Blaze || target instanceof org.bukkit.entity.MagmaCube)
+                    && damager instanceof Player player && worn(player) == RingType.NARYA) {
+                target.addScoreboardTag(PROVOKED);
+            }
+            return;
+        }
+        if (event.getEntity() instanceof Player player && worn(player) == RingType.NARYA
+                && !damager.getScoreboardTags().contains(PROVOKED)) event.setCancelled(true);
+    }
+
+    /// Narya: the cold of powder snow has no hold on you.
+    @EventHandler(ignoreCancelled = true)
+    public void onFreeze(EntityDamageEvent event) {
+        if (event.getCause() == EntityDamageEvent.DamageCause.FREEZE && event.getEntity() instanceof Player player
+                && worn(player) == RingType.NARYA) event.setCancelled(true);
+    }
+
+    /// Nenya: crops near its bearer grow faster.
+    @EventHandler(ignoreCancelled = true)
+    public void onGrow(org.bukkit.event.block.BlockGrowEvent event) {
+        Location at = event.getBlock().getLocation().add(0.5, 0.5, 0.5);
+        for (Player player : at.getNearbyPlayers(NENYA_RANGE)) {
+            if (worn(player) == RingType.NENYA) {
+                if (ThreadLocalRandom.current().nextDouble() < NENYA_CROP_CHANCE) Growth.growAgain(event.getBlock());
+                return;
+            }
+        }
+    }
+
+    /// Vilya: firework boosts in flight last twice as long.
+    @EventHandler(ignoreCancelled = true)
+    public void onBoost(com.destroystokyo.paper.event.player.PlayerElytraBoostEvent event) {
+        if (worn(event.getPlayer()) != RingType.VILYA) return;
+        var firework = event.getFirework();
+        firework.setTicksToDetonate(firework.getTicksToDetonate() * 2);
     }
 
     /// Nenya: what you carry is preserved.

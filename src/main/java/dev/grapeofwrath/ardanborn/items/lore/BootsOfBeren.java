@@ -47,10 +47,10 @@ public final class BootsOfBeren extends LoreItem {
 
     @Override
     protected void setUp(Plugin plugin) {
-        LoreLoot.chest(LoreLoot.tables("chests/ancient_city"), this::create, 0.01);
-        LoreLoot.chest(LoreLoot.table("chests/woodland_mansion"), this::create, 0.005);
-        LoreLoot.vault(LoreLoot.table("chests/trial_chambers/reward"), this::create, 0.01);
-        LoreLoot.vault(LoreLoot.table("chests/trial_chambers/reward_ominous"), this::create, 0.01);
+        LoreLoot.chest(LoreLoot.tables("chests/ancient_city"), this::create, 0.05);
+        LoreLoot.chest(LoreLoot.table("chests/woodland_mansion"), this::create, 0.05);
+        LoreLoot.vault(LoreLoot.table("chests/trial_chambers/reward"), this::create, 0.05);
+        LoreLoot.vault(LoreLoot.table("chests/trial_chambers/reward_ominous"), this::create, 0.05);
     }
 
     private boolean wears(Player player) {

@@ -1,0 +1,37 @@
+{
+  "layers": {
+    "horse_body": [
+      {
+        "texture": "ardanborn:isengard_diamond"
+      }
+    ],
+    "humanoid": [
+      {
+        "texture": "ardanborn:isengard_diamond"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "ardanborn:isengard_diamond"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "ardanborn:isengard_diamond"
+      }
+    ],
+    "nautilus_body": [
+      {
+        "texture": "ardanborn:isengard_diamond"
+      }
+    ]
+  },
+  "trim_overrides": [
+    {
+      "palette": "minecraft:trim/diamond_darker",
+      "when": {
+        "material": "minecraft:diamond"
+      }
+    }
+  ]
+}

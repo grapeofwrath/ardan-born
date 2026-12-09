@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "ardanborn:item/barrow_blade_sheath"
+  }
+}

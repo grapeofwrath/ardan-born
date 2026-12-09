@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "ardanborn:item/axe_of_azaghal_netherite_axe"
+  }
+}

@@ -3,7 +3,7 @@
 # Never rebuild a zip that has been published. Raise the number here and in AdornmentPack.java instead.
 set -euo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-OUT=$ROOT/docs/static/pack/adornments-1.zip
+OUT=$ROOT/docs/static/pack/adornments-2.zip
 P=$(mktemp -d); trap 'rm -rf "$P"' EXIT
 A=$P/assets/ardanborn
 mkdir -p "$A"/{items,models/item,textures/item,textures/font,font} "$(dirname "$OUT")"
@@ -17,7 +17,7 @@ cat > "$A/font/screen.json" <<'J'
 {"type":"bitmap","file":"ardanborn:font/adornments.png","ascent":13,"height":35,"chars":[""]}]}
 J
 slots=()
-for c in 2 4 6; do x=$((7 + 18 * c))
+for c in 0 2 4 6 8; do x=$((7 + 18 * c))
   slots+=(-fill '#373737' -draw "rectangle $x,17 $((x+17)),34" -fill white -draw "rectangle $((x+1)),18 $((x+17)),34"
     -fill '#8b8b8b' -draw "rectangle $((x+1)),18 $((x+16)),33")
 done
@@ -33,6 +33,8 @@ G='#5a5a5a'
 item slot_necklace -fill none -stroke $G -draw 'polyline 3,2 3,6 7,10 8,10 12,6 12,2' -stroke none -fill $G -draw 'rectangle 6,11 9,13'
 item slot_back -fill $G -draw 'polygon 5,2 10,2 13,13 2,13' -draw 'rectangle 5,2 10,3'
 item slot_belt -fill $G -draw 'rectangle 1,6 14,9' -fill none -stroke $G -draw 'rectangle 5,5 10,10'
+item slot_circlet -fill none -stroke $G -draw 'polyline 2,11 2,7 5,9 8,4 11,9 14,7 14,11' -draw 'line 2,12 14,12'
+item slot_token -fill none -stroke $G -draw 'circle 8,8 8,3' -draw 'point 8,8'
 item adornments_button -fill none -stroke '#6b4a12' -strokewidth 3 -draw 'polyline 3,2 3,6 7,10 8,10 12,6 12,2' \
   -strokewidth 1 -stroke '#f0c24b' -draw 'polyline 3,2 3,6 7,10 8,10 12,6 12,2' \
   -stroke none -fill '#1f5f74' -draw 'rectangle 5,10 10,14' -fill '#7fd4e8' -draw 'rectangle 6,11 9,13'

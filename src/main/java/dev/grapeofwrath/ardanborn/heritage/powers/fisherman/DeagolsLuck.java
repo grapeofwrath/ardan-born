@@ -53,6 +53,12 @@ public final class DeagolsLuck extends BasePower {
     /// caught a moonlit book under, and how many that night.
     private static final NamespacedKey BOOK_DAY = Keys.key("moonlit_book_day");
     private static final NamespacedKey BOOK_COUNT = Keys.key("moonlit_book_count");
+    /// Set on the dropped item of a moonlit book, for Bright Fish of the South: such a catch may spend the bait.
+    /// On the entity only, so the book itself carries nothing once picked up.
+    private static final NamespacedKey MOONLIT_CATCH = Keys.key("moonlit_catch");
+    /// How often a cod or salmon caught in warm seas is a tropical fish instead (vanilla gives about 2%).
+    private static final double WARM_TROPICAL = 0.25;
+    private static final double LUKEWARM_TROPICAL = 0.12;
 
     /// Vanilla's fishing junk. A fishing rod is junk only if it's unenchanted (else it's treasure).
     private static final Set<Material> JUNK = EnumSet.of(Material.LILY_PAD, Material.LEATHER_BOOTS,
@@ -77,7 +83,7 @@ public final class DeagolsLuck extends BasePower {
 
     public DeagolsLuck() {
         super(ID, "Déagol's Luck",
-                "It was a fisherman who drew the One Ring out of the Anduin. In open water 15% of your catches are something of the water where your hook lies. Treasure comes up twice as often, half the junk returns as fish, and rings come out of the rivers three times as often. In the open sea, 3% of your catches are a Note in a Bottle. And on the night of a full moon, beneath the open sky, 10% of your catches are enchanted books, and a third of these hold an enchantment beyond its usual maximum by up to 5 levels, though the moon gives no more than two such books in a night.");
+                "It was a fisherman who drew the One Ring out of the Anduin. In open water 15% of your catches are something of the water where your hook lies. Treasure comes up twice as often, half the junk returns as fish, and rings come out of the rivers three times as often. In the warm seas 25% of the cod and salmon that come to your hook are tropical fish instead, and in the lukewarm seas 12%. In the open sea, 3% of your catches are a Note in a Bottle. And on the night of a full moon, beneath the open sky, 10% of your catches are enchanted books, and a third of these hold an enchantment beyond its usual maximum by up to 5 levels, though the moon gives no more than two such books in a night.");
     }
 
     @Override
@@ -101,19 +107,27 @@ public final class DeagolsLuck extends BasePower {
             if (e.getState() != PlayerFishEvent.State.CAUGHT_FISH || !(e.getCaught() instanceof Item caught)) return;
             ThreadLocalRandom random = ThreadLocalRandom.current();
             ItemStack catchStack = caught.getItemStack();
+            FishHook hook = e.getHook();
+            String biome = hook.getLocation().getBlock().getBiome().getKey().getKey();
+            double tropical = tropicalChance(biome);
             if (isJunk(catchStack) && random.nextDouble() < JUNK_TO_FISH) {
-                catchStack = ItemStack.of(fish(random));
+                catchStack = ItemStack.of(fish(random, tropical));
+                caught.setItemStack(catchStack);
+            } else if ((catchStack.getType() == Material.COD || catchStack.getType() == Material.SALMON)
+                    && random.nextDouble() < tropical) {
+                catchStack = ItemStack.of(Material.TROPICAL_FISH, catchStack.getAmount());
                 caught.setItemStack(catchStack);
             }
-            FishHook hook = e.getHook();
             if (!hook.isInOpenWater() || !FISH.contains(catchStack.getType())) return;
             if (MoonlitEnchantments.underFullMoon(p) && random.nextDouble() < BOOK_CHANCE) {
                 boolean moonlit = booksLeftTonight(p) > 0 && random.nextDouble() < MOONLIT_BOOK_CHANCE;
                 caught.setItemStack(moonlit ? moonlitBook(random) : ordinaryBook(random));
-                if (moonlit) onMoonlitBook(p, hook);
+                if (moonlit) {
+                    caught.getPersistentDataContainer().set(MOONLIT_CATCH, PersistentDataType.BOOLEAN, true);
+                    onMoonlitBook(p, hook);
+                }
                 return;
             }
-            String biome = hook.getLocation().getBlock().getBiome().getKey().getKey();
             if (biome.contains("ocean") && ItemPower.enabled(NoteInABottle.ID) && random.nextDouble() < NOTE_CHANCE) {
                 caught.setItemStack(LoreItems.create(NoteInABottle.ID));
                 return;
@@ -126,6 +140,18 @@ public final class DeagolsLuck extends BasePower {
             Extra extra = pick(extras, random);
             caught.setItemStack(ItemStack.of(extra.type(), random.nextInt(1, extra.max() + 1)));
         });
+    }
+
+    /** Whether this caught item is a moonlit book, beyond its enchantment's maximum. */
+    public static boolean isMoonlitCatch(Item caught) {
+        return caught.getPersistentDataContainer().has(MOONLIT_CATCH, PersistentDataType.BOOLEAN);
+    }
+
+    /// The chance that a cod or salmon from these waters is a tropical fish instead: only the warm seas.
+    private static double tropicalChance(String biome) {
+        if (!biome.contains("ocean")) return 0;
+        if (biome.contains("lukewarm")) return LUKEWARM_TROPICAL;
+        return biome.contains("warm") ? WARM_TROPICAL : 0;
     }
 
     private static long today(Player p) {
@@ -172,9 +198,11 @@ public final class DeagolsLuck extends BasePower {
         return item.getType() != Material.FISHING_ROD || item.getEnchantments().isEmpty();
     }
 
-    /// As vanilla weighs its fish: cod 60, salmon 25, pufferfish 13, tropical fish 2.
-    private static Material fish(ThreadLocalRandom random) {
+    /// As vanilla weighs its fish: cod 60, salmon 25, pufferfish 13, tropical fish 2; and in warm seas a cod or
+    /// salmon may be a tropical fish instead.
+    private static Material fish(ThreadLocalRandom random, double tropical) {
         int roll = random.nextInt(100);
+        if (roll < 85 && random.nextDouble() < tropical) return Material.TROPICAL_FISH;
         if (roll < 60) return Material.COD;
         if (roll < 85) return Material.SALMON;
         if (roll < 98) return Material.PUFFERFISH;

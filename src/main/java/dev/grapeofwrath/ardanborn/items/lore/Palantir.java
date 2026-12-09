@@ -44,7 +44,7 @@ public final class Palantir extends LoreItem {
     /// How far the stone looks, in chunks.
     private static final int SEARCH_CHUNKS = 64;
     private static final int SHOW_SECONDS = 15;
-    private static final double CHEST_CHANCE = 0.01;
+    private static final double CHEST_CHANCE = 0.05;
     private static final Particle.DustOptions GLOW = new Particle.DustOptions(Color.fromRGB(0xF0A040), 1.2f);
     private final Cooldown cooldown = new Cooldown();
 

@@ -71,8 +71,8 @@ public final class Silmaril extends LoreItem {
     protected void setUp(Plugin plugin) {
         UniqueRelics.register(plugin);
         UniqueRelics.addKind(item -> is(item) ? ID : null, CRUMBLED);
-        LoreLoot.chest(LoreLoot.table("chests/end_city_treasure"), this::findable, 0.005);
-        LoreLoot.mob(EntityType.ELDER_GUARDIAN, this::findable, 0.005);
+        LoreLoot.chest(LoreLoot.table("chests/end_city_treasure"), this::findable, 0.05);
+        LoreLoot.mob(EntityType.ELDER_GUARDIAN, this::findable, 0.05);
         Bukkit.getScheduler().runTaskTimer(plugin, this::shine, 20L, 20L);
     }
 

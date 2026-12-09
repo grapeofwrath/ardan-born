@@ -1,0 +1,37 @@
+{
+  "layers": {
+    "horse_body": [
+      {
+        "texture": "ardanborn:mithril_netherite"
+      }
+    ],
+    "humanoid": [
+      {
+        "texture": "ardanborn:mithril_netherite"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "ardanborn:mithril_netherite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "ardanborn:mithril_netherite"
+      }
+    ],
+    "nautilus_body": [
+      {
+        "texture": "ardanborn:mithril_netherite"
+      }
+    ]
+  },
+  "trim_overrides": [
+    {
+      "palette": "minecraft:trim/netherite_darker",
+      "when": {
+        "material": "minecraft:netherite"
+      }
+    }
+  ]
+}

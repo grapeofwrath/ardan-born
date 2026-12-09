@@ -25,7 +25,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemRarity;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.potion.PotionEffect;
+import dev.grapeofwrath.ardanborn.items.Buffs;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.Nullable;
@@ -106,8 +106,8 @@ public final class HornOfGondor implements ToolUpgrade, Listener {
             else if (near instanceof IronGolem golem) golems.add(golem);
         }
         for (Player ally : allies) {
-            ally.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, BUFF_TICKS, 0, true, true, true));
-            ally.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, BUFF_TICKS, 0, true, true, true));
+            Buffs.grant(ally, PotionEffectType.STRENGTH, BUFF_TICKS, 0, ID, true);
+            Buffs.grant(ally, PotionEffectType.RESISTANCE, BUFF_TICKS, 0, ID, true);
             Notices.actionBar(ally, Component.text("The Horn of Gondor is blown!", RaceTemplate.STAR_OF_ELENDIL.color()));
         }
         player.getWorld().spawnParticle(Particle.NOTE, player.getEyeLocation(), 12, 1, 0.5, 1, 1);

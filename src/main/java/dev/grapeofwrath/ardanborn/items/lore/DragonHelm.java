@@ -62,9 +62,9 @@ public final class DragonHelm extends LoreItem {
     protected void setUp(Plugin plugin) {
         LoreLoot.mob(EntityType.WITHER, this::create, 0.10);
         LoreLoot.mob(EntityType.ENDER_DRAGON, this::create, 0.05);
-        LoreLoot.chest(LoreLoot.tables("chests/ancient_city"), this::create, 0.005);
-        LoreLoot.chest(LoreLoot.table("chests/end_city_treasure"), this::create, 0.005);
-        LoreLoot.chest(LoreLoot.table("chests/bastion_treasure"), this::create, 0.005);
+        LoreLoot.chest(LoreLoot.tables("chests/ancient_city"), this::create, 0.05);
+        LoreLoot.chest(LoreLoot.table("chests/end_city_treasure"), this::create, 0.05);
+        LoreLoot.chest(LoreLoot.table("chests/bastion_treasure"), this::create, 0.05);
         Bukkit.getScheduler().runTaskTimer(plugin, this::dread, 20L, 20L);
     }
 

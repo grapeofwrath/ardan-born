@@ -29,6 +29,9 @@ public final class JoinFlow implements Listener {
         Player player = event.getPlayer();
         boolean mustChoose = !PlayerHeritage.missing(player.getUniqueId()).isEmpty()
                 || !PlayerHeritage.lost(player.getUniqueId()).isEmpty();
+        // The item pack (required, while custom models are on) and the screen's pack are offered apart, so
+        // that declining the screen's doesn't cost a player the items.
+        dev.grapeofwrath.ardanborn.items.CustomModels.send(player);
         boolean packSent = AdornmentPack.send(player);
         if (!mustChoose) return;
         Protection.begin(player);

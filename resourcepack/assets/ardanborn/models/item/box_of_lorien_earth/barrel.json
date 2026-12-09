@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "ardanborn:item/box_of_lorien_earth_bottom",
+    "side": "ardanborn:item/box_of_lorien_earth_side",
+    "top": "ardanborn:item/box_of_lorien_earth_top"
+  }
+}

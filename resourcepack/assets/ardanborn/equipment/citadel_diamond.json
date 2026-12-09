@@ -1,0 +1,37 @@
+{
+  "layers": {
+    "horse_body": [
+      {
+        "texture": "ardanborn:citadel_diamond"
+      }
+    ],
+    "humanoid": [
+      {
+        "texture": "ardanborn:citadel_diamond"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "ardanborn:citadel_diamond"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "ardanborn:citadel_diamond"
+      }
+    ],
+    "nautilus_body": [
+      {
+        "texture": "ardanborn:citadel_diamond"
+      }
+    ]
+  },
+  "trim_overrides": [
+    {
+      "palette": "minecraft:trim/diamond_darker",
+      "when": {
+        "material": "minecraft:diamond"
+      }
+    }
+  ]
+}

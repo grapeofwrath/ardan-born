@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "ardanborn:item/pukel_man_top",
+    "side": "ardanborn:item/pukel_man"
+  }
+}

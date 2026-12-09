@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/spear_in_hand",
+  "textures": {
+    "layer0": "ardanborn:item/spear_of_the_mark_diamond_spear_in_hand"
+  }
+}

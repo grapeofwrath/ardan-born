@@ -20,7 +20,8 @@ def put_on(ring_id):
 
 
 wants = {"narya": ["fire_resistance", "strength"], "nenya": ["water_breathing", "dolphins_grace", "resistance"],
-         "vilya": ["speed", "slow_falling"], "one": ["strength", "resistance"]}
+         "vilya": ["speed", "jump_boost"],
+         "one": ["strength", "resistance", "regeneration", "invisibility", "night_vision"]}
 for ring_id in ("narya", "nenya", "vilya", "one"):
     put_on(ring_id)
     nap(1.6)
