@@ -23,6 +23,12 @@ race-items:
   power: 1.0
   overrides: {}
   disabled: []
+resource-pack:
+  custom-models: false
+  url: ""
+  sha1: ""
+rings:
+  shadow-rate: 1.0
 rohirrim:
   damage-bonus-cap: 0.60
 great-eagle:
@@ -33,10 +39,7 @@ mearas:
   shadowfax-chance: 0.20
 adornments:
   drop-on-death: true
-  resource-pack: trueresource-pack:
-  custom-models: false
-  url: ""
-  sha1: ""
+  resource-pack: true
 ```
 
 ### Heritage
@@ -119,6 +122,18 @@ ArdanBorn's items are vanilla items underneath, and by default they look like th
 | `sha1` | `""` | The pack's SHA-1, as `sha1sum` prints it. Without it the client downloads the pack again on every join |
 
 Banners and shields are drawn by the game itself and keep their vanilla look.
+
+The pack can be fetched from either of two places:
+
+- **Always the newest:** `https://grapeofwrath.github.io/ardan-born/pack/ardanborn-items.zip`, with `sha1` left empty. It changes with each release, so a SHA-1 set here would soon be wrong, and players could not join.
+- **One version:** the zip attached to that [release](https://github.com/grapeofwrath/ardan-born/releases), with its SHA-1 (as `sha1sum` prints it), e.g. `https://github.com/grapeofwrath/ardan-born/releases/download/v1.5.0/ardanborn-base-pack-1.5.0.zip`. Change both when you update the plugin.
+
+```yaml
+resource-pack:
+  custom-models: true
+  url: "https://grapeofwrath.github.io/ardan-born/pack/ardanborn-items.zip"
+  sha1: ""
+```
 
 ## Players
 
