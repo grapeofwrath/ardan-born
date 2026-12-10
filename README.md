@@ -26,3 +26,5 @@ Requires Nix with flakes and direnv (`direnv allow`), or JDK 25.
 ```
 
 The docs site lives in `docs/` (Hugo); its ancestry, class, size and power pages are generated from the code. See [`tools/docs`](tools/docs/README.md).
+
+To paint armor on a player in 3D, run `python3 tools/blockbench/armor_preview.py` and open a model from `build/blockbench/` in Blockbench (in the dev shell). Each armor texture is linked to its file in `resourcepack/`, so saving it in Blockbench updates the pack.
