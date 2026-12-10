@@ -115,6 +115,8 @@ The heritages themselves are files in `plugins/ArdanBorn/heritages/`; see [Herit
 
 ArdanBorn's items are vanilla items underneath, and by default they look like them. With your own item pack they can have looks of their own, and set armor can look its own when worn. Every [release](https://github.com/grapeofwrath/ardan-born/releases) comes with a base pack to draw on, `ardanborn-base-pack-<version>.zip`, built by `tools/pack/base` in the source: every item and worn set with its own copy of the vanilla textures, under ArdanBorn's own names, so that no other pack can clash with it. Its `ITEMS.md` says which texture belongs to which item, and `/ardanborn models` lists the items it covers.
 
+To paint worn armor on a player in 3D, in [Blockbench](https://www.blockbench.net/), take the [Blockbench kit](https://grapeofwrath.github.io/ardan-born/pack/ardanborn-blockbench-kit.zip): a script that, set beside `pack.mcmeta` in the unzipped base pack, makes a model of a player in each armor set, whose textures save straight back to the pack. Its `BLOCKBENCH.md` tells how.
+
 | Name | Default | Function |
 |---|---|---|
 | `custom-models` | `false` | Draws items and worn set armor from the pack below. Every player must accept the pack, for without it the items have no texture and set armor is unseen. Items change wherever they are: in inventories and chests, in frames, on the ground, and on mobs and armor stands. They change back if this is turned off |
