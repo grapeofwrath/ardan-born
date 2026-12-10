@@ -27,4 +27,4 @@ Requires Nix with flakes and direnv (`direnv allow`), or JDK 25.
 
 The docs site lives in `docs/` (Hugo); its ancestry, class, size and power pages are generated from the code. See [`tools/docs`](tools/docs/README.md).
 
-To paint armor on a player in 3D, run `python3 tools/blockbench/armor_preview.py` and open a model from `build/blockbench/` in Blockbench (in the dev shell). Each armor texture is linked to its file in `resourcepack/`, so saving it in Blockbench updates the pack.
+To paint armor on a player in 3D, run `python3 tools/blockbench/armor_preview.py` and open a model from `build/blockbench/` in Blockbench (in the dev shell). Each armor texture is linked to its file in `resourcepack/`, so saving it in Blockbench updates the pack. `tools/blockbench/kit` zips the script with a guide (`build/ardanborn-blockbench-kit.zip`, and the copy published at [pack/ardanborn-blockbench-kit.zip](https://grapeofwrath.github.io/ardan-born/pack/ardanborn-blockbench-kit.zip)) for anyone painting from the unzipped base pack.

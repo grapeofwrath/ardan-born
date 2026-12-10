@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build Blockbench preview models for ArdanBorn's worn armor.
 
-For each armor set under resourcepack/assets/ardanborn/textures/entity/equipment/,
-this writes one .bbmodel: a player with the vanilla humanoid armor cubes over it
+For each armor set under assets/ardanborn/textures/entity/equipment/ in a resource
+pack, this writes one .bbmodel: a player with the vanilla humanoid armor cubes over it
 (helmet, chestplate, leggings, boots, at the game's own sizes and UV layout).
 
 The armor textures are linked by path, not copied, so painting in Blockbench and
@@ -12,8 +12,10 @@ saving the texture writes straight back to the resource pack PNG.
     python3 tools/blockbench/armor_preview.py alqualonde_turtle_scute
     python3 tools/blockbench/armor_preview.py --skin path/to/skin.png
 
-Output goes to build/blockbench/. Leather base textures show undyed (grey);
-the game tints them.
+In the repo it reads resourcepack/ and writes to build/blockbench/. Placed in an
+unzipped pack, beside pack.mcmeta, it reads that pack and writes to blockbench/
+there. --pack and --out choose other folders. Leather base textures show undyed
+(grey); the game tints them. tools/blockbench/kit zips it up to hand out.
 """
 
 import argparse
@@ -24,9 +26,13 @@ import uuid
 import zlib
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-EQUIPMENT = ROOT / "resourcepack/assets/ardanborn/textures/entity/equipment"
-OUT = ROOT / "build/blockbench"
+HERE = Path(__file__).resolve().parent
+if (HERE / "pack.mcmeta").exists():  # handed out, inside an unzipped pack
+    PACK, OUT = HERE, HERE / "blockbench"
+else:  # in the repo
+    PACK, OUT = HERE.parents[1] / "resourcepack", HERE.parents[1] / "build/blockbench"
+EQUIPMENT_IN_PACK = Path("assets/ardanborn/textures/entity/equipment")
+EQUIPMENT = PACK / EQUIPMENT_IN_PACK
 
 # Player parts in Blockbench space (pixels, feet at y=0, face to the north).
 # (name, from, to, skin uv, second-layer uv)
@@ -254,10 +260,21 @@ def armor_sets():
 
 
 def main():
+    global EQUIPMENT, OUT
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("sets", nargs="*", help="armor sets to build (default: all)")
     parser.add_argument("--skin", type=Path, help="64x64 player skin to wear under the armor")
+    parser.add_argument("--pack", type=Path, help=f"unzipped resource pack to read (default: {PACK})")
+    parser.add_argument("--out", type=Path, help=f"folder for the models (default: {OUT})")
     args = parser.parse_args()
+
+    if args.pack:
+        EQUIPMENT = args.pack.resolve() / EQUIPMENT_IN_PACK
+        OUT = args.out.resolve() if args.out else args.pack.resolve() / "blockbench"
+    elif args.out:
+        OUT = args.out.resolve()
+    if not EQUIPMENT.is_dir():
+        parser.error(f"no armor textures at {EQUIPMENT}; is that an unzipped ArdanBorn pack?")
 
     available = armor_sets()
     wanted = args.sets or available

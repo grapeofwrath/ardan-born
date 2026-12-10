@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Zip the Blockbench armor preview to hand to whoever paints the resource pack: tools/blockbench/kit
+# Writes build/ardanborn-blockbench-kit.zip: armor_preview.py and its guide, BLOCKBENCH.md. A copy at
+# docs/static/pack/ardanborn-blockbench-kit.zip is published with the docs, at a link that always has the newest.
+set -euo pipefail
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+OUT=$HERE/../../build/ardanborn-blockbench-kit.zip
+mkdir -p "$(dirname "$OUT")"
+rm -f "$OUT"
+cd "$HERE"
+# Fixed dates, so that the same kit makes the same file.
+jar --create --file "$OUT" --no-manifest --date 2026-01-01T00:00:00Z armor_preview.py BLOCKBENCH.md
+PUB=$HERE/../../docs/static/pack/ardanborn-blockbench-kit.zip
+cp "$OUT" "$PUB"
+echo "wrote $(realpath "$OUT") and $(realpath "$PUB")"
