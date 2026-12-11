@@ -53,8 +53,12 @@
         label();
       });
 
-      // The contents start open (so they work without JS); fold them away on narrow screens.
-      if (!matchMedia("(min-width: 60rem)").matches) document.getElementById("contents").open = false;
+      // The contents start open (so they work without JS); fold them away on narrow screens, and open them
+      // again when the window widens (wide screens have no toggle to open them with).
+      var wide = matchMedia("(min-width: 60rem)"), contents = document.getElementById("contents");
+      function fit() { contents.open = wide.matches; }
+      fit();
+      wide.addEventListener("change", fit);
 
       // Left/right arrow keys follow the pager, except while typing.
       document.addEventListener("keydown", function (e) {
