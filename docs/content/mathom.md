@@ -36,7 +36,7 @@ Sting is made from a [sword](race-items.md#armorweaponstools) of diamond or neth
 
 ## Longbottom Pipe
 
-The pipe is made from a [stick](race-items.md#armorweaponstools), and it is not consumed in the smoking.
+The pipe is made from a [brush](race-items.md#armorweaponstools), and it is not consumed in the smoking.
 
 | Who | Effect |
 |---|---|

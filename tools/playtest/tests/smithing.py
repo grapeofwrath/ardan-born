@@ -18,7 +18,7 @@ upgrades = [("pearl_of_osse", "trident", "spear_of_the_havens"), ("feather_of_th
             ("evenstar", "diamond_sword", "hadhafang"), ("white_hand", "diamond_sword", "scimitar_of_isengard"),
             ("white_hand", "glass_bottle", "orc_draught"), ("pearl_of_osse", "lead", "net_of_the_havens"),
             ("mallorn_leaf", "bow", "bow_of_the_galadhrim"), ("mallorn_leaf", "lead", "hithlain"),
-            ("mathom", "diamond_sword", "sting"), ("mathom", "stick", "longbottom_pipe"),
+            ("mathom", "diamond_sword", "sting"), ("mathom", "brush", "longbottom_pipe"),
             ("banner_of_the_mark", "netherite_spear", "spear_of_the_mark"),
             ("banner_of_the_mark", "diamond_horse_armor", "barding_of_the_mark")]
 for template, base, result in upgrades:

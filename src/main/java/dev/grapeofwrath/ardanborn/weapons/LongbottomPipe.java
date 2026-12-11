@@ -29,13 +29,7 @@ public final class LongbottomPipe extends Artifact {
 
     public LongbottomPipe() {
         super("longbottom_pipe", "Longbottom Pipe", Template.of(RaceTemplate.MATHOM),
-                PlayerHeritage.HOBBIT, Material.STICK);
-    }
-
-    /// It is made from a stick, but looks like a pipe more than a stick does.
-    @Override
-    protected Material look() {
-        return Material.BRUSH;
+                PlayerHeritage.HOBBIT, Material.BRUSH);
     }
 
     @Override

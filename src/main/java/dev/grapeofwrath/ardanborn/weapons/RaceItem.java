@@ -95,16 +95,9 @@ public abstract class RaceItem implements ToolUpgrade {
         return bases;
     }
 
-    /// The vanilla item this one looks like, when not its base (a pipe made from a stick), or null.
-    protected @Nullable Material look() {
-        return null;
-    }
-
     @Override
     public ItemStack upgrade(ItemStack base) {
         ItemStack item = base.clone();
-        Material look = look();
-        if (look != null) item.setData(DataComponentTypes.ITEM_MODEL, look.getKey());
         // No tier in the name, so a later netherite upgrade (which copies our data) needs no renaming.
         item.setData(DataComponentTypes.ITEM_NAME, Component.text(name, template.color()));
         item.setData(DataComponentTypes.RARITY, ItemRarity.EPIC);
