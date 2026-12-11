@@ -24,6 +24,11 @@
       {
         "texture": "ardanborn:thorondor_netherite"
       }
+    ],
+    "wings": [
+      {
+        "texture": "ardanborn:thorondor_wings"
+      }
     ]
   },
   "trim_overrides": [

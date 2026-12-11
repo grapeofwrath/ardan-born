@@ -24,6 +24,11 @@
       {
         "texture": "ardanborn:thorondor_diamond"
       }
+    ],
+    "wings": [
+      {
+        "texture": "ardanborn:thorondor_wings"
+      }
     ]
   },
   "trim_overrides": [
