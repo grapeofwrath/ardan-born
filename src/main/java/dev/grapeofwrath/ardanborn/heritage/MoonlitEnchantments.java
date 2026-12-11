@@ -7,35 +7,34 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.EnchantmentStorageMeta;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
 /// What the full moon gives: enchantments beyond their vanilla maximum, on the Smith's work (Smith's Mark) and in
-/// the Fisherman's books (Déagol's Luck).
+/// the Fisherman's books (Déagol's Luck). Each has its own table, and every enchantment in a table is as likely
+/// as any other: only the level is weighted, lower likelier.
 public final class MoonlitEnchantments {
     private MoonlitEnchantments() {}
 
-    /// The moonlit enchantments and how likely each is: 10 common, 5 uncommon, 2 rare, 1 very rare. Only
-    /// enchantments with levels are here (no Silk Touch, Mending, Infinity…), since every one is rolled above its
-    /// vanilla maximum. Depth Strider is left out, as nothing above III does more. An item draws only from those
-    /// that fit it, so the armor ones never come to the Smith's tools and weapons.
-    public static final Map<Enchantment, Integer> WEIGHTS = new LinkedHashMap<>();
-    static {
-        for (Enchantment e : List.of(Enchantment.EFFICIENCY, Enchantment.SHARPNESS, Enchantment.POWER,
-                Enchantment.QUICK_CHARGE, Enchantment.IMPALING, Enchantment.DENSITY, Enchantment.LUNGE,
-                Enchantment.LURE, Enchantment.PROTECTION)) WEIGHTS.put(e, 10);
-        for (Enchantment e : List.of(Enchantment.UNBREAKING, Enchantment.SMITE, Enchantment.BANE_OF_ARTHROPODS,
-                Enchantment.KNOCKBACK, Enchantment.PUNCH, Enchantment.PIERCING, Enchantment.LOYALTY,
-                Enchantment.BREACH, Enchantment.LUCK_OF_THE_SEA, Enchantment.FIRE_PROTECTION,
-                Enchantment.FEATHER_FALLING, Enchantment.PROJECTILE_PROTECTION)) WEIGHTS.put(e, 5);
-        for (Enchantment e : List.of(Enchantment.FIRE_ASPECT, Enchantment.SWEEPING_EDGE, Enchantment.RIPTIDE,
-                Enchantment.WIND_BURST, Enchantment.BLAST_PROTECTION, Enchantment.RESPIRATION,
-                Enchantment.FROST_WALKER)) WEIGHTS.put(e, 2);
-        for (Enchantment e : List.of(Enchantment.FORTUNE, Enchantment.LOOTING, Enchantment.THORNS,
-                Enchantment.SOUL_SPEED, Enchantment.SWIFT_SNEAK)) WEIGHTS.put(e, 1);
-    }
+    /// The Smith's: what the tools and weapons a player can craft may hold. An item draws only from those that
+    /// fit it. Only enchantments with levels are here (no Silk Touch, Mending, Infinity…), since every one is
+    /// rolled above its vanilla maximum.
+    public static final List<Enchantment> SMITH = List.of(
+            Enchantment.EFFICIENCY, Enchantment.FORTUNE, Enchantment.UNBREAKING,
+            Enchantment.SHARPNESS, Enchantment.SMITE, Enchantment.BANE_OF_ARTHROPODS, Enchantment.KNOCKBACK,
+            Enchantment.FIRE_ASPECT, Enchantment.SWEEPING_EDGE, Enchantment.LOOTING, Enchantment.LUNGE,
+            Enchantment.DENSITY, Enchantment.BREACH, Enchantment.WIND_BURST,
+            Enchantment.POWER, Enchantment.PUNCH, Enchantment.QUICK_CHARGE, Enchantment.PIERCING);
+
+    /// The Fisherman's: armor, the trident that no one can craft, and the rod. Depth Strider is left out, as
+    /// nothing above III does more.
+    public static final List<Enchantment> FISHER = List.of(
+            Enchantment.PROTECTION, Enchantment.FIRE_PROTECTION, Enchantment.FEATHER_FALLING,
+            Enchantment.PROJECTILE_PROTECTION, Enchantment.BLAST_PROTECTION, Enchantment.RESPIRATION,
+            Enchantment.FROST_WALKER, Enchantment.THORNS, Enchantment.SOUL_SPEED, Enchantment.SWIFT_SNEAK,
+            Enchantment.IMPALING, Enchantment.LOYALTY, Enchantment.RIPTIDE,
+            Enchantment.LURE, Enchantment.LUCK_OF_THE_SEA, Enchantment.UNBREAKING);
 
     /// Moonlit levels run from one above the vanilla maximum up to this many above it.
     public static final int LEVELS_ABOVE_MAX = 5;
@@ -63,10 +62,9 @@ public final class MoonlitEnchantments {
         return min + pickWeighted(random, descendingWeights(max - min + 1));
     }
 
-    /// One enchantment from the whole table, as likely as its weight.
-    public static Enchantment drawAny(Random random) {
-        List<Enchantment> options = List.copyOf(WEIGHTS.keySet());
-        return options.get(pickWeighted(random, WEIGHTS.values().stream().mapToInt(Integer::intValue).toArray()));
+    /// One enchantment from the Fisherman's table, each as likely as any other.
+    public static Enchantment drawFisher(Random random) {
+        return FISHER.get(random.nextInt(FISHER.size()));
     }
 
     /// Whether an item carries any enchantment above its vanilla maximum, on it or stored in it (a book).

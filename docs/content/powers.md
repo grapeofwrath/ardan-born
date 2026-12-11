@@ -407,7 +407,7 @@ Used by [Apothecary](classes.md#apothecary)
 
 ### Déagol's Luck
 
-Half your junk catches become fish. In warm oceans 25% of cod and salmon catches are tropical fish instead, and in lukewarm oceans 12%. In open water, 15% of your fish catches are an extra by biome (rivers, oceans, swamps), treasure comes up twice as often (four times with the [Rune of Ulmo](cirth-runes.md)), and [rings](rings-of-power.md) come out of rivers three times as often. In oceans, 3% of fish catches are a [Note in a Bottle](provisions-and-craft.md#note-in-a-bottle). Under a full moon and open sky, 10% of fish catches are enchanted books, and a third of these hold an enchantment up to 5 levels above its maximum (twice per full moon).
+Half your junk catches become fish. In warm oceans 25% of cod and salmon catches are tropical fish instead, and in lukewarm oceans 12%. In open water, 15% of your fish catches are an extra by biome (rivers, oceans, swamps), treasure comes up twice as often (four times with the [Rune of Ulmo](cirth-runes.md)), and [rings](rings-of-power.md) come out of rivers three times as often. In oceans, 3% of fish catches are a [Note in a Bottle](provisions-and-craft.md#note-in-a-bottle). Under a full moon and open sky, you catch two books holding an armor, trident or rod enchantment up to 5 levels above its maximum: each fish catch has a chance that rises until the 8th is sure. 10% of your other fish catches that night are enchanted books.
 
 - Junk is rerolled anywhere you fish; the extras, treasure and Notes in a Bottle need [open water](https://minecraft.wiki/w/Fishing#Open_water), as vanilla treasure does.
 - Only fish are turned into extras, full-moon books, a Note or treasure; treasure and junk stay as they are.
@@ -422,9 +422,11 @@ Half your junk catches become fish. In warm oceans 25% of cod and salmon catches
 - None of the extras are in vanilla's fishing loot. Other biomes have no extras.
 - A [Rune of Anor](cirth-runes.md) cooks the cod and salmon, and dries the kelp.
 - **Under a full moon:** fish at night in the Overworld, with nothing at all above you, and your hook in open water.
-  - 10% of fish catches become enchanted books, rolled before the extras and Notes. A third of these hold one enchantment from 1 to 5 levels above its vanilla maximum, lower levels likelier; the rest are the books vanilla treasure gives.
-  - Quick Charge, Lure and Swift Sneak stop at V. Depth Strider is never drawn, as nothing above III does more.
-  - **Twice per full moon.** After the second, the books are ordinary until the next full moon. The count is kept on your character, so logging out or a restart doesn't reset it, and it is apart from the Smith's.
+  - **Two moonlit books every full moon.** Each fish catch may be a book holding one enchantment from 1 to 5 levels above its vanilla maximum, lower levels likelier. The chance starts at 10% and rises with every fish catch that brings none (10%, 23%, 36%, 49%, 61%, 74%, 87%), so the 8th is always one; after a moonlit book it starts again at 10%. Both come within 16 fish catches at most, and on average within about 7.
+  - The enchantment is drawn from 16, each as likely as any other: Protection, Fire Protection, Feather Falling, Projectile Protection, Blast Protection, Respiration, Frost Walker, Thorns, Soul Speed, Swift Sneak, Impaling, Loyalty, Riptide, Lure, Luck of the Sea and Unbreaking. The Smith forges the rest.
+  - Lure and Swift Sneak stop at V. Depth Strider is never drawn, as nothing above III does more.
+  - Of the other fish catches that night, 10% become the books vanilla treasure gives. Books are rolled before the extras and Notes.
+  - After the second moonlit book, only ordinary books come until the next full moon. The count is kept on your character, so logging out or a restart doesn't reset it, and it is apart from the Smith's.
   - Lightning falls on your bobber when an above-max book comes up. It burns nothing and harms no one.
   - At nightfall your action bar names the moon's phase and how many nights remain until it is full; on a full-moon night it tells how many above-max books are left.
   - An anvil keeps levels above the maximum, and never costs more than 39 levels for them.
@@ -562,9 +564,10 @@ Used by [Minstrel](classes.md#minstrel)
 Only you can inscribe [Cirth runes](cirth-runes.md). Twice per full moon, a tool or weapon you craft under open sky gains an enchantment up to 5 levels above its usual maximum.
 
 - **Under a full moon:** craft at night in the Overworld, with nothing at all overhead.
-  - Tools and weapons are pickaxes, axes, shovels, hoes, swords, spears, maces, bows, crossbows, tridents and fishing rods. Armor isn't blessed.
+  - Tools and weapons are pickaxes, axes, shovels, hoes, swords, spears, maces, bows and crossbows. Armor isn't blessed; armor, the trident and the fishing rod are the Fisherman's.
+  - The enchantment is drawn from those of these 18 that fit the item, each as likely as any other: Efficiency, Fortune, Unbreaking, Sharpness, Smite, Bane of Arthropods, Knockback, Fire Aspect, Sweeping Edge, Looting, Lunge, Density, Breach, Wind Burst, Power, Punch, Quick Charge and Piercing. A pickaxe, for one, is Efficiency, Fortune or Unbreaking, a third each.
   - Every moonlit enchantment starts one level above its vanilla maximum and goes up to **5 levels above it**: Sharpness VI-X, Fortune IV-VIII, Unbreaking IV-VIII, Knockback III-VII, Fire Aspect III-VII. Lower levels are likelier; for Fortune, IV is 5 times as likely as VIII.
-  - Quick Charge and Lure stop at V.
+  - Quick Charge stops at V.
   - The result slot shows the item glinting, but hides its enchantments until you take it. Taking the ingredients out and putting them back gives the same roll. Each item you take rolls a new one.
   - **Twice per full moon.** Each moonlit item you take counts, and your action bar shows how many are left. The count is tracked on your character, so logging out or a restart doesn't reset it, and it starts over at the next full moon. After the second, crafting is ordinary until then.
   - Moonlit items must be taken one click at a time; shift-click is refused for them.

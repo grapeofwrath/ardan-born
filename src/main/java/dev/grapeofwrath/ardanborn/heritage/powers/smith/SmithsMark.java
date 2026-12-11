@@ -30,7 +30,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
 
@@ -41,8 +40,7 @@ public final class SmithsMark extends BasePower {
     private static final List<Tag<Material>> TOOLS_AND_WEAPONS = List.of(
             Tag.ITEMS_ENCHANTABLE_MINING, Tag.ITEMS_ENCHANTABLE_WEAPON, Tag.ITEMS_ENCHANTABLE_MELEE_WEAPON,
             Tag.ITEMS_ENCHANTABLE_SHARP_WEAPON, Tag.ITEMS_ENCHANTABLE_BOW, Tag.ITEMS_ENCHANTABLE_CROSSBOW,
-            Tag.ITEMS_ENCHANTABLE_MACE, Tag.ITEMS_ENCHANTABLE_TRIDENT, Tag.ITEMS_ENCHANTABLE_LUNGE,
-            Tag.ITEMS_ENCHANTABLE_FISHING);
+            Tag.ITEMS_ENCHANTABLE_MACE, Tag.ITEMS_ENCHANTABLE_LUNGE);
 
     /// How many enchantments a moonlit item gets, by weight: usually one, rarely two, very rarely three.
     private static final int[] COUNT_WEIGHTS = {0, 89, 10, 1};
@@ -192,21 +190,17 @@ public final class SmithsMark extends BasePower {
         return added;
     }
 
-    /// One enchantment from the table that fits the item, doesn't clash with what it has, and isn't
-    /// already at a moonlit level (so an enchantment the recipe already gave can still be raised).
+    /// One enchantment from the Smith's table that fits the item, doesn't clash with what it has, and isn't
+    /// already at a moonlit level (so an enchantment the recipe already gave can still be raised). Each is as
+    /// likely as any other.
     private static @Nullable Enchantment drawEnchantment(Random random, ItemStack item) {
         List<Enchantment> options = new ArrayList<>();
-        List<Integer> weights = new ArrayList<>();
-        for (Map.Entry<Enchantment, Integer> entry : MoonlitEnchantments.WEIGHTS.entrySet()) {
-            Enchantment ench = entry.getKey();
+        for (Enchantment ench : MoonlitEnchantments.SMITH) {
             if (!ench.canEnchantItem(item) || item.getEnchantmentLevel(ench) > ench.getMaxLevel()) continue;
             boolean conflicts = item.getEnchantments().keySet().stream()
                     .anyMatch(other -> other != ench && ench.conflictsWith(other));
-            if (conflicts) continue;
-            options.add(ench);
-            weights.add(entry.getValue());
+            if (!conflicts) options.add(ench);
         }
-        if (options.isEmpty()) return null;
-        return options.get(MoonlitEnchantments.pickWeighted(random, weights.stream().mapToInt(Integer::intValue).toArray()));
+        return options.isEmpty() ? null : options.get(random.nextInt(options.size()));
     }
 }
