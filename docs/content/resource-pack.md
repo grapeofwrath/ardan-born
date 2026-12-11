@@ -5,7 +5,7 @@ ArdanBorn's items are vanilla items underneath, and by default they look like th
 
 ## The base pack
 
-Every [release](https://github.com/grapeofwrath/ardan-born/releases) comes with a base pack to draw on, `ardanborn-base-pack-<version>.zip`, built by `tools/pack/base` in the source: every item and worn set with its own copy of the vanilla textures, under ArdanBorn's own names, so that no other pack can clash with it. Its `ITEMS.md` says which texture belongs to which item, and `/ardanborn models` lists the items it covers.
+Every [release](https://github.com/grapeofwrath/ardan-born/releases) comes with the base pack, `ardanborn-base-pack-<version>.zip`, built by `tools/pack/base` in the source: every item and worn set with textures of its own, under ArdanBorn's own names, so that no other pack can clash with it. Use it as it is, or paint over it. An item added in a later version starts with a copy of its vanilla texture until it is painted. Its `ITEMS.md` says which texture belongs to which item, and `/ardanborn models` lists the items it covers.
 
 All of ArdanBorn's custom textures are human-made.
 
