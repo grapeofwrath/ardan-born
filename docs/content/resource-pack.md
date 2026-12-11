@@ -7,6 +7,8 @@ ArdanBorn's items are vanilla items underneath, and by default they look like th
 
 Every [release](https://github.com/grapeofwrath/ardan-born/releases) comes with a base pack to draw on, `ardanborn-base-pack-<version>.zip`, built by `tools/pack/base` in the source: every item and worn set with its own copy of the vanilla textures, under ArdanBorn's own names, so that no other pack can clash with it. Its `ITEMS.md` says which texture belongs to which item, and `/ardanborn models` lists the items it covers.
 
+All of ArdanBorn's custom textures are human-made.
+
 Banners and shields are drawn by the game itself and keep their vanilla look.
 
 ## Painting armor in Blockbench
