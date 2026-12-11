@@ -1,7 +1,7 @@
 ---
 title: "Resource pack"
 ---
-ArdanBorn's items are vanilla items underneath, and by default they look like them. With your own item pack they can have looks of their own, and set armor can look its own when worn.
+ArdanBorn's items are vanilla items underneath, and by default they look like them. With the item pack they have looks of their own, and set armor looks its own when worn.
 
 ## The base pack
 
