@@ -1,5 +1,6 @@
 package dev.grapeofwrath.ardanborn.armor.effects;
 
+import com.destroystokyo.paper.event.player.PlayerJumpEvent;
 import dev.grapeofwrath.ardanborn.armor.ArmorTier;
 import dev.grapeofwrath.ardanborn.armor.PieceEffect;
 import dev.grapeofwrath.ardanborn.heritage.Cooldown;
@@ -23,6 +24,9 @@ import java.util.UUID;
 
 /// Boots: sneak in the air for a second leap. Eagles landing from a glide or a fall throw a gust about them.
 ///
+/// The leap needs a real jump since the ground was last touched, or a fall of more than [#FALL_TO_LEAP] blocks:
+/// stepping down a block and sneaking before landing isn't in the air enough to spend it.
+///
 /// Sneaking while gliding is left alone: for the Eagles it is [dev.grapeofwrath.ardanborn.heritage.powers.great_eagle.GiftOfTheWinds],
 /// and the forward thrust is [dev.grapeofwrath.ardanborn.heritage.powers.great_eagle.SkyLance].
 public final class UpdraftEffect extends PieceEffect implements Listener {
@@ -31,6 +35,10 @@ public final class UpdraftEffect extends PieceEffect implements Listener {
     private static final double GUST_RANGE = 4;
     private static final double GUST_STRENGTH = 1.2;
     private static final float GUST_FALL = 3;
+    /// A fall deeper than a step down: off a ledge of two blocks or more.
+    private static final float FALL_TO_LEAP = 1.5f;
+    /// Ticks run every other server tick: a jump this recent may not have left the ground yet.
+    private static final long JUMP_GRACE_MS = 200;
 
     private static final class Flight {
         float fallen;
@@ -40,6 +48,8 @@ public final class UpdraftEffect extends PieceEffect implements Listener {
     private final Cooldown leapCooldown = new Cooldown();
     private final Cooldown gustCooldown = new Cooldown();
     private final Map<UUID, Flight> flights = new HashMap<>();
+    /// When each wearer last jumped, until they are on the ground again.
+    private final Map<UUID, Long> jumped = new HashMap<>();
 
     public UpdraftEffect(String setId) {
         super("updraft", "Updraft", setId, EquipmentSlot.FEET, PlayerHeritage.GREAT_EAGLE);
@@ -51,11 +61,17 @@ public final class UpdraftEffect extends PieceEffect implements Listener {
     }
 
     @EventHandler(ignoreCancelled = true)
+    public void onJump(PlayerJumpEvent event) {
+        if (worn(event.getPlayer())) jumped.put(event.getPlayer().getUniqueId(), System.currentTimeMillis());
+    }
+
+    @EventHandler(ignoreCancelled = true)
     public void onSneak(PlayerToggleSneakEvent event) {
         Player player = event.getPlayer();
         if (!event.isSneaking() || player.isOnGround() || player.isFlying() || player.isInsideVehicle()) return;
         if (player.isGliding() || player.isInWater() || player.isInLava() || player.isClimbing()) return;
         if (!worn(player)) return;
+        if (!jumped.containsKey(player.getUniqueId()) && player.getFallDistance() <= FALL_TO_LEAP) return;
         if (!leapCooldown.tryUse(player, LoreWiseEffect.shorten(player, LEAP_COOLDOWN_MS))) return;
         Vector look = player.getLocation().getDirection();
         player.setVelocity(look.setY(0).multiply(0.4).setY(0.7));
@@ -68,6 +84,10 @@ public final class UpdraftEffect extends PieceEffect implements Listener {
     /// monsters about them back.
     @Override
     public void tick(Player player, ArmorTier tier) {
+        Long jump = jumped.get(player.getUniqueId());
+        if (jump != null && player.isOnGround() && System.currentTimeMillis() - jump > JUMP_GRACE_MS) {
+            jumped.remove(player.getUniqueId());
+        }
         if (!own(player)) {
             flights.remove(player.getUniqueId());
             return;
@@ -95,5 +115,6 @@ public final class UpdraftEffect extends PieceEffect implements Listener {
     @Override
     public void onUnequip(Player player) {
         flights.remove(player.getUniqueId());
+        jumped.remove(player.getUniqueId());
     }
 }

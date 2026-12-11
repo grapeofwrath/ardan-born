@@ -348,6 +348,17 @@ def ring():
     nap(.3)
 
 
+def peak(seconds):
+    """The tester's highest y over the next few seconds."""
+    top, end = -999, time.time() + seconds
+    while time.time() < end:
+        y = ypos()
+        if y is not None:
+            top = max(top, y)
+        nap(.03)
+    return top
+
+
 def thrown(y):
     """Drops the tester from y, and counts the husks thrown past 3.5 blocks from where they land."""
     r(f"tp {P} 0.5 {y} 0.5 0 0")
@@ -361,19 +372,43 @@ for o in ("human", "great_eagle"):
     wear("thorondor", "feet")
     r("kill @e[type=!player]", f"tp {P} 0.5 -60 0.5 0 0")
     nap(9)
+    # Walking off a one-block step and sneaking before landing is no leap, and spends nothing.
+    r("fill -1 -60 -1 1 -60 1 stone", f"tp {P} 0.5 -59 0.5 0 0")
+    nap(1)
+    xdo("keydown w")
+    for _ in range(200):
+        y = ypos()
+        if y is not None and y < -59.05:
+            break
+        nap(.02)
+    sneak(1)
+    top = peak(.8)
+    xdo("keyup w")
+    sneak(0)
+    r("fill -1 -60 -1 1 -60 1 air")
+    ok(top <= -59.0, f"{o} no Updraft leap stepping down a block", f"peak {top}")
+    r(f"tp {P} 0.5 -60 0.5 0 0")
+    nap(.5)
+    xdo("keydown space sleep 0.1 keyup space")
+    nap(.15)
+    sneak(1)
+    top = peak(1.2)
+    sneak(0)
+    ok(top > -58.2, f"{o} Updraft leap from a jump", f"peak {top}")
+    nap(8.5)
     t = now()
     ring()
     c = thrown(-50)
     ok(c == (3 if own else 0), f"{o} Updraft gust on a 10-block landing", f"thrown {c} of 3")
     r(f"tp {P} 0.5 -45 0.5 0 0")
-    nap(.5)
+    nap(.8)
     y0 = ypos()
     sneak(1)
     nap(.3)
     y1 = ypos()
     sneak(0)
     nap(2)
-    ok(y0 is not None and y1 is not None and y1 > y0 - 1.5, f"{o} Updraft leap", f"y {y0} then {y1}")
+    ok(y0 is not None and y1 is not None and y1 > y0 - 1.5, f"{o} Updraft leap in a fall", f"y {y0} then {y1}")
     if not own:
         continue
     ring()
