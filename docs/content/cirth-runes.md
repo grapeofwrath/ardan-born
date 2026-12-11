@@ -5,24 +5,24 @@ The Cirth were the runes of the Dwarves, and of the Elves of Beleriand. Any may 
 
 ## The making of rune-stones
 
-{{< recipe grid="A B A | B amethyst_shard B | A B A" result="amethyst_shard@Rune-stone" >}}
+{{< recipe grid="A B A | B amethyst_shard B | A B A" result="rune_stone_westernesse@Rune-stone" >}}
 
 | Rune | A (corners) | B (edges) |
 |---|---|---|
-| Westernesse | {{< item bone >}} | {{< item gold_nugget >}} |
-| Warning | {{< item glow_ink_sac >}} | {{< item lapis_lazuli >}} |
-| Frost | {{< item blue_ice >}} | {{< item snowball >}} |
-| Delving | {{< item coal >}} | {{< item raw_iron >}} |
-| Harvest | {{< item wheat >}} | {{< item bone_meal >}} |
-| Vein | {{< item redstone "Redstone Dust" >}} | {{< item iron_ingot >}} |
-| Cleaving | {{< item flint >}} | {{< item iron_nugget >}} |
-| Breadth | {{< item clay_ball >}} | {{< item gravel >}} |
-| Ulmo | {{< item prismarine_shard >}} | {{< item kelp >}} |
-| Seeking | {{< item feather >}} | {{< item spider_eye >}} |
-| Aulë | {{< item gold_ingot >}} | {{< item iron_ingot >}} |
-| Anor | {{< item charcoal >}} | {{< item blaze_powder >}} |
-| Ascent | {{< item feather >}} | {{< item rabbit_hide >}} |
-| Greenwood | {{< item vine >}} | {{< item stick >}} |
+| {{< item rune_stone_westernesse "Westernesse" >}} | {{< item bone >}} | {{< item gold_nugget >}} |
+| {{< item rune_stone_warning "Warning" >}} | {{< item glow_ink_sac >}} | {{< item lapis_lazuli >}} |
+| {{< item rune_stone_frost "Frost" >}} | {{< item blue_ice >}} | {{< item snowball >}} |
+| {{< item rune_stone_delving "Delving" >}} | {{< item coal >}} | {{< item raw_iron >}} |
+| {{< item rune_stone_harvest "Harvest" >}} | {{< item wheat >}} | {{< item bone_meal >}} |
+| {{< item rune_stone_vein "Vein" >}} | {{< item redstone "Redstone Dust" >}} | {{< item iron_ingot >}} |
+| {{< item rune_stone_cleaving "Cleaving" >}} | {{< item flint >}} | {{< item iron_nugget >}} |
+| {{< item rune_stone_breadth "Breadth" >}} | {{< item clay_ball >}} | {{< item gravel >}} |
+| {{< item rune_stone_ulmo "Ulmo" >}} | {{< item prismarine_shard >}} | {{< item kelp >}} |
+| {{< item rune_stone_seeking "Seeking" >}} | {{< item feather >}} | {{< item spider_eye >}} |
+| {{< item rune_stone_aule "Aulë" >}} | {{< item gold_ingot >}} | {{< item iron_ingot >}} |
+| {{< item rune_stone_anor "Anor" >}} | {{< item charcoal >}} | {{< item blaze_powder >}} |
+| {{< item rune_stone_ascent "Ascent" >}} | {{< item feather >}} | {{< item rabbit_hide >}} |
+| {{< item rune_stone_greenwood "Greenwood" >}} | {{< item vine >}} | {{< item stick >}} |
 
 The recipes are shaped, and are shown in the recipe book. Rune-stones have the likeness of amethyst shards that glint, and they cannot be used in other recipes.
 

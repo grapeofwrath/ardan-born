@@ -5,7 +5,7 @@ White as starlight was the jewel of Undómiel, who was of the [Peredhil](ancestr
 
 ## The making of the Evenstar
 
-{{< recipe grid="ender_pearl glow_ink_sac ender_pearl | gold_ingot diamond gold_ingot | ender_pearl glow_ink_sac ender_pearl" result="heart_of_the_sea@Evenstar" >}}
+{{< recipe grid="ender_pearl glow_ink_sac ender_pearl | gold_ingot diamond gold_ingot | ender_pearl glow_ink_sac ender_pearl" result="evenstar@Evenstar" >}}
 
 When it is made it has the likeness of a heart of the sea.
 

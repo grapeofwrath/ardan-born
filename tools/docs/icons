@@ -1,11 +1,22 @@
 #!/usr/bin/env bash
-# Copies item icons for the wiki's recipe grids out of the Minecraft client jar, into docs/static/icons/.
-# The textures are Mojang's; the site footer says so.
+# Copies item icons for the wiki's recipe grids into docs/static/icons/: vanilla items out of the Minecraft
+# client jar, and ArdanBorn's own items out of the base resource pack (resourcepack/), by their item id.
+# The vanilla textures are Mojang's; the site footer says so.
 #
-#   tools/docs/icons <client.jar> <icon> [<icon>...]
+#   tools/docs/icons [<client.jar>] <icon> [<icon>...]
 #   tools/docs/icons ~/.local/share/PrismLauncher/libraries/com/mojang/minecraft/26.3/minecraft-26.3-client.jar wheat oak_leaves
+#   tools/docs/icons lembas mathom          (ArdanBorn items need no jar)
 #
-# Most icons are the item's texture, or the block's face when it has no item texture. A few are made:
+# An ArdanBorn icon is the item's texture in the pack. A few are made:
+#   ale_of_the_prancing_pony,
+#   mirror_of_galadriel      the bottle, its liquid colored as the game colors it
+#   mallorn_leaf             tinted, as the game tints it
+#   stone_of_erech,
+#   pukel_man                the side of the block
+#   arkenstone               its raw gold texture
+#   map_of_moon_letters      the first frame of the needle's turning
+#
+# A vanilla icon is the item's texture, or the block's face when it has no item texture. A few are made:
 #   hay_block, honey_block,
 #   lodestone                the side of the block
 #   oak_leaves, lily_pad     tinted green, as the game tints them
@@ -15,22 +26,36 @@
 #   green_banner             drawn, since banners have no item texture
 set -euo pipefail
 
-jar=$1
-shift
-out="$(dirname "$0")/../../docs/static/icons"
+jar=
+case ${1:-} in *.jar) jar=$1; shift ;; esac
+root="$(dirname "$0")/../.."
+pack="$root/resourcepack/assets/ardanborn"
+out="$root/docs/static/icons"
 mkdir -p "$out"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 # Writes a texture from the jar to $2; false if there is none.
 texture() {
+    [ -n "$jar" ] || { echo "$name needs the client jar" >&2; exit 1; }
     unzip -p "$jar" "assets/minecraft/textures/$1.png" > "$2" 2>/dev/null && [ -s "$2" ]
 }
 
-# A potion bottle with its liquid in the given color.
+# Writes a texture from the pack's item textures to $2.
+packed() {
+    cp "$pack/textures/item/$1.png" "$2"
+}
+
+# A potion bottle with its liquid in the given color: $1 color, $2 out, then the bottle and liquid textures
+# (the game's own unless given).
 bottle() {
-    texture item/potion "$tmp/bottle.png"
-    texture item/potion_overlay "$tmp/overlay.png"
+    if [ $# -gt 2 ]; then
+        packed "$3" "$tmp/bottle.png"
+        packed "$4" "$tmp/overlay.png"
+    else
+        texture item/potion "$tmp/bottle.png"
+        texture item/potion_overlay "$tmp/overlay.png"
+    fi
     magick "$tmp/overlay.png" -colorspace sRGB -type TrueColorAlpha \( +clone -fill "$1" -colorize 100 \) -compose multiply -composite \
         "$tmp/overlay.png" -compose copy_opacity -composite \
         "$tmp/bottle.png" -colorspace sRGB -type TrueColorAlpha -compose over -composite "PNG32:$2"
@@ -48,6 +73,12 @@ for name in "$@"; do
         ale) bottle '#c98a2b' "$file" ;;
         regeneration_potion) bottle '#cd5cab' "$file" ;;
         compass) texture item/compass_00 "$file" ;;
+        ale_of_the_prancing_pony|mirror_of_galadriel)
+            color='#c98a2b'; [ "$name" = mirror_of_galadriel ] && color='#385dc6'
+            bottle "$color" "$file" "$name" "${name}_overlay" ;;
+        stone_of_erech) packed stone_of_erech_side "$file" ;;
+        arkenstone) packed arkenstone_raw_gold "$file" ;;
+        map_of_moon_letters) packed map_of_moon_letters_00 "$file" ;;
         hay_block|honey_block|lodestone) texture "block/${name}_side" "$file" ;;
         green_banner)
             magick -size 16x16 xc:none \
@@ -55,15 +86,19 @@ for name in "$@"; do
                 -fill '#5e7c16' -draw 'rectangle 4,2 11,15' \
                 -fill '#4a6411' -draw 'rectangle 4,2 4,15 rectangle 11,2 11,15 rectangle 4,15 11,15' \
                 -fill '#e8e8e8' -draw 'rectangle 6,6 9,9' "$file" ;;
-        *)
-            texture "item/$name" "$file" || texture "block/$name" "$file" \
-                || { echo "no texture for $name" >&2; exit 1; } ;;
+        *) if [ -d "$pack/items/$name" ]; then
+               packed "$name" "$file"
+           else
+               texture "item/$name" "$file" || texture "block/$name" "$file" \
+                   || { echo "no texture for $name" >&2; exit 1; }
+           fi ;;
     esac
     # Animated textures are a strip of frames: keep the first.
     magick "$file" -crop 16x16+0+0 +repage "$file"
     case $name in
         oak_leaves|jungle_leaves|acacia_leaves|dark_oak_leaves|mangrove_leaves|vine) tint "$file" '#59ae30' ;;
         lily_pad) tint "$file" '#208030' ;;
+        mallorn_leaf) tint "$file" '#71c35c' ;;
     esac
     cp "$file" "$out/$name.png"
     echo "$name"

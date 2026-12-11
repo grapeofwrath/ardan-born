@@ -5,7 +5,7 @@ The sign of Saruman was a white hand, and the [Uruk-hai](ancestries.md#uruk-hai)
 
 ## The making of the White Hand
 
-{{< recipe grid="coal_block@Block_of_Coal white_dye coal_block@Block_of_Coal | gold_ingot diamond gold_ingot | coal_block@Block_of_Coal white_dye coal_block@Block_of_Coal" result="white_dye@White_Hand" >}}
+{{< recipe grid="coal_block@Block_of_Coal white_dye coal_block@Block_of_Coal | gold_ingot diamond gold_ingot | coal_block@Block_of_Coal white_dye coal_block@Block_of_Coal" result="white_hand@White_Hand" >}}
 
 When it is made it has the likeness of white dye.
 

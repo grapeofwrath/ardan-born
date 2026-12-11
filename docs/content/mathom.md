@@ -5,7 +5,7 @@ Of the things that the [Hobbits](ancestries.md#hobbit) kept and could not bring 
 
 ## The making of the Mathom
 
-{{< recipe grid="pumpkin_pie iron_ingot pumpkin_pie | gold_ingot diamond gold_ingot | pumpkin_pie iron_ingot pumpkin_pie" result="bundle@Mathom" >}}
+{{< recipe grid="pumpkin_pie iron_ingot pumpkin_pie | gold_ingot diamond gold_ingot | pumpkin_pie iron_ingot pumpkin_pie" result="mathom@Mathom" >}}
 
 When it is made it has the likeness of a bundle.
 

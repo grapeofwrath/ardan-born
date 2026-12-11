@@ -34,7 +34,8 @@ def craft(shape, key):
       f"setblock 10 -60 10 crafter[orientation=up_north]{{Items:[{','.join(items)}]}}", "setblock 11 -60 10 redstone_block")
     nap(0.7)
     o = r("data get entity @e[type=item,limit=1] Item.id")
-    c = r('data get entity @e[type=item,limit=1] Item.components."minecraft:custom_data"')
+    # The item's id alone: the whole custom data is cut short, and with custom models on the id comes late in it.
+    c = r('data get entity @e[type=item,limit=1] Item.components."minecraft:custom_data".PublicBukkitValues."ardanborn:item"')
     r("setblock 11 -60 10 air", "kill @e[type=item]")
     return f"{o} {c}"
 

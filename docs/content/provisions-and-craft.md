@@ -11,7 +11,7 @@ The recipes are shown in the recipe book: [Lembas](#lembas), [Ale of the Prancin
 
 Eating one fills your hunger and saturation wholly, and for 2 minutes after you do not grow hungry at all. It may be eaten even when you are full, and stacks to 16.
 
-{{< recipe grid="oak_leaves@Any_Leaves wheat oak_leaves@Any_Leaves | wheat golden_apple wheat | oak_leaves@Any_Leaves honey_bottle oak_leaves@Any_Leaves" result="bread@Lembas" count="4" >}}
+{{< recipe grid="oak_leaves@Any_Leaves wheat oak_leaves@Any_Leaves | wheat golden_apple wheat | oak_leaves@Any_Leaves honey_bottle oak_leaves@Any_Leaves" result="lembas@Lembas" count="4" >}}
 
 Any kind of leaves will serve. Lembas is also found, 1 to 3 together, in 1 of every 10 chests of strongholds, woodland mansions and pillager outposts.
 
@@ -21,7 +21,7 @@ Any kind of leaves will serve. Lembas is also found, 1 to 3 together, in 1 of ev
 
 Drinking it gives Haste I and Regeneration I for 30 seconds, and leaves an empty bottle. But if you drink three within a minute of one another, Nausea comes upon you for 10 seconds. It stacks to 16.
 
-{{< recipe grid="water_bottle wheat sugar" result="ale@Ale_of_the_Prancing_Pony" shapeless="true" >}}
+{{< recipe grid="water_bottle wheat sugar" result="ale_of_the_prancing_pony@Ale_of_the_Prancing_Pony" shapeless="true" >}}
 
 Farmers and butchers come to sell it, at 1 emerald each, when they reach the rank of apprentice; and it is found, 1 or 2 together, in 1 of every 10 chests of village houses.
 
@@ -31,7 +31,7 @@ Farmers and butchers come to sell it, at 1 emerald each, when they reach the ran
 
 Right-click with it to heal 4 hearts over 4 seconds; then it may not be used again for 10 seconds. A [Morgul wound](morgul-wound.md) it cannot cure, but it holds the wound back as a Healer's [hands](powers.md#hands-of-the-healer) do; and as with the Healer, a wound may be held back only once every 10 minutes, by salve or by hand.
 
-{{< recipe grid="kelp honey_bottle sweet_berries@Sweet_Berries_or_Glow_Berries" result="slime_ball@Ranger's_Salve" count="2" shapeless="true" >}}
+{{< recipe grid="kelp honey_bottle sweet_berries@Sweet_Berries_or_Glow_Berries" result="rangers_salve@Ranger's_Salve" count="2" shapeless="true" >}}
 
 ## Healing Herbs
 
@@ -39,7 +39,7 @@ Right-click with it to heal 4 hearts over 4 seconds; then it may not be used aga
 
 Right-click with them, and you are healed 1 heart, and one herb is spent. In the hands of a [Healer](classes.md#healer) they are more: they are what the [Hands of the Healer](powers.md#hands-of-the-healer) work with, and one is spent on each healing. They stack to 64.
 
-{{< recipe grid="- poppy@Any_Small_Flower - | poppy@Any_Small_Flower fern poppy@Any_Small_Flower | - bone_meal -" result="pink_petals@Healing_Herbs" count="4" >}}
+{{< recipe grid="- poppy@Any_Small_Flower - | poppy@Any_Small_Flower fern poppy@Any_Small_Flower | - bone_meal -" result="healing_herbs@Healing_Herbs" count="4" >}}
 
 Any small flower will serve, and the three need not be alike.
 
@@ -49,7 +49,7 @@ Any small flower will serve, and the three need not be alike.
 
 They are shot from bows and crossbows as other arrows are, but fly a quarter faster, and so farther, and deal 1 more damage. When picked up again they are still arrows of the Galadhrim.
 
-{{< recipe grid="- amethyst_shard - | stick stick stick | feather feather feather" result="spectral_arrow@Arrow_of_the_Galadhrim" count="8" >}}
+{{< recipe grid="- amethyst_shard - | stick stick stick | feather feather feather" result="arrows_of_the_galadhrim@Arrow_of_the_Galadhrim" count="8" >}}
 
 ## Staff of Radagast
 
@@ -57,7 +57,7 @@ They are shot from bows and crossbows as other arrows are, but fly a quarter fas
 
 Right-click an animal with it, and the animal is healed wholly and follows you for 30 seconds. A wild wolf or cat becomes yours at once. Then the staff must rest for 30 seconds.
 
-{{< recipe grid="oak_leaves@Any_Leaves feather oak_leaves@Any_Leaves | moss_block emerald moss_block | oak_leaves@Any_Leaves stick oak_leaves@Any_Leaves" result="stick@Staff_of_Radagast" >}}
+{{< recipe grid="oak_leaves@Any_Leaves feather oak_leaves@Any_Leaves | moss_block emerald moss_block | oak_leaves@Any_Leaves stick oak_leaves@Any_Leaves" result="staff_of_radagast@Staff_of_Radagast" >}}
 
 ## Púkel-man
 
@@ -65,7 +65,7 @@ Right-click an animal with it, and the animal is healed wholly and follows you f
 
 Set it down as you would a block, and it stands as a block of chiseled tuff. No monster is born of the darkness within 12 blocks of it, though spawners and raids are not hindered. Break it, or let it be blown apart, and it is given back; but if a piston or an enderman moves it, it is only tuff thereafter. They stack to 16.
 
-{{< recipe grid="- carved_pumpkin - | stone amethyst_block stone | stone stone stone" result="chiseled_tuff@Púkel-man" >}}
+{{< recipe grid="- carved_pumpkin - | stone amethyst_block stone | stone stone stone" result="pukel_man@Púkel-man" >}}
 
 ## Fish and Chips
 
@@ -73,7 +73,7 @@ Set it down as you would a block, and it stands as a block of chiseled tuff. No 
 
 Only a Fisherman can make them; for any other the grid stays empty. Each fills 8 hunger and 10 saturation, more than any fish plainly cooked, and they stack to 64.
 
-{{< recipe grid="cooked_cod cooked_cod baked_potato baked_potato" result="cooked_cod@Fish_and_Chips" count="3" shapeless="true" >}}
+{{< recipe grid="cooked_cod cooked_cod baked_potato baked_potato" result="fish_and_chips@Fish_and_Chips" count="3" shapeless="true" >}}
 
 ## Smoked Salmon
 
@@ -81,7 +81,7 @@ Only a Fisherman can make them; for any other the grid stays empty. Each fills 8
 
 Only a Fisherman can make it. Each fills 8 hunger and 12 saturation, and it stacks to 64.
 
-{{< recipe grid="cooked_salmon cooked_salmon cooked_salmon charcoal" result="cooked_salmon@Smoked_Salmon" count="3" shapeless="true" >}}
+{{< recipe grid="cooked_salmon cooked_salmon cooked_salmon charcoal" result="smoked_salmon@Smoked_Salmon" count="3" shapeless="true" >}}
 
 ## Note in a Bottle
 
@@ -114,7 +114,7 @@ The cordial of Imladris is made only by an Apothecary (see [Cordial of Imladris]
 | A [Morgul wound](morgul-wound.md#treatment) is eased by one stage, and one of the first stage is cured. |
 | As with any honey bottle, Poison is cured and the bottle is returned to you. |
 
-{{< recipe grid="honey_bottle pink_petals@Healing_Herbs regeneration_potion@Potion_of_Regeneration" result="honey_bottle@Miruvor" shapeless="true" >}}
+{{< recipe grid="honey_bottle healing_herbs@Healing_Herbs regeneration_potion@Potion_of_Regeneration" result="miruvor@Miruvor" shapeless="true" >}}
 
 ## Map of Moon-letters
 
@@ -122,6 +122,6 @@ The cordial of Imladris is made only by an Apothecary (see [Cordial of Imladris]
 
 A map written in moon-letters and bound to a compass. By day, or under a roof, its letters cannot be read; but at night under the open sky in the Overworld, right-click it and it points the way to the nearest village, and tells how far it lies and in which direction. Under a full moon, sneak and right-click, and it seeks the nearer of trial chambers or an ancient city instead. It searches as far as `/locate` does (100 chunks), and after each search it rests for 5 minutes, whether anything was found or not.
 
-{{< recipe grid="compass map glow_ink_sac amethyst_shard" result="compass@Map_of_Moon-letters" shapeless="true" >}}
+{{< recipe grid="compass map glow_ink_sac amethyst_shard" result="map_of_moon_letters@Map_of_Moon-letters" shapeless="true" >}}
 
 `custom_model_data`: `lembas`, `ale_of_the_prancing_pony`, `rangers_salve`, `arrows_of_the_galadhrim`, `staff_of_radagast`, `pukel_man`, `healing_herbs`, `fish_and_chips`, `smoked_salmon`, `note_in_a_bottle`, `miruvor`, `map_of_moon_letters`

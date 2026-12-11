@@ -17,6 +17,10 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.Recipe;
+import org.bukkit.inventory.RecipeChoice;
+import org.bukkit.inventory.ShapedRecipe;
+import org.bukkit.inventory.ShapelessRecipe;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.Nullable;
@@ -32,7 +36,8 @@ import java.util.UUID;
 /// `assets/ardanborn/items/...`), and a set piece's worn look `ardanborn:<custom model data>_<vanilla look>`
 /// (`assets/ardanborn/equipment/...`). The vanilla ones are kept on the item, so that turning it off puts them
 /// back. Items change as players carry them, when a container is opened or its chunk loaded, as they drop to
-/// the ground, and as frames, mobs and armor stands are loaded.
+/// the ground, and as frames, mobs and armor stands are loaded. The recipe book, the crafting grid and the
+/// smithing table show them so too.
 public final class CustomModels implements Listener {
     private static final NamespacedKey VANILLA_MODEL = Keys.key("vanilla_model");
     private static final NamespacedKey VANILLA_TYPE = Keys.key("vanilla_type");
@@ -181,6 +186,77 @@ public final class CustomModels implements Listener {
             ItemStack item = contents[i];
             if (change(item)) inventory.setItem(i, item);
         }
+    }
+
+    /// What a smithing table makes, drawn as it will be once taken.
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onSmith(org.bukkit.event.inventory.PrepareSmithingEvent event) {
+        ItemStack result = event.getResult();
+        if (result != null && change(result)) event.setResult(result);
+    }
+
+    /// The crafting recipes' results, and the likenesses shown for their ArdanBorn ingredients, brought to the
+    /// current setting, so that the recipe book and the crafting grid draw them as the items themselves are
+    /// drawn. Run once the recipes are added, and on every reload (a recipe may have been added anew).
+    public static void updateRecipes() {
+        List<NamespacedKey> keys = new java.util.ArrayList<>();
+        List<Recipe> redone = new java.util.ArrayList<>();
+        for (NamespacedKey key : dev.grapeofwrath.ardanborn.armor.ArmorSets.recipes()) {
+            Recipe recipe = switch (Bukkit.getRecipe(key)) {
+                case ShapedRecipe shaped -> redo(shaped);
+                case ShapelessRecipe shapeless -> redo(shapeless);
+                case null, default -> null;
+            };
+            if (recipe == null) continue;
+            keys.add(key);
+            redone.add(recipe);
+        }
+        if (keys.isEmpty()) return;
+        Bukkit.removeRecipes(keys);
+        Bukkit.addRecipes(redone);
+    }
+
+    /// The recipe with its result and ingredients brought to the setting, or null if nothing changes.
+    private static @Nullable Recipe redo(ShapedRecipe recipe) {
+        ItemStack result = recipe.getResult();
+        boolean changed = change(result);
+        ShapedRecipe redone = new ShapedRecipe(recipe.getKey(), result);
+        redone.shape(recipe.getShape());
+        for (var entry : recipe.getChoiceMap().entrySet()) {
+            if (entry.getValue() == null) continue;
+            RecipeChoice choice = redo(entry.getValue());
+            changed |= choice != entry.getValue();
+            redone.setIngredient(entry.getKey(), choice);
+        }
+        if (!changed) return null;
+        redone.setGroup(recipe.getGroup());
+        redone.setCategory(recipe.getCategory());
+        return redone;
+    }
+
+    private static @Nullable Recipe redo(ShapelessRecipe recipe) {
+        ItemStack result = recipe.getResult();
+        boolean changed = change(result);
+        ShapelessRecipe redone = new ShapelessRecipe(recipe.getKey(), result);
+        for (RecipeChoice original : recipe.getChoiceList()) {
+            RecipeChoice choice = redo(original);
+            changed |= choice != original;
+            redone.addIngredient(choice);
+        }
+        if (!changed) return null;
+        redone.setGroup(recipe.getGroup());
+        redone.setCategory(recipe.getCategory());
+        return redone;
+    }
+
+    /// An ingredient matched by a test shows a likeness, which is brought to the setting; the test is kept. An
+    /// exact ingredient is left alone, since its likeness is what it matches.
+    @SuppressWarnings("deprecation") // getItemStack is the only way to the likeness, and Paper's own way to it
+    private static RecipeChoice redo(RecipeChoice choice) {
+        if (!(choice instanceof RecipeChoice.PredicateChoice predicate)) return choice;
+        ItemStack shown = predicate.getItemStack();
+        if (!change(shown)) return choice;
+        return RecipeChoice.predicateChoice(predicate, shown);
     }
 
     /// Ours: it has a custom model data string, and ArdanBorn data.

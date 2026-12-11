@@ -5,7 +5,7 @@ The Heart of the Mountain was the Arkenstone, and the [Dwarves](ancestries.md#dw
 
 ## The making of the Arkenstone
 
-{{< recipe grid="amethyst_shard emerald amethyst_shard | gold_ingot diamond gold_ingot | amethyst_shard emerald amethyst_shard" result="raw_gold@Arkenstone" >}}
+{{< recipe grid="amethyst_shard emerald amethyst_shard | gold_ingot diamond gold_ingot | amethyst_shard emerald amethyst_shard" result="arkenstone@Arkenstone" >}}
 
 When it is made it has the likeness of raw gold that glows.
 

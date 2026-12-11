@@ -85,6 +85,7 @@ public final class ArdanBorn extends JavaPlugin {
         MirrorOfGaladriel.register(this);
         pm.registerEvents(new Protection(), this);
         pm.registerEvents(new JoinFlow(this), this);
+        dev.grapeofwrath.ardanborn.items.CustomModels.updateRecipes();
     }
 
     private static Set<String> itemIds() {
@@ -116,6 +117,7 @@ public final class ArdanBorn extends JavaPlugin {
         AdornmentPack.load(this);
         dev.grapeofwrath.ardanborn.items.CustomModels.load(this);
         MirrorOfGaladriel.updateRecipe();
+        dev.grapeofwrath.ardanborn.items.CustomModels.updateRecipes();
         for (Player player : getServer().getOnlinePlayers()) {
             PowerRegistry.refresh(player);
             player.updateCommands();

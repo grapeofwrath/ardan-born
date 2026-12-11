@@ -21,7 +21,7 @@ If a choice you made is later removed by the server, the screen opens again when
 
 The Mirror of Galadriel shows what has been and what yet may be, and in it a life other than your own may be chosen. Right-click with it, and the heritage screen opens with every layer free to change. The Mirror is used up only when you confirm; if you choose **Keep my heritage** instead, nothing changes and you keep the Mirror.
 
-{{< recipe grid="diamond lily_pad@Mallorn_Leaf diamond | lily_pad@Mallorn_Leaf water_bottle lily_pad@Mallorn_Leaf | diamond glowstone_dust@Light_of_the_Trees diamond" result="water_bottle@Mirror_of_Galadriel" >}}
+{{< recipe grid="diamond mallorn_leaf@Mallorn_Leaf diamond | mallorn_leaf@Mallorn_Leaf water_bottle mallorn_leaf@Mallorn_Leaf | diamond light_of_the_trees@Light_of_the_Trees diamond" result="mirror_of_galadriel@Mirror_of_Galadriel" >}}
 
 The recipe is in the recipe book. A server may turn it off (see [Configuration](configuration.md#heritage)); admins can always give the Mirror with `/heritage give-mirror`.
 

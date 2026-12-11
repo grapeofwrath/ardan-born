@@ -40,7 +40,7 @@ Recipes are drawn with the `recipe` shortcode, and an icon can be set before a n
 `item` shortcode (both are in `docs/layouts/_shortcodes/`, with usage notes at the top of each file):
 
 ```
-{{< recipe grid="quartz iron_ingot quartz | gold_ingot diamond gold_ingot | quartz iron_ingot quartz" result="nether_star@Star_of_Elendil" >}}
+{{< recipe grid="quartz iron_ingot quartz | gold_ingot diamond gold_ingot | quartz iron_ingot quartz" result="star_of_elendil@Star_of_Elendil" >}}
 {{< item redstone "Redstone Dust" >}}
 ```
 
@@ -51,3 +51,10 @@ tools/docs/icons ~/.local/share/PrismLauncher/libraries/com/mojang/minecraft/26.
 ```
 
 The textures are Mojang's; the footer of every page says so.
+
+ArdanBorn's own items are drawn with their textures from the base resource pack (`resourcepack/`), named by item id
+(`lembas`, `rune_stone_frost`). These need no jar, and should be made again whenever the pack is repainted:
+
+```sh
+tools/docs/icons lembas mathom
+```

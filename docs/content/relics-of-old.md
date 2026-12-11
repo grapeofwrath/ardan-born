@@ -34,7 +34,7 @@ Right-click with it, and four wolves come to your side, tamed to you, and fight 
 
 Blow it while you are in water, and you and every player within 16 blocks have Dolphin's Grace and Conduit Power for 60 seconds. Then it may not be blown again for 5 minutes.
 
-{{< recipe grid="prismarine_shard nautilus_shell prismarine_shard | prismarine_shard goat_horn prismarine_shard | prismarine_shard heart_of_the_sea prismarine_shard" result="nautilus_shell@Horn_of_Ulumúri" >}}
+{{< recipe grid="prismarine_shard nautilus_shell prismarine_shard | prismarine_shard goat_horn prismarine_shard | prismarine_shard heart_of_the_sea prismarine_shard" result="horn_of_ulumuri@Horn_of_Ulumúri" >}}
 
 A goat horn of any tune will serve.
 
@@ -44,7 +44,7 @@ A goat horn of any tune will serve.
 
 Right-click with it at night, and three **Shades of Erech** come to fight beside you for 60 seconds; then they are gone, and leave nothing behind. They have the form of vexes, but they turn upon the monsters within 16 blocks of you, and never upon a player or a tamed beast. The Dead answer once in each night. In the Nether and the End, where there is no night, they may be called at any hour, but still once in each day of the Overworld.
 
-{{< recipe grid="polished_blackstone soul_sand polished_blackstone | soul_sand lodestone soul_sand | polished_blackstone echo_shard polished_blackstone" result="lodestone@Stone_of_Erech" >}}
+{{< recipe grid="polished_blackstone soul_sand polished_blackstone | soul_sand lodestone soul_sand | polished_blackstone echo_shard polished_blackstone" result="stone_of_erech@Stone_of_Erech" >}}
 
 ## Dragon-helm of Dor-lómin
 
