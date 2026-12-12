@@ -8,15 +8,22 @@ import dev.grapeofwrath.ardanborn.heritage.Powers;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Tameable;
 import org.bukkit.entity.Wolf;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityBreedEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
@@ -24,6 +31,8 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.persistence.PersistentDataType;
+
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -34,13 +43,19 @@ public final class CallOfHuan extends BasePower {
     private static final NamespacedKey HUAN = Keys.key("huan");
     private static final long STAY_TICKS = 1200; // 60 seconds
     private static final long COOLDOWN_MS = 180_000;
+    /// How far his rider may point him at a foe, and how near the foe must be to him.
+    private static final int BITE_REACH = 5;
+    /// Ticks between his bites while ridden.
+    private static final int BITE_TICKS = 15;
+    /// The tick of each Huan's last bite while ridden.
+    private static final Map<UUID, Integer> LAST_BITE = new HashMap<>();
     /// Each owner's Huan, so he can be sent away when they leave, die or call him again.
     private static final Map<UUID, Wolf> SUMMONED = new HashMap<>();
     private final Cooldown cooldown = Cooldown.forPower("Call of Huan");
 
     public CallOfHuan() {
         super("call_of_huan", "Call of Huan",
-                "Hold a bone and right-click, and Huan the hound of Valinor shall hear you. For 60 seconds he fights at your side, and after his summoning 3 minutes must pass ere he will come again.");
+                "Hold a bone and right-click, and Huan the hound of Valinor shall hear you, and for 60 seconds he fights at your side. Where wolves may be ridden he will bear you also, and bite whatever you strike from his back; and after his summoning 3 minutes must pass ere he will come again.");
     }
 
     @Override
@@ -52,6 +67,16 @@ public final class CallOfHuan extends BasePower {
                     e.setCancelled(true);
                     if (cooldown.tryUse(p, COOLDOWN_MS)) summon(p);
                 });
+        // Ridden (Purpur's wolf riding), he bites what his rider strikes or swings at.
+        hooks.on(PlayerInteractEvent.class,
+                e -> e.getHand() == EquipmentSlot.HAND
+                        && (e.getAction() == Action.LEFT_CLICK_AIR || e.getAction() == Action.LEFT_CLICK_BLOCK)
+                        && isHuan(e.getPlayer().getVehicle()) ? e.getPlayer() : null,
+                (p, e) -> bite(p, p.getTargetEntity(BITE_REACH)));
+        hooks.on(EntityDamageByEntityEvent.class, EventPriority.MONITOR, true,
+                e -> e.getCause() == EntityDamageEvent.DamageCause.ENTITY_ATTACK && e.getDamager() instanceof Player p
+                        && isHuan(p.getVehicle()) ? p : null,
+                (p, e) -> bite(p, e.getEntity()));
         hooks.always(PlayerQuitEvent.class, e -> dismiss(e.getPlayer().getUniqueId()));
         hooks.always(PlayerDeathEvent.class, e -> dismiss(e.getEntity().getUniqueId()));
         hooks.always(EntityDeathEvent.class, e -> {
@@ -59,6 +84,7 @@ public final class CallOfHuan extends BasePower {
             e.getDrops().clear();
             e.setDroppedExp(0);
             SUMMONED.values().remove(e.getEntity());
+            LAST_BITE.remove(e.getEntity().getUniqueId());
         });
         hooks.always(EntityBreedEvent.class, org.bukkit.event.EventPriority.NORMAL, true, e -> {
             if (isHuan(e.getMother()) || isHuan(e.getFather())) e.setCancelled(true);
@@ -103,12 +129,29 @@ public final class CallOfHuan extends BasePower {
         huan.getScheduler().runDelayed(Effects.plugin(), _ -> depart(huan), null, STAY_TICKS);
     }
 
+    /// His rider points him at a foe, and he bites it, once in each `BITE_TICKS`. Never his rider, nor their
+    /// own beasts.
+    private static void bite(Player rider, @Nullable Entity target) {
+        if (!(rider.getVehicle() instanceof Wolf huan) || !(target instanceof LivingEntity foe)) return;
+        if (foe == rider || foe == huan || !foe.isValid() || foe.isDead()) return;
+        if (foe instanceof Tameable pet && rider.getUniqueId().equals(pet.getOwnerUniqueId())) return;
+        if (huan.getLocation().distanceSquared(foe.getLocation()) > BITE_REACH * BITE_REACH) return;
+        int now = Bukkit.getCurrentTick();
+        Integer last = LAST_BITE.get(huan.getUniqueId());
+        if (last != null && now - last < BITE_TICKS) return;
+        LAST_BITE.put(huan.getUniqueId(), now);
+        // Next tick, so his bite is not dealt inside his rider's own blow.
+        huan.getScheduler().run(Effects.plugin(), _ -> {
+            if (foe.isValid() && !foe.isDead()) huan.attack(foe);
+        }, null);
+    }
+
     private static void setBase(Wolf wolf, Attribute attribute, double value) {
         var instance = wolf.getAttribute(attribute);
         if (instance != null) instance.setBaseValue(value);
     }
 
-    private static boolean isHuan(Entity entity) {
+    private static boolean isHuan(@Nullable Entity entity) {
         return entity instanceof Wolf && entity.getPersistentDataContainer().has(HUAN);
     }
 
@@ -118,11 +161,14 @@ public final class CallOfHuan extends BasePower {
             huan.remove();
         }
         SUMMONED.values().remove(huan);
+        LAST_BITE.remove(huan.getUniqueId());
     }
 
     private static void dismiss(UUID owner) {
         Wolf huan = SUMMONED.remove(owner);
-        if (huan != null && huan.isValid()) huan.remove();
+        if (huan == null) return;
+        LAST_BITE.remove(huan.getUniqueId());
+        if (huan.isValid()) huan.remove();
     }
 
     /// Called on plugin disable.
@@ -131,5 +177,6 @@ public final class CallOfHuan extends BasePower {
             if (huan.isValid()) huan.remove();
         }
         SUMMONED.clear();
+        LAST_BITE.clear();
     }
 }
