@@ -100,11 +100,6 @@ public final class Palantir extends LoreItem {
     }
 
     @Override
-    protected void finish(ItemStack item) {
-        item.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
-    }
-
-    @Override
     protected void setUp(Plugin plugin) {
         LoreLoot.chest(LoreLoot.tables("chests/ancient_city"), this::create, CHEST_CHANCE);
         LoreLoot.chest(LoreLoot.tables("chests/stronghold"), this::create, CHEST_CHANCE);

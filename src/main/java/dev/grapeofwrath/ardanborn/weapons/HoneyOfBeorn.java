@@ -33,7 +33,6 @@ public final class HoneyOfBeorn {
         item.setData(DataComponentTypes.ITEM_MODEL, Material.HONEYCOMB.getKey());
         item.setData(DataComponentTypes.ITEM_NAME, Component.text("Honey of Beorn", COLOR));
         item.setData(DataComponentTypes.RARITY, ItemRarity.EPIC);
-        item.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
         item.setData(DataComponentTypes.CUSTOM_MODEL_DATA, CustomModelData.customModelData().addString(ID).build());
         item.setData(DataComponentTypes.LORE, ItemLore.lore()
                 .addLine(Component.text("The bees gave it, and were not robbed.", NamedTextColor.GRAY)

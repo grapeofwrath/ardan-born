@@ -1,7 +1,6 @@
 package dev.grapeofwrath.ardanborn.items.lore;
 
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
-import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -18,7 +17,6 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.inventory.PrepareSmithingEvent;
 import org.bukkit.event.player.PlayerItemDamageEvent;
 import org.bukkit.inventory.ItemRarity;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
 
@@ -48,11 +46,6 @@ public final class DragonScaleShield extends LoreItem {
     @Override
     protected List<String> uses() {
         return List.of("Arrows it turns fly back at", "the shooter; fire and blasts", "wear it less");
-    }
-
-    @Override
-    protected void finish(ItemStack item) {
-        item.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
     }
 
     @Override

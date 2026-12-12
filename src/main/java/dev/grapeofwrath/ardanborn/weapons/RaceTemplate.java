@@ -85,7 +85,6 @@ public record RaceTemplate(String id, String name, TextColor color, Material loo
         item.setData(DataComponentTypes.ITEM_MODEL, look.getKey());
         item.setData(DataComponentTypes.ITEM_NAME, Component.text(name, color));
         item.setData(DataComponentTypes.RARITY, ItemRarity.EPIC);
-        item.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
         item.setData(DataComponentTypes.CUSTOM_MODEL_DATA, CustomModelData.customModelData().addString(id).build());
         ItemLore.Builder lore = ItemLore.lore()
                 .addLine(Component.text(flavor, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, true))

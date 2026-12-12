@@ -98,7 +98,6 @@ public final class Runes implements Listener {
         item.setData(DataComponentTypes.ITEM_MODEL, Material.AMETHYST_SHARD.getKey());
         item.setData(DataComponentTypes.ITEM_NAME, Component.text(rune.displayName() + " Rune-stone", rune.color()));
         item.setData(DataComponentTypes.RARITY, ItemRarity.RARE);
-        item.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
         item.setData(DataComponentTypes.CUSTOM_MODEL_DATA,
                 CustomModelData.customModelData().addString(STONE_ID_PREFIX + rune.id()).build());
         item.setData(DataComponentTypes.LORE, ItemLore.lore()

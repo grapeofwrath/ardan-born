@@ -176,7 +176,16 @@ public final class CustomModels implements Listener {
     /// Brings one item to the current setting; returns whether it changed.
     private static boolean change(@Nullable ItemStack item) {
         if (item == null || item.isEmpty() || !isOurs(item)) return false;
-        return enabled ? apply(item) : revert(item);
+        boolean unglinted = unglint(item);
+        return (enabled ? apply(item) : revert(item)) | unglinted;
+    }
+
+    /// Only the Mirror of Galadriel glints of itself now. Items made before keep a forced glint: it is taken off.
+    private static boolean unglint(ItemStack item) {
+        if (!Boolean.TRUE.equals(item.getData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE))
+                || dev.grapeofwrath.ardanborn.heritage.MirrorOfGaladriel.ID.equals(cmd(item))) return false;
+        item.unsetData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE);
+        return true;
     }
 
     /// Brings every ArdanBorn item in an inventory to the current setting.

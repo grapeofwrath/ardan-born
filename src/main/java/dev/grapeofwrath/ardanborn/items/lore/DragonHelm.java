@@ -2,7 +2,6 @@ package dev.grapeofwrath.ardanborn.items.lore;
 
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
 import dev.grapeofwrath.ardanborn.items.Effects;
-import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -17,7 +16,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.inventory.PrepareSmithingEvent;
 import org.bukkit.inventory.ItemRarity;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 
 import java.util.EnumSet;
@@ -51,11 +49,6 @@ public final class DragonHelm extends LoreItem {
     @Override
     protected List<String> uses() {
         return List.of("Fire burns you less, and the", "lesser servants of the dark", "quail before you");
-    }
-
-    @Override
-    protected void finish(ItemStack item) {
-        item.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
     }
 
     @Override

@@ -33,7 +33,6 @@ public final class FeatherOfThorondor {
         item.setData(DataComponentTypes.ITEM_MODEL, Material.FEATHER.getKey());
         item.setData(DataComponentTypes.ITEM_NAME, Component.text("Feather of Thorondor", COLOR));
         item.setData(DataComponentTypes.RARITY, ItemRarity.EPIC);
-        item.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
         item.setData(DataComponentTypes.CUSTOM_MODEL_DATA, CustomModelData.customModelData().addString(ID).build());
         item.setData(DataComponentTypes.LORE, ItemLore.lore()
                 .addLine(Component.text("It fell from a height no arrow reaches.", NamedTextColor.GRAY)

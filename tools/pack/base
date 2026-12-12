@@ -207,6 +207,22 @@ def retarget(node, cmd, item):
     return node
 
 
+def own_held_spear(cmd):
+    """A trident-based item held in the hand: vanilla draws a trident with its own renderer, whatever the pack
+    says, so the held look is a spear's instead (vanilla's spear_in_hand), with its own texture. It starts as a
+    copy of the item's icon, which is drawn on the same diagonal as vanilla's held spears. Thrown, it is still
+    vanilla's trident: the entity has no texture a pack can set per item."""
+    tex_name = f"{cmd}_in_hand"
+    icon = PACK / f"assets/ardanborn/textures/item/{cmd}.png"
+    if icon.exists() and write_new(PACK / f"assets/ardanborn/textures/item/{tex_name}.png", icon.read_bytes()):
+        written["textures"] += 1
+    model = {"parent": "minecraft:item/spear_in_hand", "textures": {"layer0": f"ardanborn:item/{tex_name}"}}
+    if write_new(PACK / f"assets/ardanborn/models/item/{cmd}/trident_in_hand.json",
+                 (json.dumps(model, indent=2) + "\n").encode()):
+        written["models"] += 1
+    return {"type": "minecraft:model", "model": f"ardanborn:item/{cmd}/trident_in_hand"}
+
+
 rows = json.loads(MODELS.read_text())
 by_model = {}
 worn = {}
@@ -239,6 +255,8 @@ for model_key, cases in sorted(by_model.items()):
     for cmd, ids in sorted(cases.items()):
         out = {k: v for k, v in definition.items() if k != "model"}
         out["model"] = retarget(definition["model"], cmd, name)
+        if name == "trident":
+            out["model"]["fallback"] = own_held_spear(cmd)
         if out["model"] == definition["model"]:
             special.append(f"{cmd} ({name}): {', '.join(ids)}")
         index.append(f"| `{cmd}` | `{name}` | `ardanborn:{cmd}/{name}` | {', '.join(f'`{i}`' for i in ids)} |")

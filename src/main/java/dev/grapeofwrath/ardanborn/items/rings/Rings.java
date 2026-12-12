@@ -79,7 +79,6 @@ public final class Rings implements Listener {
         item.setData(DataComponentTypes.ITEM_NAME, Component.text(type.displayName(), type.color()));
         item.setData(DataComponentTypes.RARITY, ItemRarity.EPIC);
         item.setData(DataComponentTypes.MAX_STACK_SIZE, 1);
-        item.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
         item.setData(DataComponentTypes.CUSTOM_MODEL_DATA,
                 CustomModelData.customModelData().addString(ID_PREFIX + type.id()).build());
         ItemLore.Builder lore = ItemLore.lore()

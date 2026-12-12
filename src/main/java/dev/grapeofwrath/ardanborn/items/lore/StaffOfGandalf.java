@@ -18,7 +18,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemRarity;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffectType;
@@ -48,11 +47,6 @@ public final class StaffOfGandalf extends LoreItem {
     @Override
     protected List<String> uses() {
         return List.of("Right-click: the shadow is driven", "back, and the undead are burned");
-    }
-
-    @Override
-    protected void finish(ItemStack item) {
-        item.setData(io.papermc.paper.datacomponent.DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
     }
 
     @Override

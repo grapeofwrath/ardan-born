@@ -70,7 +70,6 @@ public final class SpearOfTheHavens implements ToolUpgrade, Listener {
         item.setData(DataComponentTypes.ITEM_MODEL, Material.HEART_OF_THE_SEA.getKey());
         item.setData(DataComponentTypes.ITEM_NAME, Component.text("Pearl of Ossë", COLOR));
         item.setData(DataComponentTypes.RARITY, ItemRarity.EPIC);
-        item.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
         item.setData(DataComponentTypes.CUSTOM_MODEL_DATA, CustomModelData.customModelData().addString(TEMPLATE_ID).build());
         item.setData(DataComponentTypes.LORE, ItemLore.lore()
                 .addLine(Component.text("The wave that bore it to the shore", NamedTextColor.GRAY)

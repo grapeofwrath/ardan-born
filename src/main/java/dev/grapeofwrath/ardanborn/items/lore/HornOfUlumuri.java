@@ -2,7 +2,6 @@ package dev.grapeofwrath.ardanborn.items.lore;
 
 import dev.grapeofwrath.ardanborn.heritage.Cooldown;
 import dev.grapeofwrath.ardanborn.items.Notices;
-import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
@@ -18,7 +17,6 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemRarity;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
@@ -47,11 +45,6 @@ public final class HornOfUlumuri extends LoreItem {
     @Override
     protected List<String> uses() {
         return List.of("Right-click in water: you and those", "near you swim as the sea's own");
-    }
-
-    @Override
-    protected void finish(ItemStack item) {
-        item.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
     }
 
     @Override

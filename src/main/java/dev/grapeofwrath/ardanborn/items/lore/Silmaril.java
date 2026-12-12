@@ -4,7 +4,6 @@ import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import dev.grapeofwrath.ardanborn.heritage.Powers;
 import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.items.UniqueRelics;
-import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
@@ -58,7 +57,6 @@ public final class Silmaril extends LoreItem {
     /// Each one made is the current one: it gets the generation, and is recorded as existing.
     @Override
     protected void finish(ItemStack item) {
-        item.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
         UniqueRelics.stamp(ID, item);
     }
 

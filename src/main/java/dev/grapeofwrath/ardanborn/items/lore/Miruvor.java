@@ -64,11 +64,6 @@ public final class Miruvor extends LoreItem {
     }
 
     @Override
-    protected void finish(ItemStack item) {
-        item.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
-    }
-
-    @Override
     protected void setUp(Plugin plugin) {
         ShapelessRecipe recipe = new ShapelessRecipe(RECIPE, create());
         recipe.addIngredient(Material.HONEY_BOTTLE);

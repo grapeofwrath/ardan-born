@@ -52,7 +52,6 @@ public abstract class Artifact extends RaceItem implements Listener {
     public ItemStack upgrade(ItemStack base) {
         ItemStack item = super.upgrade(base);
         item.setData(DataComponentTypes.MAX_STACK_SIZE, 1);
-        item.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
         return item;
     }
 

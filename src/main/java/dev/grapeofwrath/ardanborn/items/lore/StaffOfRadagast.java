@@ -18,7 +18,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemRarity;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.plugin.Plugin;
@@ -46,11 +45,6 @@ public final class StaffOfRadagast extends LoreItem {
     @Override
     protected List<String> uses() {
         return List.of("Right-click a beast: it is healed", "and follows you; a wild wolf", "or cat becomes yours");
-    }
-
-    @Override
-    protected void finish(ItemStack item) {
-        item.setData(io.papermc.paper.datacomponent.DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
     }
 
     @Override

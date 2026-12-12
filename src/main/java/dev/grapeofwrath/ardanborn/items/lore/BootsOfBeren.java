@@ -42,7 +42,6 @@ public final class BootsOfBeren extends LoreItem {
     @Override
     protected void finish(ItemStack item) {
         item.setData(DataComponentTypes.DYED_COLOR, DyedItemColor.dyedItemColor(LEATHER));
-        item.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
     }
 
     @Override

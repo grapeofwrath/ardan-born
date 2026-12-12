@@ -104,7 +104,6 @@ public final class PhialOfGaladriel implements ToolUpgrade, Listener {
         phial.setData(DataComponentTypes.ITEM_NAME, Component.text("Phial of Galadriel", RaceTemplate.LIGHT_OF_THE_TREES.color()));
         phial.setData(DataComponentTypes.RARITY, ItemRarity.EPIC);
         phial.setData(DataComponentTypes.MAX_STACK_SIZE, 1);
-        phial.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
         phial.setData(DataComponentTypes.CUSTOM_MODEL_DATA, CustomModelData.customModelData().addString(ID).build());
         phial.setData(DataComponentTypes.LORE, ItemLore.lore()
                 .addLine(Component.text("The light of a star is caught in it.", NamedTextColor.GRAY))
