@@ -8,6 +8,7 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.Levelled;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -80,8 +81,9 @@ public final class Cinderwalk implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onBurn(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
-        var cause = event.getCause();
-        if (cause != EntityDamageEvent.DamageCause.HOT_FLOOR && cause != EntityDamageEvent.DamageCause.CAMPFIRE) return;
+        // Paper reports both as CONTACT, so the damage type tells them apart.
+        var type = event.getDamageSource().getDamageType();
+        if (type != DamageType.HOT_FLOOR && type != DamageType.CAMPFIRE) return;
         if (CustomEnchant.CINDERWALK.worn(player) > 0) event.setCancelled(true);
     }
 
