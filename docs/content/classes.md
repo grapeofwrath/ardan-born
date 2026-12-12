@@ -9,7 +9,7 @@ title: "Classes"
 | [Minstrel](#minstrel) | 2 |
 | [Defender](#defender) | 2 |
 | [Healer](#healer) | 2 |
-| [Loremaster](#loremaster) | 2 |
+| [Loremaster](#loremaster) | 3 |
 | [Beastfriend](#beastfriend) | 2 |
 | [Herbalist](#herbalist) | 2 |
 | [Smith](#smith) | 2 |
@@ -75,12 +75,13 @@ title: "Classes"
 
 ## Loremaster
 
-**Icon:** `blaze_rod` · **File:** `loremaster.yml`
+**Icon:** `enchanted_book` · **File:** `loremaster.yml`
 
 | Power | What it does |
 |---|---|
-| [Light of the Staff](powers.md#light-of-the-staff) | Right-click with a blaze rod: hostile mobs within 6 blocks take 3 hearts of magic damage, are thrown back and glow for 5 seconds. Undead take 6 hearts and burn for 4 seconds. 15-second cooldown. |
-| [Stillness of Mind](powers.md#stillness-of-mind) | Regeneration I after standing still for 3 seconds. Any movement ends it. |
+| [Foreknowledge](powers.md#foreknowledge) | At the enchanting table, each offer's hint names every enchantment the offer will give, one each second in turn. Enchanting gives exactly those. |
+| [Lore of the Wise](powers.md#lore-of-the-wise) | Your enchanting table can also give the 28 [Loremaster enchantments](loremaster-enchantments.md), which no other table, trader or loot gives. |
+| [Scholar's Anvil](powers.md#scholars-anvil) | On the night of a full moon, under the open sky: at the anvil, two equal levels of an enchantment at or above its maximum join into one level higher, up to 5 above the maximum. 15% of these merges cost no levels, and lightning strikes the anvil harmlessly. |
 
 ## Beastfriend
 

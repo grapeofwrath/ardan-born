@@ -1,6 +1,7 @@
 package dev.grapeofwrath.ardanborn.items;
 
 import dev.grapeofwrath.ardanborn.heritage.MoonlitEnchantments;
+import dev.grapeofwrath.ardanborn.heritage.powers.loremaster.ScholarsAnvil;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -32,7 +33,9 @@ public final class MoonlitAnvil implements Listener {
         AnvilInventory anvil = view.getTopInventory();
         ItemStack left = anvil.getFirstItem();
         ItemStack right = anvil.getSecondItem();
-        if (!MoonlitEnchantments.isAboveMax(left) && !MoonlitEnchantments.isAboveMax(right)) {
+        boolean moonlit = MoonlitEnchantments.isAboveMax(left) || MoonlitEnchantments.isAboveMax(right);
+        // A Loremaster's limit is lifted too, and set again on their lowered cost (ScholarsAnvil).
+        if (!moonlit && !ScholarsAnvil.lifts(view.getPlayer())) {
             // Raised for an earlier moonlit item: back to vanilla, and too costly is too costly again.
             if (view.getMaximumRepairCost() != VANILLA_MAX_COST) {
                 view.setMaximumRepairCost(VANILLA_MAX_COST);
@@ -52,7 +55,7 @@ public final class MoonlitAnvil implements Listener {
             }
         }
         ItemStack result = e.getResult();
-        if (isEmpty(result)) return;
+        if (!moonlit || isEmpty(result)) return;
         result = result.clone();
         Map<Enchantment, Integer> leftLevels = levels(left);
         Map<Enchantment, Integer> rightLevels = levels(right);

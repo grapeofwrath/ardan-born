@@ -106,9 +106,17 @@ Each section starts with `## <power key>`; everything until the next `## ` is co
 - You must be online when the brew finishes.
 - The ingredient is put back only if its slot is empty or holds the same item.
 
-## light_of_the_staff
-- Ignores armor, and gets no melee bonuses. Kills count as yours.
-- The cooldown shows on your action bar.
+## foreknowledge
+- The hint is what the table shows when you hover over an offer. The cost and the lapis are unchanged.
+- Taking the item out and putting it back shows the same offers, as in vanilla. Enchanting anything gives new ones.
+- A book keeps one enchantment fewer than the offer would give an item, as in vanilla.
+
+## scholars_anvil
+- "Under a full moon" is the Smith's rule: night of a full moon in the Overworld, with nothing at all between you and the sky.
+- Sharpness V and Sharpness V make Sharpness VI; VI and VI make VII, and so on up to X. Both must hold the same level: Sharpness VI and Sharpness V keep VI. It works for items and books alike, and for the [Loremaster enchantments](loremaster-enchantments.md).
+- Enchantments with only one level (Mending, Silk Touch, the curses) can't rise. Quick Charge, Lure and Swift Sneak stop at V, and Depth Strider at III, since more would break the item or do nothing.
+- A merge that raises a level costs at most 39 levels, so it is never too expensive. Otherwise the anvil works for you as for anyone else.
+- Purpur's `allow-higher-enchants-levels` can stay off; then only a Loremaster can raise levels above the maximum this way.
 
 ## moonbound
 - The sky needn't be visible.

@@ -38,7 +38,7 @@ race-items:
   # A power level for single items or armor effects, instead of the one above, e.g.
   #   sting: 1.5
   overrides: {}
-  # Items and armor effects that do nothing, e.g. [sting, fellowship]
+  # Items, armor effects and Loremaster enchantments that do nothing, e.g. [sting, fellowship, ricochet]
   disabled: []
 
 resource-pack:

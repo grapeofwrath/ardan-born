@@ -101,18 +101,6 @@ for c in ("warrior", "defender"):
 ok(lost["defender"] > 0 and abs(lost["defender"] - lost["warrior"] / 2) <= 0.6, "Shield of the Line halves an arrow",
    f"warrior {lost['warrior']} defender {lost['defender']}")
 
-sect("Loremaster")
-set_class("loremaster")
-here()
-nap(4.2)
-has(P, "regeneration", "Stillness of Mind after 3s")
-xdo("keydown w")
-nap(.6)
-xdo("keyup w")
-nap(.2)
-has(P, "regeneration", "Stillness ends on moving", 0)
-here()
-
 sect("Ranger")
 set_class("ranger")
 here()

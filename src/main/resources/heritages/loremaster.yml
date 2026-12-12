@@ -1,12 +1,14 @@
 name: Loremaster
 layer: class
 order: 7
-icon: blaze_rod
+icon: enchanted_book
 description: >-
-  Deep was their study, and they bore a staff that was filled with light. By it the shadow was smitten and driven
-  back; and in stillness their strength returned to them.
+  Deep was their study, and the arts that were taught in Valinor were not wholly hidden from them. The enchanting
+  table conceals nothing from their eyes, and to them alone it yields the enchantments of the wise; and beneath the
+  full moon their anvil joins what others cannot.
 powers:
-  - light_of_the_staff
-  - stillness_of_mind
+  - foreknowledge
+  - lore_of_the_wise
+  - scholars_anvil
 # max-players: 5   # at most this many players at once; leave out for any number
 # enabled: false    # hides this heritage

@@ -455,6 +455,16 @@ Your first melee hit on each mob deals 50% more damage. Each Warrior gets their 
 
 Used by [Warrior](classes.md#warrior)
 
+### Foreknowledge
+
+At the enchanting table, each offer's hint names every enchantment the offer will give, one each second in turn. Enchanting gives exactly those.
+
+- The hint is what the table shows when you hover over an offer. The cost and the lapis are unchanged.
+- Taking the item out and putting it back shows the same offers, as in vanilla. Enchanting anything gives new ones.
+- A book keeps one enchantment fewer than the offer would give an item, as in vanilla.
+
+Used by [Loremaster](classes.md#loremaster)
+
 ### Friend of Beasts
 
 Wild beasts don't target you unless you strike first. Your tamed animals take half damage, and heal 1 heart every 10 seconds within 16 blocks of you.
@@ -517,12 +527,9 @@ Only you can craft [Fish and Chips](provisions-and-craft.md#fish-and-chips) and 
 
 Used by [Fisherman](classes.md#fisherman)
 
-### Light of the Staff
+### Lore of the Wise
 
-Right-click with a blaze rod: hostile mobs within 6 blocks take 3 hearts of magic damage, are thrown back and glow for 5 seconds. Undead take 6 hearts and burn for 4 seconds. 15-second cooldown.
-
-- Ignores armor, and gets no melee bonuses. Kills count as yours.
-- The cooldown shows on your action bar.
+Your enchanting table can also give the 28 [Loremaster enchantments](loremaster-enchantments.md), which no other table, trader or loot gives.
 
 Used by [Loremaster](classes.md#loremaster)
 
@@ -543,6 +550,18 @@ Used by [Apothecary](classes.md#apothecary)
 Speed I while sneaking.
 
 Used by [Burglar](classes.md#burglar)
+
+### Scholar's Anvil
+
+On the night of a full moon, under the open sky: at the anvil, two equal levels of an enchantment at or above its maximum join into one level higher, up to 5 above the maximum. 15% of these merges cost no levels, and lightning strikes the anvil harmlessly.
+
+- "Under a full moon" is the Smith's rule: night of a full moon in the Overworld, with nothing at all between you and the sky.
+- Sharpness V and Sharpness V make Sharpness VI; VI and VI make VII, and so on up to X. Both must hold the same level: Sharpness VI and Sharpness V keep VI. It works for items and books alike, and for the [Loremaster enchantments](loremaster-enchantments.md).
+- Enchantments with only one level (Mending, Silk Touch, the curses) can't rise. Quick Charge, Lure and Swift Sneak stop at V, and Depth Strider at III, since more would break the item or do nothing.
+- A merge that raises a level costs at most 39 levels, so it is never too expensive. Otherwise the anvil works for you as for anyone else.
+- Purpur's `allow-higher-enchants-levels` can stay off; then only a Loremaster can raise levels above the maximum this way.
+
+Used by [Loremaster](classes.md#loremaster)
 
 ### Shield of the Line
 
@@ -638,12 +657,6 @@ When a brewing stand you last loaded finishes a brew, there's a 33% chance the i
 - The ingredient is put back only if its slot is empty or holds the same item.
 
 Used by [Apothecary](classes.md#apothecary)
-
-### Stillness of Mind
-
-Regeneration I after standing still for 3 seconds. Any movement ends it.
-
-Used by [Loremaster](classes.md#loremaster)
 
 ### Unseen
 

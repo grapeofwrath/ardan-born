@@ -39,9 +39,11 @@ public final class MoonlitEnchantments {
     /// Moonlit levels run from one above the vanilla maximum up to this many above it.
     public static final int LEVELS_ABOVE_MAX = 5;
     /// Lower tops where higher levels break the item or do nothing: Quick Charge above V can't load a crossbow,
-    /// Lure that high stops fish biting, and sneaking is at full speed by Swift Sneak V.
+    /// Lure that high stops fish biting, sneaking is at full speed by Swift Sneak V, and Depth Strider does no
+    /// more above III.
     private static final Map<Enchantment, Integer> LEVEL_CAPS = Map.of(
-            Enchantment.QUICK_CHARGE, 5, Enchantment.LURE, 5, Enchantment.SWIFT_SNEAK, 5);
+            Enchantment.QUICK_CHARGE, 5, Enchantment.LURE, 5, Enchantment.SWIFT_SNEAK, 5,
+            Enchantment.DEPTH_STRIDER, 3);
 
     /// Night of a full moon in the Overworld, with nothing between the player and the sky.
     public static boolean underFullMoon(Player p) {
@@ -57,9 +59,15 @@ public final class MoonlitEnchantments {
     /// likelier.
     public static int rollLevel(Random random, Enchantment enchantment) {
         int min = enchantment.getMaxLevel() + 1;
-        int max = Math.min(enchantment.getMaxLevel() + LEVELS_ABOVE_MAX,
-                LEVEL_CAPS.getOrDefault(enchantment, Integer.MAX_VALUE));
+        int max = ceiling(enchantment);
         return min + pickWeighted(random, descendingWeights(max - min + 1));
+    }
+
+    /// The highest level the moon can give an enchantment: [#LEVELS_ABOVE_MAX] above its maximum, or lower where
+    /// higher would break the item or do nothing.
+    public static int ceiling(Enchantment enchantment) {
+        return Math.min(enchantment.getMaxLevel() + LEVELS_ABOVE_MAX,
+                LEVEL_CAPS.getOrDefault(enchantment, Integer.MAX_VALUE));
     }
 
     /// One enchantment from the Fisherman's table, each as likely as any other.

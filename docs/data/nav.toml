@@ -15,4 +15,4 @@ pages = [
 
 [[group]]
 page = "/lore-and-items"
-pages = ["/cirth-runes", "/rings-of-power", "/adornments", "/provisions-and-craft", "/relics-of-old", "/morgul-wound"]
+pages = ["/cirth-runes", "/rings-of-power", "/adornments", "/provisions-and-craft", "/loremaster-enchantments", "/relics-of-old", "/morgul-wound"]

@@ -75,6 +75,7 @@ public final class ArdanBorn extends JavaPlugin {
         Adornments.register(this);
         ItemPower.warnUnknown(itemIds(), getLogger());
         MorgulWound.register(this);
+        dev.grapeofwrath.ardanborn.enchantments.Enchants.register(this);
         Athelas.register(this);
         armorEffects.start();
 
@@ -93,6 +94,7 @@ public final class ArdanBorn extends JavaPlugin {
         ids.addAll(ToolUpgrades.ids());
         ids.addAll(Adornments.ids());
         ids.addAll(LoreItems.ids());
+        ids.addAll(dev.grapeofwrath.ardanborn.enchantments.CustomEnchant.ids());
         return ids;
     }
 
@@ -127,6 +129,7 @@ public final class ArdanBorn extends JavaPlugin {
     @Override
     public void onDisable() {
         if (armorEffects != null) armorEffects.shutdown();
+        dev.grapeofwrath.ardanborn.enchantments.Enchants.shutdown();
         Mearas.shutdown();
         CallOfHuan.dismissAll();
         PowerRegistry.loseAll();

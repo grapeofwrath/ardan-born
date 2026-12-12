@@ -47,6 +47,7 @@ public final class ArdanBornBootstrap implements PluginBootstrap {
     @Override
     public void bootstrap(BootstrapContext context) {
         String version = context.getPluginMeta().getVersion();
+        dev.grapeofwrath.ardanborn.enchantments.EnchantRegistration.register(context);
 
         context.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             LiteralCommandNode<CommandSourceStack> root = Commands.literal("ardanborn")

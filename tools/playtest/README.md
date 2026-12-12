@@ -40,6 +40,7 @@ python3 tools/playtest/tests/items.py
 | `rings.py` | Rings of Power, betrayal, the Morgul wound |
 | `adornments.py` | The adornments screen, wearing, death, effects and loot (about 15 minutes) |
 | `lore.py` | The 1.1 additions: new adornments, runes, provisions and relics, and the new loot places (about 20 minutes) |
+| `enchants.py` | Loremaster enchantments given by component (damage, attributes, effects) and the Staff of Gandalf |
 | `fisher.py` | The 1.2 additions: Teleri underwater, the Great Eagle's lift and Sky-lance, the Fisherman, the new items and the Rune of Anor (about 10 minutes) |
 | `apothecary.py` | The Apothecary's Sparing Hand, Bountiful Harvest, the Bridle of Asfaloth and the Map of Moon-letters (about 5 minutes) |
 | `moon.py` | The Fisherman's full-moon books, and the anvil keeping levels above the maximum (about 10 minutes) |

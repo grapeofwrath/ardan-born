@@ -24,7 +24,8 @@ iron_stomach	Food never gives you Hunger, Poison or Nausea, including raw chicke
 leaf_walker	No fall damage landing on leaves. Speed II and Jump Boost II while on leaves and for 2 seconds after.
 feast_of_starlight	When you eat at night in the Overworld with open sky overhead, your food gives 2 more saturation, and you and players within 8 blocks gain Regeneration I for 10 seconds.
 elvenkings_arrows	An arrow you shoot that hits a mob has a 25% chance to come back to your inventory, tipped and spectral arrows included.
-light_of_the_staff	Right-click with a blaze rod: hostile mobs within 6 blocks take 3 hearts of magic damage, are thrown back and glow for 5 seconds. Undead take 6 hearts and burn for 4 seconds. 15-second cooldown.
+foreknowledge	At the enchanting table, each offer's hint names every enchantment the offer will give, one each second in turn. Enchanting gives exactly those.
+lore_of_the_wise	Your enchanting table can also give the 28 [Loremaster enchantments](loremaster-enchantments.md), which no other table, trader or loot gives.
 mending_craft	The item in your main hand and each worn armor piece regain 1 durability every 10 seconds. Stacks with Mending.
 moonbound	At night in the Overworld (time 13000-23000): Strength I. Gibbous moon (either): also Speed I. Full moon: Strength II, Speed I and Resistance I.
 pearls_of_alqualonde	Luck I while holding a fishing rod in either hand. Each catch has a 25% chance to be doubled. Stacks with Luck of the Sea.
@@ -58,7 +59,7 @@ spoils_of_victory	Each kill adds a quarter of the creature's health to yours, up
 bee_friend	Bees don't attack when you take honey or honeycomb, with or without a campfire. Honey bottles heal you 2 hearts.
 mahals_gift	Ores drop as if your tool had 1 more level of Fortune.
 endless_quiver	Arrows aren't used up, including tipped and spectral. An arrow you shoot can't be picked up again.
-stillness_of_mind	Regeneration I after standing still for 3 seconds. Any movement ends it.
+scholars_anvil	On the night of a full moon, under the open sky: at the anvil, two equal levels of an enchantment at or above its maximum join into one level higher, up to 5 above the maximum. 15% of these merges cost no levels, and lightning strikes the anvil harmlessly.
 baggins_pocket	9 extra inventory slots, kept on death. Right-click your chestplate slot, or use `/pocket`, to open them. If you stop being a Hobbit, what is in them is given back to you.
 long_reach	+1.5 blocks of reach for blocks and entities.
 rangers_stride	Jump Boost II while sprinting.

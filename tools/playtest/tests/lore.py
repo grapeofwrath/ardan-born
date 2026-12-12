@@ -120,7 +120,7 @@ sect("give")
 for item in """nauglamir elessar leaf_brooch_of_lorien black_arrow_of_bard cloak_of_tuor grey_cloak_of_mithrandir
  girdle_of_melian barrow_blade_sheath burglars_pouch rune_stone_cleaving rune_stone_breadth rune_stone_ulmo
  rune_stone_seeking rune_stone_aule rune_stone_ascent rune_stone_greenwood lembas ale_of_the_prancing_pony rangers_salve arrows_of_the_galadhrim
- staff_of_radagast pukel_man palantir red_arrow horn_of_ulumuri stone_of_erech dragon_helm_of_dor_lomin boots_of_beren
+ staff_of_radagast staff_of_gandalf pukel_man palantir red_arrow horn_of_ulumuri stone_of_erech dragon_helm_of_dor_lomin boots_of_beren
  dragon_scale_shield""".split():
     r(f"clear {P}")
     o = r(f"ardanborn give {P} {item}")
@@ -151,6 +151,8 @@ o = grid([" A ", "SSS", "FFF"], {"A": "amethyst_shard", "S": "stick", "F": "feat
 ok('"arrows_of_the_galadhrim"' in o and "count: 8" in o, "craft arrows x8", "" if "galadhrim" in o else o)
 o = grid(["LFL", "MEM", "LSL"], {"L": "oak_leaves", "F": "feather", "M": "moss_block", "E": "emerald", "S": "stick"})
 ok('"staff_of_radagast"' in o, "craft staff", "" if "radagast" in o else o)
+o = grid(["BGB", "DID", "BRB"], {"B": "glowstone", "G": "gold_block", "D": "diamond", "I": "glow_ink_sac", "R": "blaze_rod"})
+ok('"staff_of_gandalf"' in o, "craft Staff of Gandalf", "" if "gandalf" in o else o)
 o = grid(["PNP", "PGP", "PHP"], {"P": "prismarine_shard", "N": "nautilus_shell", "G": "goat_horn", "H": "heart_of_the_sea"})
 ok('"horn_of_ulumuri"' in o, "craft horn", "" if "ulumuri" in o else o)
 o = grid(["BSB", "SLS", "BEB"], {"B": "polished_blackstone", "S": "soul_sand", "L": "lodestone", "E": "echo_shard"})

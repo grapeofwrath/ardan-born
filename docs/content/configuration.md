@@ -71,11 +71,12 @@ The heritages themselves are files in `plugins/ArdanBorn/heritages/`; see [Herit
 |---|---|---|
 | `power` | `1.0` | From 0.5 to 3.0. Scales bonus damage, damage reduction, damage dealt, healing and chances. At 2.0, +25% damage becomes +50%. |
 | `overrides` | none | A power for single items effects, instead of the one above, e.g. `{sting: 1.5}` |
-| `disabled` | none | Items effects that do nothing, e.g. `[sting, fellowship]` |
+| `disabled` | none | Items effects that do nothing, e.g. `[sting, fellowship]`. [Loremaster enchantments](loremaster-enchantments.md) can be switched off here too, e.g. `ricochet`. |
 
 - A single reduction never goes above 50%, and a single chance never goes above 60%.
 - Power does not change cooldowns, ranges, speed, durations, potion effects or Soft Landing.
 - An id is the name of the item or effect in lower case, with underscores and no accents or apostrophes, such as `axe_of_azaghal`, `durins_wealth`. The Mithril Coat is `mithril`
+- Loremaster enchantments are not scaled by `power` or `overrides`. Their ids are their names in the same form, such as `fell_blow`, `lore_gathering`.
 - What a piece does just by being its base item (walking on powder snow, the spyglass, the turtle shell) can't be disabled.
 
 ### Rings
