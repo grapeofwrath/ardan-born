@@ -1,8 +1,18 @@
 /* ArdanBorn docs. Palette and details follow montrosemillwork.com:
    zinc-900 ground, vellum ink, bronze accent, serif type, hairlines, square corners. */
 
+/* Titles: Aclonica, served from the site itself (SIL Open Font License, fonts/aclonica-OFL.txt). */
+@font-face {
+    font-family: "Aclonica";
+    src: url("../fonts/aclonica.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     --serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    --title: "Aclonica", var(--serif);
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
     --vellum: #e8e0cc;
     --zinc-900: #18181b;
@@ -177,9 +187,9 @@ article li > ul, article li > ol { margin-block: .25em 0; }
 
 h1, h2, h3, h4 { font-weight: normal; line-height: 1.25; }
 
-/* h1: italic, with the hairline–◆–hairline ornament beneath. */
+/* h1: in the title face, with the hairline–◆–hairline ornament beneath. */
 article h1 {
-    font-style: italic;
+    font-family: var(--title);
     font-size: 2.6rem;
     text-align: center;
     margin-block: 1.6rem 0;
