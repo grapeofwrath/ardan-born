@@ -3,7 +3,7 @@ backstab	Melee hits from behind deal 35% more damage, or 50% more to a mob that 
 bane_of_mirkwood	Arrows and thrown tridents deal 20% more damage while you're in a [woodland biome](powers.md#woodland-stride), and 50% more to spiders and cave spiders.
 battle_fury	A kill gives Speed I for 8 seconds and Strength I for 5. Killing players counts. New kills refresh the timers.
 breath_of_the_sea	Breathe underwater indefinitely. While your eyes are underwater you have Night Vision, and you don't sink: you hang still until you jump (to rise) or sneak (to sink).
-call_of_huan	Right-click with a bone, in the air or at a block, to call Huan for 60 seconds. 3-minute cooldown, from when you call him. The bone isn't used up. Where the server lets wolves be ridden, you can ride him, and he bites what you hit.
+call_of_huan	Right-click with a bone, in the air or at a block, to call Huan for 5 minutes. 3-minute cooldown, from when he leaves. The bone isn't used up. Where the server lets wolves be ridden, you can ride him, and he bites what you hit.
 cleave	Sword and axe hits also deal half damage to one hostile mob within 2.5 blocks of the target. Never hits players, pets or villagers.
 deep_lore	Enchanting costs 1 fewer level, but never less than the option's slot number (1, 2 or 3). Lapis cost and enchantments don't change.
 delvers_instinct	Haste I and Night Vision below Y 50 where sky light is under 4.

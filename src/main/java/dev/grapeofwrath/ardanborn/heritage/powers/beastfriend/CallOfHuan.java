@@ -6,6 +6,7 @@ import dev.grapeofwrath.ardanborn.heritage.Cooldown;
 import dev.grapeofwrath.ardanborn.heritage.Hooks;
 import dev.grapeofwrath.ardanborn.heritage.Powers;
 import dev.grapeofwrath.ardanborn.items.Effects;
+import dev.grapeofwrath.ardanborn.items.Notices;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -41,7 +42,7 @@ import java.util.UUID;
 /** Beastfriend: Huan, the hound of Valinor, who fought beside Beren and Lúthien. */
 public final class CallOfHuan extends BasePower {
     private static final NamespacedKey HUAN = Keys.key("huan");
-    private static final long STAY_TICKS = 1200; // 60 seconds
+    private static final long STAY_TICKS = 6000; // 5 minutes
     private static final long COOLDOWN_MS = 180_000;
     /// How far his rider may point him at a foe, and how near the foe must be to him.
     private static final int BITE_REACH = 5;
@@ -51,11 +52,12 @@ public final class CallOfHuan extends BasePower {
     private static final Map<UUID, Integer> LAST_BITE = new HashMap<>();
     /// Each owner's Huan, so he can be sent away when they leave, die or call him again.
     private static final Map<UUID, Wolf> SUMMONED = new HashMap<>();
-    private final Cooldown cooldown = Cooldown.forPower("Call of Huan");
+    /// Starts when he leaves, not when he is called.
+    private static final Cooldown COOLDOWN = Cooldown.forPower("Call of Huan");
 
     public CallOfHuan() {
         super("call_of_huan", "Call of Huan",
-                "Hold a bone and right-click, and Huan the hound of Valinor shall hear you, and for 60 seconds he fights at your side. Where wolves may be ridden he will bear you also, and bite whatever you strike from his back; and after his summoning 3 minutes must pass ere he will come again.");
+                "Hold a bone and right-click, and Huan the hound of Valinor shall hear you, and for 5 minutes he fights at your side. Where wolves may be ridden he will bear you also, and bite whatever you strike from his back; and after he departs 3 minutes must pass ere he will come again.");
     }
 
     @Override
@@ -65,7 +67,18 @@ public final class CallOfHuan extends BasePower {
                         && e.getItem() != null && e.getItem().getType() == Material.BONE ? e.getPlayer() : null,
                 (p, e) -> {
                     e.setCancelled(true);
-                    if (cooldown.tryUse(p, COOLDOWN_MS)) summon(p);
+                    Wolf huan = SUMMONED.get(p.getUniqueId());
+                    if (huan != null && huan.isValid()) {
+                        Notices.actionBar(p, Component.text("Huan is already at your side.", NamedTextColor.GRAY));
+                        return;
+                    }
+                    // Gone some other way (his chunk was unloaded): that is his leaving.
+                    if (huan != null) leave(p.getUniqueId(), huan);
+                    if (COOLDOWN.remaining(p) > 0) {
+                        COOLDOWN.tryUse(p, COOLDOWN_MS); // shows the time left
+                        return;
+                    }
+                    summon(p);
                 });
         // Ridden (Purpur's wolf riding), he bites what his rider strikes or swings at.
         hooks.on(PlayerInteractEvent.class,
@@ -83,8 +96,9 @@ public final class CallOfHuan extends BasePower {
             if (!isHuan(e.getEntity())) return;
             e.getDrops().clear();
             e.setDroppedExp(0);
-            SUMMONED.values().remove(e.getEntity());
-            LAST_BITE.remove(e.getEntity().getUniqueId());
+            Wolf huan = (Wolf) e.getEntity();
+            SUMMONED.entrySet().stream().filter(entry -> entry.getValue() == huan).findFirst()
+                    .ifPresent(entry -> leave(entry.getKey(), huan));
         });
         hooks.always(EntityBreedEvent.class, org.bukkit.event.EventPriority.NORMAL, true, e -> {
             if (isHuan(e.getMother()) || isHuan(e.getFather())) e.setCancelled(true);
@@ -104,7 +118,6 @@ public final class CallOfHuan extends BasePower {
     }
 
     private static void summon(Player p) {
-        dismiss(p.getUniqueId());
         Wolf huan = p.getWorld().spawn(p.getLocation(), Wolf.class, w -> {
             w.setTamed(true);
             w.setOwner(p);
@@ -164,20 +177,31 @@ public final class CallOfHuan extends BasePower {
         return entity instanceof Wolf && entity.getPersistentDataContainer().has(HUAN);
     }
 
+    /// His time is up. Not if he has already left, or been called anew since.
     private static void depart(Wolf huan) {
-        if (huan.isValid()) {
-            huan.getWorld().spawnParticle(Particle.SOUL, huan.getLocation().add(0, 0.8, 0), 30, 0.6, 0.6, 0.6, 0.02);
-            huan.remove();
-        }
-        SUMMONED.values().remove(huan);
-        LAST_BITE.remove(huan.getUniqueId());
+        SUMMONED.entrySet().stream().filter(entry -> entry.getValue() == huan).findFirst().ifPresent(entry -> {
+            if (huan.isValid()) {
+                huan.getWorld().spawnParticle(Particle.SOUL, huan.getLocation().add(0, 0.8, 0), 30, 0.6, 0.6, 0.6, 0.02);
+                huan.remove();
+            }
+            leave(entry.getKey(), huan);
+        });
     }
 
+    /// His caller died, logged out or lost the power.
     private static void dismiss(UUID owner) {
-        Wolf huan = SUMMONED.remove(owner);
+        Wolf huan = SUMMONED.get(owner);
         if (huan == null) return;
-        LAST_BITE.remove(huan.getUniqueId());
         if (huan.isValid()) huan.remove();
+        leave(owner, huan);
+    }
+
+    /// He is gone, so his caller's cooldown begins.
+    private static void leave(UUID owner, Wolf huan) {
+        SUMMONED.remove(owner, huan);
+        LAST_BITE.remove(huan.getUniqueId());
+        Player caller = Bukkit.getPlayer(owner);
+        if (caller != null) COOLDOWN.tryUseQuiet(caller, COOLDOWN_MS);
     }
 
     /// Called on plugin disable.

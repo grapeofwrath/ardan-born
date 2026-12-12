@@ -384,10 +384,11 @@ Used by [Fisherman](classes.md#fisherman)
 
 ### Call of Huan
 
-Right-click with a bone, in the air or at a block, to call Huan for 60 seconds. 3-minute cooldown, from when you call him. The bone isn't used up. Where the server lets wolves be ridden, you can ride him, and he bites what you hit.
+Right-click with a bone, in the air or at a block, to call Huan for 5 minutes. 3-minute cooldown, from when he leaves. The bone isn't used up. Where the server lets wolves be ridden, you can ride him, and he bites what you hit.
 
 - A tamed wolf, 1.5× size: 30 hearts, 4 hearts of bite damage, +20% speed, 50% knockback resistance.
-- Leaves early if you log out, die or call him again. Not saved with the world.
+- Leaves early if you log out or die. Not saved with the world.
+- The cooldown starts when he leaves: when his time is up, he dies, or you log out or die. A bone while he is with you does nothing.
 - Can't be fed, bred or dyed. Right-click with an empty hand to sit or stand, or sneak and right-click where he can be ridden. Drops nothing.
 - Riding needs Purpur with `mobs.wolf.ridable: true` in `purpur.yml`, which lets every tamed wolf be ridden by its owner. Right-click him with an empty hand to ride; only you can ride him.
 - Ridden, he bites whatever you hit or swing at within 5 blocks, at most once every 0.75 seconds. Never you or your own tamed animals.

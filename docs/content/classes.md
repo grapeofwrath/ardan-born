@@ -89,7 +89,7 @@ title: "Classes"
 | Power | What it does |
 |---|---|
 | [Friend of Beasts](powers.md#friend-of-beasts) | Wild beasts don't target you unless you strike first. Your tamed animals take half damage, and heal 1 heart every 10 seconds within 16 blocks of you. |
-| [Call of Huan](powers.md#call-of-huan) | Right-click with a bone, in the air or at a block, to call Huan for 60 seconds. 3-minute cooldown, from when you call him. The bone isn't used up. Where the server lets wolves be ridden, you can ride him, and he bites what you hit. |
+| [Call of Huan](powers.md#call-of-huan) | Right-click with a bone, in the air or at a block, to call Huan for 5 minutes. 3-minute cooldown, from when he leaves. The bone isn't used up. Where the server lets wolves be ridden, you can ride him, and he bites what you hit. |
 
 ## Herbalist
 
