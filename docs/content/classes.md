@@ -80,7 +80,7 @@ title: "Classes"
 | Power | What it does |
 |---|---|
 | [Foreknowledge](powers.md#foreknowledge) | At the enchanting table, each offer's hint names every enchantment the offer will give, one each second in turn. Enchanting gives exactly those. |
-| [Lore of the Wise](powers.md#lore-of-the-wise) | Your enchanting table can also give the 28 [Loremaster enchantments](loremaster-enchantments.md), which no other table, trader or loot gives. |
+| [Lore of the Wise](powers.md#lore-of-the-wise) | Your enchanting table can also give the 33 [Loremaster enchantments](loremaster-enchantments.md), which no other table, trader or loot gives. |
 | [Scholar's Anvil](powers.md#scholars-anvil) | On the night of a full moon, under the open sky: at the anvil, two equal levels of an enchantment at or above its maximum join into one level higher, up to 5 above the maximum. 15% of these merges cost no levels, and lightning strikes the anvil harmlessly. |
 
 ## Beastfriend

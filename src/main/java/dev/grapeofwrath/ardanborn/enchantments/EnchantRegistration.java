@@ -55,6 +55,9 @@ public final class EnchantRegistration {
                             .activeSlots(slots(each.fits()));
                     if (each == CustomEnchant.CINDERWALK) {
                         b.exclusiveWith(RegistrySet.keySet(RegistryKey.ENCHANTMENT, EnchantmentKeys.FROST_WALKER));
+                    } else if (each == CustomEnchant.TIDEGATE) {
+                        // A Riptide trident can't be thrown.
+                        b.exclusiveWith(RegistrySet.keySet(RegistryKey.ENCHANTMENT, EnchantmentKeys.RIPTIDE));
                     }
                 });
             }
@@ -66,6 +69,7 @@ public final class EnchantRegistration {
             case MELEE -> ItemTypeTagKeys.ENCHANTABLE_WEAPON;
             case RANGED -> RANGED;
             case BOW -> ItemTypeTagKeys.ENCHANTABLE_BOW;
+            case TRIDENT -> ItemTypeTagKeys.ENCHANTABLE_TRIDENT;
             case MINING -> ItemTypeTagKeys.ENCHANTABLE_MINING;
             case DIGGING -> DIGGING;
             case AXES -> ItemTypeTagKeys.AXES;
@@ -79,7 +83,7 @@ public final class EnchantRegistration {
 
     private static EquipmentSlotGroup slots(CustomEnchant.Fits fits) {
         return switch (fits) {
-            case MELEE, MINING, DIGGING, AXES -> EquipmentSlotGroup.MAINHAND;
+            case MELEE, TRIDENT, MINING, DIGGING, AXES -> EquipmentSlotGroup.MAINHAND;
             case RANGED, BOW -> EquipmentSlotGroup.HAND;
             case HEAD -> EquipmentSlotGroup.HEAD;
             case CHEST -> EquipmentSlotGroup.CHEST;

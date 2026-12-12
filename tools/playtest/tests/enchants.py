@@ -367,6 +367,77 @@ nap(2)
 near(hp(P) - b, 0, "Cinderwalk: magma does not burn")
 r("setblock 0 -61 0 grass_block", f"clear {P}")
 
+# Tridents, really thrown: Harpoon, Skewer, Deep-drag, Tidegate; and Pearl-diver
+hold("minecraft:trident")
+ok("Applied" in r(f"enchant {P} ardanborn:harpoon 1"), "enchant Harpoon on a trident")
+ok("Applied" not in r(f"enchant {P} ardanborn:thirst 1"), "no Thirst on a trident")
+hold("minecraft:diamond_sword")
+ok("Applied" not in r(f"enchant {P} ardanborn:harpoon 1"), "no Harpoon on a sword")
+
+
+def still(z, tag="t"):
+    """A husk that thinks but cannot walk, so it can be thrown about (a husk without AI can't)."""
+    r(f'summon husk 0.5 -60 {z} {{Tags:["{tag}"],Silent:1b,PersistenceRequired:1b,Health:1000f,attributes:['
+      '{id:"minecraft:max_health",base:1000},{id:"minecraft:movement_speed",base:0},{id:"minecraft:armor",base:0},'
+      '{id:"minecraft:knockback_resistance",base:0}]}')
+
+
+def throw(trident, pitch=-2, crouch=False, again=True):
+    """Throws a trident. The client may miss the first draw after one is put in hand: then it is thrown again."""
+    r("kill @e[type=trident]")
+    hold(trident)
+    face(0, pitch)
+    nap(0.4)
+    if crouch:
+        sneak(1)
+    xdo("mousedown 3")
+    nap(1.1)
+    xdo("mouseup 3")
+    nap(1.2)
+    if crouch:
+        sneak(0)
+    if again and cnt("@e[type=trident]") == 0 and holds("minecraft:trident"):
+        throw(trident, pitch, crouch, False)
+
+
+def zpos(target):
+    return num(r(f"data get entity {target} Pos[2]"), r"([-\d.]+)d") or 0
+
+
+r("kill @e[type=!player]")
+here()
+still("8.5")
+throw(ench("trident", "harpoon", 2))
+ok(zpos("@e[tag=t,limit=1]") < 6.5, "Harpoon II: the husk struck is dragged toward you", f"z {zpos('@e[tag=t,limit=1]'):.1f}")
+r("kill @e[tag=t]")
+still("5.5", "t1")
+still("9.5", "t2")
+throw(ench("trident", "skewer", 1))
+a, b = 1000 - (hp("@e[tag=t1,limit=1]") or 1000), 1000 - (hp("@e[tag=t2,limit=1]") or 1000)
+ok(a > 0 and b > 0, "Skewer I: the trident passes through the first and strikes the second", f"{a:.1f}, {b:.1f}")
+r("kill @e[tag=t1]", "kill @e[tag=t2]")
+still("6.5")
+throw(ench("trident", "deep_drag", 2))
+has("@e[tag=t,limit=1]", "slowness", "Deep-drag: the creature struck is slowed")
+r("kill @e[tag=t]", "kill @e[type=trident]")
+here()
+throw(ench("trident", "tidegate", 3), pitch=12, crouch=True, again=False)  # it is picked up where you land
+z1 = zpos(P)
+ok(z1 > 3, "Tidegate: a sneaking throw carries you to where it strikes", f"z {z1:.1f}")
+here()
+throw(ench("trident", "tidegate", 3), pitch=12, crouch=True, again=False)  # it is picked up where you land
+ok(zpos(P) < 1.5, "Tidegate rests between throws", f"z {zpos(P):.1f}")
+r("kill @e[type=trident]")
+hold(ench("trident", "pearl_diver", 99))
+r("kill @e[type=item]")
+for _ in range(30):
+    mob("squid", hp=1, max=1)
+    r(f"damage @e[tag=v,limit=1] 50 minecraft:player_attack by {P}")
+nap(1)
+pearls = gathered("prismarine_shard") + gathered("prismarine_crystals")
+ok(5 <= pearls <= 25, "Pearl-diver capped: half the squid slain give prismarine", f"{pearls} of 30")
+r("kill @e[type=item]", f"clear {P}")
+
 # Staff of Gandalf
 here()
 mob("husk")

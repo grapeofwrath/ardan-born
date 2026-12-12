@@ -25,7 +25,7 @@ leaf_walker	No fall damage landing on leaves. Speed II and Jump Boost II while o
 feast_of_starlight	When you eat at night in the Overworld with open sky overhead, your food gives 2 more saturation, and you and players within 8 blocks gain Regeneration I for 10 seconds.
 elvenkings_arrows	An arrow you shoot that hits a mob has a 25% chance to come back to your inventory, tipped and spectral arrows included.
 foreknowledge	At the enchanting table, each offer's hint names every enchantment the offer will give, one each second in turn. Enchanting gives exactly those.
-lore_of_the_wise	Your enchanting table can also give the 28 [Loremaster enchantments](loremaster-enchantments.md), which no other table, trader or loot gives.
+lore_of_the_wise	Your enchanting table can also give the 33 [Loremaster enchantments](loremaster-enchantments.md), which no other table, trader or loot gives.
 mending_craft	The item in your main hand and each worn armor piece regain 1 durability every 10 seconds. Stacks with Mending.
 moonbound	At night in the Overworld (time 13000-23000): Strength I. Gibbous moon (either): also Speed I. Full moon: Strength II, Speed I and Resistance I.
 pearls_of_alqualonde	Luck I while holding a fishing rod in either hand. Each catch has a 25% chance to be doubled. Stacks with Luck of the Sea.

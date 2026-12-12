@@ -529,7 +529,7 @@ Used by [Fisherman](classes.md#fisherman)
 
 ### Lore of the Wise
 
-Your enchanting table can also give the 28 [Loremaster enchantments](loremaster-enchantments.md), which no other table, trader or loot gives.
+Your enchanting table can also give the 33 [Loremaster enchantments](loremaster-enchantments.md), which no other table, trader or loot gives.
 
 Used by [Loremaster](classes.md#loremaster)
 

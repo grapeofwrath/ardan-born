@@ -36,6 +36,12 @@ public enum CustomEnchant {
     PINNING("pinning", "Pinning", 3, 3, Fits.RANGED),
     RICOCHET("ricochet", "Ricochet", 3, 3, Fits.RANGED),
     STEADY_HAND("steady_hand", "Steady Hand", 3, 5, Fits.BOW),
+    // Tridents
+    HARPOON("harpoon", "Harpoon", 2, 3, Fits.TRIDENT),
+    SKEWER("skewer", "Skewer", 4, 3, Fits.TRIDENT),
+    DEEP_DRAG("deep_drag", "Deep-drag", 3, 3, Fits.TRIDENT),
+    PEARL_DIVER("pearl_diver", "Pearl-diver", 3, 5, Fits.TRIDENT),
+    TIDEGATE("tidegate", "Tidegate", 3, 2, Fits.TRIDENT),
     // Tools
     DEEPDELVER("deepdelver", "Deepdelver", 3, 5, Fits.MINING),
     LORE_GATHERING("lore_gathering", "Lore-gathering", 3, 3, Fits.MINING),
@@ -58,7 +64,7 @@ public enum CustomEnchant {
     HARDIHOOD("hardihood", "Hardihood", 3, 2, Fits.ARMOR);
 
     /// What an enchantment can go on, and where it is worn or held.
-    public enum Fits { MELEE, RANGED, BOW, MINING, DIGGING, AXES, HEAD, CHEST, LEGS, FEET, ARMOR }
+    public enum Fits { MELEE, RANGED, BOW, TRIDENT, MINING, DIGGING, AXES, HEAD, CHEST, LEGS, FEET, ARMOR }
 
     private static final EquipmentSlot[] ARMOR_SLOTS =
             {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};

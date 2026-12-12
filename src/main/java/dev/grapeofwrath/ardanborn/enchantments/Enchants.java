@@ -16,6 +16,7 @@ public final class Enchants {
         pm.registerEvents(new RangedEnchants(), plugin);
         pm.registerEvents(new ToolEnchants(), plugin);
         pm.registerEvents(new ArmorEnchants(), plugin);
+        pm.registerEvents(new TridentEnchants(), plugin);
         cinderwalk = new Cinderwalk();
         pm.registerEvents(cinderwalk, plugin);
         cinderwalk.start(plugin);

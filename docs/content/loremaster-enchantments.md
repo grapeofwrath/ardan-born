@@ -31,6 +31,18 @@ On swords, axes, maces and spears.
 | Ricochet | III | An arrow that strikes a block at 60° or less bounces off once more instead of sticking, keeping three quarters of its speed | 5 bounces |
 | Steady Hand | III | Bows only: an arrow loosed before full draw flies as though drawn 20% further, and at full draw it is critical | full draw |
 
+## Tridents
+
+On tridents, and so on the Spear of the Havens. All but Pearl-diver work when the trident is thrown.
+
+| Enchantment | Max | Each level | Cap |
+|---|---|---|---|
+| Harpoon | II | A creature the trident strikes is dragged 3 blocks toward you, though never onto you; bosses are not moved | 8 blocks |
+| Skewer | IV | The trident passes through 1 creature, striking it, before it stops; none is struck twice | 6 creatures |
+| Deep-drag | III | The creature struck has Slowness II and can neither jump nor rise in water, for 1 second | 5 seconds |
+| Pearl-diver | III | Creatures of the sea slain with the trident, thrown or swung, have a 10% chance to drop a prismarine shard or crystal, and 1% to drop a nautilus shell | 50%, 5% |
+| Tidegate | III | Sneak as you throw, and where the trident strikes you are carried to it, unharmed; once in 20 seconds, 4 fewer for each level | once in 8 seconds |
+
 ## Tools
 
 On pickaxes, axes, shovels and hoes, save where told.
@@ -67,4 +79,6 @@ On pickaxes, axes, shovels and hoes, save where told.
 - Reflex catches the arrows of any creature, but a player's arrow only if it could have been picked up.
 - Unnoticed hides you only from creatures that would seek you out. A creature you strike still turns on you.
 - Ready Hand also takes the charcoal Collier gives.
+- The creatures of the sea, for Pearl-diver, are guardians, elder guardians, drowned, squid, glow squid, cod, salmon, pufferfish and tropical fish.
+- Tidegate cannot be on the same trident as Riptide, for a Riptide trident cannot be thrown.
 - Each enchantment can be switched off in the config by its id, as race items are (`race-items.disabled`).
