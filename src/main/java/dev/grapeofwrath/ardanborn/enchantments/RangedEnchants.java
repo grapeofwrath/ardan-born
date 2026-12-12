@@ -34,8 +34,10 @@ public final class RangedEnchants implements Listener {
     private static final NamespacedKey PINNING = Keys.key("enchant_pinning");
     private static final NamespacedKey RICOCHET = Keys.key("enchant_ricochet");
     private static final double SPLINTER_RANGE = 4;
-    /// Below this (the cosine of the angle to the face's normal), a hit is glancing: about 30° or less to the face.
-    private static final double GLANCING = 0.5;
+    /// Below this (the cosine of the angle to the face's normal), a hit glances: 60° or less to the face.
+    private static final double GLANCING = Math.cos(Math.toRadians(30));
+    /// How much of its speed an arrow keeps through a bounce.
+    private static final double BOUNCE_SPEED = 0.75;
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onShoot(EntityShootBowEvent event) {
@@ -99,7 +101,7 @@ public final class RangedEnchants implements Listener {
         double along = velocity.clone().normalize().dot(normal);
         if (Math.abs(along) >= GLANCING) return;
 
-        Vector bounced = velocity.clone().subtract(normal.clone().multiply(2 * velocity.dot(normal))).multiply(0.8);
+        Vector bounced = velocity.clone().subtract(normal.clone().multiply(2 * velocity.dot(normal))).multiply(BOUNCE_SPEED);
         Location from = arrow.getLocation().add(normal.clone().multiply(0.15));
         Class<? extends AbstractArrow> kind = arrow instanceof SpectralArrow ? SpectralArrow.class : Arrow.class;
         AbstractArrow next = arrow.getWorld().spawnArrow(from, bounced, (float) bounced.length(), 0, kind);

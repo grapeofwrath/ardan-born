@@ -28,7 +28,7 @@ On swords, axes, maces and spears.
 | Far-flight | III | Arrows fly 15% faster, and so farther and flatter, dealing the same damage | 75% faster |
 | Splintering | III | When the arrow strikes a creature, 1 more hostile creature within 4 blocks takes a third of the damage | 6 creatures |
 | Pinning | III | The creature struck is held in place for 0.5 seconds, though it may still strike | 3 seconds |
-| Ricochet | III | An arrow that glances off a block, at 30° or less, bounces once more instead of sticking | 5 bounces |
+| Ricochet | III | An arrow that strikes a block at 60° or less bounces off once more instead of sticking, keeping three quarters of its speed | 5 bounces |
 | Steady Hand | III | Bows only: an arrow loosed before full draw flies as though drawn 20% further, and at full draw it is critical | full draw |
 
 ## Tools
