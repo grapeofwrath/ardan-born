@@ -141,9 +141,18 @@ public final class CallOfHuan extends BasePower {
         if (last != null && now - last < BITE_TICKS) return;
         LAST_BITE.put(huan.getUniqueId(), now);
         // Next tick, so his bite is not dealt inside his rider's own blow.
-        huan.getScheduler().run(Effects.plugin(), _ -> {
-            if (foe.isValid() && !foe.isDead()) huan.attack(foe);
-        }, null);
+        huan.getScheduler().run(Effects.plugin(), _ -> bite(huan, foe), null);
+    }
+
+    /// He bites once the foe can be hurt anew, so a blow just landed does not swallow his bite.
+    private static void bite(Wolf huan, LivingEntity foe) {
+        if (!huan.isValid() || !foe.isValid() || foe.isDead()) return;
+        int wait = foe.getNoDamageTicks() - foe.getMaximumNoDamageTicks() / 2;
+        if (wait > 0) {
+            huan.getScheduler().runDelayed(Effects.plugin(), _ -> bite(huan, foe), null, wait);
+            return;
+        }
+        huan.attack(foe);
     }
 
     private static void setBase(Wolf wolf, Attribute attribute, double value) {
