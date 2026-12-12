@@ -36,7 +36,8 @@ import java.util.function.Supplier;
 /// Registry of all armor sets. Add new sets in [#registerAll].
 public final class ArmorSets {
     private static final Map<String, ArmorSet> SETS = new LinkedHashMap<>();
-    private static final List<NamespacedKey> RECIPES = new ArrayList<>();
+    /// A set, since a recipe added anew on reload (the Mirror's) is tracked again.
+    private static final Set<NamespacedKey> RECIPES = new LinkedHashSet<>();
     private static final List<EquipmentSlot> ARMOR_SLOTS =
             List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);
 
