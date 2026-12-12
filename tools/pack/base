@@ -7,7 +7,7 @@ with it. Nothing looks different until a texture is changed. The server uses it 
     tools/pack/base [item-models.json] [client.jar]
 
 item-models.json comes from `/ardanborn models` (run it on the playtest server first; the default path is that
-server's). The client jar defaults to Prism's 26.3.
+server's). The client jar defaults to Prism's 26.4.
 
 Models and textures that already exist in resourcepack/ are never overwritten, so it is safe to run again after
 items are added. The item definitions in assets/ardanborn/items/ are written anew each time: edit the models and
@@ -26,8 +26,9 @@ ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "resourcepack"
 MODELS = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "run-test/plugins/ArdanBorn/item-models.json"
 JAR = Path(sys.argv[2]) if len(sys.argv) > 2 else \
-    Path.home() / ".local/share/PrismLauncher/libraries/com/mojang/minecraft/26.3/minecraft-26.3-client.jar"
-FORMAT = 97  # 26.3, as tools/pack/build
+    Path.home() / ".local/share/PrismLauncher/libraries/com/mojang/minecraft/26.4/minecraft-26.4-client.jar"
+MIN_FORMAT = 97  # 26.3
+FORMAT = 104  # 26.4, as tools/pack/build
 
 jar = zipfile.ZipFile(JAR)
 
@@ -271,7 +272,7 @@ for (cmd, asset), ids in sorted(worn.items()):
         equipment.append(f"| `{made}` | `{asset}` | {', '.join(f'`{i}`' for i in ids)} |")
 
 (PACK / "pack.mcmeta").write_text(json.dumps(
-    {"pack": {"description": "ArdanBorn items (base)", "min_format": FORMAT, "max_format": FORMAT}}, indent=2) + "\n")
+    {"pack": {"description": "ArdanBorn items (base)", "min_format": MIN_FORMAT, "max_format": FORMAT}}, indent=2) + "\n")
 
 readme = PACK / "ITEMS.md"
 readme.write_text(

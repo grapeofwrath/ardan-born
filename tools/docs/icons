@@ -4,7 +4,7 @@
 # The vanilla textures are Mojang's; the site footer says so.
 #
 #   tools/docs/icons [<client.jar>] <icon> [<icon>...]
-#   tools/docs/icons ~/.local/share/PrismLauncher/libraries/com/mojang/minecraft/26.3/minecraft-26.3-client.jar wheat oak_leaves
+#   tools/docs/icons ~/.local/share/PrismLauncher/libraries/com/mojang/minecraft/26.4/minecraft-26.4-client.jar wheat oak_leaves
 #   tools/docs/icons lembas mathom          (ArdanBorn items need no jar)
 #
 # An ArdanBorn icon is the item's texture in the pack. A few are made:

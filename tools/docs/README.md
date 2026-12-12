@@ -47,7 +47,7 @@ Recipes are drawn with the `recipe` shortcode, and an icon can be set before a n
 The icons are the game's own textures, in `docs/static/icons/`. To add one, copy it out of the client jar:
 
 ```sh
-tools/docs/icons ~/.local/share/PrismLauncher/libraries/com/mojang/minecraft/26.3/minecraft-26.3-client.jar <name>...
+tools/docs/icons ~/.local/share/PrismLauncher/libraries/com/mojang/minecraft/26.4/minecraft-26.4-client.jar <name>...
 ```
 
 The textures are Mojang's; the footer of every page says so.

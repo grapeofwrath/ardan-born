@@ -28,7 +28,7 @@ import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectTypeCategory;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 
 import java.util.EnumSet;
@@ -93,7 +93,7 @@ public final class ArmorEnchants implements Listener {
         if (shortening || !(event.getEntity() instanceof Player player)) return;
         PotionEffect added = event.getNewEffect();
         if (added == null || added.isInfinite() || added.getDuration() <= 1
-                || added.getType().getCategory() != PotionEffectTypeCategory.HARMFUL) return;
+                || added.getType().getEffectCategory() != PotionEffectType.Category.HARMFUL) return;
         if (event.getAction() != EntityPotionEffectEvent.Action.ADDED
                 && event.getAction() != EntityPotionEffectEvent.Action.CHANGED) return;
         int will = CustomEnchant.IRON_WILL.worn(player);

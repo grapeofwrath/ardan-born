@@ -3,7 +3,7 @@
 > [!WARNING]
 > **Use at your own risk.** ArdanBorn was vibe coded with Claude. It's published here on GitHub only, and I have no plans to release it on any other platform.
 
-Paper 26.3 plugin for a Tolkien-themed server:
+Paper 26.4 plugin for a Tolkien-themed server:
 
 - **Heritage**: each player chooses an ancestry, a class and a size, each with its own powers. Merged from [origins-arda](https://github.com/grapeofwrath/origins-arda).
 - **Custom armor sets** made at a smithing table, starting with the **Arkenstone**.

@@ -5,11 +5,11 @@ import io.papermc.paper.datacomponent.item.Consumable;
 import io.papermc.paper.datacomponent.item.PotionContents;
 import io.papermc.paper.datacomponent.item.UseRemainder;
 import io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation;
-import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Villager;
@@ -67,7 +67,7 @@ public final class PrancingPonyAle extends LoreItem {
         item.setData(DataComponentTypes.POTION_CONTENTS,
                 PotionContents.potionContents().customColor(Color.fromRGB(0xC98A2B)).build());
         item.setData(DataComponentTypes.CONSUMABLE, Consumable.consumable().consumeSeconds(1.6f)
-                .animation(ItemUseAnimation.DRINK).sound(Key.key("entity.generic.drink"))
+                .animation(ItemUseAnimation.DRINK).sound(Sound.ENTITY_GENERIC_DRINK)
                 .hasConsumeParticles(false).build());
         item.setData(DataComponentTypes.USE_REMAINDER, UseRemainder.useRemainder(ItemStack.of(Material.GLASS_BOTTLE)));
     }

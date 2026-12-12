@@ -10,11 +10,11 @@ plugins {
 group = "dev.grapeofwrath"
 version = "1.7.0"
 
-val paperVersion = "26.3.build.256-stable"
-val minecraftVersion = "26.3"
+val paperVersion = "26.4.build.65-alpha"
+val minecraftVersion = "26.4"
 // The playtest server runs Purpur, as the live server does.
-val purpurBuild = "2661"
-val purpurMd5 = "555bf273fec88a7d0912c4de918b1f3f"
+val purpurBuild = "2665"
+val purpurMd5 = "2c071380a9af615bff0997a6f11f6d7b"
 val purpurJar = layout.buildDirectory.file("purpur/purpur-$minecraftVersion-$purpurBuild.jar")
 
 repositories {

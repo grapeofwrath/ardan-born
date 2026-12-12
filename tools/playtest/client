@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Join the playtest server with a real client on a hidden display.
 . "$(dirname "$0")/common.sh"
-BASE=${PRISM_BASE:-26.3}
+BASE=${PRISM_BASE:-26.4}
 PRISM=${XDG_DATA_HOME:-$HOME/.local/share}/PrismLauncher/instances
 if [ ! -d "$PRISM/$INSTANCE" ]; then
   mkdir -p "$PRISM/$INSTANCE/minecraft"

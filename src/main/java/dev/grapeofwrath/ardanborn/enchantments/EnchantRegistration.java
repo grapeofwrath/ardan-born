@@ -38,7 +38,7 @@ public final class EnchantRegistration {
             tags.setTag(DIGGING, List.of(TagEntry.tagEntry(ItemTypeTagKeys.PICKAXES),
                     TagEntry.tagEntry(ItemTypeTagKeys.SHOVELS)));
         });
-        lifecycle.registerEventHandler(RegistryEvents.ENCHANTMENT.compose().newHandler(event -> {
+        lifecycle.registerEventHandler(RegistryEvents.compose(RegistryKey.ENCHANTMENT).newHandler(event -> {
             for (CustomEnchant each : CustomEnchant.values()) {
                 event.registry().register(each.key(), b -> {
                     int max = each.maxLevel();

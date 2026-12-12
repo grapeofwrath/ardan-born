@@ -3,11 +3,11 @@
 # Never rebuild a zip that has been published. Raise the number here and in AdornmentPack.java instead.
 set -euo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-OUT=$ROOT/docs/static/pack/adornments-2.zip
+OUT=$ROOT/docs/static/pack/adornments-3.zip
 P=$(mktemp -d); trap 'rm -rf "$P"' EXIT
 A=$P/assets/ardanborn
 mkdir -p "$A"/{items,models/item,textures/item,textures/font,font} "$(dirname "$OUT")"
-echo '{"pack":{"description":"ArdanBorn adornments","min_format":97,"max_format":97}}' > "$P/pack.mcmeta"
+echo '{"pack":{"description":"ArdanBorn adornments","min_format":97,"max_format":104}}' > "$P/pack.mcmeta"
 echo '{"model":{"type":"minecraft:empty"}}' > "$A/items/empty.json"
 
 # The screen's background is a glyph in its title:  steps back to the edge,  back to the title.

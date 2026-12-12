@@ -91,7 +91,10 @@ public final class LoremasterTable {
 
     private static Collection<Enchantment> pool(Player player) {
         var registry = RegistryAccess.registryAccess().getRegistry(RegistryKey.ENCHANTMENT);
-        List<Enchantment> pool = new ArrayList<>(registry.getTagValues(EnchantmentTagKeys.IN_ENCHANTING_TABLE));
+        List<Enchantment> pool = new ArrayList<>();
+        for (TypedKey<Enchantment> key : registry.getTag(EnchantmentTagKeys.IN_ENCHANTING_TABLE).values()) {
+            pool.add(registry.getOrThrow(key));
+        }
         if (PlayerHeritage.has(player, LORE_OF_THE_WISE)) {
             for (CustomEnchant each : CustomEnchant.values()) {
                 if (ItemPower.enabled(each.id())) pool.add(each.enchantment());

@@ -1,7 +1,7 @@
 ---
 title: "Installation"
 ---
-Requires **Paper 26.3**. No other plugin is needed.
+Requires **Paper 26.4**. No other plugin is needed.
 
 ## Steps
 

@@ -1,6 +1,6 @@
 # Playtest tools
 
-A loopback-only test server and a real Minecraft client on a hidden display, so Claude can join and test the plugin. Needs Prism Launcher with a 26.3 instance (named `26.3`, or set `PRISM_BASE`) and a logged-in account that owns the game.
+A loopback-only test server and a real Minecraft client on a hidden display, so Claude can join and test the plugin. Needs Prism Launcher with a 26.4 instance (named `26.4`, or set `PRISM_BASE`) and a logged-in account that owns the game.
 
 ```
 nix develop .#playtest
