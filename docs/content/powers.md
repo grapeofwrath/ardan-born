@@ -616,7 +616,7 @@ Used by [Ranger](classes.md#ranger)
 
 A melee blow you block with a shield deals 25% of the blocked damage back to the attacker. Axes can't disable your shield.
 
-- Only melee blows, not arrows or blasts. The damage returned counts as yours.
+- Only melee blows, not arrows or blasts. The damage returned is thorns damage from you, so melee bonuses don't add to it.
 - Axes can't disable your shield, whether a player's or a vindicator's.
 
 Used by [Warrior](classes.md#warrior)
