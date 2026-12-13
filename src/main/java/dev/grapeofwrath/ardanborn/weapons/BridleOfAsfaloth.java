@@ -17,9 +17,10 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDismountEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.util.Vector;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /// The Bridle of Asfaloth, Glorfindel's horse that outran the Nazgûl to the Ford of Bruinen: a saddle that makes
 /// the horse wearing it swifter and a better leaper. Under one of the Peredhil it bears its rider through
@@ -29,9 +30,15 @@ public final class BridleOfAsfaloth extends RaceItem implements Listener {
     private static final NamespacedKey JUMP = Keys.key("bridle_of_asfaloth_jump");
     private static final double SPEED_BONUS = 0.15;
     private static final double JUMP_BONUS = 0.20;
+    private static final NamespacedKey FORD = Keys.key("bridle_of_asfaloth_ford");
     private static final long CHECK_TICKS = 20;
-    /// How hard a bridled horse under one of the Peredhil swims upward each tick while in water.
-    private static final double SWIM_UP = 0.08;
+    /// Added to the gravity of a bridled horse under one of the Peredhil while its head is under water: from the
+    /// usual 0.08 to -0.2, so it rises at about a block and a quarter a second. Gravity is an attribute the
+    /// client knows, and a ridden horse is moved by its rider's client, which a velocity set here would not move.
+    private static final double FORD_LIFT = -0.28;
+
+    /// The horses now given the lift, so it is taken off again the moment one stops fording.
+    private final Set<AbstractHorse> fording = new HashSet<>();
 
     public BridleOfAsfaloth() {
         super("bridle_of_asfaloth", "Bridle of Asfaloth", Template.of(RaceTemplate.EVENSTAR),
@@ -64,15 +71,33 @@ public final class BridleOfAsfaloth extends RaceItem implements Listener {
                 set(mount, Attribute.JUMP_STRENGTH, JUMP, bridled ? JUMP_BONUS : 0);
             }
         }, CHECK_TICKS, CHECK_TICKS);
-        // The ford: a Peredhil's bridled horse swims up instead of sinking.
+        // The ford: a Peredhil's bridled horse with its head under water is lighter than the water, and rises
+        // until its head is clear; then the lift comes off, so it rides at the surface instead of taking flight.
         Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            Set<AbstractHorse> now = new HashSet<>();
             for (Player player : Bukkit.getOnlinePlayers()) {
                 AbstractHorse mount = Riding.mount(player);
-                if (mount == null || !mount.isInWater() || !wears(mount) || !own(player)) continue;
-                Vector velocity = mount.getVelocity();
-                if (velocity.getY() < SWIM_UP) mount.setVelocity(velocity.setY(SWIM_UP));
+                if (mount != null && mount.isUnderWater() && wears(mount) && own(player)) now.add(mount);
             }
+            for (AbstractHorse horse : fording) {
+                if (!now.contains(horse)) lift(horse, false);
+            }
+            for (AbstractHorse horse : now) lift(horse, true);
+            fording.clear();
+            fording.addAll(now);
         }, 1L, 1L);
+    }
+
+    /// Puts the ford's lift on a horse's gravity, or takes it off.
+    private static void lift(AbstractHorse horse, boolean on) {
+        AttributeInstance gravity = horse.getAttribute(Attribute.GRAVITY);
+        if (gravity == null) return;
+        boolean present = gravity.getModifier(FORD) != null;
+        if (on && !present) {
+            gravity.addTransientModifier(new AttributeModifier(FORD, FORD_LIFT, AttributeModifier.Operation.ADD_NUMBER));
+        } else if (!on && present) {
+            gravity.removeModifier(FORD);
+        }
     }
 
     /// The game throws a rider off a horse that goes under; not a Peredhil from a bridled one. Sneaking still
