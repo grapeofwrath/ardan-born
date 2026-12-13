@@ -27,7 +27,8 @@ import java.util.logging.Logger;
 /// The files bundled in the jar are copied there. A file is updated with the jar's newer copy only while it is
 /// as we last wrote it, so an owner's edits are never overwritten; the hash of each copy we wrote is kept in
 /// `heritages/.bundled.yml`. A bundled file that was deleted comes back on the next start: to remove a heritage,
-/// set `enabled: false` in its file.
+/// set `enabled: false` in its file. A heritage no longer bundled is removed with its file, unless the owner has
+/// edited it.
 public final class Heritages {
     private static final String DIR = "heritages/";
     private static final String HASHES = ".bundled.yml";
@@ -102,6 +103,8 @@ public final class Heritages {
         YamlConfiguration hashes = YamlConfiguration.loadConfiguration(hashFile);
         int installed = 0;
         int updated = 0;
+        int retired = 0;
+        java.util.Set<String> bundledKeys = new java.util.HashSet<>();
         try (JarFile jar = new JarFile(jarOf(plugin))) {
             var entries = jar.entries();
             while (entries.hasMoreElements()) {
@@ -109,6 +112,7 @@ public final class Heritages {
                 String name = entry.getName();
                 if (entry.isDirectory() || !name.startsWith(DIR) || !name.endsWith(".yml")) continue;
                 String file = name.substring(DIR.length());
+                bundledKeys.add(key(file));
                 byte[] bundled;
                 try (InputStream in = jar.getInputStream(entry)) {
                     bundled = in.readAllBytes();
@@ -131,6 +135,20 @@ public final class Heritages {
                 Files.write(target.toPath(), bundled);
                 hashes.set(key(file), bundledHash);
             }
+            // Heritages we installed that the jar no longer has: gone with their file, if it is as we wrote it.
+            for (String k : hashes.getKeys(false)) {
+                if (bundledKeys.contains(k) || !k.endsWith("_yml")) continue;
+                File target = new File(dir, k.substring(0, k.length() - 4) + ".yml");
+                if (target.exists()) {
+                    if (!sha1(Files.readAllBytes(target.toPath())).equals(hashes.getString(k))) {
+                        log.warning(DIR + target.getName() + " is no longer part of ArdanBorn, but has been edited, so it is kept.");
+                        continue;
+                    }
+                    Files.delete(target.toPath());
+                    retired++;
+                }
+                hashes.set(k, null);
+            }
             hashes.options().setHeader(List.of(
                     "Written by ArdanBorn: the hash of each heritage file as it was installed, so that edited files",
                     "are never overwritten by an update. Don't edit this file."));
@@ -141,6 +159,7 @@ public final class Heritages {
         }
         if (installed > 0) log.info("Installed " + installed + " heritage file(s) into " + DIR);
         if (updated > 0) log.info("Updated " + updated + " unedited heritage file(s) in " + DIR);
+        if (retired > 0) log.info("Removed " + retired + " heritage file(s) no longer part of ArdanBorn from " + DIR);
     }
 
     private static File jarOf(JavaPlugin plugin) {

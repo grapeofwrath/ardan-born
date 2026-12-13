@@ -87,20 +87,6 @@ for o in ("noldor", "uruk_hai"):
 heritage("human")
 nap(1.3)
 
-sect("Shield of the Line")
-lost = {}
-for c in ("warrior", "defender"):
-    set_class(c)
-    here()
-    heal()
-    nap(.6)
-    b = hp(P)
-    r("summon arrow 0.5 -56 0.5 {Motion:[0d,-1.5d,0d],damage:4d}")
-    nap(1.2)
-    lost[c] = b - hp(P)
-ok(lost["defender"] > 0 and abs(lost["defender"] - lost["warrior"] / 2) <= 0.6, "Shield of the Line halves an arrow",
-   f"warrior {lost['warrior']} defender {lost['defender']}")
-
 sect("Ranger")
 set_class("ranger")
 here()

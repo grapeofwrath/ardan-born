@@ -2,7 +2,7 @@ package dev.grapeofwrath.ardanborn.heritage.powers.beastfriend;
 
 import dev.grapeofwrath.ardanborn.heritage.BasePower;
 import dev.grapeofwrath.ardanborn.heritage.Hooks;
-import dev.grapeofwrath.ardanborn.heritage.powers.defender.ShieldWall;
+import dev.grapeofwrath.ardanborn.heritage.Powers;
 import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Entity;
@@ -41,7 +41,7 @@ public final class FriendOfBeasts extends BasePower {
                 e -> e.getEntity() instanceof Tameable pet && pet.isTamed() && pet.getOwner() instanceof Player owner
                         ? owner : null,
                 (_, e) -> {
-                    if (!ShieldWall.IGNORED.contains(e.getCause())) e.setDamage(e.getDamage() * 0.5);
+                    if (!Powers.UNSOFTENED.contains(e.getCause())) e.setDamage(e.getDamage() * 0.5);
                 });
         hooks.on(EntityTargetLivingEntityEvent.class, e -> e.getTarget() instanceof Player p ? p : null, (_, e) -> {
             if (!BEASTS.contains(e.getEntityType())) return;

@@ -401,6 +401,14 @@ def smith(*give):
 
 
 def setup():
+    # A tester saved dead (a lethal check that failed in an earlier run) joins on the death screen: respawn.
+    for _ in range(8):
+        h = hp(P)
+        if h is None or h > 0:
+            break
+        nap(2)  # the death screen may still be loading, and its buttons wake only after a second
+        xdo("mousemove 427 284 click 1")  # Respawn
+        nap(1)
     # A heritage first, so the screen that opens on a first join is closed (or never opens) before testing.
     r(f"heritage set {P} ancestry dunedain", f"heritage set {P} class herbalist")
     nap(0.5)

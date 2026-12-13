@@ -563,18 +563,6 @@ On the night of a full moon, under the open sky: at the anvil, two equal levels 
 
 Used by [Loremaster](classes.md#loremaster)
 
-### Shield of the Line
-
-Arrows and other projectiles deal half their damage.
-
-Used by [Defender](classes.md#defender)
-
-### Shield Wall
-
-While holding a shield in either hand, you take 15% less damage and other players within 5 blocks take 10% less. Several Defenders don't stack. Not void or `/kill`.
-
-Used by [Defender](classes.md#defender)
-
 ### Silver Tongue
 
 Hero of the Village I within 8 blocks of a villager or wandering trader, and for 3 seconds after.

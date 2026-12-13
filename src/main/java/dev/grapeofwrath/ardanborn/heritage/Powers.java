@@ -32,14 +32,16 @@ public final class Powers {
             EntityType.BLAZE, EntityType.GHAST, EntityType.MAGMA_CUBE,
             EntityType.HOGLIN, EntityType.PIGLIN, EntityType.PIGLIN_BRUTE);
 
+    /** Damage no power softens. */
+    public static final Set<EntityDamageEvent.DamageCause> UNSOFTENED = EnumSet.of(
+            EntityDamageEvent.DamageCause.VOID,
+            EntityDamageEvent.DamageCause.SUICIDE,
+            EntityDamageEvent.DamageCause.KILL,
+            EntityDamageEvent.DamageCause.CUSTOM);
+
     /** An ambient, particle-free effect that shows its icon. */
     public static void effect(LivingEntity target, PotionEffectType type, int ticks, int amplifier) {
         target.addPotionEffect(new PotionEffect(type, ticks, amplifier, true, false, true));
-    }
-
-    public static boolean holdsShield(Player p) {
-        return p.getInventory().getItemInMainHand().getType() == Material.SHIELD
-                || p.getInventory().getItemInOffHand().getType() == Material.SHIELD;
     }
 
     public static boolean isMelee(EntityDamageByEntityEvent e) {

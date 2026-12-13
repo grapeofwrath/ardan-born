@@ -20,8 +20,6 @@ public final class HeritagePowers {
                 new dev.grapeofwrath.ardanborn.heritage.powers.burglar.Backstab(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.burglar.QuietSteps(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.burglar.Unseen(),
-                new dev.grapeofwrath.ardanborn.heritage.powers.defender.ShieldOfTheLine(),
-                new dev.grapeofwrath.ardanborn.heritage.powers.defender.ShieldWall(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.dunedain.GiftOfMen(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.dunedain.HopeUnquenched(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.dunedain.LongReach(),

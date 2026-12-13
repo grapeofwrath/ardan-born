@@ -27,7 +27,7 @@ public interface Hooks {
     }
 
     /// Runs for every such event, whoever has the power: for upkeep (cleaning up a summoned creature) and for
-    /// powers that reach other players (Shield Wall), which check [PlayerHeritage#has] themselves.
+    /// powers that reach other players, which check [PlayerHeritage#has] themselves.
     <E extends Event> void always(Class<E> type, EventPriority priority, boolean ignoreCancelled, Consumer<? super E> handler);
 
     default <E extends Event> void always(Class<E> type, Consumer<? super E> handler) {

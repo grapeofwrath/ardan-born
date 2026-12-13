@@ -32,7 +32,6 @@ pearls_of_alqualonde	Luck I while holding a fishing rod in either hand. Each cat
 quiet_steps	Speed I while sneaking.
 seas_vigor	+2 hearts while in water or rain. They start empty and are lost, with any health in them, when you leave.
 second_breakfast	Food restores 1 more hunger point and 2 more saturation, up to full.
-shield_wall	While holding a shield in either hand, you take 15% less damage and other players within 5 blocks take 10% less. Several Defenders don't stack. Not void or `/kill`.
 silver_tongue	Hero of the Village I within 8 blocks of a villager or wandering trader, and for 3 seconds after.
 smiths_mark	Only you can inscribe [Cirth runes](cirth-runes.md). Twice per full moon, a tool or weapon you craft under open sky gains an enchantment up to 5 levels above its usual maximum.
 songs_of_power	Sound a goat horn to play its song, within 24 blocks. 90-second cooldown shared by all songs.
@@ -70,7 +69,6 @@ halfling_stature	Half the usual height, 0.9 blocks, so you walk through 1-block 
 soft_footed	Sculk sensors and shriekers don't detect you walking, landing, eating or drinking.
 isengard_quarrier	Mine natural stone without a pickaxe, as fast as with a wooden one, and still get its drop: stone, deepslate, tuff, granite, diorite, andesite, sandstones, blackstone, netherrack.
 swift_of_the_half_elven	+20% walking speed.
-shield_of_the_line	Arrows and other projectiles deal half their damage.
 shipwrights_hands	Mine underwater at normal speed, even while floating, with no helmet enchantment.
 sky_lance	Press the swap-hands key (F) with a spear in your main hand while gliding to be pushed forward, about a third as hard as a flight-1 rocket, or two thirds with [Aeglos](feather-of-thorondor.md#aeglos). No cooldown; each push costs 2 exhaustion (half a hunger point).
 deagols_luck	Half your junk catches become fish. In warm oceans 25% of cod and salmon catches are tropical fish instead, and in lukewarm oceans 12%. In open water, 15% of your fish catches are an extra by biome (rivers, oceans, swamps), treasure comes up twice as often (four times with the [Rune of Ulmo](cirth-runes.md)), and [rings](rings-of-power.md) come out of rivers three times as often. In oceans, 3% of fish catches are a [Note in a Bottle](provisions-and-craft.md#note-in-a-bottle). Under a full moon and open sky, you catch two books holding an armor, trident or rod enchantment up to 5 levels above its maximum: each fish catch has a chance that rises until the 8th is sure. 10% of your other fish catches that night are enchanted books.

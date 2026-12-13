@@ -7,7 +7,6 @@ title: "Classes"
 | [Ranger](#ranger) | 3 |
 | [Burglar](#burglar) | 3 |
 | [Minstrel](#minstrel) | 2 |
-| [Defender](#defender) | 2 |
 | [Healer](#healer) | 2 |
 | [Loremaster](#loremaster) | 3 |
 | [Beastfriend](#beastfriend) | 2 |
@@ -54,15 +53,6 @@ title: "Classes"
 |---|---|
 | [Songs of Power](powers.md#songs-of-power) | Sound a goat horn to play its song, within 24 blocks. 90-second cooldown shared by all songs. |
 | [Silver Tongue](powers.md#silver-tongue) | Hero of the Village I within 8 blocks of a villager or wandering trader, and for 3 seconds after. |
-
-## Defender
-
-**Icon:** `shield` · **File:** `defender.yml`
-
-| Power | What it does |
-|---|---|
-| [Shield Wall](powers.md#shield-wall) | While holding a shield in either hand, you take 15% less damage and other players within 5 blocks take 10% less. Several Defenders don't stack. Not void or `/kill`. |
-| [Shield of the Line](powers.md#shield-of-the-line) | Arrows and other projectiles deal half their damage. |
 
 ## Healer
 
