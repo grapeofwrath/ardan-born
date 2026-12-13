@@ -229,7 +229,8 @@ def set_class(name):
 def mob(kind, hp=1000, max=1000, x="0.5", z="4.5", nbt="", n=1, keep=False):
     """Summons n still, silent mobs tagged v (and new), with no armor or knockback resistance."""
     if not keep:
-        r("kill @e[tag=v]")
+        # Untag before killing: a dying mob stays a second, and @e[tag=v,limit=1] could pick it over the new one.
+        r("tag @e[tag=v] add gone", "tag @e[tag=gone] remove v", "kill @e[tag=gone]")
     for _ in range(n):
         r(f'summon {kind} {x} -60 {z} {{Tags:["v","new"],NoAI:1b,Silent:1b,PersistenceRequired:1b,Health:{hp}f,'
           f'attributes:[{{id:"minecraft:max_health",base:{max}}},{{id:"minecraft:armor",base:0}},'

@@ -528,7 +528,8 @@ for sk, (item, want) in enumerate((("dragon_scale_shield", True), ("minecraft:sh
 # ------------------------------------------------------------------ loot
 sect("loot")
 r("kill @e[type=item]", f"clear {P}", f"tp {P} 0.5 -60 0.5")
-for table, p, k in (("chests/igloo_chest", .03, 2), ("chests/shipwreck_treasure", .03, 2), ("chests/ruined_portal", .01, 3)):
+# Treasure chests of great structures 20%, every other loot chest 10% (AdornmentLoot).
+for table, p, k in (("chests/igloo_chest", .20, 2), ("chests/shipwreck_treasure", .20, 2), ("chests/ruined_portal", .10, 3)):
     n = fillchests(table, k)
     prop(n["adornment"] / (500 * k), p, 500 * k, f"adornments in {table} ({n['adornment']})")
 m = rings("chests/abandoned_mineshaft", 3)
@@ -538,7 +539,7 @@ nb = rings("chests/nether_bridge", 3)
 prop(nb["nine"] / 1500, .01, 1500, f"Nine in fortresses ({nb['nine']})")
 ok(nb["seven"] + nb["one"] == 0, "no other rings in fortresses")
 mx = fillchests("chests/abandoned_mineshaft", 2)
-ok(mx["adornment"] == 0, "no adornments in mineshafts")
+prop(mx["adornment"] / 1000, .10, 1000, f"adornments in mineshafts ({mx['adornment']})")
 lb = fillchests("chests/stronghold_corridor", 1, "lembas")
 prop(lb["lembas"] / 500, .1, 500, f"Lembas in strongholds ({lb['lembas']})")
 bb = fillchests("chests/ancient_city", 3, "boots_of_beren")

@@ -300,8 +300,13 @@ def sprint(seconds):
     nap(0.3)
     e0 = exh()
     xdo("keydown ctrl keydown w")
-    nap(seconds)
-    jumped = ev(P, "jump_boost")
+    # Look for Jump Boost all through the run, not only at its end: Bounding checks twice a second, and a slow
+    # client can start sprinting late.
+    jumped = ""
+    end = time.time() + seconds
+    while time.time() < end:
+        nap(0.2)
+        jumped = jumped or ev(P, "jump_boost")
     xdo("keyup w keyup ctrl")
     return (exh() - e0) % 4, jumped
 

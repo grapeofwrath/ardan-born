@@ -41,12 +41,30 @@ def craft(*slots):
     items = [f"{{Slot:{i}b,{s},count:1}}" for i, s in enumerate(slots) if s != " "]
     r("kill @e[type=item]", "setblock 10 -60 10 air",
       f"setblock 10 -60 10 crafter[orientation=up_north]{{Items:[{','.join(items)}]}}", "setblock 11 -60 10 redstone_block")
-    nap(.7)
-    q = '@e[type=item,limit=1,nbt={Item:{components:{"minecraft:custom_data":{}}}}]'
-    made = r(f'data get entity {q} Item.components."minecraft:custom_data".PublicBukkitValues."ardanborn:item"')
-    r("setblock 11 -60 10 air", "setblock 10 -60 10 air", "kill @e[type=item]")
-    m = re.search(r'"(\w+)"', made)
+    # A busy server (after lore's thousands of loot chests) can craft late: wait up to 3s for the result, and let
+    # any late item land before clearing up, so it is not taken for the next craft's.
+    q = '@e[type=item,x=10.5,y=-60,z=10.5,distance=..6,limit=1,nbt={Item:{components:{"minecraft:custom_data":{}}}}]'
+    m = None
+    for _ in range(15):
+        nap(.2)
+        made = r(f'data get entity {q} Item.components."minecraft:custom_data".PublicBukkitValues."ardanborn:item"')
+        m = re.search(r'"(\w+)"', made)
+        if m:
+            break
+    r("setblock 11 -60 10 air", "setblock 10 -60 10 air")
+    nap(.5)
+    r("kill @e[type=item]")
     return m.group(1) if m else ""
+
+
+def hungry():
+    """Hunger until the tester can eat. Hunger burns saturation first, and an earlier script can leave plenty."""
+    r(f"effect give {P} hunger 10 250")
+    for _ in range(20):
+        nap(0.5)
+        if (food() or 20) <= 16:
+            break
+    r(f"effect clear {P}")
 
 
 def item_id(name):
@@ -91,9 +109,11 @@ if not os.environ.get("ONLY_FISH"):
     nap(3)
     near(attr("block_break_speed"), 1, "Shipwright's Hands on the sea floor: no more")
     sneak(False)
-    r("fill -1 -60 -1 1 -59 1 air")
+    # Step ashore beside the pool and fill it before coming back: standing over the water, the tester could sink
+    # in and see again.
+    r(f"tp {P} 4.5 -60 4.5")
+    r("fill -1 -60 -1 1 -59 1 air", "fill -1 -63 -1 1 -62 1 dirt", "fill -1 -61 -1 1 -61 1 grass_block")
     here()
-    r("fill -1 -63 -1 1 -62 1 dirt", "fill -1 -61 -1 1 -61 1 grass_block")
     nap(1.5)
     has(P, "night_vision", "Teleri night vision ends ashore", 0)
     near(attr("gravity"), .08, "Teleri gravity back ashore")
@@ -163,18 +183,15 @@ if not os.environ.get("ONLY_FISH"):
     sect("fisherman")
     set_class("fisherman")
     here()
-    r(f"effect give {P} hunger 3 250")
-    nap(3)
-    r(f"effect clear {P}")
+    hungry()
     hold("minecraft:tropical_fish")
     face(0, -30)
     eat()
     has(P, "dolphins_grace", "Fisherman bright-fish meal: Dolphin's Grace")
     has(P, "water_breathing", "bright-fish meal: Water Breathing")
     set_class("warrior")
-    r(f"effect clear {P}", f"effect give {P} hunger 3 250")
-    nap(3)
     r(f"effect clear {P}")
+    hungry()
     hold("minecraft:tropical_fish")
     eat()
     has(P, "dolphins_grace", "no meal for others", 0)
