@@ -60,7 +60,7 @@ The server offers a resource pack that draws the screen more fairly. If you decl
 | **Black Arrow of Bard** | Back | Your arrows deal 25% more damage to the Wither, the Ender Dragon, Wardens, elder guardians and ravagers. |
 | **Cloak of Tuor** | Back | You swim 30% faster, and your breath lasts twice as long under water. |
 | **Grey Cloak of Mithrandir** | Back | When you are set alight you burn for half as long, and fire and lava deal you 25% less damage. |
-| **Elven Cloak of Lórien** | Back | While you sneak, hostile mobs more than 8 blocks away don't notice you; and a [Burglar](classes.md#burglar) who wears it goes unseen beyond 4 blocks. |
+| **Elven Cloak of Lórien** | Back | While you sneak, hostile mobs more than 8 blocks away don't notice you; and a [Ranger](classes.md#ranger) who wears it goes unseen beyond 6 blocks. |
 | **Oakenshield** | Back | Arrows and other projectiles deal you 20% less damage, and you take 25% less knockback. |
 | **Horn of Boromir** | Back | When a blow leaves you below a third of your health, the horn sounds, and you and all players within 32 blocks have Speed I and Strength I for 10 seconds. It sounds no more than once in 5 minutes. |
 | **Golden Belt of Boromir** | Belt | While you are below half health you take 15% less damage. |
@@ -82,4 +82,4 @@ The server offers a resource pack that draws the screen more fairly. If you decl
 
 Cooked food is cooked beef, porkchop, chicken, mutton, rabbit, cod and salmon, and baked potatoes. Against the void and `/kill` the Belt of Boromir does not avail. The Burglar's Pouch never doubles a ring, an adornment or any other relic, and the servants of a ring yield nothing to it; nor does the Pouch of Longbottom Leaf add to a relic's harvest.
 
-Where an adornment's buff and another's are the same, as the Horn of Boromir's Strength and that of [Narya](rings-of-power.md#the-rings), they [stack](rings-of-power.md#buffs-that-stack). Weaving leaves cobwebs about you where you die. The Elven Cloak's sight and the Burglar's are joined, but those of the [Rings](rings-of-power.md#the-rings) are their own.
+Where an adornment's buff and another's are the same, as the Horn of Boromir's Strength and that of [Narya](rings-of-power.md#the-rings), they [stack](rings-of-power.md#buffs-that-stack). Weaving leaves cobwebs about you where you die. The Elven Cloak's sight and the Ranger's are joined, but those of the [Rings](rings-of-power.md#the-rings) are their own.

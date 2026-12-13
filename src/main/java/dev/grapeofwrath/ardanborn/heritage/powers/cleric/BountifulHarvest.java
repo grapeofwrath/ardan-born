@@ -1,4 +1,4 @@
-package dev.grapeofwrath.ardanborn.heritage.powers.herbalist;
+package dev.grapeofwrath.ardanborn.heritage.powers.cleric;
 
 import dev.grapeofwrath.ardanborn.heritage.BasePower;
 import dev.grapeofwrath.ardanborn.heritage.Hooks;
@@ -15,7 +15,7 @@ import java.util.ListIterator;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
-/// Herbalist: the fields give back more than was sown. Ripe crops they break or pick drop half as much
+/// Cleric: the fields give back more than was sown. Ripe crops they break or pick drop half as much
 /// produce again. Seeds are left as they are.
 public final class BountifulHarvest extends BasePower {
     public static final String ID = "bountiful_harvest";

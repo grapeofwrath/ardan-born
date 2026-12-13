@@ -64,7 +64,7 @@ near(hit(10), 10, "Westernesse not illager")
 smith("rune_stone_ascent", "arkenstone_diamond_boots", "minecraft:lapis_lazuli")
 ok(holds('minecraft:leather_boots[minecraft:custom_data~{PublicBukkitValues:{"ardanborn:armor_set":"arkenstone",'
          '"ardanborn:runes":["ascent"]}}]'), "Smith inscribes Ascent on Arkenstone boots")
-set_class("herbalist")
+set_class("cleric")
 
 sect("grindstone")
 # Purpur's grindstone.remove-attributes strips custom data, attributes, model data and dye from the result. Our

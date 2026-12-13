@@ -4,7 +4,7 @@ import dev.grapeofwrath.ardanborn.armor.CustomItems;
 import dev.grapeofwrath.ardanborn.heritage.Cooldown;
 import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import dev.grapeofwrath.ardanborn.heritage.Powers;
-import dev.grapeofwrath.ardanborn.heritage.powers.healer.HandsOfTheHealer;
+import dev.grapeofwrath.ardanborn.heritage.powers.cleric.HandsOfTheHealer;
 import dev.grapeofwrath.ardanborn.items.Effects;
 import dev.grapeofwrath.ardanborn.items.ItemPower;
 import net.kyori.adventure.text.format.TextColor;
@@ -27,7 +27,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/// Herbs gathered for healing. Anyone may right-click to heal themselves a heart; in a Healer's hands they
+/// Herbs gathered for healing. Anyone may right-click to heal themselves a heart; in a Cleric's hands they
 /// are what [HandsOfTheHealer] works with.
 public final class HealingHerbs extends LoreItem {
     public static final String ID = "healing_herbs";
@@ -52,8 +52,8 @@ public final class HealingHerbs extends LoreItem {
 
     @Override
     protected List<String> uses() {
-        return List.of("Right-click: you are healed 1 heart", "Healers: right-click a player to heal them",
-                "Healers: sneak + right-click to heal all near");
+        return List.of("Right-click: you are healed 1 heart", "Clerics: right-click a player to heal them",
+                "Clerics: sneak + right-click to heal all near");
     }
 
     @Override
@@ -67,7 +67,7 @@ public final class HealingHerbs extends LoreItem {
         addRecipe(recipe, key);
     }
 
-    /// A Healer's sneaking click and their click on another player belong to [HandsOfTheHealer].
+    /// A Cleric's sneaking click and their click on another player belong to [HandsOfTheHealer].
     @EventHandler
     public void onUse(PlayerInteractEvent event) {
         if (!Powers.isRightClick(event.getAction()) || !is(event.getItem())) return;

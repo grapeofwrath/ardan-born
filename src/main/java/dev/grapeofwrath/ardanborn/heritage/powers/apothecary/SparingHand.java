@@ -78,7 +78,8 @@ public final class SparingHand extends BasePower {
         return holder.getBlock().getState(false) instanceof BrewingStand stand ? stand : null;
     }
 
-    private static @Nullable Player brewer(Block block) {
+    /// The online player who last loaded this stand, or null.
+    static @Nullable Player brewer(Block block) {
         if (!(block.getState(false) instanceof BrewingStand stand)) return null;
         String id = stand.getPersistentDataContainer().get(BREWER, PersistentDataType.STRING);
         if (id == null) return null;

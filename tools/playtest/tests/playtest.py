@@ -410,7 +410,7 @@ def setup():
         xdo("mousemove 427 284 click 1")  # Respawn
         nap(1)
     # A heritage first, so the screen that opens on a first join is closed (or never opens) before testing.
-    r(f"heritage set {P} ancestry dunedain", f"heritage set {P} class herbalist")
+    r(f"heritage set {P} ancestry dunedain", f"heritage set {P} class cleric")
     nap(0.5)
     r("difficulty normal", "time set noon", "weather clear", "gamerule natural_health_regeneration false",
       "gamerule keep_inventory true", f"gamemode survival {P}", f"attribute {P} minecraft:armor modifier remove t:z",
@@ -419,7 +419,7 @@ def setup():
       f"effect clear {P}", f"tp {P} 0.5 -60 0.5 0 0", "fillbiome -20 -61 -20 20 -50 20 minecraft:plains",
       "kill @e[type=!player]", "gamerule max_entity_cramming 0",
       f"attribute {P} minecraft:knockback_resistance base set 1", "setworldspawn 0 -60 0")
-    set_class("herbalist")
+    set_class("cleric")
     xdo("keyup shift")
     xdo("key 1")
     h = hp(P)

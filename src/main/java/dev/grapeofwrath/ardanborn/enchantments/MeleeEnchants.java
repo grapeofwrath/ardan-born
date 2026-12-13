@@ -4,6 +4,7 @@ import dev.grapeofwrath.ardanborn.items.Effects;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -11,13 +12,14 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.util.Vector;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
-/// Thirst, Fell Blow, Giant-slayer, Tripping and Plunder: the enchantments of the melee weapon in the main hand.
+/// Thirst, Fell Blow, Giant-slayer, Waylay, Tripping and Plunder: the enchantments of the melee weapon in the main hand.
 public final class MeleeEnchants implements Listener {
     private static final long FELL_WINDOW_MS = 3_000;
     private static final int FELL_MAX_STACKS = 3;
@@ -48,6 +50,13 @@ public final class MeleeEnchants implements Listener {
             bonus += Math.min(0.05 * giant, 0.75);
         }
 
+        int waylay = CustomEnchant.WAYLAY.on(weapon);
+        if (waylay > 0 && fromBehind(player, target)) {
+            boolean unaware = target instanceof Mob mob && mob.getTarget() != player;
+            bonus += unaware ? Math.min(0.14 * waylay, 1.0) : Math.min(0.07 * waylay, 0.50);
+            target.getWorld().spawnParticle(Particle.CRIT, target.getLocation().add(0, 1, 0), 12, 0.3, 0.4, 0.3, 0.1);
+        }
+
         if (bonus > 0) event.setDamage(event.getDamage() * (1 + bonus));
 
         int tripping = CustomEnchant.TRIPPING.on(weapon);
@@ -56,6 +65,14 @@ public final class MeleeEnchants implements Listener {
             target.getWorld().spawnParticle(Particle.CRIT, target.getLocation().add(0, 0.2, 0), 8, 0.3, 0.1, 0.3, 0);
             target.getWorld().playSound(target.getLocation(), Sound.ENTITY_PLAYER_ATTACK_KNOCKBACK, 0.8f, 0.7f);
         }
+    }
+
+    /// Whether the attacker faces the same way as the target, within 60 degrees: a blow to its back.
+    private static boolean fromBehind(Player attacker, LivingEntity target) {
+        Vector a = attacker.getLocation().getDirection().setY(0);
+        Vector t = target.getLocation().getDirection().setY(0);
+        if (a.lengthSquared() == 0 || t.lengthSquared() == 0) return false;
+        return a.normalize().dot(t.normalize()) > 0.5;
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)

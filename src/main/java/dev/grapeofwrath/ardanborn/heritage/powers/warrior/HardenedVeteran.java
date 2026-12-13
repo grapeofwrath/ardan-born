@@ -12,12 +12,12 @@ import org.bukkit.entity.Player;
 public final class HardenedVeteran extends BasePower {
     private static final NamespacedKey HEALTH = Keys.key("hardened_veteran_health");
     private static final NamespacedKey KNOCKBACK = Keys.key("hardened_veteran_knockback");
-    private static final double BONUS_HEALTH = 4.0; // 2 hearts
+    private static final double BONUS_HEALTH = 8.0; // 4 hearts
     private static final double BONUS_KNOCKBACK = 0.25;
 
     public HardenedVeteran() {
         super("hardened_veteran", "Hardened Veteran",
-                "Many wars have you seen, and they have made you hard. You have 2 hearts more, and are not lightly knocked back.");
+                "Many wars have you seen, and they have made you hard. You have 4 hearts more, and are not lightly knocked back.");
     }
 
     /// Transient modifiers: never saved with the player, so a crash can't leave them behind.

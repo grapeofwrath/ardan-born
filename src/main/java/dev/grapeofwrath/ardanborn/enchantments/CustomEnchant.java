@@ -30,6 +30,7 @@ public enum CustomEnchant {
     GIANT_SLAYER("giant_slayer", "Giant-slayer", 5, 5, Fits.MELEE),
     TRIPPING("tripping", "Tripping", 3, 3, Fits.MELEE),
     PLUNDER("plunder", "Plunder", 3, 2, Fits.MELEE),
+    WAYLAY("waylay", "Waylay", 5, 3, Fits.SWORDS),
     // Bows and crossbows
     FAR_FLIGHT("far_flight", "Far-flight", 3, 5, Fits.RANGED),
     SPLINTERING("splintering", "Splintering", 3, 2, Fits.RANGED),
@@ -64,7 +65,7 @@ public enum CustomEnchant {
     HARDIHOOD("hardihood", "Hardihood", 3, 2, Fits.ARMOR);
 
     /// What an enchantment can go on, and where it is worn or held.
-    public enum Fits { MELEE, RANGED, BOW, TRIDENT, MINING, DIGGING, AXES, HEAD, CHEST, LEGS, FEET, ARMOR }
+    public enum Fits { MELEE, SWORDS, RANGED, BOW, TRIDENT, MINING, DIGGING, AXES, HEAD, CHEST, LEGS, FEET, ARMOR }
 
     private static final EquipmentSlot[] ARMOR_SLOTS =
             {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};

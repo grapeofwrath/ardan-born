@@ -117,7 +117,7 @@ public final class AdornmentEffects implements Listener {
     private static final double HORSE_HEAL = 1; // half a heart
     private static final int HORSE_HEAL_SECONDS = 4;
     private static final NamespacedKey TORC_KEY = Keys.key("eorl_speed");
-    /// Unseen beyond this while sneaking; the Burglar's Unseen makes it shorter (see Unseen).
+    /// Unseen beyond this while sneaking; the Ranger's Unseen makes it shorter (see Unseen).
     private static final double CLOAK_RANGE = 8;
     private static final double LESS_PROJECTILE = 0.2;
     private static final double FIRMER = 0.25;
@@ -447,7 +447,7 @@ public final class AdornmentEffects implements Listener {
 
     // ------------------------------------------------------------------ Elven Cloak of Lórien
 
-    /// Unseen (the Burglar's power) reads the cloak as well, for its shorter range.
+    /// Unseen (the Ranger's power) reads the cloak as well, for its shorter range.
     @EventHandler(ignoreCancelled = true)
     public void onNotice(EntityTargetLivingEntityEvent event) {
         if (!(event.getTarget() instanceof Player player) || !player.isSneaking()

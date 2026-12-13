@@ -218,5 +218,5 @@ out = forge([D, D, D, None, S, None, None, S, None])
 ok(above_max(out), "control: a pickaxe the same night is", out)
 
 r(f"clear {P}", "gamerule advance_time true", "time set noon")
-set_class("herbalist")
+set_class("cleric")
 summary()

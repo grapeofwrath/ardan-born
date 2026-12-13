@@ -165,7 +165,7 @@ Used by [Great Eagle](ancestries.md#great-eagle)
 
 Instant Health, Regeneration and golden apples heal you 50% more.
 
-- Any source: beacons, [Star of Eärendil](#star-of-eärendil), [Hands of the Healer](#hands-of-the-healer), [Healing Presence](#healing-presence).
+- Any source: beacons, [Star of Eärendil](#star-of-eärendil), [Hands of the Healer](#hands-of-the-healer).
 - Not natural regeneration from hunger.
 
 Used by [Peredhil](ancestries.md#peredhil)
@@ -352,16 +352,6 @@ Used by [Noldor](ancestries.md#noldor)
 
 ## Class powers
 
-### Backstab
-
-Melee hits from behind deal 35% more damage, or 50% more to a mob that isn't targeting you.
-
-- "Behind" means facing the same way as the target, within about 60°.
-- A mob chasing someone else counts as not targeting you.
-- Critical-hit particles show when it lands.
-
-Used by [Burglar](classes.md#burglar)
-
 ### Bountiful Harvest
 
 Ripe crops you break or pick drop 50% more: wheat, carrots, potatoes, beetroots, nether wart, cocoa beans, sweet berries and glow berries.
@@ -370,7 +360,7 @@ Ripe crops you break or pick drop 50% more: wheat, carrots, potatoes, beetroots,
 - Seeds and poisonous potatoes aren't raised, nor unripe crops.
 - Not melons or pumpkins: a placed one can't be told from a grown one.
 
-Used by [Herbalist](classes.md#herbalist)
+Used by [Cleric](classes.md#cleric)
 
 ### Bright Fish of the South
 
@@ -398,7 +388,7 @@ Used by [Beastfriend](classes.md#beastfriend)
 
 ### Cleave
 
-Sword and axe hits also deal half damage to one hostile mob within 2.5 blocks of the target. Never hits players, pets or villagers.
+Sword and axe hits also deal half damage to up to two hostile mobs within 2.5 blocks of the target. Never hits players, pets or villagers.
 
 Used by [Warrior](classes.md#warrior)
 
@@ -482,34 +472,26 @@ Each second, crops within 5 blocks (2 up or down) have a 5% chance to grow a sta
 - Crops: wheat, carrots, potatoes, beetroots, nether wart, sweet berries, cocoa, torchflowers, melon and pumpkin stems. Not pitcher plants.
 - Wheat takes about 2-3 minutes from seed to ripe.
 
-Used by [Herbalist](classes.md#herbalist)
+Used by [Cleric](classes.md#cleric)
 
 ### Hands of the Healer
 
 Hold [Healing Herbs](provisions-and-craft.md#healing-herbs) and right-click a player: they gain Regeneration II for 8 seconds, are cured of Poison and Wither, and any [Morgul wound](morgul-wound.md#treatment) is held back. 15-second cooldown. Sneak and right-click: you and players within 8 blocks heal 3 hearts, and undead within 8 blocks take 3 hearts of magic damage. 60-second cooldown. Each heal uses one herb.
 
 - The herbs must be in your main hand. The two cooldowns are separate and show on your action bar. A herb is used only when a heal happens, not while a cooldown is running.
-- Holding back a Morgul wound restarts its timer; it doesn't cure it. Once every 10 minutes per wounded player, by any Healer.
+- Holding back a Morgul wound restarts its timer; it doesn't cure it. Once every 10 minutes per wounded player, by any Cleric.
 - Sneak and right-click works at anything, and doesn't cure Poison or Wither.
 - [Healer of Imladris](#healer-of-imladris) raises the heal to 4.5 hearts for a Peredhil.
 - Healing a Great Eagle doesn't climb onto its back.
 - Unsneaked right-click at the air or a block heals you 1 heart, as it does for anyone.
 
-Used by [Healer](classes.md#healer)
+Used by [Cleric](classes.md#cleric)
 
 ### Hardened Veteran
 
-+2 hearts and +25% knockback resistance, which stacks with netherite armor. The new hearts start empty.
++4 hearts and +25% knockback resistance, which stacks with netherite armor. The new hearts start empty.
 
 Used by [Warrior](classes.md#warrior)
-
-### Healing Presence
-
-Every 10 seconds, you and players within 6 blocks heal 1 heart. Players at full health are skipped. Several Healers stack.
-
-- [Healer of Imladris](#healer-of-imladris) raises it to 1.5 hearts for a Peredhil.
-
-Used by [Healer](classes.md#healer)
 
 ### Hunt Prey
 
@@ -529,7 +511,7 @@ Used by [Fisherman](classes.md#fisherman)
 
 ### Lore of the Wise
 
-Your enchanting table can also give the 33 [Loremaster enchantments](loremaster-enchantments.md), which no other table, trader or loot gives.
+Your enchanting table can also give the 34 [Loremaster enchantments](loremaster-enchantments.md), which no other table, trader or loot gives.
 
 Used by [Loremaster](classes.md#loremaster)
 
@@ -539,17 +521,24 @@ The item in your main hand and each worn armor piece regain 1 durability every 1
 
 Used by [Smith](classes.md#smith)
 
+### Moon-brewed
+
+A brew you loaded that finishes at night under a full moon, with open sky over the stand, comes out one level above vanilla's strongest, e.g. Strength III. An effect with only one level, such as Night Vision, lasts twice as long instead.
+
+- The stand is yours as for [Sparing Hand](#sparing-hand): you last loaded it by hand, and you are online when the brew finishes.
+- Full moon: the first night of the 8-night cycle, from time 13000 to 23000. The moon clock and the Beornings' nightfall message tell the phase.
+- Open sky: no block above the stand.
+- Strongest means within the potion's own kind: Strength becomes III, Swiftness III, Healing III, Slowness V. Resistance stops at IV, as the strong Turtle Master gives. A potion of one level (Fire Resistance, Night Vision, Invisibility, Water Breathing, Slow Falling) lasts twice as long.
+- It works on splash and lingering potions too. The potion keeps its name and is marked *Moon-brewed*.
+- [Potion Master](#potion-master) raises it one level more when you drink or throw it.
+
+Used by [Apothecary](classes.md#apothecary)
+
 ### Potion Master
 
 Potions you drink or throw are one level stronger and last twice as long.
 
 Used by [Apothecary](classes.md#apothecary)
-
-### Quiet Steps
-
-Speed I while sneaking.
-
-Used by [Burglar](classes.md#burglar)
 
 ### Scholar's Anvil
 
@@ -562,12 +551,6 @@ On the night of a full moon, under the open sky: at the anvil, two equal levels 
 - Purpur's `allow-higher-enchants-levels` can stay off; then only a Loremaster can raise levels above the maximum this way.
 
 Used by [Loremaster](classes.md#loremaster)
-
-### Silver Tongue
-
-Hero of the Village I within 8 blocks of a villager or wandering trader, and for 3 seconds after.
-
-Used by [Minstrel](classes.md#minstrel)
 
 ### Smith's Mark
 
@@ -609,33 +592,6 @@ Never drawn: Silk Touch, Mending, Infinity, Flame, Multishot, Channeling. Only t
 
 Used by [Smith](classes.md#smith)
 
-### Songs of Power
-
-Sound a goat horn to play its song, within 24 blocks. 90-second cooldown shared by all songs.
-
-- "Allies" below means you and every player within 24 blocks.
-- Range is measured from you. Custom horns such as the Horn of Gondor don't play songs.
-
-**Common songs** (horns from goats ramming trees and stone)
-
-| Horn | Song | Effect |
-|---|---|---|
-| Ponder | Song of Rest | Allies: Regeneration I for 12s |
-| Sing | Song of Valor | Allies: Speed I for 20s and Regeneration I for 8s |
-| Seek | Song of Seeking | Monsters within 32 blocks glow for 10s |
-| Feel | The Walking Song | Allies: +3 hunger and Speed I for 30s |
-
-**Greater songs** (horns from screaming goats)
-
-| Horn | Song | Effect |
-|---|---|---|
-| Admire | Song of Courage | Allies: Strength I for 15s and Resistance I for 8s |
-| Call | Gathering Call | Allies: Speed II and Jump Boost I for 15s |
-| Yearn | Song of Hope | Allies: Poison, Wither, Weakness, Slowness, Mining Fatigue, Hunger, Blindness and Darkness are cleared, then Regeneration I for 5s |
-| Dream | Lullaby of Lúthien | Monsters within 10 blocks: Slowness IV for 5s, and they forget who they were chasing |
-
-Used by [Minstrel](classes.md#minstrel)
-
 ### Sparing Hand
 
 When a brewing stand you last loaded finishes a brew, there's a 33% chance the ingredient isn't used up.
@@ -648,17 +604,40 @@ Used by [Apothecary](classes.md#apothecary)
 
 ### Unseen
 
-While you sneak, hostile mobs more than 6 blocks away don't notice you, or more than 4 blocks away while you wear the [Elven Cloak of Lórien](adornments.md#the-adornments).
+While you sneak you have Speed I, and hostile mobs more than 8 blocks away don't notice you, or more than 6 blocks away while you wear the [Elven Cloak of Lórien](adornments.md#the-adornments).
 
+- Speed I lasts while you sneak, and a moment after.
 - A mob you hit can fight back, and one already chasing you may keep chasing.
+- The cloak alone hides you beyond 8 blocks; with this power, beyond 6.
 
-Used by [Burglar](classes.md#burglar)
+Used by [Ranger](classes.md#ranger)
+
+### Unyielding
+
+A melee blow you block with a shield deals 25% of the blocked damage back to the attacker. Axes can't disable your shield.
+
+- Only melee blows, not arrows or blasts. The damage returned counts as yours.
+- Axes can't disable your shield, whether a player's or a vindicator's.
+
+Used by [Warrior](classes.md#warrior)
 
 ### Wayfarer
 
 25% chance not to lose a hunger point. Saturation drains as usual.
 
 Used by [Ranger](classes.md#ranger)
+
+### Wild Allies
+
+When you strike a hostile mob, untamed wolves, foxes and polar bears within 16 blocks attack it for 20 seconds. If none is near, once every 2 minutes a beast of the biome comes to fight beside you for 20 seconds, then leaves.
+
+- Only melee hits on hostile mobs. Never players, and never tamed animals, yours or another's.
+- Beasts already near keep at the foe for 20 seconds, or until it falls, then return to their own ways.
+- The beast called: a fox in taiga, a polar bear in snowy and frozen biomes, an ocelot in jungles, and a wolf anywhere else. It comes about 3 blocks away.
+- It is called only when no wild wolf, fox or polar bear is near. It drops nothing and isn't saved with the world.
+- The 2-minute cooldown starts when it comes.
+
+Used by [Beastfriend](classes.md#beastfriend)
 
 ## Size powers
 

@@ -4,10 +4,12 @@ order: 12
 icon: brewing_stand
 description: >-
   In the Houses of Healing and in the hidden valley the lore of draughts was kept. Stronger are the potions of
-  their making, little is wasted in their brewing, and to them alone is the making of Miruvor known.
+  their making, little is wasted in their brewing, and to them alone is the making of Miruvor known; and what
+  they brew beneath the full moon is stronger yet.
 powers:
   - potion_master
   - sparing_hand
   - cordial_of_imladris
+  - moon_brewed
 # max-players: 5   # at most this many players at once; leave out for any number
 # enabled: false    # hides this heritage

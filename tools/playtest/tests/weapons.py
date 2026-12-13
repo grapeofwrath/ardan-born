@@ -125,5 +125,5 @@ for o, item in (("human", "minecraft:diamond_axe"), ("dwarf", "minecraft:diamond
     d = b - hp()
     s = 1000 - hp("@e[tag=w,limit=1]")
     near(s / d if d else 0, .5, f"{o} {item} Cleave splash is half (main {d:.2f})", .02)
-set_class("herbalist")
+set_class("cleric")
 summary()

@@ -1,4 +1,4 @@
-package dev.grapeofwrath.ardanborn.heritage.powers.herbalist;
+package dev.grapeofwrath.ardanborn.heritage.powers.cleric;
 
 import dev.grapeofwrath.ardanborn.heritage.BasePower;
 import org.bukkit.Material;
@@ -13,7 +13,7 @@ import java.util.EnumSet;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
-/** Herbalist: green things flourish in their care. */
+/** Cleric: green things flourish in their care. */
 public final class GreenThumb extends BasePower {
     private static final int RADIUS = 5;
     private static final int HEIGHT = 2;

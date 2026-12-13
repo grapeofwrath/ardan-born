@@ -4,9 +4,10 @@ order: 8
 icon: bone
 description: >-
   As Beren was, and Lúthien, so are these: the friends of wild things. No beast troubles them, and those in their
-  keeping are hardy; and Huan, the hound of Valinor, comes at their call.
+  keeping are hardy; the wild beasts take up their quarrels, and Huan, the hound of Valinor, comes at their call.
 powers:
   - friend_of_beasts
   - call_of_huan
+  - wild_allies
 # max-players: 5   # at most this many players at once; leave out for any number
 # enabled: false    # hides this heritage

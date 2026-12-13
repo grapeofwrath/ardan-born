@@ -1,10 +1,9 @@
 axe_of_durin	Axes deal 20% more damage and give Slowness I for 2 seconds.
-backstab	Melee hits from behind deal 35% more damage, or 50% more to a mob that isn't targeting you.
 bane_of_mirkwood	Arrows and thrown tridents deal 20% more damage while you're in a [woodland biome](powers.md#woodland-stride), and 50% more to spiders and cave spiders.
 battle_fury	A kill gives Speed I for 8 seconds and Strength I for 5. Killing players counts. New kills refresh the timers.
 breath_of_the_sea	Breathe underwater indefinitely. While your eyes are underwater you have Night Vision, and you don't sink: you hang still until you jump (to rise) or sneak (to sink).
 call_of_huan	Right-click with a bone, in the air or at a block, to call Huan for 5 minutes. 3-minute cooldown, from when he leaves. The bone isn't used up. Where the server lets wolves be ridden, you can ride him, and he bites what you hit.
-cleave	Sword and axe hits also deal half damage to one hostile mob within 2.5 blocks of the target. Never hits players, pets or villagers.
+cleave	Sword and axe hits also deal half damage to up to two hostile mobs within 2.5 blocks of the target. Never hits players, pets or villagers.
 deep_lore	Enchanting costs 1 fewer level, but never less than the option's slot number (1, 2 or 3). Lapis cost and enchantments don't change.
 delvers_instinct	Haste I and Night Vision below Y 50 where sky light is under 4.
 elven_wrought	Tools, weapons, armor, shields, elytra and fishing rods have a 40% chance to lose no durability when used. Stacks with Unbreaking.
@@ -15,9 +14,8 @@ friend_of_beasts	Wild beasts don't target you unless you strike first. Your tame
 gift_of_men	25% more experience from all sources, rounded up per orb or reward (a 1-point orb gives 2).
 green_thumb	Each second, crops within 5 blocks (2 up or down) have a 5% chance to grow a stage, and saplings and mangrove propagules a 1% chance to grow as if bone-mealed.
 hands_of_the_healer	Hold [Healing Herbs](provisions-and-craft.md#healing-herbs) and right-click a player: they gain Regeneration II for 8 seconds, are cured of Poison and Wither, and any [Morgul wound](morgul-wound.md#treatment) is held back. 15-second cooldown. Sneak and right-click: you and players within 8 blocks heal 3 hearts, and undead within 8 blocks take 3 hearts of magic damage. 60-second cooldown. Each heal uses one herb.
-hardened_veteran	+2 hearts and +25% knockback resistance, which stacks with netherite armor. The new hearts start empty.
+hardened_veteran	+4 hearts and +25% knockback resistance, which stacks with netherite armor. The new hearts start empty.
 healer_of_imladris	Instant Health, Regeneration and golden apples heal you 50% more.
-healing_presence	Every 10 seconds, you and players within 6 blocks heal 1 heart. Players at full health are skipped. Several Healers stack.
 hope_unquenched	Damage that leaves you alive at or below 30% health gives Resistance I and Regeneration I for 8 seconds. 90-second cooldown, from when it triggers.
 hunt_prey	The last mob your arrow hit glows for 60 seconds, through walls, and takes 20% more damage from you, from any source.
 iron_stomach	Food never gives you Hunger, Poison or Nausea, including raw chicken, pufferfish and suspicious stew. Potions and mobs still can.
@@ -25,22 +23,19 @@ leaf_walker	No fall damage landing on leaves. Speed II and Jump Boost II while o
 feast_of_starlight	When you eat at night in the Overworld with open sky overhead, your food gives 2 more saturation, and you and players within 8 blocks gain Regeneration I for 10 seconds.
 elvenkings_arrows	An arrow you shoot that hits a mob has a 25% chance to come back to your inventory, tipped and spectral arrows included.
 foreknowledge	At the enchanting table, each offer's hint names every enchantment the offer will give, one each second in turn. Enchanting gives exactly those.
-lore_of_the_wise	Your enchanting table can also give the 33 [Loremaster enchantments](loremaster-enchantments.md), which no other table, trader or loot gives.
+lore_of_the_wise	Your enchanting table can also give the 34 [Loremaster enchantments](loremaster-enchantments.md), which no other table, trader or loot gives.
 mending_craft	The item in your main hand and each worn armor piece regain 1 durability every 10 seconds. Stacks with Mending.
 moonbound	At night in the Overworld (time 13000-23000): Strength I. Gibbous moon (either): also Speed I. Full moon: Strength II, Speed I and Resistance I.
 pearls_of_alqualonde	Luck I while holding a fishing rod in either hand. Each catch has a 25% chance to be doubled. Stacks with Luck of the Sea.
-quiet_steps	Speed I while sneaking.
 seas_vigor	+2 hearts while in water or rain. They start empty and are lost, with any health in them, when you leave.
 second_breakfast	Food restores 1 more hunger point and 2 more saturation, up to full.
-silver_tongue	Hero of the Village I within 8 blocks of a villager or wandering trader, and for 3 seconds after.
 smiths_mark	Only you can inscribe [Cirth runes](cirth-runes.md). Twice per full moon, a tool or weapon you craft under open sky gains an enchantment up to 5 levels above its usual maximum.
-songs_of_power	Sound a goat horn to play its song, within 24 blocks. 90-second cooldown shared by all songs.
 star_of_earendil	Regeneration I and Night Vision at night in the Overworld, with open sky overhead. Glass counts as open; leaves don't.
 swift_messenger	Horses, donkeys, mules, camels and llamas you ride have Speed I and take no fall damage.
 tides_fury	Melee and trident hits, thrown included, deal 25% more damage while you're in water or rain. Stacks with the [Spear of the Havens](pearl-of-osse.md#spear-of-the-havens).
 tough_as_old_tree_roots	30% less damage from the Wither effect, Slowness lasts half as long, and immune to Darkness.
 undying_body	Immune to Poison and Hunger from every source.
-unseen	While you sneak, hostile mobs more than 6 blocks away don't notice you, or more than 4 blocks away while you wear the [Elven Cloak of Lórien](adornments.md#the-adornments).
+unseen	While you sneak you have Speed I, and hostile mobs more than 8 blocks away don't notice you, or more than 6 blocks away while you wear the [Elven Cloak of Lórien](adornments.md#the-adornments).
 wayfarer	25% chance not to lose a hunger point. Saturation drains as usual.
 woodland_stride	Speed I in woodland biomes and for 3 seconds after leaving.
 wrath_of_the_noldor	Melee hits deal 25% more damage to the undead and to creatures of the Nether. Not projectiles.
@@ -77,3 +72,6 @@ bright_fish_of_the_south	A tropical fish in your off-hand is bait: bites come 10
 sparing_hand	When a brewing stand you last loaded finishes a brew, there's a 33% chance the ingredient isn't used up.
 cordial_of_imladris	Only you can craft [Miruvor](provisions-and-craft.md#miruvor).
 bountiful_harvest	Ripe crops you break or pick drop 50% more: wheat, carrots, potatoes, beetroots, nether wart, cocoa beans, sweet berries and glow berries.
+moon_brewed	A brew you loaded that finishes at night under a full moon, with open sky over the stand, comes out one level above vanilla's strongest, e.g. Strength III. An effect with only one level, such as Night Vision, lasts twice as long instead.
+wild_allies	When you strike a hostile mob, untamed wolves, foxes and polar bears within 16 blocks attack it for 20 seconds. If none is near, once every 2 minutes a beast of the biome comes to fight beside you for 20 seconds, then leaves.
+unyielding	A melee blow you block with a shield deals 25% of the blocked damage back to the attacker. Axes can't disable your shield.

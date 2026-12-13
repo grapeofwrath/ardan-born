@@ -1,11 +1,8 @@
-package dev.grapeofwrath.ardanborn.heritage.powers.minstrel;
+package dev.grapeofwrath.ardanborn.items;
 
 import dev.grapeofwrath.ardanborn.armor.CustomItems;
-import dev.grapeofwrath.ardanborn.heritage.BasePower;
 import dev.grapeofwrath.ardanborn.heritage.Cooldown;
-import dev.grapeofwrath.ardanborn.heritage.Hooks;
 import dev.grapeofwrath.ardanborn.heritage.Powers;
-import dev.grapeofwrath.ardanborn.items.Notices;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -14,47 +11,53 @@ import org.bukkit.MusicInstrument;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Monster;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffectType;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** Minstrel: the Music of the Ainur. */
-public final class SongsOfPower extends BasePower {
-    private static final long COOLDOWN_MS = 90_000;
+/// Songs of Power: whoever sounds a goat horn plays the song that lies in its tune, to every player within 24 blocks.
+/// After any song, 2 minutes must pass before that player plays another. Off with `goat_horn_songs` in
+/// `race-items.disabled`.
+public final class GoatHornSongs implements Listener {
+    public static final String ID = "goat_horn_songs";
+    private static final long COOLDOWN_MS = 120_000;
     private static final double ALLY_RANGE = 24;
     /** Harmful effects the Song of Hope lifts. */
     private static final List<PotionEffectType> HOPE_CLEARS = List.of(
             PotionEffectType.POISON, PotionEffectType.WITHER, PotionEffectType.WEAKNESS,
             PotionEffectType.SLOWNESS, PotionEffectType.MINING_FATIGUE, PotionEffectType.HUNGER,
             PotionEffectType.BLINDNESS, PotionEffectType.DARKNESS);
-    private final Cooldown cooldown = Cooldown.forPower("Songs of Power");
+    private final Cooldown cooldown = new Cooldown();
 
-    public SongsOfPower() {
-        super("songs_of_power", "Songs of Power",
-                "Sound a Goat Horn, and the song that lies in its tune is heard by players within 24 blocks: from common horns rest, valor, seeking or the walking song; and from those of a screaming goat courage, gathering, hope or Lúthien's lullaby. After any song 90 seconds must pass before another.");
+    private GoatHornSongs() {}
+
+    public static void register(JavaPlugin plugin) {
+        plugin.getServer().getPluginManager().registerEvents(new GoatHornSongs(), plugin);
     }
 
-    @Override
-    public void hooks(Hooks hooks) {
-        hooks.on(PlayerInteractEvent.class, PlayerInteractEvent::getPlayer, (p, e) -> {
-            if (!Powers.isRightClick(e.getAction())) return;
-            ItemStack horn = e.getItem();
-            if (horn == null || horn.getType() != Material.GOAT_HORN) return;
-            // Custom horns (the Horn of Gondor) have their own power.
-            if (CustomItems.isCustom(horn)) return;
-            MusicInstrument instrument = horn.getData(DataComponentTypes.INSTRUMENT);
-            if (instrument == null) return;
-            String tune = tuneOf(instrument);
-            // A tune from a datapack or a future version: leave it to vanilla.
-            if (tune == null) return;
-            if (!cooldown.tryUse(p, COOLDOWN_MS)) return;
-            String song = play(p, tune);
-            if (song != null) Notices.actionBar(p, Component.text("♪ " + song, NamedTextColor.GOLD));
-        });
+    @EventHandler
+    public void onSound(PlayerInteractEvent e) {
+        Player p = e.getPlayer();
+        if (!ItemPower.enabled(ID) || !Powers.isRightClick(e.getAction())) return;
+        ItemStack horn = e.getItem();
+        if (horn == null || horn.getType() != Material.GOAT_HORN) return;
+        // Custom horns (the Horn of Gondor) have their own power.
+        if (CustomItems.isCustom(horn)) return;
+        MusicInstrument instrument = horn.getData(DataComponentTypes.INSTRUMENT);
+        if (instrument == null) return;
+        String tune = tuneOf(instrument);
+        // A tune from a datapack or a future version: leave it to vanilla.
+        if (tune == null) return;
+        if (!cooldown.tryUse(p, COOLDOWN_MS)) return;
+        String song = play(p, tune);
+        if (song != null) Notices.actionBar(p, Component.text("♪ " + song, NamedTextColor.GOLD));
     }
 
     /// The vanilla tune's name, e.g. "ponder_goat_horn", or null for any other instrument. Compares with the

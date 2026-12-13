@@ -34,7 +34,7 @@ python3 tools/playtest/tests/items.py
 | `smithing.py` | Every smithing upgrade at a real table, rune inscription, the grindstone under Purpur's `remove-attributes` |
 | `armor.py` | Armor piece and full-set effects (about 20 minutes) |
 | `weapons.py` | Weapon bonuses, barding, Cleave |
-| `powers.py` | Ancestry and class powers, food |
+| `powers.py` | Ancestry and class powers, goat-horn songs, food (about 12 minutes) |
 | `heritage.py` | Heritage commands, and powers checked by attribute, damage, food and effect |
 | `artifacts.py` | Artifacts used by right-click, the Arkenstone pickaxe |
 | `rings.py` | Rings of Power, betrayal, the Morgul wound |
@@ -42,7 +42,7 @@ python3 tools/playtest/tests/items.py
 | `lore.py` | The 1.1 additions: new adornments, runes, provisions and relics, and the new loot places (about 20 minutes) |
 | `enchants.py` | Loremaster enchantments given by component (damage, attributes, effects) and the Staff of Gandalf |
 | `fisher.py` | The 1.2 additions: Teleri underwater, the Great Eagle's lift and Sky-lance, the Fisherman, the new items and the Rune of Anor (about 10 minutes) |
-| `apothecary.py` | The Apothecary's Sparing Hand, Bountiful Harvest, the Bridle of Asfaloth and the Map of Moon-letters (about 5 minutes) |
+| `apothecary.py` | The Apothecary's Sparing Hand and Moon-brewed, Bountiful Harvest, the Bridle of Asfaloth and the Map of Moon-letters (about 5 minutes) |
 | `moon.py` | The Fisherman's full-moon books, and the anvil keeping levels above the maximum (about 10 minutes) |
 | `circlets.py` | The 1.5 additions: circlets and tokens, the new necklaces, backs and belts, the ring changes, buffs that stack, and the Fisherman's bait and warm seas (about 15 minutes) |
 

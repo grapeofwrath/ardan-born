@@ -1,4 +1,4 @@
-package dev.grapeofwrath.ardanborn.heritage.powers.healer;
+package dev.grapeofwrath.ardanborn.heritage.powers.cleric;
 
 import dev.grapeofwrath.ardanborn.afflictions.MorgulWound;
 import dev.grapeofwrath.ardanborn.heritage.BasePower;
@@ -32,7 +32,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/// Healer: "the hands of the king are the hands of a healer". The hands do the work; [HealingHerbs] are what
+/// Cleric: "the hands of the king are the hands of a healer". The hands do the work; [HealingHerbs] are what
 /// they work with, and one is spent on each healing.
 public final class HandsOfTheHealer extends BasePower {
     public static final String ID = "hands_of_the_healer";
@@ -49,7 +49,7 @@ public final class HandsOfTheHealer extends BasePower {
     }
 
     /// Whether this player clicked another player with herbs this tick or the last: the client reports such a
-    /// click as a use of the item too, which mustn't also heal the Healer.
+    /// click as a use of the item too, which mustn't also heal the Cleric.
     public static boolean justTouched(Player p) {
         Integer tick = touched.get(p.getUniqueId());
         return tick != null && Bukkit.getCurrentTick() - tick <= 1;

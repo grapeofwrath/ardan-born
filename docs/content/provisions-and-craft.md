@@ -29,7 +29,7 @@ Farmers and butchers come to sell it, at 1 emerald each, when they reach the ran
 
 *A craft of the Rangers of the North.*
 
-Right-click with it to heal 4 hearts over 4 seconds; then it may not be used again for 10 seconds. A [Morgul wound](morgul-wound.md) it cannot cure, but it holds the wound back as a Healer's [hands](powers.md#hands-of-the-healer) do; and as with the Healer, a wound may be held back only once every 10 minutes, by salve or by hand.
+Right-click with it to heal 4 hearts over 4 seconds; then it may not be used again for 10 seconds. A [Morgul wound](morgul-wound.md) it cannot cure, but it holds the wound back as a Cleric's [hands](powers.md#hands-of-the-healer) do; and as with the Cleric, a wound may be held back only once every 10 minutes, by salve or by hand.
 
 {{< recipe grid="kelp honey_bottle sweet_berries@Sweet_Berries_or_Glow_Berries" result="rangers_salve@Ranger's_Salve" count="2" shapeless="true" >}}
 
@@ -37,7 +37,7 @@ Right-click with it to heal 4 hearts over 4 seconds; then it may not be used aga
 
 *Gathered with care, and kept against need.*
 
-Right-click with them, and you are healed 1 heart, and one herb is spent. In the hands of a [Healer](classes.md#healer) they are more: they are what the [Hands of the Healer](powers.md#hands-of-the-healer) work with, and one is spent on each healing. They stack to 64.
+Right-click with them, and you are healed 1 heart, and one herb is spent. In the hands of a [Cleric](classes.md#cleric) they are more: they are what the [Hands of the Healer](powers.md#hands-of-the-healer) work with, and one is spent on each healing. They stack to 64.
 
 {{< recipe grid="- poppy@Any_Small_Flower - | poppy@Any_Small_Flower fern poppy@Any_Small_Flower | - bone_meal -" result="healing_herbs@Healing_Herbs" count="4" >}}
 

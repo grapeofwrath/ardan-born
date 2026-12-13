@@ -1,4 +1,4 @@
-# The Apothecary and the Herbalist's new power, the Bridle of Asfaloth and the Map of Moon-letters. About 5 minutes.
+# The Apothecary and the Cleric's Bountiful Harvest, the Bridle of Asfaloth and the Map of Moon-letters. About 5 minutes.
 from playtest import *
 
 setup()
@@ -44,6 +44,39 @@ set_class("warrior")
 ok(brews(10) == 0, "anyone else uses it up")
 r(f"setblock {STAND} air")
 
+# ------------------------------------------------------------------ Moon-brewed
+sect("Moon-brewed")
+
+
+def moon_brew():
+    """Brews awkward potions with blaze powder in a stand whose brewer is the tester; the first potion's contents."""
+    r(f"setblock {STAND} air", f"setblock {STAND} brewing_stand")
+    r(f'data merge block {STAND} {{PublicBukkitValues:{{"ardanborn:brewer":"{uuid}"}}}}')
+    awkward = ",".join(f'{{Slot:{s}b,id:"minecraft:potion",count:1,components:{{"minecraft:potion_contents":'
+                       f'{{potion:"minecraft:awkward"}}}}}}' for s in range(3))
+    r(f'data merge block {STAND} {{Fuel:20b,Items:[{awkward},{{Slot:3b,id:"minecraft:blaze_powder",count:1}}]}}')
+    nap(.15)
+    r(f"data merge block {STAND} {{BrewTime:1s}}")
+    nap(.3)
+    return r(f'data get block {STAND} Items[{{Slot:0b}}].components."minecraft:potion_contents"')
+
+
+set_class("apothecary")
+r("gamerule advance_time false", "time set 18000")  # day 0: a full moon
+c = moon_brew()
+amp = num(r(f'data get block {STAND} Items[{{Slot:0b}}].components."minecraft:potion_contents".custom_effects[0].amplifier'),
+          r"data: (\d+)", int)
+ok(amp == 2, "Strength III under the full moon and open sky", amp)
+ok('custom_name: "strength"' in c, "and it keeps its name", c[:80])
+r("time set 42000")  # day 1: waning gibbous
+ok("custom_effects" not in moon_brew(), "not under another moon")
+r("time set 18000", "setblock 3 -57 3 stone")
+ok("custom_effects" not in moon_brew(), "not under a roof")
+r("setblock 3 -57 3 air")
+set_class("warrior")
+ok("custom_effects" not in moon_brew(), "not for anyone else")
+r(f"setblock {STAND} air", "time set noon", "gamerule advance_time true")
+
 # ------------------------------------------------------------------ Bountiful Harvest
 sect("Bountiful Harvest")
 
@@ -65,10 +98,10 @@ def harvest(n):
     return count("wheat"), broken
 
 
-set_class("herbalist")
+set_class("cleric")
 n = 30
 got, n = harvest(n)
-ok(n >= 20 and abs(got - 1.5 * n) <= 3.5 * math.sqrt(n * .25), "Herbalist: ripe wheat gives 1.5 each", f"{got} from {n}")
+ok(n >= 20 and abs(got - 1.5 * n) <= 3.5 * math.sqrt(n * .25), "Cleric: ripe wheat gives 1.5 each", f"{got} from {n}")
 set_class("warrior")
 got, n = harvest(10)
 ok(n > 0 and got == n, "anyone else: 1 each", f"{got} from {n}")

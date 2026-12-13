@@ -36,7 +36,7 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 /// The Morgul wound: a cold blade's wound from the servants of the Shadow, which worsens in stages until
-/// athelas or miruvor treats it. A Healer can hold it back for a time.
+/// athelas or miruvor treats it. A Cleric can hold it back for a time.
 ///
 /// Only undead can wound. With LevelledMobs installed, the mob's level (which LevelledMobs keeps in the
 /// mob's persistent data as `levelledmobs:level`) must reach `min-level`; there's no code dependency on
@@ -116,8 +116,8 @@ public final class MorgulWound implements Listener {
         return true;
     }
 
-    /// A Healer's Hands of the Healer: the wound's timer starts over, but the wound stays. Each wounded player can be held
-    /// back once every [#HOLD_COOLDOWN_MS], whoever the Healer is. Returns false if it's too soon (or there's
+    /// A Cleric's Hands of the Healer: the wound's timer starts over, but the wound stays. Each wounded player can be held
+    /// back once every [#HOLD_COOLDOWN_MS], whoever the Cleric is. Returns false if it's too soon (or there's
     /// no wound).
     public static boolean holdBack(Player player) {
         if (!isWounded(player)) return false;

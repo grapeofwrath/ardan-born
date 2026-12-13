@@ -239,6 +239,6 @@ ok(c["cod"] + c["salmon"] == 0, "Anor: no raw cod or salmon",
 ok(c["cooked_cod"] + c["cooked_salmon"] > 0, "Anor: cooked fish caught")
 print(f"  bait used: {bait}")
 r("fill -8 -63 4 8 -62 20 dirt", "fill -8 -61 4 8 -61 20 grass_block", f"clear {P}")
-set_class("herbalist")
+set_class("cleric")
 heritage("human")
 summary()

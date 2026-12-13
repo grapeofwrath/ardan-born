@@ -67,6 +67,7 @@ public final class EnchantRegistration {
     private static RegistryKeySet<ItemType> items(RegistryComposeEvent<?, ?> event, CustomEnchant.Fits fits) {
         return event.getOrCreateTag(switch (fits) {
             case MELEE -> ItemTypeTagKeys.ENCHANTABLE_WEAPON;
+            case SWORDS -> ItemTypeTagKeys.SWORDS;
             case RANGED -> RANGED;
             case BOW -> ItemTypeTagKeys.ENCHANTABLE_BOW;
             case TRIDENT -> ItemTypeTagKeys.ENCHANTABLE_TRIDENT;
@@ -83,7 +84,7 @@ public final class EnchantRegistration {
 
     private static EquipmentSlotGroup slots(CustomEnchant.Fits fits) {
         return switch (fits) {
-            case MELEE, TRIDENT, MINING, DIGGING, AXES -> EquipmentSlotGroup.MAINHAND;
+            case MELEE, SWORDS, TRIDENT, MINING, DIGGING, AXES -> EquipmentSlotGroup.MAINHAND;
             case RANGED, BOW -> EquipmentSlotGroup.HAND;
             case HEAD -> EquipmentSlotGroup.HEAD;
             case CHEST -> EquipmentSlotGroup.CHEST;

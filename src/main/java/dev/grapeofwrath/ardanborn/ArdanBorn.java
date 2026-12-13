@@ -71,6 +71,7 @@ public final class ArdanBorn extends JavaPlugin {
         Rings.registerAll(this);
         Summons.register(this);
         LoreItems.registerAll(this);
+        dev.grapeofwrath.ardanborn.items.GoatHornSongs.register(this);
         MoonClock.register(this);
         Adornments.register(this);
         ItemPower.warnUnknown(itemIds(), getLogger());
@@ -94,6 +95,7 @@ public final class ArdanBorn extends JavaPlugin {
         ids.addAll(ToolUpgrades.ids());
         ids.addAll(Adornments.ids());
         ids.addAll(LoreItems.ids());
+        ids.add(dev.grapeofwrath.ardanborn.items.GoatHornSongs.ID);
         ids.addAll(dev.grapeofwrath.ardanborn.enchantments.CustomEnchant.ids());
         return ids;
     }

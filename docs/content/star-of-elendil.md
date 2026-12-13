@@ -41,6 +41,6 @@ The horn is made from a [goat horn](race-items.md#armorweaponstools) of any tune
 
 - The golems that rally attack the monster nearest to you within 16 blocks, or if there is none they walk to your side.
 - The horn sounds its own tune, even on cooldown, and your action bar shows the time that is left.
-- [Songs of Power](powers.md#songs-of-power) are not played from it.
+- [Songs of Power](songs-of-power.md) are not played from it.
 
 `custom_model_data`: `star_of_elendil`, `horn_of_gondor`, `citadel`, `anduril`

@@ -30,7 +30,7 @@ Take the ring in your off-hand and right-click to put it on, and right-click aga
 | **Vilya**, the Ring of Air | You have Speed I and Jump Boost I; every 5 seconds you and all players within 8 blocks are healed of 1 heart of harm; and a firework that drives your elytra flies twice as long. | 0.1 |
 | **The One Ring** | You have Strength II, Resistance I, Regeneration I and Night Vision, and you are invisible; monsters more than 6 blocks away do not perceive you, though you wear armor; you are Deathless, at the lesser price of 10 Shadow; and every 10 seconds one monster within 12 blocks of you is turned upon the monster nearest it, and lets players be for 10 seconds. | 0.75 |
 
-Ores taken with Silk Touch are not multiplied. Invisibility is given by the One Ring alone; other things that hide you, as the Burglar's craft or an [Elven Cloak](adornments.md#the-adornments), only shorten the distance at which monsters perceive you, and the rings' own distance is not shortened by them. Deathless is of no avail against the void or `/kill`. And though monsters may not perceive you, one that you have struck can still strike back.
+Ores taken with Silk Touch are not multiplied. Invisibility is given by the One Ring alone; other things that hide you, as the Ranger's craft or an [Elven Cloak](adornments.md#the-adornments), only shorten the distance at which monsters perceive you, and the rings' own distance is not shortened by them. Deathless is of no avail against the void or `/kill`. And though monsters may not perceive you, one that you have struck can still strike back.
 
 ### Buffs that stack
 

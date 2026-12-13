@@ -6,11 +6,6 @@ the effect on the Powers page. Leave a power out if the effect says it all. Keep
 
 Each section starts with `## <power key>`; everything until the next `## ` is copied as Markdown.
 
-## backstab
-- "Behind" means facing the same way as the target, within about 60°.
-- A mob chasing someone else counts as not targeting you.
-- Critical-hit particles show when it lands.
-
 ## bane_of_mirkwood
 - The two bonuses stack: ×1.8 against a spider in woodland.
 
@@ -80,18 +75,15 @@ Each section starts with `## <power key>`; everything until the next `## ` is co
 
 ## hands_of_the_healer
 - The herbs must be in your main hand. The two cooldowns are separate and show on your action bar. A herb is used only when a heal happens, not while a cooldown is running.
-- Holding back a Morgul wound restarts its timer; it doesn't cure it. Once every 10 minutes per wounded player, by any Healer.
+- Holding back a Morgul wound restarts its timer; it doesn't cure it. Once every 10 minutes per wounded player, by any Cleric.
 - Sneak and right-click works at anything, and doesn't cure Poison or Wither.
 - [Healer of Imladris](#healer-of-imladris) raises the heal to 4.5 hearts for a Peredhil.
 - Healing a Great Eagle doesn't climb onto its back.
 - Unsneaked right-click at the air or a block heals you 1 heart, as it does for anyone.
 
 ## healer_of_imladris
-- Any source: beacons, [Star of Eärendil](#star-of-eärendil), [Hands of the Healer](#hands-of-the-healer), [Healing Presence](#healing-presence).
+- Any source: beacons, [Star of Eärendil](#star-of-eärendil), [Hands of the Healer](#hands-of-the-healer).
 - Not natural regeneration from hunger.
-
-## healing_presence
-- [Healer of Imladris](#healer-of-imladris) raises it to 1.5 hearts for a Peredhil.
 
 ## hunt_prey
 - A hit on another mob moves the mark.
@@ -163,33 +155,13 @@ Never drawn: Silk Touch, Mending, Infinity, Flame, Multishot, Channeling. Only t
 - Right-click charges the spear as normal, and costs no hunger.
 - A push can't bring you past 2 blocks per tick.
 
-## songs_of_power
-- "Allies" below means you and every player within 24 blocks.
-- Range is measured from you. Custom horns such as the Horn of Gondor don't play songs.
-
-**Common songs** (horns from goats ramming trees and stone)
-
-| Horn | Song | Effect |
-|---|---|---|
-| Ponder | Song of Rest | Allies: Regeneration I for 12s |
-| Sing | Song of Valor | Allies: Speed I for 20s and Regeneration I for 8s |
-| Seek | Song of Seeking | Monsters within 32 blocks glow for 10s |
-| Feel | The Walking Song | Allies: +3 hunger and Speed I for 30s |
-
-**Greater songs** (horns from screaming goats)
-
-| Horn | Song | Effect |
-|---|---|---|
-| Admire | Song of Courage | Allies: Strength I for 15s and Resistance I for 8s |
-| Call | Gathering Call | Allies: Speed II and Jump Boost I for 15s |
-| Yearn | Song of Hope | Allies: Poison, Wither, Weakness, Slowness, Mining Fatigue, Hunger, Blindness and Darkness are cleared, then Regeneration I for 5s |
-| Dream | Lullaby of Lúthien | Monsters within 10 blocks: Slowness IV for 5s, and they forget who they were chasing |
-
 ## tough_as_old_tree_roots
 - Slowness from other ArdanBorn powers isn't shortened.
 
 ## unseen
+- Speed I lasts while you sneak, and a moment after.
 - A mob you hit can fight back, and one already chasing you may keep chasing.
+- The cloak alone hides you beyond 8 blocks; with this power, beyond 6.
 
 ## woodland_stride
 - Woodland: any biome with *forest*, *taiga*, *jungle*, *grove* or *woods* in its name.
@@ -223,3 +195,22 @@ Never drawn: Silk Touch, Mending, Infinity, Flame, Multishot, Channeling. Only t
 ## bane_of_the_dunlendings
 - Illagers: pillagers, vindicators, evokers and illusioners. Not ravagers, vexes or witches.
 - Not part of the 60% cap; multiplies with it.
+
+## moon_brewed
+- The stand is yours as for [Sparing Hand](#sparing-hand): you last loaded it by hand, and you are online when the brew finishes.
+- Full moon: the first night of the 8-night cycle, from time 13000 to 23000. The moon clock and the Beornings' nightfall message tell the phase.
+- Open sky: no block above the stand.
+- Strongest means within the potion's own kind: Strength becomes III, Swiftness III, Healing III, Slowness V. Resistance stops at IV, as the strong Turtle Master gives. A potion of one level (Fire Resistance, Night Vision, Invisibility, Water Breathing, Slow Falling) lasts twice as long.
+- It works on splash and lingering potions too. The potion keeps its name and is marked *Moon-brewed*.
+- [Potion Master](#potion-master) raises it one level more when you drink or throw it.
+
+## wild_allies
+- Only melee hits on hostile mobs. Never players, and never tamed animals, yours or another's.
+- Beasts already near keep at the foe for 20 seconds, or until it falls, then return to their own ways.
+- The beast called: a fox in taiga, a polar bear in snowy and frozen biomes, an ocelot in jungles, and a wolf anywhere else. It comes about 3 blocks away.
+- It is called only when no wild wolf, fox or polar bear is near. It drops nothing and isn't saved with the world.
+- The 2-minute cooldown starts when it comes.
+
+## unyielding
+- Only melee blows, not arrows or blasts. The damage returned is thorns damage from you, so melee bonuses don't add to it.
+- Axes can't disable your shield, whether a player's or a vindicator's.

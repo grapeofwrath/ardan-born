@@ -11,7 +11,7 @@ Each effect grows with the level by a fixed amount, up to the cap in the table. 
 
 ## Melee weapons
 
-On swords, axes, maces and spears.
+On swords, axes, maces and spears; Waylay on swords alone.
 
 | Enchantment | Max | Each level | Cap |
 |---|---|---|---|
@@ -20,6 +20,7 @@ On swords, axes, maces and spears.
 | Giant-slayer | V | 5% more damage to a foe with more maximum health than you | 75% more |
 | Tripping | III | 8% chance that the foe is stopped where it stands for 1 second, unable to walk or jump | 50% |
 | Plunder | III | 25% more experience from what you slay | 200% more |
+| Waylay | V | Your hits from behind deal 7% more, and 14% more to a foe that isn't targeting you | 50% more, or 100% more to a foe unaware |
 
 ## Bows and crossbows
 
@@ -78,6 +79,7 @@ On pickaxes, axes, shovels and hoes, save where told.
 - Cinderwalk cannot be on the same boots as Frost Walker. Its crust cracks back into lava 10 seconds after no one stands near it, and breaking it gives nothing but the lava again; pistons cannot move it.
 - Reflex catches the arrows of any creature, but a player's arrow only if it could have been picked up.
 - Unnoticed hides you only from creatures that would seek you out. A creature you strike still turns on you.
+- For Waylay, "from behind" means facing the same way as the foe, within about 60°; a mob that is chasing someone else counts as not targeting you.
 - Ready Hand also takes the charcoal Collier gives.
 - The creatures of the sea, for Pearl-diver, are guardians, elder guardians, drowned, squid, glow squid, cod, salmon, pufferfish and tropical fish.
 - Tidegate cannot be on the same trident as Riptide, for a Riptide trident cannot be thrown.

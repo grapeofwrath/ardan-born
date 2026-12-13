@@ -15,10 +15,12 @@ public final class Cleave extends BasePower {
     /// The mob being cleaved right now and the damage it is to take, or null.
     private static @Nullable LivingEntity cleaved;
     private static double splash;
+    /// How many mobs beside the target the stroke reaches.
+    private static final int TARGETS = 2;
 
     public Cleave() {
         super("cleave", "Cleave",
-                "The stroke of your sword or axe does not end with one foe: a hostile mob beside your target takes half the damage.");
+                "The stroke of your sword or axe does not end with one foe: two hostile mobs beside your target take half the damage.");
     }
 
     @Override
@@ -28,8 +30,11 @@ public final class Cleave extends BasePower {
                     if (!(e.getEntity() instanceof LivingEntity victim)) return;
                     String weapon = p.getInventory().getItemInMainHand().getType().name();
                     if (!weapon.endsWith("_SWORD") && !weapon.endsWith("_AXE")) return;
+                    int left = TARGETS;
                     for (Entity near : victim.getNearbyEntities(2.5, 1.5, 2.5)) {
+                        if (left == 0) break;
                         if (near instanceof Monster other && other != victim) {
+                            left--;
                             cleaved = other;
                             splash = e.getFinalDamage() * 0.5;
                             try {
@@ -37,7 +42,6 @@ public final class Cleave extends BasePower {
                             } finally {
                                 cleaved = null;
                             }
-                            break;
                         }
                     }
                 });

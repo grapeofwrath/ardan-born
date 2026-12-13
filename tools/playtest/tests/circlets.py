@@ -325,8 +325,8 @@ pts = 1395  # the points of 30 levels
 r(f"kill {P}")
 nap(.3)
 r("kill @e[type=experience_orb]")  # vanilla's own death orbs, apart from what is kept
-nap(1.2)
-xdo("key Return")  # respawn
+nap(2)  # the death screen's buttons wake after a second
+xdo("mousemove 427 284 click 1")  # Respawn
 nap(.5)
 r(f"execute as {P} run tp @s 0.5 -60 0.5")
 nap(3)
@@ -358,11 +358,12 @@ here()
 sneak(True)
 ok(not stalked(12), "Cloak: unseen at 12 blocks while sneaking")
 ok(stalked(6), "Cloak: seen at 6 blocks")
-set_class("burglar")
+set_class("ranger")
 sneak(False)
 sneak(True)
-ok(stalked(5) is False, "Cloak + Burglar: unseen at 5 blocks")
-set_class("herbalist")
+ok(stalked(8) is False, "Cloak + Ranger: unseen at 8 blocks")
+ok(stalked(4), "Cloak + Ranger: seen at 4 blocks")
+set_class("cleric")
 sneak(False)
 
 # ------------------------------------------------------------------ the Fisherman
@@ -416,5 +417,5 @@ if fish:
     prop(c["tropical_fish"] / fish, 0.85 * 0.25 + 0.02 * 0.75, fish, "warm ocean: about 23% tropical fish")
 pool("plains")
 r("fill -8 -63 4 8 -62 20 dirt", "fill -8 -61 4 8 -61 20 grass_block", f"clear {P}")
-set_class("herbalist")
+set_class("cleric")
 summary()
