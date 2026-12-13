@@ -34,6 +34,13 @@ narrator:0
 fullscreen:false
 P
 fi
+# Keep the instance on the base instance's Minecraft version, so an older one follows an update.
+cp "$PRISM/$BASE/mmc-pack.json" "$PRISM/$INSTANCE/"
+# The hidden display has no GPU, only software Vulkan (llvmpipe), which the client skips from 26.4 unless told
+# otherwise. The keys must sit under [General]; Prism ignores them in its other sections.
+CFG=$PRISM/$INSTANCE/instance.cfg
+sed -i '/^OverrideJavaArgs=/d; /^JvmArgs=/d' "$CFG"
+sed -i '/^\[General\]$/a OverrideJavaArgs=true\nJvmArgs=-Drenderpearl.vulkan.allowcpudevice=true' "$CFG"
 if ! { [ -f "$STATE/xvfb.pid" ] && kill -0 "$(cat "$STATE/xvfb.pid")" 2>/dev/null; }; then
   setsid Xvfb $DISPLAY -screen 0 854x480x24 -nolisten tcp > "$STATE/xvfb.out" 2>&1 < /dev/null &
   echo $! > "$STATE/xvfb.pid"
