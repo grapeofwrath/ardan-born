@@ -32,12 +32,12 @@ Hadhafang is made from a [sword](race-items.md#armorweaponstools) of diamond or 
 
 ## Bridle of Asfaloth
 
-Swift was Asfaloth, the white horse of Glorfindel, and the waters of Bruinen did not stay him. The bridle is made from a [saddle](race-items.md#armorweaponstools), and the horse that wears it runs and leaps the better.
+Swift was Asfaloth, the white horse of Glorfindel, and the waters of Bruinen did not stay him. The bridle is made from a [saddle](race-items.md#armorweaponstools), and the horse that wears it bears its rider through deep water.
 
 | Who | Effect |
 |---|---|
-| Anyone | A horse wearing it has 15% more speed and 20% more jump strength. |
-| Peredhil | In deep water the horse swims up and does not throw you. You may still get down by sneaking. |
+| Anyone | In deep water the horse swims up and does not throw you. You may still get down by sneaking. |
+| Peredhil | While you ride it, the horse has 15% more speed and 20% more jump strength. |
 
 The cordial Miruvor was once made from the Evenstar; now only an [Apothecary](classes.md#apothecary) knows its making, and it is found among the [Provisions and Craft](provisions-and-craft.md#miruvor). Draughts made in the old way keep their virtue.
 
