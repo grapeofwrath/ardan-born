@@ -326,7 +326,7 @@ r(f"kill {P}")
 nap(.3)
 r("kill @e[type=experience_orb]")  # vanilla's own death orbs, apart from what is kept
 nap(1.2)
-xdo("key Return")  # respawn
+respawn()
 nap(.5)
 r(f"execute as {P} run tp @s 0.5 -60 0.5")
 nap(3)

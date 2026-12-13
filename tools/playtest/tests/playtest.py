@@ -400,7 +400,19 @@ def smith(*give):
     nap(0.4)
 
 
+def respawn():
+    """Clicks Respawn on the death screen if the tester is dead, so one death does not stop every later script."""
+    for _ in range(3):
+        h = hp(P)
+        if h is not None and h > 0:
+            return
+        print("the player is dead: respawning")
+        xdo("mousemove 425 283 click 1")
+        nap(3)
+
+
 def setup():
+    respawn()
     # A heritage first, so the screen that opens on a first join is closed (or never opens) before testing.
     r(f"heritage set {P} ancestry dunedain", f"heritage set {P} class herbalist")
     nap(0.5)
@@ -416,4 +428,4 @@ def setup():
     xdo("key 1")
     h = hp(P)
     if h is None or h <= 0:
-        sys.exit("the player is dead: respawn first")
+        sys.exit("the player is still dead after three clicks on Respawn: check the client with shot")

@@ -49,6 +49,7 @@ python3 tools/playtest/tests/items.py
 - Each script starts with `from playtest import *` (`tests/playtest.py`: RCON, the client and the checks). Two helpers differ in name from the commands they run, since `in` and `class` are Python keywords: `xdo` sends xdotool actions and `set_class` sets the class.
 - Run one at a time, and leave the client alone meanwhile: they move its mouse. Each ends with the counts and a list of failures.
 - They erase the tester's inventory and kill nearby mobs, and raise the tester's health to 400 so that hits can be measured.
+- A tester left dead by an earlier script is respawned at the start (`respawn` in `playtest.py` clicks the death screen's Respawn button).
 - `/damage ... by` raises the same events as a real hit, but some damage types then have the cause `CUSTOM`. Where the cause matters, use the real thing (TNT, magma, a thrown potion).
 - Chance effects are checked within 3.5 standard deviations, so a rare failure can be luck. Run it again.
 - Edited heritage files in `run-test/plugins/ArdanBorn/heritages/` are never overwritten: delete the file to test the changed one from the jar.
