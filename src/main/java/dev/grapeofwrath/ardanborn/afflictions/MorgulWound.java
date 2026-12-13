@@ -112,7 +112,7 @@ public final class MorgulWound implements Listener {
         setStage(player, 0);
         player.removePotionEffect(PotionEffectType.WITHER);
         player.removePotionEffect(PotionEffectType.DARKNESS);
-        Notices.actionBar(player, Component.text("The cold is gone out of you.", NamedTextColor.AQUA));
+        Notices.actionBar(player, Component.text("The darkness is gone out from you.", NamedTextColor.AQUA));
         return true;
     }
 
@@ -126,7 +126,7 @@ public final class MorgulWound implements Listener {
         if (pdc.getOrDefault(HELD_UNTIL, PersistentDataType.LONG, 0L) > now) return false;
         pdc.set(HELD_UNTIL, PersistentDataType.LONG, now + HOLD_COOLDOWN_MS);
         pdc.set(LEFT, PersistentDataType.LONG, stageMs);
-        Notices.actionBar(player, Component.text("The cold is stayed by a healer's hands.", NamedTextColor.AQUA));
+        Notices.actionBar(player, Component.text("The darkness is stayed by a healer's hands.", NamedTextColor.AQUA));
         return true;
     }
 
@@ -233,7 +233,7 @@ public final class MorgulWound implements Listener {
     public void onRespawn(PlayerRespawnEvent event) {
         if (!isWounded(event.getPlayer())) return;
         if (woundedByTheEye.remove(event.getPlayer().getUniqueId())) {
-            Notices.actionBar(event.getPlayer(), Component.text("Darkness has wounded you.", NamedTextColor.DARK_AQUA)
+            Notices.actionBar(event.getPlayer(), Component.text("A dark power has wounded you.", NamedTextColor.DARK_AQUA)
                     .decoration(TextDecoration.ITALIC, true));
             return;
         }

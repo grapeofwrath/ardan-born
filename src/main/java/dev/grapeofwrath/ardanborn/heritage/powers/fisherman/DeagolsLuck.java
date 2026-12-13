@@ -207,7 +207,7 @@ public final class DeagolsLuck extends BasePower {
         int left = BOOKS_PER_FULL_MOON - caught;
         Notices.actionBar(p, Component.text(left > 0
                 ? "The moon is upon the water. " + left + " more tonight."
-                : "The moon has no more to give the water this night.", NamedTextColor.AQUA));
+                : "The moon has no more blessings this night.", NamedTextColor.AQUA));
         hook.getWorld().strikeLightningEffect(hook.getLocation());
     }
 

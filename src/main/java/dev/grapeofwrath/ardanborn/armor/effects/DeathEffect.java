@@ -32,7 +32,7 @@ public final class DeathEffect extends PieceEffect implements Listener {
 
     @Override
     protected List<String> lines() {
-        return List.of("Each foe slain from the saddle", "makes your blows the heavier", "Rohirrim: heavier still");
+        return List.of("Each foe slain from the saddle", "makes your blows mightier", "Rohirrim: mightier still");
     }
 
     private double bonus(Player player) {

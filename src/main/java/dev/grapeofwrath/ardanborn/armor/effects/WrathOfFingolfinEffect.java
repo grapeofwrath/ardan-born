@@ -54,7 +54,7 @@ public final class WrathOfFingolfinEffect extends PieceEffect implements Listene
         if (!Powers.UNDEAD.contains(type) && !Powers.NETHER.contains(type)) return;
         int count = kills.merge(player.getUniqueId(), 1, Integer::sum);
         if (count == needed(player)) {
-            Notices.actionBar(player, Component.text("The wrath of Fingolfin is come upon you", NamedTextColor.GOLD));
+            Notices.actionBar(player, Component.text("The wrath of Fingolfin is with you", NamedTextColor.GOLD));
         }
     }
 

@@ -75,7 +75,7 @@ public final class ArkenstoneSet implements ArmorSet {
         item.setData(DataComponentTypes.RARITY, ItemRarity.EPIC);
         item.setData(DataComponentTypes.CUSTOM_MODEL_DATA, CustomModelData.customModelData().addString(ID).build());
         item.setData(DataComponentTypes.LORE, ItemLore.lore()
-                .addLine(Component.text("It lay long in the roots of the Mountain.", NamedTextColor.GRAY)
+                .addLine(Component.text("Long it lay in the roots of the Mountain.", NamedTextColor.GRAY)
                         .decoration(TextDecoration.ITALIC, true))
                 .addLine(Component.empty())
                 .addLine(Component.text("Wed it at a Smithing Table to diamond or", NamedTextColor.BLUE)

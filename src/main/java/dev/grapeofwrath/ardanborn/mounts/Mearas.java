@@ -286,7 +286,7 @@ public final class Mearas implements Listener {
         horse.getPersistentDataContainer().set(FED, PersistentDataType.BOOLEAN, true);
         horse.getWorld().playSound(horse.getLocation(), Sound.ENTITY_HORSE_EAT, 1f, 1f);
         horse.getWorld().spawnParticle(Particle.HEART, horse.getLocation().add(0, 1.8, 0), 4, 0.4, 0.2, 0.4, 0);
-        Notices.actionBar(player, Component.text("Shadowfax has taken the golden apple, and will suffer a master now.", NamedTextColor.GOLD));
+        Notices.actionBar(player, Component.text("Shadowfax has taken the golden apple, and will grant a master now.", NamedTextColor.GOLD));
     }
 
     /// One of the Rohirrim tames a Meara the moment they mount it.

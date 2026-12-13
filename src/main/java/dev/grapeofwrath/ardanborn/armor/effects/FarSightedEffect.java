@@ -20,7 +20,7 @@ public final class FarSightedEffect extends PieceEffect implements Listener {
 
     @Override
     protected List<String> lines() {
-        return List.of("Arrows from afar strike the harder", "Silvan Elves: harder still");
+        return List.of("Arrows from afar strike harder", "Silvan Elves: harder still");
     }
 
     @EventHandler(ignoreCancelled = true)

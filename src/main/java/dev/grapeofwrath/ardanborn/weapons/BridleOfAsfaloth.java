@@ -57,7 +57,7 @@ public final class BridleOfAsfaloth extends RaceItem implements Listener {
 
     @Override
     protected List<String> ownLines() {
-        return List.of("Peredhil: the horse runs and leaps the better");
+        return List.of("Peredhil: the horse runs and leaps better");
     }
 
     public void start(Plugin plugin) {

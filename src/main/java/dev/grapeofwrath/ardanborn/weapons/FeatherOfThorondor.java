@@ -38,7 +38,7 @@ public final class FeatherOfThorondor {
                 .addLine(Component.text("It fell from a height no arrow reaches.", NamedTextColor.GRAY)
                         .decoration(TextDecoration.ITALIC, true))
                 .addLine(Component.empty())
-                .addLine(plain("Wed it at a Smithing Table to diamond or"))
+                .addLine(plain("Join it at a Smithing Table to diamond or"))
                 .addLine(plain("netherite armor, to a spear or a breeze rod."))
                 .build());
         CustomItems.tag(item, ID);

@@ -16,7 +16,7 @@ public final class LongReach extends BasePower {
 
     public LongReach() {
         super("long_reach", "Long Reach",
-                "Tall were the Men of Westernesse, and long of arm. You reach 1.5 blocks further, to blocks and to creatures alike.");
+                "Tall were the Men of Westernesse. You reach 1.5 blocks further, to blocks and to creatures alike.");
     }
 
     @Override

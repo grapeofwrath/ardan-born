@@ -32,7 +32,7 @@ public enum RingType {
     ONE("The One Ring", TextColor.color(0xF5C542), Material.GOLD_NUGGET, 0.75, true,
             "It answers to one master, and not to you.",
             List.of("Strength II, Resistance I, Regeneration I", "and Night Vision are yours; you are unseen,",
-                    "and monsters beyond 6 blocks see you not;", "you are Deathless (+40 Shadow); and at",
+                    "and monsters beyond 6 blocks see you not;", "you are Deathless (+10 Shadow); and at",
                     "times a monster near you turns on its kin"));
 
     private final String displayName;

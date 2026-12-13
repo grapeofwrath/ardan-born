@@ -51,8 +51,8 @@ public final class SnowtreadEffect implements SetEffect, Listener {
     @Override
     public List<Component> describe(ArmorTier tier) {
         return List.of(
-                Component.text("You walk upon powder snow, nor ever freeze"),
-                Component.text("Dwarves: in the deep you fall the softer"));
+                Component.text("You walk upon powder snow, and never freeze"),
+                Component.text("Dwarves: in the deep you fall softer"));
     }
 
     @Override

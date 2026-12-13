@@ -21,7 +21,7 @@ public final class Hadhafang extends RaceItem implements Listener {
 
     @Override
     protected List<String> lines() {
-        return List.of("Each slaying heals you");
+        return List.of("Each kill heals you");
     }
 
     @Override

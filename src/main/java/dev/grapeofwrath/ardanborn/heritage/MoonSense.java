@@ -56,18 +56,18 @@ public final class MoonSense {
         int books = fisherman ? DeagolsLuck.booksLeftTonight(p) : -1;
         // A single gift, already spent, with no bear to speak first.
         if (!beorning && smith != fisherman && (works == 0 || books == 0)) {
-            return smith ? "The moon is full, but it has no more to give your work this night."
-                    : "The moon is full, but the water has no more to give this night.";
+            return smith ? "The moon is full, but it blesses no more this night."
+                    : "The moon is full, but the water blesses no more this night.";
         }
         List<String> lines = new ArrayList<>();
         lines.add(beorning ? "The moon is full, and the bear awakes." : "The moon is full.");
         if (smith) lines.add(switch (works) {
-            case 0 -> "The moon has no more to give your work this night.";
-            case 1 -> "One work of moonlight remains to you tonight.";
+            case 0 -> "The moon has no more blessings this night.";
+            case 1 -> "One blessing of moonlight remains to you tonight.";
             default -> (works == 2 ? "Two" : String.valueOf(works)) + " works of moonlight remain to you tonight.";
         });
         if (fisherman) lines.add(switch (books) {
-            case 0 -> "The water has no more to give this night.";
+            case 0 -> "The water has no more blessings this night.";
             case 1 -> "One book of moonlight remains to you in the water tonight.";
             default -> (books == 2 ? "Two" : String.valueOf(books)) + " books of moonlight remain to you in the water tonight.";
         });

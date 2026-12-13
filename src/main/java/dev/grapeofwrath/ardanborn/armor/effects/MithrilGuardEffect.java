@@ -53,7 +53,7 @@ public final class MithrilGuardEffect implements SetEffect, Listener {
     public List<Component> describe(ArmorTier tier) {
         return List.of(
                 Component.text("Heavy blows are softened"),
-                Component.text("Hobbits: the more, and do not throw you back"));
+                Component.text("Hobbits: more, and do not throw you back"));
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

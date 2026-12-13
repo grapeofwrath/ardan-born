@@ -25,7 +25,7 @@ public final class GreenThumb extends BasePower {
 
     public GreenThumb() {
         super("green_thumb", "Green Thumb",
-                "All that grows is glad of you. Crops, berries and saplings within 5 blocks grow much the faster.");
+                "All that grows is glad of you. Crops, berries and saplings within 5 blocks grow much faster.");
     }
 
     @Override

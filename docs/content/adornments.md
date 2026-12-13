@@ -45,7 +45,7 @@ The server offers a resource pack that draws the screen more fairly. If you decl
 | **Circlet of Galadriel** | Circlet | Potions you drink last 25% longer. |
 | **Crown of Durin** | Circlet | With blocks above you, monsters deal you 15% less damage. |
 | **Circlet of Arwen** | Circlet | When you wake in the morning from a night's sleep you have Absorption I for 5 minutes. |
-| **Circlet of Fëanor** | Circlet | Anvils ask 20% fewer levels of you, rounded to the nearest whole, and never fewer than 1. |
+| **Circlet of Fëanor** | Circlet | Anvils require 20% fewer levels of you, rounded to the nearest whole, and never fewer than 1. |
 | **Circlet of Théoden** | Circlet | When monsters strike you 4 times within 10 seconds, you have Resistance I for 6 seconds. It helps you no more than once in 30 seconds. |
 | **White Gem of Arwen** | Necklace | Darkness, Blindness and Weakness last half as long upon you, and the [Shadow](rings-of-power.md#shadow) that a worn ring adds each second is 25% less. |
 | **Emeralds of Girion** | Necklace | Villagers' prices are 15% lower, rounded to the nearest whole; but wandering traders give no discount. Emerald ore has a 25% chance to yield 1 more emerald, though not with Silk Touch. |

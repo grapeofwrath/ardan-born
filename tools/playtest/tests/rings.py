@@ -51,7 +51,8 @@ for ring_id in ("one", "nine"):
     near(h, 2, f"{ring_id} Deathless leaves 1 heart")
     nap(.1)
     s1 = pdc("shadow") or 0
-    ok(s1 >= 100 or 39 < s1 - s0 < 45, f"{ring_id} +40 Shadow", f"{s0:.1f} -> {s1:.1f}")
+    cost = 10 if ring_id == "one" else 40
+    ok(s1 >= 100 or cost - 1 < s1 - s0 < cost + 5, f"{ring_id} +{cost} Shadow", f"{s0:.1f} -> {s1:.1f}")
 
 t = 0
 while t < 45:

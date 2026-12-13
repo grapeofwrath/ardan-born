@@ -15,7 +15,7 @@ public final class SwiftOfTheHalfElven extends BasePower {
 
     public SwiftOfTheHalfElven() {
         super("swift_of_the_half_elven", "Swift of the Half-elven",
-                "Something of the swiftness of the Eldar is in you, and you go 20% faster afoot.");
+                "The swiftness of the Eldar is in you, and you go 20% faster afoot.");
     }
 
     @Override

@@ -11,7 +11,7 @@ import org.bukkit.potion.PotionEffectType;
 public final class AxeOfDurin extends BasePower {
     public AxeOfDurin() {
         super("axe_of_durin", "Axe of Durin",
-                "The axe was ever dear to Durin's folk. In your hand it strikes 20% the harder, and those it bites go slowly for a while.");
+                "The axe was ever dear to Durin's folk. In your hand it strikes 20% harder, and those it bites go slowly for a while.");
     }
 
     @Override

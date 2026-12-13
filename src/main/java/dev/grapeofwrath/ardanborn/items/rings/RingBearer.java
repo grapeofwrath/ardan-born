@@ -90,6 +90,8 @@ public final class RingBearer implements Listener {
     private static final double MAX = 100;
     private static final double DECAY_PER_SECOND = 0.1;
     private static final double DEATHLESS_COST = 40;
+    /// The One Ring is surer of its bearer: Deathless costs it less.
+    private static final double ONE_DEATHLESS_COST = 10;
     private static final double GREED_PER_ORE = 0.8;
     private static final long HUNT_TICKS = 2400; // 2 minutes
     private static final double EYE_SHADOW_PER_SECOND = 0.4;
@@ -236,7 +238,7 @@ public final class RingBearer implements Listener {
         setWorn(player, on);
         player.playSound(player.getLocation(), on ? Sound.BLOCK_SCULK_SHRIEKER_SHRIEK : Sound.BLOCK_CHAIN_PLACE,
                 0.4f, on ? 1.6f : 1.2f);
-        Notices.actionBar(player, Component.text(on ? "The ring is on your hand." : "You put the ring from you.", type.color()));
+        Notices.actionBar(player, Component.text(on ? "The ring is on your hand." : "You remove the ring.", type.color()));
     }
 
     // ------------------------------------------------------------------ every second
@@ -291,7 +293,7 @@ public final class RingBearer implements Listener {
         }
         Integer seconds = eyeSeconds.get(id);
         if (seconds == null) {
-            Notices.actionBar(player, Component.text("The Eye is turned upon you.", NamedTextColor.DARK_RED)
+            Notices.actionBar(player, Component.text("The Eye is turned on you.", NamedTextColor.DARK_RED)
                     .decoration(TextDecoration.ITALIC, true));
             player.playSound(player.getLocation(), Sound.ENTITY_WARDEN_HEARTBEAT, 1f, 0.5f);
             seconds = 0;
@@ -304,7 +306,7 @@ public final class RingBearer implements Listener {
 
         if (seconds % 5 == 0) stirMordor(player);
         if (seconds % NAZGUL_EVERY_SECONDS == 0 && ThreadLocalRandom.current().nextDouble() < NAZGUL_CHANCE) {
-            Notices.actionBar(player, Component.text("The Nazgûl are gone forth…", NamedTextColor.DARK_GRAY)
+            Notices.actionBar(player, Component.text("The Nazgûl have gone forth…", NamedTextColor.DARK_GRAY)
                     .decoration(TextDecoration.ITALIC, true));
             RingwraithHunts.hunt(player, 2, 24, 32, RingBearer::underTheEye, RingBearer::underTheEye);
         }
@@ -596,7 +598,7 @@ public final class RingBearer implements Listener {
     /// the One Ring will not leave the hand, and puts itself on.
     private void betray(Player player, RingType ring) {
         boolean clings = ring == RingType.ONE && inTheNether(player);
-        String words = clings ? "The ring returns to your hand, and the Eye is upon you!"
+        String words = clings ? "The ring returns to your hand, and the Eye is on you!"
                 : "The ring has forsaken you, and is gone from your hand!";
         String cry = clings ? "I SEE YOU..." : "MY PRECIOUS!!";
         ItemStack stack = player.getInventory().getItemInOffHand().clone();
@@ -712,7 +714,7 @@ public final class RingBearer implements Listener {
         if (player.getHealth() - event.getFinalDamage() > 0) return;
         event.setCancelled(true);
         player.setHealth(2.0); // 1 heart
-        addShadow(player, DEATHLESS_COST);
+        addShadow(player, ring == RingType.ONE ? ONE_DEATHLESS_COST : DEATHLESS_COST);
         player.getWorld().spawnParticle(Particle.SMOKE, player.getLocation().add(0, 1, 0), 30, 0.4, 0.6, 0.4, 0.02);
         Notices.actionBar(player, Component.text("Death came, and the ring denied it.", NamedTextColor.DARK_RED));
     }

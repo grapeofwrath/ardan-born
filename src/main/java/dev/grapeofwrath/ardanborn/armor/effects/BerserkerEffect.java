@@ -21,7 +21,7 @@ public final class BerserkerEffect extends PieceEffect {
 
     @Override
     protected List<String> lines() {
-        return List.of("Sorely hurt, you strike the faster", "Uruk-hai: and go the faster");
+        return List.of("Sorely hurt, you strike faster", "Uruk-hai: and move faster");
     }
 
     @Override

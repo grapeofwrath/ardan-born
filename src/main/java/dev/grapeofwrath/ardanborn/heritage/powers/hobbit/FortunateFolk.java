@@ -9,7 +9,7 @@ import org.bukkit.potion.PotionEffectType;
 public final class FortunateFolk extends BasePower {
     public FortunateFolk() {
         super("fortunate_folk", "Fortunate Folk",
-                "Fortune goes ever beside the Hobbits. You have Luck without end, and your fishing and your findings are the better for it.");
+                "Fortune goes ever beside the Hobbits. You have Luck without end, and your fishing and your findings are better for it.");
     }
 
     @Override

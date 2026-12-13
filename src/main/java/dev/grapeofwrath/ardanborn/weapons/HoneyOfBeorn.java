@@ -38,7 +38,7 @@ public final class HoneyOfBeorn {
                 .addLine(Component.text("The bees gave it, and were not robbed.", NamedTextColor.GRAY)
                         .decoration(TextDecoration.ITALIC, true))
                 .addLine(Component.empty())
-                .addLine(ToolUpgrade.lore("Wed it at a Smithing Table to diamond or", NamedTextColor.BLUE))
+                .addLine(ToolUpgrade.lore("Join it at a Smithing Table to diamond or", NamedTextColor.BLUE))
                 .addLine(ToolUpgrade.lore("netherite armor, to a bow or a flint.", NamedTextColor.BLUE))
                 .build());
         CustomItems.tag(item, ID);

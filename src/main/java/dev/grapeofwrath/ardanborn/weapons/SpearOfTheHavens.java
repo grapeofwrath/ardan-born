@@ -77,7 +77,7 @@ public final class SpearOfTheHavens implements ToolUpgrade, Listener {
                 .addLine(Component.text("was sent in friendship.", NamedTextColor.GRAY)
                         .decoration(TextDecoration.ITALIC, true))
                 .addLine(Component.empty())
-                .addLine(ToolUpgrade.lore("Wed it at a Smithing Table to diamond or", NamedTextColor.BLUE))
+                .addLine(ToolUpgrade.lore("Join it at a Smithing Table to diamond or", NamedTextColor.BLUE))
                 .addLine(ToolUpgrade.lore("netherite armor, to a trident or a lead.", NamedTextColor.BLUE))
                 .build());
         CustomItems.tag(item, TEMPLATE_ID);
@@ -110,7 +110,7 @@ public final class SpearOfTheHavens implements ToolUpgrade, Listener {
                 .addLine(ToolUpgrade.lore("Thrown, it comes ever back to the hand", NamedTextColor.BLUE))
                 .addLine(ToolUpgrade.lore("With Channeling, lightning falls on", NamedTextColor.BLUE))
                 .addLine(ToolUpgrade.lore("foes in water or rain", NamedTextColor.BLUE))
-                .addLine(ToolUpgrade.lore("Teleri: and it strikes the harder", NamedTextColor.DARK_AQUA))
+                .addLine(ToolUpgrade.lore("Teleri: and it strikes harder", NamedTextColor.DARK_AQUA))
                 .build());
         // Being tagged also keeps it out of the crafting grid's repair recipe, which would strip it.
         CustomItems.tag(spear, SPEAR_ID);

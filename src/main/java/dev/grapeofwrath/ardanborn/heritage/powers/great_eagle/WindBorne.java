@@ -9,7 +9,7 @@ import org.bukkit.event.entity.EntityDamageEvent;
 public final class WindBorne extends BasePower {
     public WindBorne() {
         super("wind_borne", "Wind-borne",
-                "The air is your country, and it does not cast you down: you take no hurt from falling. Yet a floor of magma will still burn you.");
+                "The air is your country, and it does not cast you down: you take no hurt from falling.");
     }
 
     @Override

@@ -21,7 +21,7 @@ public final class StarWovenEffect extends PieceEffect implements Listener {
 
     @Override
     protected List<String> lines() {
-        return List.of("Hardier beneath the night sky", "Peredhil: by night anywhere");
+        return List.of("Hardier beneath the open night sky", "Peredhil: by night anywhere");
     }
 
     @EventHandler(ignoreCancelled = true)

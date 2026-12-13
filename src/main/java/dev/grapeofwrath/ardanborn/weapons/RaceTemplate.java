@@ -34,49 +34,49 @@ public record RaceTemplate(String id, String name, TextColor color, Material loo
     public static final RaceTemplate LIGHT_OF_THE_TREES = new RaceTemplate("light_of_the_trees",
             "Light of the Trees", TextColor.color(0xFFF1B0), Material.GLOWSTONE_DUST,
             "Gold and silver were mingled in it.",
-            List.of("Wed it at a Smithing Table to diamond or", "netherite armor, to a sword or a glass bottle."),
+            List.of("Join it at a Smithing Table to diamond or", "netherite armor, to a sword or a glass bottle."),
             new RecipeChoice.MaterialChoice(Material.GLOWSTONE_DUST),
             new RecipeChoice.MaterialChoice(Material.GLOW_BERRIES));
 
     public static final RaceTemplate MALLORN_LEAF = new RaceTemplate("mallorn_leaf",
             "Mallorn Leaf", TextColor.color(0xE3C35A), Material.LILY_PAD,
             "Though it has fallen it does not fade.",
-            List.of("Wed it at a Smithing Table to diamond or", "netherite armor, to a bow or a lead."),
+            List.of("Join it at a Smithing Table to diamond or", "netherite armor, to a bow or a lead."),
             new RecipeChoice.MaterialChoice(Tag.LEAVES),
             new RecipeChoice.MaterialChoice(Material.STRING));
 
     public static final RaceTemplate STAR_OF_ELENDIL = new RaceTemplate("star_of_elendil",
             "Star of Elendil", TextColor.color(0xDCE6F5), Material.NETHER_STAR,
             "Kings wore it who are long under mound.",
-            List.of("Wed it at a Smithing Table to diamond or", "netherite armor, to a sword or a goat horn."),
+            List.of("Join it at a Smithing Table to diamond or", "netherite armor, to a sword or a goat horn."),
             new RecipeChoice.MaterialChoice(Material.QUARTZ),
             new RecipeChoice.MaterialChoice(Material.IRON_INGOT));
 
     public static final RaceTemplate EVENSTAR = new RaceTemplate("evenstar",
             "Evenstar", TextColor.color(0xC9D8FF), Material.HEART_OF_THE_SEA,
             "It was given in love, and not asked for again.",
-            List.of("Wed it at a Smithing Table to diamond or", "netherite armor, to a sword or a honey bottle."),
+            List.of("Join it at a Smithing Table to diamond or", "netherite armor, to a sword or a honey bottle."),
             new RecipeChoice.MaterialChoice(Material.ENDER_PEARL),
             new RecipeChoice.MaterialChoice(Material.GLOW_INK_SAC));
 
     public static final RaceTemplate MATHOM = new RaceTemplate("mathom",
             "Mathom", TextColor.color(0x8DB255), Material.BUNDLE,
             "Long in a drawer, and the giver forgotten.",
-            List.of("Wed it at a Smithing Table to diamond or", "netherite armor, to a sword or a stick."),
+            List.of("Join it at a Smithing Table to diamond or", "netherite armor, to a sword or a brush."),
             new RecipeChoice.MaterialChoice(Material.PUMPKIN_PIE),
             new RecipeChoice.MaterialChoice(Material.IRON_INGOT));
 
     public static final RaceTemplate WHITE_HAND = new RaceTemplate("white_hand",
             "White Hand", TextColor.color(0xF2F2F2), Material.WHITE_DYE,
             "Those who bore it were promised much.",
-            List.of("Wed it at a Smithing Table to diamond or", "netherite armor, to a sword or a glass bottle."),
+            List.of("Join it at a Smithing Table to diamond or", "netherite armor, to a sword or a glass bottle."),
             new RecipeChoice.MaterialChoice(Material.COAL_BLOCK),
             new RecipeChoice.MaterialChoice(Material.WHITE_DYE));
 
     public static final RaceTemplate BANNER_OF_THE_MARK = new RaceTemplate("banner_of_the_mark",
             "Banner of the Mark", TextColor.color(0x5FAE5B), Material.GREEN_BANNER,
             "White upon green, the horse runs free.",
-            List.of("Wed it at a Smithing Table to diamond or", "netherite armor, horse armor or a spear."),
+            List.of("Join it at a Smithing Table to diamond or", "netherite armor, horse armor or a spear."),
             new RecipeChoice.MaterialChoice(Material.HAY_BLOCK),
             new RecipeChoice.MaterialChoice(Material.LEATHER));
 

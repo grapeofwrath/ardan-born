@@ -36,7 +36,7 @@ public final class BoughRunnerEffect extends PieceEffect implements Listener {
 
     @Override
     protected List<String> lines() {
-        return List.of("You fall the softer, and in the woods sprint untiring",
+        return List.of("You fall softer, and in the woods sprint untiring",
                 "Silvan Elves: sneak in the air and you drift down");
     }
 

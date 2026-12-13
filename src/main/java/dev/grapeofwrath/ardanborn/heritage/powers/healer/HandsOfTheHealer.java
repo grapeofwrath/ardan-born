@@ -45,7 +45,7 @@ public final class HandsOfTheHealer extends BasePower {
 
     public HandsOfTheHealer() {
         super(ID, "Hands of the Healer",
-                "The hands of the king are the hands of a healer, and yours have that gift. Hold Healing Herbs and right-click a player, and you grant Regeneration II for 8 seconds, cure Poison and Wither, and hold back a Morgul wound (15 seconds must pass ere you do so again, and 10 minutes for the same wound). Sneak and right-click, and you and players within 8 blocks are healed 3 hearts, and the undead nearby are seared (60 seconds). Each healing spends one herb.");
+                "Hold Healing Herbs and right-click a player, and you grant Regeneration II for 8 seconds, cure Poison and Wither, and hold back a Morgul wound (15 seconds must pass ere you do so again, and 10 minutes for the same wound). Sneak and right-click, and you and players within 8 blocks are healed 3 hearts, and the undead nearby are seared (60 seconds). Each healing spends one herb.");
     }
 
     /// Whether this player clicked another player with herbs this tick or the last: the client reports such a

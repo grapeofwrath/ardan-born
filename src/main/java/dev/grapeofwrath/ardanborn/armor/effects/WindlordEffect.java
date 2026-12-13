@@ -31,7 +31,7 @@ public final class WindlordEffect extends PieceEffect implements Listener {
 
     @Override
     protected List<String> lines() {
-        return List.of("New come to earth, you strike harder", "Eagles: for longer");
+        return List.of("When returned to the ground, you strike harder", "Eagles: for longer");
     }
 
     @Override

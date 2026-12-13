@@ -23,7 +23,7 @@ public final class FirmInTheSaddleEffect extends PieceEffect {
 
     @Override
     protected List<String> lines() {
-        return List.of("Riding, you strike the faster", "Rohirrim: faster still");
+        return List.of("Riding, you strike faster", "Rohirrim: faster still");
     }
 
     @Override
