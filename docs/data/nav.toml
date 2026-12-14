@@ -10,7 +10,7 @@ pages = ["/ancestries", "/classes", "/sizes", "/powers"]
 page = "/race-items"
 pages = [
   "/star-of-elendil", "/banner-of-the-mark", "/light-of-the-trees", "/mallorn-leaf", "/pearl-of-osse",
-  "/evenstar", "/arkenstone", "/mathom", "/white-hand", "/feather-of-thorondor", "/honey-of-beorn",
+  "/arkenstone", "/mathom", "/feather-of-thorondor", "/honey-of-beorn",
 ]
 
 [[group]]

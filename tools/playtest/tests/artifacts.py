@@ -41,22 +41,6 @@ for o in ("human", "teleri"):
     nap(5)
     near(b - hp(), 0 if o == "human" else 4, f"{o} Net hurt", .1)
 
-for o in ("human", "uruk_hai"):
-    heritage(o)
-    here()
-    ready()
-    if o != "human":
-        nap(10.5)  # the first draught's swifter blows wear off after 10 seconds
-    heal()
-    hold("orc_draught")
-    face(0, -40)
-    b = hp(P)
-    attack_speed = attr("attack_speed")
-    rc()
-    near(b - hp(P), 4 if o == "human" else 0, f"{o} Orc-draught price")
-    has(P, "speed", f"{o} draught speed")
-    near(attr("attack_speed") / attack_speed, 1.2, f"{o} draught attack speed", .01)
-
 heritage("human")
 here()
 hold("skin_changers_claw")

@@ -25,9 +25,7 @@ public final class PlayerHeritage {
     public static final String NOLDOR = "noldor";
     public static final String SILVAN = "silvan";
     public static final String DUNEDAIN = "dunedain";
-    public static final String PEREDHIL = "peredhil";
     public static final String HOBBIT = "hobbit";
-    public static final String URUK_HAI = "uruk_hai";
     public static final String ROHIRRIM = "rohirrim";
 
     private static final EnumSet<Layer> ENABLED = EnumSet.allOf(Layer.class);

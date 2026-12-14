@@ -3,7 +3,7 @@ title: "Provisions and Craft"
 ---
 Not all the works of the Elder Days were jewels and blades. The waybread of the Elves, the ale of Bree, the salves of the Rangers and the arrows of Lórien were made by many hands, and any who has the skill may make them still. They serve all peoples alike.
 
-The recipes are shown in the recipe book: [Lembas](#lembas), [Ale of the Prancing Pony](#ale-of-the-prancing-pony), [Ranger's Salve](#rangers-salve), [Healing Herbs](#healing-herbs), [Arrows of the Galadhrim](#arrows-of-the-galadhrim), the [Staff of Radagast](#staff-of-radagast), the [Staff of Gandalf](#staff-of-gandalf) and the [Púkel-man](#púkel-man). So too is the [Map of Moon-letters](#map-of-moon-letters). Yet the kitchens of Lake-town keep their own, and only a [Fisherman](classes.md#fisherman) makes [Fish and Chips](#fish-and-chips) and [Smoked Salmon](#smoked-salmon), or draws a [Note in a Bottle](#note-in-a-bottle) out of the sea; and the cordial [Miruvor](#miruvor) is made by an [Apothecary](classes.md#apothecary) alone.
+The recipes are shown in the recipe book: [Lembas](#lembas), [Ale of the Prancing Pony](#ale-of-the-prancing-pony), [Ranger's Salve](#rangers-salve), [Healing Herbs](#healing-herbs), [Arrows of the Galadhrim](#arrows-of-the-galadhrim), the [Staff of Radagast](#staff-of-radagast), the [Staff of Gandalf](#staff-of-gandalf), the [Bridle of Asfaloth](#bridle-of-asfaloth) and the [Púkel-man](#púkel-man). So too is the [Map of Moon-letters](#map-of-moon-letters). Yet the kitchens of Lake-town keep their own, and only a [Fisherman](classes.md#fisherman) makes [Fish and Chips](#fish-and-chips) and [Smoked Salmon](#smoked-salmon), or draws a [Note in a Bottle](#note-in-a-bottle) out of the sea; and the cordial [Miruvor](#miruvor) is made by an [Apothecary](classes.md#apothecary) alone.
 
 ## Lembas
 
@@ -66,6 +66,14 @@ Right-click an animal with it, and the animal is healed wholly and follows you f
 Right-click with it, and the shadow is driven back. Hostile creatures within 6 blocks take 3 hearts of damage, are thrown back, and glow for 5 seconds; the undead take 6 hearts and are set alight for 4 seconds. The blow is magic, so armor does not lessen it and no melee bonus adds to it, and the kills are yours. Then the staff must rest for 30 seconds.
 
 {{< recipe grid="glowstone gold_block glowstone | diamond glow_ink_sac diamond | glowstone blaze_rod glowstone" result="staff_of_gandalf@Staff_of_Gandalf" >}}
+
+## Bridle of Asfaloth
+
+*Swift was Asfaloth, the white horse of Glorfindel, and the waters of Bruinen did not stay him.*
+
+Put it on a horse, donkey or mule as you would a saddle. In deep water the beast swims up and bears you through, and does not throw you; yet you may still get down by sneaking.
+
+{{< recipe grid="white_wool lead white_wool | prismarine_shard saddle prismarine_shard | white_wool nautilus_shell white_wool" result="bridle_of_asfaloth@Bridle_of_Asfaloth" >}}
 
 ## Púkel-man
 
@@ -132,4 +140,4 @@ A map written in moon-letters and bound to a compass. By day, or under a roof, i
 
 {{< recipe grid="compass map glow_ink_sac amethyst_shard" result="map_of_moon_letters@Map_of_Moon-letters" shapeless="true" >}}
 
-`custom_model_data`: `lembas`, `ale_of_the_prancing_pony`, `rangers_salve`, `arrows_of_the_galadhrim`, `staff_of_radagast`, `staff_of_gandalf`, `pukel_man`, `healing_herbs`, `fish_and_chips`, `smoked_salmon`, `note_in_a_bottle`, `miruvor`, `map_of_moon_letters`
+`custom_model_data`: `lembas`, `ale_of_the_prancing_pony`, `rangers_salve`, `arrows_of_the_galadhrim`, `staff_of_radagast`, `staff_of_gandalf`, `bridle_of_asfaloth`, `pukel_man`, `healing_herbs`, `fish_and_chips`, `smoked_salmon`, `note_in_a_bottle`, `miruvor`, `map_of_moon_letters`

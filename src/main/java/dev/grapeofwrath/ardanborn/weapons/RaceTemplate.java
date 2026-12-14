@@ -52,26 +52,12 @@ public record RaceTemplate(String id, String name, TextColor color, Material loo
             new RecipeChoice.MaterialChoice(Material.QUARTZ),
             new RecipeChoice.MaterialChoice(Material.IRON_INGOT));
 
-    public static final RaceTemplate EVENSTAR = new RaceTemplate("evenstar",
-            "Evenstar", TextColor.color(0xC9D8FF), Material.HEART_OF_THE_SEA,
-            "It was given in love, and not asked for again.",
-            List.of("Join it at a Smithing Table to diamond or", "netherite armor, to a sword or a honey bottle."),
-            new RecipeChoice.MaterialChoice(Material.ENDER_PEARL),
-            new RecipeChoice.MaterialChoice(Material.GLOW_INK_SAC));
-
     public static final RaceTemplate MATHOM = new RaceTemplate("mathom",
             "Mathom", TextColor.color(0x8DB255), Material.BUNDLE,
             "Long in a drawer, and the giver forgotten.",
             List.of("Join it at a Smithing Table to diamond or", "netherite armor, to a sword or a brush."),
             new RecipeChoice.MaterialChoice(Material.PUMPKIN_PIE),
             new RecipeChoice.MaterialChoice(Material.IRON_INGOT));
-
-    public static final RaceTemplate WHITE_HAND = new RaceTemplate("white_hand",
-            "White Hand", TextColor.color(0xF2F2F2), Material.WHITE_DYE,
-            "Those who bore it were promised much.",
-            List.of("Join it at a Smithing Table to diamond or", "netherite armor, to a sword or a glass bottle."),
-            new RecipeChoice.MaterialChoice(Material.COAL_BLOCK),
-            new RecipeChoice.MaterialChoice(Material.WHITE_DYE));
 
     public static final RaceTemplate BANNER_OF_THE_MARK = new RaceTemplate("banner_of_the_mark",
             "Banner of the Mark", TextColor.color(0x5FAE5B), Material.GREEN_BANNER,

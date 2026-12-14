@@ -120,7 +120,7 @@ if section("give"):
     for item in """nauglamir elessar leaf_brooch_of_lorien black_arrow_of_bard cloak_of_tuor grey_cloak_of_mithrandir
      girdle_of_melian barrow_blade_sheath burglars_pouch rune_stone_cleaving rune_stone_breadth rune_stone_ulmo
      rune_stone_seeking rune_stone_aule rune_stone_ascent rune_stone_greenwood lembas ale_of_the_prancing_pony rangers_salve arrows_of_the_galadhrim
-     staff_of_radagast staff_of_gandalf pukel_man palantir red_arrow horn_of_ulumuri stone_of_erech dragon_helm_of_dor_lomin boots_of_beren
+     staff_of_radagast staff_of_gandalf bridle_of_asfaloth pukel_man palantir red_arrow horn_of_ulumuri stone_of_erech dragon_helm_of_dor_lomin boots_of_beren
      dragon_scale_shield""".split():
         r(f"clear {P}")
         o = r(f"ardanborn give {P} {item}")
@@ -153,6 +153,9 @@ if section("craft"):
     ok('"staff_of_radagast"' in o, "craft staff", "" if "radagast" in o else o)
     o = grid(["BGB", "DID", "BRB"], {"B": "glowstone", "G": "gold_block", "D": "diamond", "I": "glow_ink_sac", "R": "blaze_rod"})
     ok('"staff_of_gandalf"' in o, "craft Staff of Gandalf", "" if "gandalf" in o else o)
+    o = grid(["WLW", "PSP", "WNW"], {"W": "white_wool", "L": "lead", "P": "prismarine_shard", "S": "saddle",
+                                     "N": "nautilus_shell"})
+    ok('"bridle_of_asfaloth"' in o, "craft Bridle of Asfaloth", "" if "asfaloth" in o else o)
     o = grid(["PNP", "PGP", "PHP"], {"P": "prismarine_shard", "N": "nautilus_shell", "G": "goat_horn", "H": "heart_of_the_sea"})
     ok('"horn_of_ulumuri"' in o, "craft horn", "" if "ulumuri" in o else o)
     o = grid(["BSB", "SLS", "BEB"], {"B": "polished_blackstone", "S": "soul_sand", "L": "lodestone", "E": "echo_shard"})
@@ -452,12 +455,6 @@ if section("relics"):
     nap(1.5)
     ok(re.search(r"data: [1-9]", r("data get entity @e[tag=v,limit=1] Fire")), "undead near it burn")
     r("kill @e[tag=v]")
-    heritage("uruk_hai")
-    heal()
-    u0 = hp(P)
-    nap(3.1)
-    ok(u0 - hp(P) >= 4, "it sears the Uruk-hai", u0 - hp(P))
-    heritage("human")
     r("ardanborn ring release silmaril")
     nap(61)
     ok(held("silmaril") == 0, "released Silmaril crumbles")

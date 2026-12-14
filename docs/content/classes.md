@@ -1,16 +1,16 @@
 ---
 title: "Classes"
 ---
-| | Powers |
+| Class | Powers |
 |---|---|
-| [Warrior](#warrior) | 5 |
-| [Ranger](#ranger) | 5 |
-| [Cleric](#cleric) | 4 |
-| [Loremaster](#loremaster) | 3 |
-| [Beastfriend](#beastfriend) | 3 |
-| [Smith](#smith) | 2 |
-| [Fisherman](#fisherman) | 3 |
-| [Apothecary](#apothecary) | 4 |
+| [Warrior](#warrior) | [First Strike](powers.md#first-strike), [Cleave](powers.md#cleave), [Hardened Veteran](powers.md#hardened-veteran), [Unyielding](powers.md#unyielding), [Night-watch](powers.md#night-watch) |
+| [Ranger](#ranger) | [Endless Quiver](powers.md#endless-quiver), [Hunt Prey](powers.md#hunt-prey), [Wayfarer](powers.md#wayfarer), [Unseen](powers.md#unseen), [Hunter's Moon](powers.md#hunters-moon) |
+| [Cleric](#cleric) | [Hands of the Healer](powers.md#hands-of-the-healer), [Green Thumb](powers.md#green-thumb), [Bountiful Harvest](powers.md#bountiful-harvest), [Moonlit Harvest](powers.md#moonlit-harvest) |
+| [Loremaster](#loremaster) | [Foreknowledge](powers.md#foreknowledge), [Lore of the Wise](powers.md#lore-of-the-wise), [Scholar's Anvil](powers.md#scholars-anvil) |
+| [Beastfriend](#beastfriend) | [Friend of Beasts](powers.md#friend-of-beasts), [Call of Huan](powers.md#call-of-huan), [Wild Allies](powers.md#wild-allies) |
+| [Smith](#smith) | [Mending Craft](powers.md#mending-craft), [Smith's Mark](powers.md#smiths-mark) |
+| [Fisherman](#fisherman) | [Déagol's Luck](powers.md#déagols-luck), [Lake-town Kitchens](powers.md#lake-town-kitchens), [Bright Fish of the South](powers.md#bright-fish-of-the-south) |
+| [Apothecary](#apothecary) | [Potion Master](powers.md#potion-master), [Sparing Hand](powers.md#sparing-hand), [Cordial of Imladris](powers.md#cordial-of-imladris), [Moon-brewed](powers.md#moon-brewed) |
 
 ## Warrior
 

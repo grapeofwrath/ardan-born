@@ -1,6 +1,5 @@
 axe_of_durin	Axes deal 20% more damage and give Slowness I for 2 seconds.
 bane_of_mirkwood	Arrows and thrown tridents deal 20% more damage while you're in a [woodland biome](powers.md#woodland-stride), and 50% more to spiders and cave spiders.
-battle_fury	A kill gives Speed I for 8 seconds and Strength I for 5. Killing players counts. New kills refresh the timers.
 breath_of_the_sea	Breathe underwater indefinitely. While your eyes are underwater you have Night Vision, and you don't sink: you hang still until you jump (to rise) or sneak (to sink).
 call_of_huan	Right-click with a bone, in the air or at a block, to call Huan for 5 minutes. 3-minute cooldown, from when he leaves. The bone isn't used up. Where the server lets wolves be ridden, you can ride him, and he bites what you hit.
 cleave	Sword and axe hits also deal half damage to up to two hostile mobs within 2.5 blocks of the target. Never hits players, pets or villagers.
@@ -15,10 +14,8 @@ gift_of_men	25% more experience from all sources, rounded up per orb or reward (
 green_thumb	Each second, crops within 5 blocks (2 up or down) have a 5% chance to grow a stage, and saplings and mangrove propagules a 1% chance to grow as if bone-mealed.
 hands_of_the_healer	Hold [Healing Herbs](provisions-and-craft.md#healing-herbs) and right-click a player: they gain Regeneration II for 8 seconds, are cured of Poison and Wither, and any [Morgul wound](morgul-wound.md#treatment) is held back. 15-second cooldown. Sneak and right-click: you and players within 8 blocks heal 3 hearts, and undead within 8 blocks take 3 hearts of magic damage. 60-second cooldown. Each heal uses one herb.
 hardened_veteran	+4 hearts and +25% knockback resistance, which stacks with netherite armor. The new hearts start empty.
-healer_of_imladris	Instant Health, Regeneration and golden apples heal you 50% more.
 hope_unquenched	Damage that leaves you alive at or below 30% health gives Resistance I and Regeneration I for 8 seconds. 90-second cooldown, from when it triggers.
 hunt_prey	The last mob your arrow hit glows for 60 seconds, through walls, and takes 20% more damage from you, from any source.
-iron_stomach	Food never gives you Hunger, Poison or Nausea, including raw chicken, pufferfish and suspicious stew. Potions and mobs still can.
 leaf_walker	No fall damage landing on leaves. Speed II and Jump Boost II while on leaves and for 2 seconds after.
 feast_of_starlight	When you eat at night in the Overworld with open sky overhead, your food gives 2 more saturation, and you and players within 8 blocks gain Regeneration I for 10 seconds.
 elvenkings_arrows	An arrow you shoot that hits a mob has a 25% chance to come back to your inventory, tipped and spectral arrows included.
@@ -30,8 +27,6 @@ pearls_of_alqualonde	Luck I while holding a fishing rod in either hand. Each cat
 seas_vigor	+2 hearts while in water or rain. They start empty and are lost, with any health in them, when you leave.
 second_breakfast	Food restores 1 more hunger point and 2 more saturation, up to full.
 smiths_mark	Only you can inscribe [Cirth runes](cirth-runes.md). Twice per full moon, a tool or weapon you craft under open sky gains an enchantment up to 5 levels above its usual maximum.
-star_of_earendil	Regeneration I and Night Vision at night in the Overworld, with open sky overhead. Glass counts as open; leaves don't.
-swift_messenger	Horses, donkeys, mules, camels and llamas you ride have Speed I and take no fall damage.
 tides_fury	Melee and trident hits, thrown included, deal 25% more damage while you're in water or rain. Stacks with the [Spear of the Havens](pearl-of-osse.md#spear-of-the-havens).
 tough_as_old_tree_roots	30% less damage from the Wither effect, Slowness lasts half as long, and immune to Darkness.
 undying_body	Immune to Poison and Hunger from every source.
@@ -58,12 +53,9 @@ baggins_pocket	9 extra inventory slots, kept on death. Right-click your chestpla
 long_reach	+1.5 blocks of reach for blocks and entities.
 rangers_stride	Jump Boost II while sprinting.
 light_of_the_eldar	Night Vision while not in water. Milk removes it only briefly.
-eyes_of_the_dark	Night Vision while not in water. Milk removes it only briefly.
 potion_master	Potions you drink or throw are one level stronger and last twice as long.
 halfling_stature	Half the usual height, 0.9 blocks, so you walk through 1-block gaps without sneaking.
 soft_footed	Sculk sensors and shriekers don't detect you walking, landing, eating or drinking.
-isengard_quarrier	Mine natural stone without a pickaxe, as fast as with a wooden one, and still get its drop: stone, deepslate, tuff, granite, diorite, andesite, sandstones, blackstone, netherrack.
-swift_of_the_half_elven	+20% walking speed.
 shipwrights_hands	Mine underwater at normal speed, even while floating, with no helmet enchantment.
 sky_lance	Press the swap-hands key (F) with a spear in your main hand while gliding to be pushed forward, about a third as hard as a flight-1 rocket, or two thirds with [Aeglos](feather-of-thorondor.md#aeglos). No cooldown; each push costs 2 exhaustion (half a hunger point).
 deagols_luck	Half your junk catches become fish. In warm oceans 25% of cod and salmon catches are tropical fish instead, and in lukewarm oceans 12%. In open water, 15% of your fish catches are an extra by biome (rivers, oceans, swamps), treasure comes up twice as often (four times with the [Rune of Ulmo](cirth-runes.md)), and [rings](rings-of-power.md) come out of rivers three times as often. In oceans, 3% of fish catches are a [Note in a Bottle](provisions-and-craft.md#note-in-a-bottle). Under a full moon and open sky, you catch two books holding an armor, trident or rod enchantment up to 5 levels above its maximum: each fish catch has a chance that rises until the 8th is sure. 10% of your other fish catches that night are enchanted books.

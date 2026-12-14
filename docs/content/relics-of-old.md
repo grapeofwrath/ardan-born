@@ -70,6 +70,6 @@ They are boots of leather, and may be mended, enchanted, dyed and trimmed as any
 
 Of the jewels of Fëanor there is but one in the world, and it is kept as the [unique rings](rings-of-power.md#unique-rings) are: when it is dropped it does not despawn, nothing can destroy it, and if `/kill` or a plugin should remove it, it is set again where it lay. It is lost when it falls into the void, or when no player has carried it for 7 days, and then it may be found anew; and any older copy crumbles: *The jewel's light is gone out, as it were never here…*
 
-Held in either hand, its light is about you, so that you see in the dark; and every undead thing within 8 blocks is set aflame. But it burns the hands of those who serve the dark: the [Uruk-hai](ancestries.md#uruk-hai) who hold it take a heart of fire damage each second.
+Held in either hand, its light is about you, so that you see in the dark; and every undead thing within 8 blocks is set aflame.
 
 `custom_model_data`: `palantir`, `red_arrow`, `horn_of_ulumuri`, `stone_of_erech`, `dragon_helm_of_dor_lomin`, `dragon_scale_shield`, `boots_of_beren`, `silmaril`

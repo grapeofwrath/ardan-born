@@ -168,9 +168,21 @@ def main():
     for layer in LAYERS:
         heritages = sorted(by_layer.get(layer, []), key=lambda o: float(o["order"]))
         page = LAYER_PAGE[layer]
-        md = [f'---\ntitle: "{page}"\n---\n', "| | Powers |\n|---|---|\n"]
-        for o in heritages:
-            md.append(f"| [{o['name']}](#{anchor(o['name'])}) | {len(o['powers'])} |\n")
+        md = [f'---\ntitle: "{page}"\n---\n']
+        # A summary table of names and their powers; Sizes has none.
+        if layer != "size":
+            ancestry = layer == "ancestry"
+            md.append(f"| {LAYER_TITLE[layer]} |{' Race item |' if ancestry else ''} Powers |\n"
+                      f"|---|{'---|' if ancestry else ''}---|\n")
+            for o in heritages:
+                cells = [f"[{o['name']}](#{anchor(o['name'])})"]
+                if ancestry:
+                    if o["id"] not in race_item:
+                        die(f"No race item for ancestry {o['id']} in race-items.tsv")
+                    item_page, item_name = race_item[o["id"]]
+                    cells.append(f"[{item_name}]({item_page}.md)")
+                cells.append(", ".join(power_link(pid) for pid in o["powers"]) or "None")
+                md.append(f"| {' | '.join(cells)} |\n")
         for o in heritages:
             md.append(f"\n## {o['name']}\n\n")
             md.append(f"**Icon:** `{o['icon']}` · **File:** `{o['id']}.yml`\n\n")

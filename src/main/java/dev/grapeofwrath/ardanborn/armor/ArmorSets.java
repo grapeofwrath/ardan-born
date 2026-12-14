@@ -7,8 +7,6 @@ import dev.grapeofwrath.ardanborn.armor.sets.CarrockSet;
 import dev.grapeofwrath.ardanborn.armor.sets.CitadelSet;
 import dev.grapeofwrath.ardanborn.armor.sets.EdorasSet;
 import dev.grapeofwrath.ardanborn.armor.sets.GondolinSet;
-import dev.grapeofwrath.ardanborn.armor.sets.ImladrisSet;
-import dev.grapeofwrath.ardanborn.armor.sets.IsengardSet;
 import dev.grapeofwrath.ardanborn.armor.sets.LorienSet;
 import dev.grapeofwrath.ardanborn.armor.sets.MithrilSet;
 import dev.grapeofwrath.ardanborn.armor.sets.ThorondorSet;
@@ -51,8 +49,6 @@ public final class ArmorSets {
         register(plugin, new MithrilSet());
         register(plugin, new GondolinSet());
         register(plugin, new CitadelSet());
-        register(plugin, new ImladrisSet());
-        register(plugin, new IsengardSet());
         register(plugin, new CarrockSet());
         register(plugin, new EdorasSet());
         registerNetheriteUpgrades();

@@ -1,8 +1,6 @@
 package dev.grapeofwrath.ardanborn.items.lore;
 
-import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import dev.grapeofwrath.ardanborn.heritage.Powers;
-import dev.grapeofwrath.ardanborn.items.Notices;
 import dev.grapeofwrath.ardanborn.items.UniqueRelics;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -11,8 +9,6 @@ import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Particle;
-import org.bukkit.damage.DamageSource;
-import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
@@ -28,13 +24,11 @@ import java.util.List;
 
 /// A Silmaril, one of the three jewels of Fëanor, in which the light of the Two Trees was caught. Only one is
 /// in the world, kept so by [UniqueRelics] as the unique rings are. Held in either hand, its light is about
-/// you, and the undead near you burn; but it burns the hands of those who serve the dark (the Uruk-hai).
+/// you, and the undead near you burn.
 public final class Silmaril extends LoreItem {
     public static final String ID = "silmaril";
     private static final double BURN_RANGE = 8;
     private static final int BURN_TICKS = 60;
-    /// What a servant of the dark takes each second for holding it: a heart.
-    private static final double SEARING = 2;
     private static final Component CRUMBLED =
             Component.text("The jewel's light is gone out, as it were never here…", NamedTextColor.DARK_GRAY)
                     .decoration(TextDecoration.ITALIC, true);
@@ -83,11 +77,6 @@ public final class Silmaril extends LoreItem {
         for (Player player : Bukkit.getOnlinePlayers()) {
             if (!holds(player, player.getInventory().getItemInMainHand())
                     && !holds(player, player.getInventory().getItemInOffHand())) continue;
-            if (PlayerHeritage.is(player, PlayerHeritage.URUK_HAI)) {
-                player.damage(SEARING, DamageSource.builder(DamageType.ON_FIRE).build());
-                Notices.actionBar(player, Component.text("The jewel sears your hand.", NamedTextColor.RED));
-                continue;
-            }
             player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, 220, 0, true, false, false));
             player.getWorld().spawnParticle(Particle.END_ROD, player.getLocation().add(0, 1.2, 0), 3, 0.3, 0.4, 0.3, 0.01);
             for (Entity entity : player.getNearbyEntities(BURN_RANGE, BURN_RANGE, BURN_RANGE)) {

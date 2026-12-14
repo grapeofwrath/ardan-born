@@ -111,7 +111,7 @@ public final class HandsOfTheHealer extends BasePower {
     }
 
     /// Channel: an instant burst of healing for you and the players around you, and searing light for
-    /// the undead. Heals through the regain event, so Healer of Imladris boosts it.
+    /// the undead. Heals through the regain event.
     private static void channel(Player p) {
         World world = p.getWorld();
         world.spawnParticle(Particle.END_ROD, p.getLocation().add(0, 1, 0), 50, 3, 0.6, 3, 0.02);

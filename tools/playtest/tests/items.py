@@ -8,14 +8,14 @@ r("gamerule spawn_mobs false", "gamerule advance_time false", "gamerule advance_
 
 sect("give")
 ids = []
-for s in "arkenstone alqualonde thorondor lorien mithril gondolin citadel imladris isengard carrock edoras".split():
+for s in "arkenstone alqualonde thorondor lorien mithril gondolin citadel carrock edoras".split():
     for t in ("diamond", "netherite"):
         ids += [f"{s}_{t}_{p}" for p in ("helmet", "chestplate", "leggings", "boots")]
 ids += """arkenstone pearl_of_osse feather_of_thorondor honey_of_beorn light_of_the_trees mallorn_leaf star_of_elendil
- evenstar mathom white_hand banner_of_the_mark spear_of_the_havens aeglos_diamond aeglos_netherite
- arkenstone_pickaxe_diamond hunting_bow phial_of_galadriel horn_of_gondor miruvor bridle_of_asfaloth map_of_moon_letters scimitar_of_isengard_diamond
+ mathom banner_of_the_mark spear_of_the_havens aeglos_diamond aeglos_netherite
+ arkenstone_pickaxe_diamond hunting_bow phial_of_galadriel horn_of_gondor miruvor bridle_of_asfaloth map_of_moon_letters
  axe_of_azaghal_diamond net_of_the_havens breath_of_manwe bow_of_the_galadhrim hithlain sting_diamond longbottom_pipe
- orcrist_diamond anduril_diamond hadhafang_diamond orc_draught skin_changers_claw spear_of_the_mark_diamond
+ orcrist_diamond anduril_diamond skin_changers_claw spear_of_the_mark_diamond
  barding_of_the_mark_diamond athelas ring_seven ring_nine""".split()
 for i in ids:
     r(f"clear {P}")
@@ -44,8 +44,8 @@ d = {"G": "gold_ingot", "D": "diamond"}
 templates = [("arkenstone", "amethyst_shard", "emerald"), ("pearl_of_osse", "prismarine_crystals", "nautilus_shell"),
              ("feather_of_thorondor", "feather", "spyglass"), ("honey_of_beorn", "honeycomb", "honey_block"),
              ("light_of_the_trees", "glowstone_dust", "glow_berries"), ("mallorn_leaf", "oak_leaves", "string"),
-             ("star_of_elendil", "quartz", "iron_ingot"), ("evenstar", "ender_pearl", "glow_ink_sac"),
-             ("mathom", "pumpkin_pie", "iron_ingot"), ("white_hand", "coal_block", "white_dye"),
+             ("star_of_elendil", "quartz", "iron_ingot"),
+             ("mathom", "pumpkin_pie", "iron_ingot"),
              ("banner_of_the_mark", "hay_block", "leather")]
 for tid, u, v in templates:
     o = craft(["UVU", "GDG", "UVU"], {**d, "U": u, "V": v})

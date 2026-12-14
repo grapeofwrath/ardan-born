@@ -1,10 +1,6 @@
 ---
 title: "Sizes"
 ---
-| | Powers |
-|---|---|
-| [Normal Size](#normal-size) | 0 |
-| [Small Size](#small-size) | 1 |
 
 ## Normal Size
 

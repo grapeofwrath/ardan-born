@@ -47,7 +47,6 @@ an `ardanborn:` key on the tester; `arrow(n)`; `massrate` and `hrate` for chance
 - **Brewing:** a stand's brewer is `PublicBukkitValues:{"ardanborn:brewer":"<uuid string>"}` (`apothecary.py` has the
   UUID conversion).
 - **Healing Herbs** and Athelas are both prismarine crystals: count them by name.
-- **Effects outliving a cooldown:** the Orc-draught's swifter blows last 10 s after `ready()`.
 - **Unreleased adornment pack:** serve it with `hugo server` and point `-Dardanborn.pack-url` at it.
 
 ## Known flaky checks

@@ -33,12 +33,6 @@ Melee hits and projectiles deal 20% more damage to illagers.
 
 Used by [Rohirrim](ancestries.md#rohirrim)
 
-### Battle-fury
-
-A kill gives Speed I for 8 seconds and Strength I for 5. Killing players counts. New kills refresh the timers.
-
-Used by [Uruk-hai](ancestries.md#uruk-hai)
-
 ### Bear-strength
 
 +10 hearts, for 20 in all.
@@ -119,17 +113,11 @@ Night Vision while above Y 100, flying or not. Milk removes it only briefly.
 
 Used by [Great Eagle](ancestries.md#great-eagle)
 
-### Eyes of the Dark
-
-Night Vision while not in water. Milk removes it only briefly.
-
-Used by [Uruk-hai](ancestries.md#uruk-hai)
-
 ### Feast of Starlight
 
 When you eat at night in the Overworld with open sky overhead, your food gives 2 more saturation, and you and players within 8 blocks gain Regeneration I for 10 seconds.
 
-- Any food or drink that fills hunger counts. Glass overhead counts as open sky; leaves don't, as for [Star of Eärendil](#star-of-eärendil).
+- Any food or drink that fills hunger counts. Glass overhead counts as open sky; leaves don't.
 - Saturation never rises above your hunger level, as in vanilla.
 - Regeneration I is given to every player within 8 blocks, Silvan or not. A stronger Regeneration they already have is kept.
 
@@ -161,32 +149,11 @@ Double-jump while looking steeply up, or sneak while gliding, to launch about 20
 
 Used by [Great Eagle](ancestries.md#great-eagle)
 
-### Healer of Imladris
-
-Instant Health, Regeneration and golden apples heal you 50% more.
-
-- Any source: beacons, [Star of Eärendil](#star-of-eärendil), [Hands of the Healer](#hands-of-the-healer).
-- Not natural regeneration from hunger.
-
-Used by [Peredhil](ancestries.md#peredhil)
-
 ### Hope Unquenched
 
 Damage that leaves you alive at or below 30% health gives Resistance I and Regeneration I for 8 seconds. 90-second cooldown, from when it triggers.
 
 Used by [Dúnedain](ancestries.md#dúnedain)
-
-### Iron Stomach
-
-Food never gives you Hunger, Poison or Nausea, including raw chicken, pufferfish and suspicious stew. Potions and mobs still can.
-
-Used by [Uruk-hai](ancestries.md#uruk-hai)
-
-### Isengard Quarrier
-
-Mine natural stone without a pickaxe, as fast as with a wooden one, and still get its drop: stone, deepslate, tuff, granite, diorite, andesite, sandstones, blackstone, netherrack.
-
-Used by [Uruk-hai](ancestries.md#uruk-hai)
 
 ### Leaf-walker
 
@@ -284,24 +251,6 @@ Each kill adds a quarter of the creature's health to yours, up to 30 extra heart
 
 Used by [Beorning](ancestries.md#beorning)
 
-### Star of Eärendil
-
-Regeneration I and Night Vision at night in the Overworld, with open sky overhead. Glass counts as open; leaves don't.
-
-Used by [Peredhil](ancestries.md#peredhil)
-
-### Swift Messenger
-
-Horses, donkeys, mules, camels and llamas you ride have Speed I and take no fall damage.
-
-Used by [Peredhil](ancestries.md#peredhil)
-
-### Swift of the Half-elven
-
-+20% walking speed.
-
-Used by [Peredhil](ancestries.md#peredhil)
-
 ### Tide's Fury
 
 Melee and trident hits, thrown included, deal 25% more damage while you're in water or rain. Stacks with the [Spear of the Havens](pearl-of-osse.md#spear-of-the-havens).
@@ -320,7 +269,7 @@ Used by [Hobbit](ancestries.md#hobbit)
 
 Immune to Poison and Hunger from every source.
 
-Used by [Noldor](ancestries.md#noldor), [Peredhil](ancestries.md#peredhil)
+Used by [Noldor](ancestries.md#noldor)
 
 ### Wind-borne
 
@@ -481,7 +430,6 @@ Hold [Healing Herbs](provisions-and-craft.md#healing-herbs) and right-click a pl
 - The herbs must be in your main hand. The two cooldowns are separate and show on your action bar. A herb is used only when a heal happens, not while a cooldown is running.
 - Holding back a Morgul wound restarts its timer; it doesn't cure it. Once every 10 minutes per wounded player, by any Cleric.
 - Sneak and right-click works at anything, and doesn't cure Poison or Wither.
-- [Healer of Imladris](#healer-of-imladris) raises the heal to 4.5 hearts for a Peredhil.
 - Healing a Great Eagle doesn't climb onto its back.
 - Unsneaked right-click at the air or a block heals you 1 heart, as it does for anyone.
 

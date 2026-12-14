@@ -7,7 +7,7 @@ import org.bukkit.event.entity.EntityPotionEffectEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
-/** Noldor and Peredhil: the Elves do not sicken. */
+/** Noldor: the Elves do not sicken. */
 public final class UndyingBody extends BasePower {
     public UndyingBody() {
         super("undying_body", "Undying Body",

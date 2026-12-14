@@ -10,10 +10,8 @@ Each ancestry has a template, which makes a set of armor, a weapon and a tool.
 | Noldor | [Light of the Trees](light-of-the-trees.md) | Gondolin | Orcrist | Phial of Galadriel |
 | Silvan | [Mallorn Leaf](mallorn-leaf.md) | Lórien | Bow of the Galadhrim | Hithlain |
 | Teleri | [Pearl of Ossë](pearl-of-osse.md) | Alqualondë | Spear of the Havens | Net of the Havens |
-| Peredhil | [Evenstar](evenstar.md) | Imladris | Hadhafang | Bridle of Asfaloth |
 | Dwarf | [Arkenstone](arkenstone.md) | Arkenstone | Axe of Azaghâl | Arkenstone Pickaxe |
 | Hobbit | [Mathom](mathom.md) | Mithril | Sting | Longbottom Pipe |
-| Uruk-hai | [White Hand](white-hand.md) | Isengard | Scimitar of Isengard | Orc-draught |
 | Great Eagle | [Feather of Thorondor](feather-of-thorondor.md) | Thorondor | Aeglos | Breath of Manwë |
 | Beorning | [Honey of Beorn](honey-of-beorn.md) | Carrock | Hunting Bow | Skin-changer's Claw |
 
@@ -41,6 +39,6 @@ All race items have diamond/netherite stats regardless of texture.
 
 ## Custom Items
 
-Hithlain, the Net of the Havens, Longbottom Pipe, Orc-draught, Breath of Manwë and Skin-changer's Claw are used by right-clicking with them in your main hand. They don't stack and aren't used up, and they no longer do what their base item does.
+Hithlain, the Net of the Havens, Longbottom Pipe, Breath of Manwë and Skin-changer's Claw are used by right-clicking with them in your main hand. They don't stack and aren't used up, and they no longer do what their base item does.
 
-The Horn of Gondor, Barding of the Mark, Bridle of Asfaloth, Phial of Galadriel and Arkenstone Pickaxe each work differently, as described on their pages.
+The Horn of Gondor, Barding of the Mark, Phial of Galadriel and Arkenstone Pickaxe each work differently, as described on their pages.

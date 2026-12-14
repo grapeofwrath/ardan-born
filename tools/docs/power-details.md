@@ -77,13 +77,8 @@ Each section starts with `## <power key>`; everything until the next `## ` is co
 - The herbs must be in your main hand. The two cooldowns are separate and show on your action bar. A herb is used only when a heal happens, not while a cooldown is running.
 - Holding back a Morgul wound restarts its timer; it doesn't cure it. Once every 10 minutes per wounded player, by any Cleric.
 - Sneak and right-click works at anything, and doesn't cure Poison or Wither.
-- [Healer of Imladris](#healer-of-imladris) raises the heal to 4.5 hearts for a Peredhil.
 - Healing a Great Eagle doesn't climb onto its back.
 - Unsneaked right-click at the air or a block heals you 1 heart, as it does for anyone.
-
-## healer_of_imladris
-- Any source: beacons, [Star of Eärendil](#star-of-eärendil), [Hands of the Healer](#hands-of-the-healer).
-- Not natural regeneration from hunger.
 
 ## hunt_prey
 - A hit on another mob moves the mark.
@@ -167,7 +162,7 @@ Never drawn: Silk Touch, Mending, Infinity, Flame, Multishot, Channeling. Only t
 - Woodland: any biome with *forest*, *taiga*, *jungle*, *grove* or *woods* in its name.
 
 ## feast_of_starlight
-- Any food or drink that fills hunger counts. Glass overhead counts as open sky; leaves don't, as for [Star of Eärendil](#star-of-eärendil).
+- Any food or drink that fills hunger counts. Glass overhead counts as open sky; leaves don't.
 - Saturation never rises above your hunger level, as in vanilla.
 - Regeneration I is given to every player within 8 blocks, Silvan or not. A stronger Regeneration they already have is kept.
 

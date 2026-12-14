@@ -35,7 +35,7 @@ public final class FeastOfStarlight extends BasePower {
         });
     }
 
-    /// Night in the Overworld with open sky overhead, as for the Peredhil's Star of Eärendil.
+    /// Night in the Overworld with open sky overhead.
     private static boolean underTheStars(Player p) {
         return Powers.isNight(p.getWorld()) && p.getEyeLocation().getBlock().getLightFromSky() >= 15;
     }

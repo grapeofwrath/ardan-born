@@ -1,19 +1,17 @@
 ---
 title: "Ancestries"
 ---
-| | Powers |
-|---|---|
-| [Dúnedain](#dúnedain) | 4 |
-| [Rohirrim](#rohirrim) | 4 |
-| [Noldor](#noldor) | 5 |
-| [Silvan](#silvan) | 6 |
-| [Teleri](#teleri) | 5 |
-| [Peredhil](#peredhil) | 5 |
-| [Dwarf](#dwarf) | 4 |
-| [Hobbit](#hobbit) | 5 |
-| [Uruk-hai](#uruk-hai) | 4 |
-| [Great Eagle](#great-eagle) | 6 |
-| [Beorning](#beorning) | 4 |
+| Ancestry | Race item | Powers |
+|---|---|---|
+| [Dúnedain](#dúnedain) | [Star of Elendil](star-of-elendil.md) | [Gift of Men](powers.md#gift-of-men), [Hope Unquenched](powers.md#hope-unquenched), [Long Reach](powers.md#long-reach), [Ranger's Stride](powers.md#rangers-stride) |
+| [Rohirrim](#rohirrim) | [Banner of the Mark](banner-of-the-mark.md) | [Charge of the Mark](powers.md#charge-of-the-mark), [Breeder of the Mark](powers.md#breeder-of-the-mark), [Spear-hardy](powers.md#spear-hardy), [Bane of the Dunlendings](powers.md#bane-of-the-dunlendings) |
+| [Noldor](#noldor) | [Light of the Trees](light-of-the-trees.md) | [Light of the Eldar](powers.md#light-of-the-eldar), [Undying Body](powers.md#undying-body), [Deep Lore](powers.md#deep-lore), [Elven-wrought](powers.md#elven-wrought), [Wrath of the Noldor](powers.md#wrath-of-the-noldor) |
+| [Silvan](#silvan) | [Mallorn Leaf](mallorn-leaf.md) | [Soft-footed](powers.md#soft-footed), [Bane of Mirkwood](powers.md#bane-of-mirkwood), [Woodland Stride](powers.md#woodland-stride), [Feast of Starlight](powers.md#feast-of-starlight), [Leaf-walker](powers.md#leaf-walker), [Elvenking's Arrows](powers.md#elvenkings-arrows) |
+| [Teleri](#teleri) | [Pearl of Ossë](pearl-of-osse.md) | [Shipwright's Hands](powers.md#shipwrights-hands), [Pearls of Alqualondë](powers.md#pearls-of-alqualondë), [Tide's Fury](powers.md#tides-fury), [Breath of the Sea](powers.md#breath-of-the-sea), [Sea's Vigor](powers.md#seas-vigor) |
+| [Dwarf](#dwarf) | [Arkenstone](arkenstone.md) | [Axe of Durin](powers.md#axe-of-durin), [Delver's Instinct](powers.md#delvers-instinct), [Forge-hardened](powers.md#forge-hardened), [Mahal's Gift](powers.md#mahals-gift) |
+| [Hobbit](#hobbit) | [Mathom](mathom.md) | [Soft-footed](powers.md#soft-footed), [Second Breakfast](powers.md#second-breakfast), [Fortunate Folk](powers.md#fortunate-folk), [Tough as Old Tree-roots](powers.md#tough-as-old-tree-roots), [Baggins' Pocket](powers.md#baggins-pocket) |
+| [Great Eagle](#great-eagle) | [Feather of Thorondor](feather-of-thorondor.md) | [Winged](powers.md#winged), [Gift of the Winds](powers.md#gift-of-the-winds), [Bearer](powers.md#bearer), [Sky-lance](powers.md#sky-lance), [Wind-borne](powers.md#wind-borne), [Eyes of Manwë](powers.md#eyes-of-manwë) |
+| [Beorning](#beorning) | [Honey of Beorn](honey-of-beorn.md) | [Moonbound](powers.md#moonbound), [Spoils of Victory](powers.md#spoils-of-victory), [Bear-strength](powers.md#bear-strength), [Bee-friend](powers.md#bee-friend) |
 
 ## Dúnedain
 
@@ -84,20 +82,6 @@ title: "Ancestries"
 | [Breath of the Sea](powers.md#breath-of-the-sea) | Breathe underwater indefinitely. While your eyes are underwater you have Night Vision, and you don't sink: you hang still until you jump (to rise) or sneak (to sink). |
 | [Sea's Vigor](powers.md#seas-vigor) | +2 hearts while in water or rain. They start empty and are lost, with any health in them, when you leave. |
 
-## Peredhil
-
-**Icon:** `nether_star` · **File:** `peredhil.yml`
-
-**Race item:** [Evenstar](evenstar.md)
-
-| Power | What it does |
-|---|---|
-| [Swift of the Half-elven](powers.md#swift-of-the-half-elven) | +20% walking speed. |
-| [Undying Body](powers.md#undying-body) | Immune to Poison and Hunger from every source. |
-| [Star of Eärendil](powers.md#star-of-eärendil) | Regeneration I and Night Vision at night in the Overworld, with open sky overhead. Glass counts as open; leaves don't. |
-| [Swift Messenger](powers.md#swift-messenger) | Horses, donkeys, mules, camels and llamas you ride have Speed I and take no fall damage. |
-| [Healer of Imladris](powers.md#healer-of-imladris) | Instant Health, Regeneration and golden apples heal you 50% more. |
-
 ## Dwarf
 
 **Icon:** `iron_pickaxe` · **File:** `dwarf.yml`
@@ -124,19 +108,6 @@ title: "Ancestries"
 | [Fortunate Folk](powers.md#fortunate-folk) | Permanent Luck I: better fishing treasure and some chest loot. |
 | [Tough as Old Tree-roots](powers.md#tough-as-old-tree-roots) | 30% less damage from the Wither effect, Slowness lasts half as long, and immune to Darkness. |
 | [Baggins' Pocket](powers.md#baggins-pocket) | 9 extra inventory slots, kept on death. Right-click your chestplate slot, or use `/pocket`, to open them. If you stop being a Hobbit, what is in them is given back to you. |
-
-## Uruk-hai
-
-**Icon:** `rotten_flesh` · **File:** `uruk_hai.yml`
-
-**Race item:** [White Hand](white-hand.md)
-
-| Power | What it does |
-|---|---|
-| [Eyes of the Dark](powers.md#eyes-of-the-dark) | Night Vision while not in water. Milk removes it only briefly. |
-| [Battle-fury](powers.md#battle-fury) | A kill gives Speed I for 8 seconds and Strength I for 5. Killing players counts. New kills refresh the timers. |
-| [Iron Stomach](powers.md#iron-stomach) | Food never gives you Hunger, Poison or Nausea, including raw chicken, pufferfish and suspicious stew. Potions and mobs still can. |
-| [Isengard Quarrier](powers.md#isengard-quarrier) | Mine natural stone without a pickaxe, as fast as with a wooden one, and still get its drop: stone, deepslate, tuff, granite, diorite, andesite, sandstones, blackstone, netherrack. |
 
 ## Great Eagle
 
