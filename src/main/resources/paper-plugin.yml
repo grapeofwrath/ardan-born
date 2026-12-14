@@ -24,6 +24,9 @@ permissions:
   ardanborn.rings:
     description: Use /ardanborn ring release to send a unique Ring of Power back into the loot pool
     default: op
+  ardanborn.cooldowns:
+    description: Use /ardanborn cooldowns to see or clear a player's ArdanBorn cooldowns
+    default: op
   ardanborn.reload:
     description: Use /ardanborn reload to apply an edited config.yml without a restart
     default: op

@@ -60,6 +60,7 @@ public final class ArdanBornBootstrap implements PluginBootstrap {
                     .then(giveCommand())
                     .then(modelsCommand())
                     .then(ringCommand())
+                    .then(cooldownsCommand())
                     .then(HeritageCommands.heritage("heritage"))
                     .build();
             event.registrar().register(root, "ArdanBorn version and admin commands");
@@ -143,6 +144,36 @@ public final class ArdanBornBootstrap implements PluginBootstrap {
                                             + " is back in the loot pool. Any existing copy will crumble.", NamedTextColor.GRAY));
                                     return Command.SINGLE_SUCCESS;
                                 })));
+    }
+
+    /// `/ardanborn cooldowns <player> [clear]`: lists the ArdanBorn cooldowns a player is waiting on (powers,
+    /// items, armor and adornments), or makes them all ready again.
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> cooldownsCommand() {
+        return Commands.literal("cooldowns")
+                .requires(source -> source.getSender().hasPermission("ardanborn.cooldowns"))
+                .then(Commands.argument("player", ArgumentTypes.player())
+                        .executes(ctx -> {
+                            var sender = ctx.getSource().getSender();
+                            org.bukkit.entity.Player player = ctx.getArgument("player",
+                                    io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver.class)
+                                    .resolve(ctx.getSource()).getFirst();
+                            var lines = dev.grapeofwrath.ardanborn.heritage.Cooldown.active(player);
+                            if (lines.isEmpty()) {
+                                sender.sendMessage(Component.text(player.getName() + " has no cooldowns running.", NamedTextColor.GRAY));
+                            } else {
+                                sender.sendMessage(Component.text(player.getName() + "'s cooldowns:\n" + String.join("\n", lines), NamedTextColor.GRAY));
+                            }
+                            return Command.SINGLE_SUCCESS;
+                        })
+                        .then(Commands.literal("clear").executes(ctx -> {
+                            org.bukkit.entity.Player player = ctx.getArgument("player",
+                                    io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver.class)
+                                    .resolve(ctx.getSource()).getFirst();
+                            int n = dev.grapeofwrath.ardanborn.heritage.Cooldown.clearAll(player);
+                            ctx.getSource().getSender().sendMessage(Component.text("Cleared " + n + " cooldown(s) of "
+                                    + player.getName() + ".", NamedTextColor.GRAY));
+                            return Command.SINGLE_SUCCESS;
+                        })));
     }
 
     /// `/ardanborn models`: writes `item-models.json` to the plugin folder, listing every item with the vanilla

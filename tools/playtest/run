@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Runs playtest scripts in one session: the server and client start once (or are reused if already up), each
+script runs in turn, and one report comes at the end. In the playtest shell (nix develop .#playtest):
+
+    tools/playtest/run all                  # every script
+    tools/playtest/run quick                # the short ones (about 20 minutes)
+    tools/playtest/run long                 # the long ones
+    tools/playtest/run powers rings         # named scripts
+    tools/playtest/run armor:edoras,mithril # only the sections whose names contain these
+    tools/playtest/run --list armor         # a script's sections
+    tools/playtest/run --keep powers        # leave the server and client up afterwards
+
+Exits 1 if any check failed or a script stopped early.
+"""
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.stdout.reconfigure(line_buffering=True)  # in order with the scripts' output, even into a file
+HERE = Path(__file__).resolve().parent
+TESTS = HERE / "tests"
+QUICK = ["items", "smithing", "weapons", "heritage", "enchants", "artifacts", "rings", "apothecary", "moonlit"]
+LONG = ["powers", "fisher", "moon", "adornments", "circlets", "armor", "lore"]
+GROUPS = {"quick": QUICK, "long": LONG, "all": QUICK + LONG}
+
+
+def sections(script):
+    return re.findall(r'^if section\("([^"]+)"\)', (TESTS / f"{script}.py").read_text(), re.M)
+
+
+def joined():
+    out = subprocess.run([str(HERE / "rcon"), "list"], capture_output=True, text=True).stdout
+    return "ClaudeTester" in out
+
+
+def start():
+    if subprocess.run([str(HERE / "server")]).returncode:
+        sys.exit("the server did not start")
+    if not joined() and subprocess.run([str(HERE / "client")]).returncode:
+        sys.exit("the client did not join")
+
+
+def run(script, only):
+    """Runs one script; returns (passed, failures, stopped early)."""
+    env = dict(os.environ, ONLY=only)
+    proc = subprocess.Popen([sys.executable, str(TESTS / f"{script}.py")], env=env, text=True,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    lines = []
+    for line in proc.stdout:
+        print(line, end="")
+        lines.append(line.rstrip("\n"))
+    proc.wait()
+    passed, failed = 0, []
+    for i, line in enumerate(lines):
+        m = re.match(r"PASS (\d+) FAIL (\d+)", line)
+        if m:
+            passed = int(m.group(1))
+            failed = [l[4:] for l in lines[i + 1:] if l.startswith("  - ")]
+    early = proc.returncode != 0 or not any(l.startswith("PASS ") for l in lines)
+    return passed, failed, early
+
+
+def main(args):
+    keep = "--keep" in args
+    args = [a for a in args if a != "--keep"]
+    if "--list" in args:
+        for script in [a for a in args if a != "--list"]:
+            print(f"{script}: {', '.join(sections(script)) or '(no sections)'}")
+        return 0
+    if not args:
+        print(__doc__)
+        return 2
+    plan = []
+    for arg in args:
+        name, _, only = arg.partition(":")
+        name = name.removesuffix(".py")
+        for script in GROUPS.get(name, [name]):
+            if not (TESTS / f"{script}.py").exists():
+                sys.exit(f"no such script or group: {name}")
+            if only and not sections(script):
+                sys.exit(f"{script} has no sections to choose from")
+            plan.append((script, only))
+
+    start()
+    report, began = [], time.time()
+    try:
+        for script, only in plan:
+            print(f"\n######## {script}" + (f" ({only})" if only else ""))
+            if not joined():  # the client may have died; bring it back before going on
+                print("the client is gone: rejoining")
+                start()
+            t = time.time()
+            passed, failed, early = run(script, only)
+            report.append((script, passed, failed, early, time.time() - t))
+    finally:
+        if not keep:
+            subprocess.run([str(HERE / "stop")])
+
+    print(f"\n######## report ({(time.time() - began) / 60:.1f} minutes)")
+    bad = 0
+    for script, passed, failed, early, secs in report:
+        state = "STOPPED EARLY" if early else ("ok" if not failed else f"{len(failed)} failed")
+        print(f"{script:12} {passed:4} passed  {state:14} {secs / 60:5.1f} min")
+        for f in failed:
+            print(f"    - {f}")
+        bad += bool(failed) or early
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

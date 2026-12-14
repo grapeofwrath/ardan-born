@@ -8,27 +8,69 @@ import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.WeakHashMap;
 
 /// A per-player cooldown in milliseconds.
 ///
 /// One made with [#forPower] belongs to a heritage power: its length is scaled by `heritage.cooldown-multiplier`,
 /// and when a long one (30 seconds or more) runs out the player is told, with a soft chime. A plain one, as race
 /// items and armor use, is neither.
+///
+/// Every cooldown is known to [#active] and [#clearAll], for `/ardanborn cooldowns`.
 public final class Cooldown {
     private static final long CHIME_FROM_MS = 30_000;
+    /// Every cooldown made, held weakly.
+    private static final Set<Cooldown> ALL = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
 
     private final Map<UUID, Long> until = new HashMap<>();
     private final @Nullable String power;
+    /// The power's title, or for a plain one the class that made it.
+    private final String name;
 
     public Cooldown() {
         this.power = null;
+        this.name = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).getCallerClass().getSimpleName();
+        ALL.add(this);
     }
 
     private Cooldown(String power) {
         this.power = power;
+        this.name = power;
+        ALL.add(this);
+    }
+
+    /// Each cooldown the player is waiting on, as "name: seconds left", longest first.
+    public static List<String> active(Player p) {
+        List<Map.Entry<String, Long>> waiting = new ArrayList<>();
+        synchronized (ALL) {
+            for (Cooldown each : ALL) {
+                long left = each.remaining(p);
+                if (left > 0) waiting.add(Map.entry(each.name, left));
+            }
+        }
+        waiting.sort(Map.Entry.<String, Long>comparingByValue().reversed());
+        List<String> lines = new ArrayList<>();
+        for (var entry : waiting) lines.add(entry.getKey() + ": " + (entry.getValue() + 999) / 1000 + "s");
+        return lines;
+    }
+
+    /// Makes every cooldown ready again for this player. How many were running.
+    public static int clearAll(Player p) {
+        int cleared = 0;
+        synchronized (ALL) {
+            for (Cooldown each : ALL) {
+                if (each.remaining(p) > 0) cleared++;
+                each.reset(p);
+            }
+        }
+        return cleared;
     }
 
     /** A cooldown of the power with this title. */

@@ -4,6 +4,7 @@ Each test script starts with `from playtest import *`. Two helpers are renamed f
 names are Python keywords: `in` is `xdo` (send xdotool actions to the client) and `class` is `set_class`.
 """
 import math
+import os
 import re
 import socket
 import struct
@@ -91,6 +92,29 @@ def nap(seconds):
 
 def sect(name):
     print(f"\n== {name}")
+
+
+# ONLY=name,name (from `run script:name,name`) runs only the sections whose names contain one of them.
+_ONLY = [o.strip().lower() for o in os.environ.get("ONLY", "").split(",") if o.strip()]
+
+
+def section(name):
+    """Starts a section that ONLY may skip: `if section("name"):` with the section's code under it."""
+    if _ONLY and not any(o in name.lower() for o in _ONLY):
+        print(f"\n-- {name} (skipped)")
+        return False
+    sect(name)
+    return True
+
+
+def cooldowns():
+    """The tester's ArdanBorn cooldowns as {name: seconds left}."""
+    return {k: int(v) for k, v in re.findall(r"^(.+?): (\d+)s$", r(f"ardanborn cooldowns {P}"), re.M)}
+
+
+def ready():
+    """Clears the tester's ArdanBorn cooldowns, instead of waiting them out."""
+    r(f"ardanborn cooldowns {P} clear")
 
 
 def ok(cond, name, detail=""):
@@ -418,10 +442,21 @@ def setup():
       f"attribute {P} minecraft:max_health base set 400", f"effect give {P} minecraft:instant_health 1 10",
       f"effect clear {P}", f"tp {P} 0.5 -60 0.5 0 0", "fillbiome -20 -61 -20 20 -50 20 minecraft:plains",
       "kill @e[type=!player]", "gamerule max_entity_cramming 0",
-      f"attribute {P} minecraft:knockback_resistance base set 1", "setworldspawn 0 -60 0")
+      f"attribute {P} minecraft:knockback_resistance base set 1", "setworldspawn 0 -60 0",
+      f"ardanborn cooldowns {P} clear")  # none left over from an earlier script in the same session
     set_class("cleric")
     xdo("keyup shift")
     xdo("key 1")
     h = hp(P)
     if h is None or h <= 0:
         sys.exit("the player is dead: respawn first")
+    # Ready only once a blow lands: past join and respawn protection, and the client done loading.
+    for _ in range(30):
+        before = hp(P)
+        r(f"damage {P} 1 minecraft:generic")
+        if before is not None and (hp(P) or before) < before:
+            break
+        nap(1)
+    else:
+        print("warning: the tester could not be hurt for 30 seconds; damage checks may fail")
+    r(f"effect give {P} minecraft:instant_health 1 10")

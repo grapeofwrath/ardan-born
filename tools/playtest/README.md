@@ -22,11 +22,21 @@ tools/playtest/stop
 
 ## Tests
 
-With the server and client running, in the playtest shell:
+In the playtest shell, `run` starts the server and client once (or uses them if they are up), runs the scripts in
+turn, and ends with one report of every script's counts, failures and time:
 
 ```
-python3 tools/playtest/tests/items.py
+tools/playtest/run all                    # every script
+tools/playtest/run quick                  # items, smithing, weapons, heritage, enchants, artifacts, rings, apothecary, moonlit
+tools/playtest/run long                   # powers, fisher, moon, adornments, circlets, armor, lore
+tools/playtest/run powers rings           # named scripts
+tools/playtest/run armor:edoras,mithril   # only those sections (any section whose name contains one of them)
+tools/playtest/run --list armor           # a script's sections
+tools/playtest/run --keep powers          # leave the server and client up afterwards
 ```
+
+A single script also runs on its own, with the server and client up: `python3 tools/playtest/tests/items.py`, or
+`ONLY=edoras python3 tools/playtest/tests/armor.py` for some of its sections.
 
 | Script | Covers |
 |---|---|
@@ -34,7 +44,7 @@ python3 tools/playtest/tests/items.py
 | `smithing.py` | Every smithing upgrade at a real table, rune inscription, the grindstone under Purpur's `remove-attributes` |
 | `armor.py` | Armor piece and full-set effects (about 20 minutes) |
 | `weapons.py` | Weapon bonuses, barding, Cleave |
-| `powers.py` | Ancestry and class powers, goat-horn songs, food (about 12 minutes) |
+| `powers.py` | Ancestry and class powers, goat-horn songs, food (about 5 minutes) |
 | `heritage.py` | Heritage commands, and powers checked by attribute, damage, food and effect |
 | `artifacts.py` | Artifacts used by right-click, the Arkenstone pickaxe |
 | `rings.py` | Rings of Power, betrayal, the Morgul wound |
@@ -49,6 +59,10 @@ python3 tools/playtest/tests/items.py
 
 - Each script starts with `from playtest import *` (`tests/playtest.py`: RCON, the client and the checks). Two helpers differ in name from the commands they run, since `in` and `class` are Python keywords: `xdo` sends xdotool actions and `set_class` sets the class.
 - Run one at a time, and leave the client alone meanwhile: they move its mouse. Each ends with the counts and a list of failures.
+- `setup()` makes each script ready on its own: it respawns a tester saved dead, clears ArdanBorn cooldowns left by an earlier script, and waits until a blow lands (past join protection and the resource pack's loading).
+- Cooldowns are checked and then cleared, not waited out: `cooldowns()` gives the tester's cooldowns with the seconds left (from `/ardanborn cooldowns`), and `ready()` clears them all.
+- The long scripts (`armor`, `lore`, `adornments`, `circlets`) are in sections, `if section("name"):`, which `ONLY` can choose among. A section starts from the state the ones before it left, so one run alone may need a line of its own setup.
+- The client's light settings (fast graphics, no clouds, minimal particles and the like) are set at every launch by `client`, which also waits for the server's resource pack to finish loading.
 - They erase the tester's inventory and kill nearby mobs, and raise the tester's health to 400 so that hits can be measured.
 - `/damage ... by` raises the same events as a real hit, but some damage types then have the cause `CUSTOM`. Where the cause matters, use the real thing (TNT, magma, a thrown potion).
 - Chance effects are checked within 3.5 standard deviations, so a rare failure can be luck. Run it again.

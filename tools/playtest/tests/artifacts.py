@@ -34,8 +34,7 @@ for o in ("human", "teleri"):
     v1("husk", z="6.5")
     hold("net_of_the_havens")
     face(0, 5)
-    if o != "human":
-        nap(46)
+    ready()
     b = hp()
     rc()
     ok(amp("@e[tag=v,limit=1]", "slowness") == 3, f"{o} Net Slowness IV", amp("@e[tag=v,limit=1]", "slowness"))
@@ -45,8 +44,9 @@ for o in ("human", "teleri"):
 for o in ("human", "uruk_hai"):
     heritage(o)
     here()
+    ready()
     if o != "human":
-        nap(61)
+        nap(10.5)  # the first draught's swifter blows wear off after 10 seconds
     heal()
     hold("orc_draught")
     face(0, -40)

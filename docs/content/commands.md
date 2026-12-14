@@ -11,6 +11,7 @@ title: "Commands"
 | `/ardanborn give <players> <item> [amount]` | Ops (permission `ardanborn.give`) | Gives ArdanBorn items |
 | `/ardanborn models` | Ops (permission `ardanborn.give`) | Writes `item-models.json` to the plugin folder: every item id with the vanilla model it shows and its `custom_model_data`, for making a resource pack |
 | `/ardanborn ring release <ring>` | Ops (permission `ardanborn.rings`) | Sends a unique Ring of Power, or the Silmaril, back into the loot pool |
+| `/ardanborn cooldowns <player> [clear]` | Ops (permission `ardanborn.cooldowns`) | Lists the cooldowns a player is waiting on, from powers, items, armor and adornments, with the time left; with `clear`, makes them all ready again |
 | `/heritage info`, `choose`, `set`, `give-mirror` | Ops (permission `ardanborn.heritage`) | See [below](#heritage). Also `/ardanborn heritage ...` |
 
 ## `/ardanborn give`
