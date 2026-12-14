@@ -65,6 +65,8 @@ public final class MorgulWound implements Listener {
     private static long stageMs = 180_000;
     /// Those wounded by dying under the Eye, to be told so when they respawn.
     private static final Set<UUID> woundedByTheEye = new HashSet<>();
+    /// Those whose fading wound was ended by death, to be told so when they respawn.
+    private static final Set<UUID> releasedByDeath = new HashSet<>();
 
     /// Reads `morgul-wound`, on start and on reload. A wound already in progress keeps its current stage's time.
     public static void loadConfig(ConfigurationSection config) {
@@ -206,6 +208,7 @@ public final class MorgulWound implements Listener {
 
     /// Death doesn't cure the wound, so nobody dies on purpose to be rid of it. It may ease a stage (never
     /// to nothing), and a fading wound always eases, or Wither II would kill the player again on respawn.
+    /// But one who dies of the wound itself (its Wither, in the last stage) is released from it.
     ///
     /// Under the Eye (dying in the Nether with the One Ring) the unwounded are wounded, and the wounded are given
     /// no chance of easing, save a fading wound.
@@ -222,15 +225,26 @@ public final class MorgulWound implements Listener {
             woundedByTheEye.add(player.getUniqueId());
             return;
         }
+        PersistentDataContainer pdc = player.getPersistentDataContainer();
+        EntityDamageEvent cause = player.getLastDamageCause();
+        if (stage >= MAX_STAGE && cause != null && cause.getCause() == EntityDamageEvent.DamageCause.WITHER) {
+            pdc.remove(STAGE);
+            pdc.remove(LEFT);
+            releasedByDeath.add(player.getUniqueId());
+            return;
+        }
         boolean ease = stage >= MAX_STAGE || (!eye && ThreadLocalRandom.current().nextDouble() < DEATH_EASE_CHANCE);
         int next = ease ? Math.max(1, stage - 1) : stage;
-        PersistentDataContainer pdc = player.getPersistentDataContainer();
         pdc.set(STAGE, PersistentDataType.INTEGER, next);
         pdc.set(LEFT, PersistentDataType.LONG, stageMs);
     }
 
     @EventHandler
     public void onRespawn(PlayerRespawnEvent event) {
+        if (releasedByDeath.remove(event.getPlayer().getUniqueId())) {
+            Notices.actionBar(event.getPlayer(), Component.text("The shadow has passed, and the cold is gone from you.",
+                    NamedTextColor.AQUA).decoration(TextDecoration.ITALIC, true));
+        }
         if (!isWounded(event.getPlayer())) return;
         if (woundedByTheEye.remove(event.getPlayer().getUniqueId())) {
             Notices.actionBar(event.getPlayer(), Component.text("A dark power has wounded you.", NamedTextColor.DARK_AQUA)

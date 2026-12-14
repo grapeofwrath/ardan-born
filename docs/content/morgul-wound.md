@@ -30,7 +30,7 @@ As it worsens your action bar will give you warning, and a grey smoke goes behin
 
 ### Dying
 
-Death itself is no cure. The wounded return with the cold still in them, and the timer begins anew. Yet there is a 25% chance that the wound is eased by one stage, though never below the first; and one who has come to the fourth is always returned to the third.
+Death itself is no cure. The wounded return with the cold still in them, and the timer begins anew. Yet there is a 25% chance that the wound is eased by one stage, though never below the first; and one who has come to the fourth is always returned to the third. But whoever dies of the wound itself, slain by its Wither in the fourth stage, is released: the shadow has taken what it would, and they return whole.
 
 ## Treatment
 

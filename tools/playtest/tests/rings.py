@@ -106,6 +106,63 @@ if pdc("morgul_stage") is not None:
     ok(pdc("morgul_stage") is None, "Athelas cures")
 r(f"clear {P}")
 
+sect("fading")
+# One-minute stages, so the wound fades in three minutes; the config is put back after.
+CONFIG = ROOT / "run-test/plugins/ArdanBorn/config.yml"
+config = CONFIG.read_text()
+CONFIG.write_text(config.replace("stage-minutes: 3", "stage-minutes: 1"))
+r("ardanborn reload")
+
+
+def respawn():
+    for _ in range(8):
+        h = hp(P)
+        if h is not None and h > 0:
+            break
+        nap(2)
+        xdo("mousemove 427 284 click 1")
+        nap(1)
+
+
+def fade():
+    for _ in range(200):
+        if pdc("morgul_stage") == 4:
+            return True
+        heal()
+        nap(1)
+    return False
+
+
+try:
+    r('summon wither_skeleton 0.5 -60 4.5 {Tags:["v"],NoAI:1b}')
+    for i in range(1, 81):
+        heal()
+        r(f"damage {P} 4 minecraft:mob_attack by @e[tag=v,limit=1]")
+        nap(.55)
+        if pdc("morgul_stage") is not None:
+            break
+    r("kill @e[tag=v]")
+    ok(pdc("morgul_stage") is not None, "wounded for the fading checks")
+    ok(fade(), "the wound fades to stage 4")
+    r(f"kill {P}")
+    nap(1)
+    respawn()
+    ok(pdc("morgul_stage") == 3, "slain otherwise while fading: back to stage 3", pdc("morgul_stage"))
+    ok(fade(), "the wound fades again")
+    r(f"attribute {P} minecraft:max_health base set 4")
+    for _ in range(30):
+        if (hp(P) or 0) <= 0:
+            break
+        nap(1)
+    ok((hp(P) or 0) <= 0, "the fading wound's Wither kills")
+    nap(1)
+    respawn()
+    ok(pdc("morgul_stage") is None, "dying of the wound cures it", pdc("morgul_stage"))
+finally:
+    CONFIG.write_text(config)
+    r("ardanborn reload", f"attribute {P} minecraft:max_health base set 400", f"effect clear {P}")
+    heal()
+
 sect("ring and Ore-sense")
 # One right-click is sent for each hand. When Ore-sense takes the main hand's, the ring in the off-hand stays as it was.
 heritage("dwarf")
