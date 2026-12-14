@@ -15,4 +15,7 @@ pages = [
 
 [[group]]
 page = "/lore-and-items"
-pages = ["/cirth-runes", "/rings-of-power", "/adornments", "/provisions-and-craft", "/loremaster-enchantments", "/relics-of-old", "/songs-of-power", "/morgul-wound"]
+pages = [
+  "/adornments", "/cirth-runes", "/provisions-and-craft", "/relics-of-old", "/loremaster-enchantments",
+  "/songs-of-power", "/rings-of-power", "/morgul-wound",
+]
