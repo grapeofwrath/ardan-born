@@ -6,6 +6,7 @@ import dev.grapeofwrath.ardanborn.heritage.MoonlitEnchantments;
 import dev.grapeofwrath.ardanborn.heritage.PlayerHeritage;
 import dev.grapeofwrath.ardanborn.heritage.powers.fisherman.DeagolsLuck;
 import dev.grapeofwrath.ardanborn.items.UniqueRelics;
+import dev.grapeofwrath.ardanborn.items.lore.LoreLoot;
 import dev.grapeofwrath.ardanborn.weapons.ToolUpgrade;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.CustomModelData;
@@ -26,7 +27,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerFishEvent;
-import org.bukkit.event.world.LootGenerateEvent;
 import org.bukkit.inventory.ItemRarity;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
@@ -38,6 +38,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 /// The Rings of Power as items: making them, and finding them in loot and in rivers. The unique rings (the
@@ -47,12 +48,12 @@ import java.util.function.Supplier;
 public final class Rings implements Listener {
     private static final NamespacedKey RING = Keys.key("ring");
     private static final String ID_PREFIX = "ring_";
-    private static final double COMMON_CHANCE = 0.03;
-    private static final double UNIQUE_CHANCE = 0.005;
+    private static final double COMMON_CHANCE = 0.10;
+    private static final double UNIQUE_CHANCE = 0.05;
     /// The dwarf-rings in mineshafts and the Nine in nether fortresses. Both are common, so the chance is lower.
-    private static final double THEMED_CHANCE = 0.01;
+    private static final double THEMED_CHANCE = 0.02;
     /// As Déagol found the One in the Anduin: a catch in a river may be a ring.
-    private static final double RIVER_CHANCE = 0.001;
+    private static final double RIVER_CHANCE = 0.01;
 
     private static final Component CRUMBLED =
             Component.text("The ring is gone, as a shadow in the dusk…", NamedTextColor.DARK_GRAY)
@@ -66,6 +67,7 @@ public final class Rings implements Listener {
         }, CRUMBLED);
         UniqueRelics.addDamageRule(RingType.ONE.id(), Rings::intoTheFire);
         Bukkit.getPluginManager().registerEvents(new Rings(), plugin);
+        registerLoot();
         RingBearer bearer = new RingBearer();
         Bukkit.getPluginManager().registerEvents(bearer, plugin);
         bearer.start(plugin);
@@ -133,30 +135,23 @@ public final class Rings implements Listener {
 
     // ------------------------------------------------------------------ finding rings
 
-    /// Which rings a chest can hold. Unique rings come only from the deep and dreadful places.
-    private static List<RingType> ringsFor(String table) {
-        if (table.startsWith("chests/ancient_city") || table.startsWith("chests/stronghold")
-                || table.startsWith("chests/bastion")) return List.of(RingType.values());
-        if (table.equals("chests/abandoned_mineshaft")) return List.of(RingType.SEVEN);
-        if (table.equals("chests/nether_bridge")) return List.of(RingType.NINE);
-        return List.of();
-    }
-
-    @EventHandler(ignoreCancelled = true)
-    public void onLoot(LootGenerateEvent event) {
-        String table = event.getLootTable().getKey().getKey();
-        List<RingType> rings = ringsFor(table);
-        if (rings.isEmpty()) return;
-        boolean themed = rings.size() == 1;
-        ThreadLocalRandom random = ThreadLocalRandom.current();
-        for (RingType type : rings) {
-            if (type.unique()) {
-                if (UniqueRelics.exists(type.id()) || random.nextDouble() >= UNIQUE_CHANCE) continue;
-            } else if (random.nextDouble() >= (themed ? THEMED_CHANCE : COMMON_CHANCE)) {
-                continue;
-            }
-            event.getLoot().add(create(type));
+    /// Where the rings are found. Every ring is found in the deep and dreadful places, and the unique ones only
+    /// while they're not already in the world.
+    private static void registerLoot() {
+        List<Predicate<String>> deep = List.of(LoreLoot.tables("chests/ancient_city"),
+                LoreLoot.tables("chests/stronghold"), LoreLoot.tables("chests/bastion"),
+                LoreLoot.table("chests/end_city_treasure"), LoreLoot.table("chests/woodland_mansion"));
+        Predicate<String> ominousVault = LoreLoot.table("chests/trial_chambers/reward_ominous");
+        for (RingType type : RingType.values()) {
+            Supplier<ItemStack> make = type.unique()
+                    ? () -> UniqueRelics.exists(type.id()) ? null : create(type)
+                    : () -> create(type);
+            double chance = type.unique() ? UNIQUE_CHANCE : COMMON_CHANCE;
+            for (Predicate<String> place : deep) LoreLoot.chest(place, make, chance);
+            LoreLoot.vault(ominousVault, make, chance);
         }
+        LoreLoot.chest(LoreLoot.table("chests/abandoned_mineshaft"), () -> create(RingType.SEVEN), THEMED_CHANCE);
+        LoreLoot.chest(LoreLoot.table("chests/nether_bridge"), () -> create(RingType.NINE), THEMED_CHANCE);
     }
 
     /// A catch in open water in a river may be a ring instead: any of the common rings, or a unique ring

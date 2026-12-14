@@ -525,23 +525,35 @@ if section("shield"):
 # ------------------------------------------------------------------ loot
 if section("loot"):
     r("kill @e[type=item]", f"clear {P}", f"tp {P} 0.5 -60 0.5")
-    for table, p, k in (("chests/igloo_chest", .03, 2), ("chests/shipwreck_treasure", .03, 2), ("chests/ruined_portal", .01, 3)):
+    for table, p, k in (("chests/igloo_chest", .20, 2), ("chests/shipwreck_treasure", .20, 2), ("chests/ruined_portal", .10, 3)):
         n = fillchests(table, k)
         prop(n["adornment"] / (500 * k), p, 500 * k, f"adornments in {table} ({n['adornment']})")
     m = rings("chests/abandoned_mineshaft", 3)
-    prop(m["seven"] / 1500, .01, 1500, f"Seven in mineshafts ({m['seven']})")
+    prop(m["seven"] / 1500, .02, 1500, f"Seven in mineshafts ({m['seven']})")
     ok(m["nine"] + m["one"] + m["narya"] == 0, "no other rings in mineshafts")
     nb = rings("chests/nether_bridge", 3)
-    prop(nb["nine"] / 1500, .01, 1500, f"Nine in fortresses ({nb['nine']})")
+    prop(nb["nine"] / 1500, .02, 1500, f"Nine in fortresses ({nb['nine']})")
     ok(nb["seven"] + nb["one"] == 0, "no other rings in fortresses")
     mx = fillchests("chests/abandoned_mineshaft", 2)
-    ok(mx["adornment"] == 0, "no adornments in mineshafts")
+    prop(mx["adornment"] / 1000, .10, 1000, f"adornments in mineshafts ({mx['adornment']})")
     lb = fillchests("chests/stronghold_corridor", 1, "lembas")
     prop(lb["lembas"] / 500, .1, 500, f"Lembas in strongholds ({lb['lembas']})")
     bb = fillchests("chests/ancient_city", 3, "boots_of_beren")
-    prop(bb["boots_of_beren"] / 1500, .05, 1500, f"Boots of Beren in ancient cities ({bb['boots_of_beren']})")
+    prop(bb["boots_of_beren"] / 1500, .10, 1500, f"Boots of Beren in ancient cities ({bb['boots_of_beren']})")
     bb = fillchests("chests/woodland_mansion", 3, "boots_of_beren")
-    prop(bb["boots_of_beren"] / 1500, .05, 1500, f"Boots of Beren in woodland mansions ({bb['boots_of_beren']})")
+    prop(bb["boots_of_beren"] / 1500, .10, 1500, f"Boots of Beren in woodland mansions ({bb['boots_of_beren']})")
+    uniques = ("narya", "nenya", "vilya", "one")
+    r(*(f"ardanborn ring release {u}" for u in uniques))
+    ec = rings("chests/end_city_treasure", 2)
+    prop(ec["seven"] / 1000, .10, 1000, f"Seven in end cities ({ec['seven']})")
+    prop(ec["nine"] / 1000, .10, 1000, f"Nine in end cities ({ec['nine']})")
+    # Clearing the dropped items between rounds puts the unique rings back, so each is found once a round.
+    ok(all(ec[u] == 2 for u in uniques), "each unique ring once a round in end cities", {u: ec[u] for u in uniques})
+    r(*(f"ardanborn ring release {u}" for u in uniques))
+    pl = fillchests("chests/igloo_chest", 3, "palantir")
+    prop(pl["palantir"] / 1500, .10, 1500, f"Palantír in igloos ({pl['palantir']})")
+    se = fillchests("chests/stronghold_corridor", 2, "stone_of_erech")
+    prop(se["stone_of_erech"] / 1000, .20, 1000, f"Stone of Erech in strongholds ({se['stone_of_erech']})")
     k = 80
     for _ in range(k):
         mob("elder_guardian", hp=1, max=1)

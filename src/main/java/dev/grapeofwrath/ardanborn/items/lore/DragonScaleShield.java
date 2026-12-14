@@ -51,7 +51,8 @@ public final class DragonScaleShield extends LoreItem {
     @Override
     protected void setUp(Plugin plugin) {
         LoreLoot.mob(EntityType.ENDER_DRAGON, this::create, 0.10);
-        LoreLoot.chest(LoreLoot.table("chests/bastion_treasure"), this::create, 0.05);
+        LoreLoot.chest(LoreLoot.table("chests/bastion_treasure"), this::create, 0.10);
+        LoreLoot.chest(LoreLoot.table("chests/end_city_treasure"), this::create, 0.10);
     }
 
     private boolean blocksWith(Player player) {

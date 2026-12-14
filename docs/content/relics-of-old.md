@@ -5,14 +5,14 @@ Many things of power were wrought in the Elder Days and in the ages after, and w
 
 | Relic | Where it is found | Made |
 |---|---|---|
-| [Palantír](#palantír) | Chests of ancient cities and strongholds, 5% | No |
-| [Red Arrow](#red-arrow) | Chests of pillager outposts and woodland mansions, 15% | No |
-| [Horn of Ulumúri](#horn-of-ulumúri) | Treasure of shipwrecks and the great ruins under the sea, 10%; elder guardians slain by a player, 15% | Yes |
-| [Stone of Erech](#stone-of-erech) | Chests of ancient cities, 5%; ominous vaults of trial chambers, 5% | Yes |
-| [Dragon-helm of Dor-lómin](#dragon-helm-of-dor-lómin) | The Wither slain by a player, 10%; the Ender Dragon, 5%; chests of ancient cities and the treasure of end cities and bastion remnants, 5% | No |
-| [Dragon-scale Shield](#dragon-scale-shield) | The Ender Dragon slain by a player, 10%; treasure of bastion remnants, 5% | No |
-| [Boots of Beren](#boots-of-beren) | Chests of ancient cities and woodland mansions, and vaults of trial chambers, ominous or not, 5% | No |
-| [Silmaril](#silmaril) | Treasure of end cities, 5%; elder guardians slain by a player, 5%; only while it is not in the world | No |
+| [Palantír](#palantír) | Chests of ancient cities, strongholds and igloos, and the treasure of shipwrecks, 10% | No |
+| [Red Arrow](#red-arrow) | Chests of pillager outposts and woodland mansions, 15%; houses of plains villages, 5% | No |
+| [Horn of Ulumúri](#horn-of-ulumúri) | Treasure of shipwrecks and the great ruins under the sea, 15%; the small ruins under the sea, 5%; elder guardians slain by a player, 15% | Yes |
+| [Stone of Erech](#stone-of-erech) | Chests of strongholds, 20%; chests of ancient cities and ominous vaults of trial chambers, 10% | Yes |
+| [Dragon-helm of Dor-lómin](#dragon-helm-of-dor-lómin) | The Wither or the Ender Dragon slain by a player, 10%; chests of ancient cities and strongholds, and the treasure of end cities and bastion remnants, 10% | No |
+| [Dragon-scale Shield](#dragon-scale-shield) | The Ender Dragon slain by a player, 10%; treasure of bastion remnants and end cities, 10% | No |
+| [Boots of Beren](#boots-of-beren) | Chests of ancient cities, strongholds and woodland mansions, and vaults of trial chambers, ominous or not, 10% | No |
+| [Silmaril](#silmaril) | Treasure of end cities and bastion remnants, 10%; elder guardians slain by a player, 10%; only while it is not in the world | No |
 
 ## Palantír
 

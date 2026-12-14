@@ -57,6 +57,7 @@ public final class RedArrow extends LoreItem {
     protected void setUp(Plugin plugin) {
         LoreLoot.chest(LoreLoot.table("chests/pillager_outpost"), this::create, CHEST_CHANCE);
         LoreLoot.chest(LoreLoot.table("chests/woodland_mansion"), this::create, CHEST_CHANCE);
+        LoreLoot.chest(LoreLoot.table("chests/village/village_plains_house"), this::create, 0.05);
     }
 
     @EventHandler(priority = EventPriority.LOW)

@@ -44,7 +44,7 @@ public final class Palantir extends LoreItem {
     /// How far the stone looks, in chunks.
     private static final int SEARCH_CHUNKS = 64;
     private static final int SHOW_SECONDS = 15;
-    private static final double CHEST_CHANCE = 0.05;
+    private static final double CHEST_CHANCE = 0.10;
     private static final Particle.DustOptions GLOW = new Particle.DustOptions(Color.fromRGB(0xF0A040), 1.2f);
     private final Cooldown cooldown = new Cooldown();
 
@@ -103,6 +103,9 @@ public final class Palantir extends LoreItem {
     protected void setUp(Plugin plugin) {
         LoreLoot.chest(LoreLoot.tables("chests/ancient_city"), this::create, CHEST_CHANCE);
         LoreLoot.chest(LoreLoot.tables("chests/stronghold"), this::create, CHEST_CHANCE);
+        // The stones of the North were lost with Arvedui in the Ice Bay of Forochel.
+        LoreLoot.chest(LoreLoot.table("chests/igloo_chest"), this::create, CHEST_CHANCE);
+        LoreLoot.chest(LoreLoot.table("chests/shipwreck_treasure"), this::create, CHEST_CHANCE);
     }
 
     @EventHandler(priority = EventPriority.LOW)

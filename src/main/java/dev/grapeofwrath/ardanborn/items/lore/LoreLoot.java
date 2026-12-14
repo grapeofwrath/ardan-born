@@ -18,7 +18,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
-/// Where the lore items are found: one list of every chest, vault and mob that may hold one, and the
+/// Where the lore items and the Rings of Power are found: one list of every chest, vault and mob that may hold one, and the
 /// chance of each. Each roll is made on its own, so one chest may hold two different things.
 public final class LoreLoot implements Listener {
     /// `make` may return null when the item can't be found just now (a unique relic that already exists).
