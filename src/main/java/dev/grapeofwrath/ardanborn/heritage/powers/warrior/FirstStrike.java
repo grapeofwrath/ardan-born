@@ -17,6 +17,8 @@ import org.bukkit.persistence.PersistentDataType;
 public final class FirstStrike extends BasePower {
     private static final NamespacedKey STRUCK_BY = Keys.key("first_struck_by");
     private static final double BONUS = 1.5;
+    /// Under the full moon (Night-watch).
+    private static final double MOON_BONUS = 2.0;
 
     public FirstStrike() {
         super("first_strike", "First Strike",
@@ -32,7 +34,7 @@ public final class FirstStrike extends BasePower {
             String me = p.getUniqueId().toString();
             if (struck.contains(me)) return;
             data.set(STRUCK_BY, PersistentDataType.STRING, struck.isEmpty() ? me : struck + "," + me);
-            e.setDamage(e.getDamage() * BONUS);
+            e.setDamage(e.getDamage() * (NightWatch.active(p) ? MOON_BONUS : BONUS));
         });
     }
 }

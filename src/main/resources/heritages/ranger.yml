@@ -4,11 +4,13 @@ order: 2
 icon: bow
 description: >-
   In the wild lands the Dúnedain wandered, and few knew their names. Their quivers were not emptied, the prey they
-  had marked was not lost, the long road did not weary them, and their passing went unmarked.
+  had marked was not lost, the long road did not weary them, and their passing went unmarked;
+  and the full moon was their hunting moon.
 powers:
   - endless_quiver
   - hunt_prey
   - wayfarer
   - unseen
+  - hunters_moon
 # max-players: 5   # at most this many players at once; leave out for any number
 # enabled: false    # hides this heritage

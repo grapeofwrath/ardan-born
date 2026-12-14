@@ -36,7 +36,7 @@ public final class Cleave extends BasePower {
                         if (near instanceof Monster other && other != victim) {
                             left--;
                             cleaved = other;
-                            splash = e.getFinalDamage() * 0.5;
+                            splash = e.getFinalDamage() * (NightWatch.active(p) ? 1.0 : 0.5);
                             try {
                                 other.damage(splash, p);
                             } finally {

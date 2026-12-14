@@ -4,10 +4,11 @@ order: 6
 icon: glistering_melon_slice
 description: >-
   Some walk among growing things and among the hurt alike, and both are mended by their hands: the field yields
-  more to them, and the wounded rise healed.
+  more to them, and the wounded rise healed; and under the full moon the green things answer them most.
 powers:
   - hands_of_the_healer
   - green_thumb
   - bountiful_harvest
+  - moonlit_harvest
 # max-players: 5   # at most this many players at once; leave out for any number
 # enabled: false    # hides this heritage

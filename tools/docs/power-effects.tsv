@@ -73,5 +73,8 @@ sparing_hand	When a brewing stand you last loaded finishes a brew, there's a 33%
 cordial_of_imladris	Only you can craft [Miruvor](provisions-and-craft.md#miruvor).
 bountiful_harvest	Ripe crops you break or pick drop 50% more: wheat, carrots, potatoes, beetroots, nether wart, cocoa beans, sweet berries and glow berries.
 moon_brewed	A brew you loaded that finishes at night under a full moon, with open sky over the stand, comes out one level above vanilla's strongest, e.g. Strength III. An effect with only one level, such as Night Vision, lasts twice as long instead.
-wild_allies	When you strike a hostile mob, untamed wolves, foxes and polar bears within 16 blocks attack it for 20 seconds. If none is near, once every 2 minutes a beast of the biome comes to fight beside you for 20 seconds, then leaves.
+wild_allies	When you strike a hostile mob, untamed wolves, foxes and polar bears within 16 blocks attack it for 20 seconds. If none is near, once every 2 minutes a beast of the biome comes to fight beside you for 20 seconds, then leaves. On a full-moon night, three come whether or not others are near, they stay 40 seconds, and the call is ready again after 1 minute.
 unyielding	A melee blow you block with a shield deals 25% of the blocked damage back to the attacker. Axes can't disable your shield.
+moonlit_harvest	On a full-moon night: [Green Thumb](powers.md#green-thumb) reaches 10 blocks and works three times as fast, [Bountiful Harvest](powers.md#bountiful-harvest) gives 100% more, and grass, ferns and flowers you break drop [Healing Herbs](provisions-and-craft.md#healing-herbs) 15% of the time.
+hunters_moon	On a full-moon night: [Hunt Prey](powers.md#hunt-prey) marks for 2 minutes and the prey takes 40% more, and your arrows fly 25% faster.
+night_watch	On a full-moon night: [First Strike](powers.md#first-strike) deals 100% more, and [Cleave](powers.md#cleave) deals full damage to the mobs beside the target instead of half.

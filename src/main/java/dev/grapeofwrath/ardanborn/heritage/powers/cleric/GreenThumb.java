@@ -32,19 +32,24 @@ public final class GreenThumb extends BasePower {
     public void tick(Player p) {
         ThreadLocalRandom random = ThreadLocalRandom.current();
         Block center = p.getLocation().getBlock();
-        for (int x = -RADIUS; x <= RADIUS; x++) {
+        // Under the full moon (Moonlit Harvest): twice as far, three times as fast.
+        boolean moonlit = MoonlitHarvest.active(p);
+        int radius = moonlit ? RADIUS * 2 : RADIUS;
+        double cropChance = moonlit ? CROP_CHANCE * 3 : CROP_CHANCE;
+        double saplingChance = moonlit ? SAPLING_CHANCE * 3 : SAPLING_CHANCE;
+        for (int x = -radius; x <= radius; x++) {
             for (int y = -HEIGHT; y <= HEIGHT; y++) {
-                for (int z = -RADIUS; z <= RADIUS; z++) {
+                for (int z = -radius; z <= radius; z++) {
                     Block block = center.getRelative(x, y, z);
                     Material type = block.getType();
                     if (Tag.SAPLINGS.isTagged(type)) {
-                        if (random.nextDouble() < SAPLING_CHANCE) block.applyBoneMeal(BlockFace.UP);
+                        if (random.nextDouble() < saplingChance) block.applyBoneMeal(BlockFace.UP);
                         continue;
                     }
                     if (type == Material.PITCHER_CROP) continue;
                     if (!Tag.CROPS.isTagged(type) && !EXTRA_PLANTS.contains(type)) continue;
                     if (!(block.getBlockData() instanceof Ageable crop)) continue;
-                    if (crop.getAge() >= crop.getMaximumAge() || random.nextDouble() >= CROP_CHANCE) continue;
+                    if (crop.getAge() >= crop.getMaximumAge() || random.nextDouble() >= cropChance) continue;
                     crop.setAge(crop.getAge() + 1);
                     block.setBlockData(crop);
                     block.getWorld().spawnParticle(Particle.HAPPY_VILLAGER,

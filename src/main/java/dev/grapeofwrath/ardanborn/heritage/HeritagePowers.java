@@ -39,6 +39,7 @@ public final class HeritagePowers {
                 new dev.grapeofwrath.ardanborn.heritage.powers.cleric.BountifulHarvest(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.cleric.GreenThumb(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.cleric.HandsOfTheHealer(),
+                new dev.grapeofwrath.ardanborn.heritage.powers.cleric.MoonlitHarvest(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.hobbit.BagginsPocket(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.hobbit.FortunateFolk(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.hobbit.SecondBreakfast(),
@@ -56,6 +57,7 @@ public final class HeritagePowers {
                 new dev.grapeofwrath.ardanborn.heritage.powers.peredhil.SwiftOfTheHalfElven(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.ranger.EndlessQuiver(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.ranger.HuntPrey(),
+                new dev.grapeofwrath.ardanborn.heritage.powers.ranger.HuntersMoon(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.ranger.Unseen(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.ranger.Wayfarer(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.rohirrim.BaneOfTheDunlendings(),
@@ -84,6 +86,7 @@ public final class HeritagePowers {
                 new dev.grapeofwrath.ardanborn.heritage.powers.warrior.Cleave(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.warrior.FirstStrike(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.warrior.HardenedVeteran(),
+                new dev.grapeofwrath.ardanborn.heritage.powers.warrior.NightWatch(),
                 new dev.grapeofwrath.ardanborn.heritage.powers.warrior.Unyielding()
         );
     }

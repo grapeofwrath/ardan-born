@@ -6,6 +6,7 @@ import org.bukkit.Material;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.event.player.PlayerHarvestBlockEvent;
 import org.bukkit.inventory.ItemStack;
@@ -20,6 +21,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class BountifulHarvest extends BasePower {
     public static final String ID = "bountiful_harvest";
     private static final double EXTRA = 0.5;
+    private static final double MOONLIT_EXTRA = 1.0;
     /// Crops that are only harvested ripe: an Ageable block at its maximum age.
     private static final Set<Material> CROPS = EnumSet.of(Material.WHEAT, Material.CARROTS, Material.POTATOES,
             Material.BEETROOTS, Material.NETHER_WART, Material.COCOA);
@@ -36,22 +38,24 @@ public final class BountifulHarvest extends BasePower {
 
     @Override
     public void hooks(Hooks hooks) {
-        hooks.onActive(BlockDropItemEvent.class, BlockDropItemEvent::getPlayer, (_, e) -> {
+        hooks.onActive(BlockDropItemEvent.class, BlockDropItemEvent::getPlayer, (p, e) -> {
             if (!ripe(e.getBlockState())) return;
+            double extra = extra(p);
             for (Item item : e.getItems()) {
                 ItemStack stack = item.getItemStack();
                 if (!PRODUCE.contains(stack.getType())) continue;
-                stack.setAmount(raised(stack.getAmount(), stack.getMaxStackSize()));
+                stack.setAmount(raised(stack.getAmount(), stack.getMaxStackSize(), extra));
                 item.setItemStack(stack);
             }
         });
         // Sweet berries and glow berries, picked with a right-click.
-        hooks.onActive(PlayerHarvestBlockEvent.class, PlayerHarvestBlockEvent::getPlayer, (_, e) -> {
+        hooks.onActive(PlayerHarvestBlockEvent.class, PlayerHarvestBlockEvent::getPlayer, (p, e) -> {
+            double extra = extra(p);
             ListIterator<ItemStack> drops = e.getItemsHarvested().listIterator();
             while (drops.hasNext()) {
                 ItemStack stack = drops.next();
                 if (PRODUCE.contains(stack.getType())) {
-                    drops.set(stack.asQuantity(raised(stack.getAmount(), stack.getMaxStackSize())));
+                    drops.set(stack.asQuantity(raised(stack.getAmount(), stack.getMaxStackSize(), extra)));
                 }
             }
         });
@@ -62,9 +66,14 @@ public final class BountifulHarvest extends BasePower {
                 && crop.getAge() >= crop.getMaximumAge();
     }
 
-    /// Half as much again, with any half counted by chance: 1 becomes 1 or 2, 3 becomes 4 or 5.
-    private static int raised(int amount, int max) {
-        double raised = amount * (1 + EXTRA);
+    /// Half as much again, or under the full moon (Moonlit Harvest) twice as much.
+    private static double extra(Player p) {
+        return MoonlitHarvest.active(p) ? MOONLIT_EXTRA : EXTRA;
+    }
+
+    /// The amount raised by `extra`, with any part counted by chance: at half again, 1 becomes 1 or 2.
+    private static int raised(int amount, int max, double extra) {
+        double raised = amount * (1 + extra);
         int whole = (int) raised;
         if (ThreadLocalRandom.current().nextDouble() < raised - whole) whole++;
         return Math.min(whole, max);

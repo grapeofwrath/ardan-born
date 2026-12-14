@@ -3,9 +3,9 @@ title: "Classes"
 ---
 | | Powers |
 |---|---|
-| [Warrior](#warrior) | 4 |
-| [Ranger](#ranger) | 4 |
-| [Cleric](#cleric) | 3 |
+| [Warrior](#warrior) | 5 |
+| [Ranger](#ranger) | 5 |
+| [Cleric](#cleric) | 4 |
 | [Loremaster](#loremaster) | 3 |
 | [Beastfriend](#beastfriend) | 3 |
 | [Smith](#smith) | 2 |
@@ -22,6 +22,7 @@ title: "Classes"
 | [Cleave](powers.md#cleave) | Sword and axe hits also deal half damage to up to two hostile mobs within 2.5 blocks of the target. Never hits players, pets or villagers. |
 | [Hardened Veteran](powers.md#hardened-veteran) | +4 hearts and +25% knockback resistance, which stacks with netherite armor. The new hearts start empty. |
 | [Unyielding](powers.md#unyielding) | A melee blow you block with a shield deals 25% of the blocked damage back to the attacker. Axes can't disable your shield. |
+| [Night-watch](powers.md#night-watch) | On a full-moon night: [First Strike](powers.md#first-strike) deals 100% more, and [Cleave](powers.md#cleave) deals full damage to the mobs beside the target instead of half. |
 
 ## Ranger
 
@@ -33,6 +34,7 @@ title: "Classes"
 | [Hunt Prey](powers.md#hunt-prey) | The last mob your arrow hit glows for 60 seconds, through walls, and takes 20% more damage from you, from any source. |
 | [Wayfarer](powers.md#wayfarer) | 25% chance not to lose a hunger point. Saturation drains as usual. |
 | [Unseen](powers.md#unseen) | While you sneak you have Speed I, and hostile mobs more than 8 blocks away don't notice you, or more than 6 blocks away while you wear the [Elven Cloak of Lórien](adornments.md#the-adornments). |
+| [Hunter's Moon](powers.md#hunters-moon) | On a full-moon night: [Hunt Prey](powers.md#hunt-prey) marks for 2 minutes and the prey takes 40% more, and your arrows fly 25% faster. |
 
 ## Cleric
 
@@ -43,6 +45,7 @@ title: "Classes"
 | [Hands of the Healer](powers.md#hands-of-the-healer) | Hold [Healing Herbs](provisions-and-craft.md#healing-herbs) and right-click a player: they gain Regeneration II for 8 seconds, are cured of Poison and Wither, and any [Morgul wound](morgul-wound.md#treatment) is held back. 15-second cooldown. Sneak and right-click: you and players within 8 blocks heal 3 hearts, and undead within 8 blocks take 3 hearts of magic damage. 60-second cooldown. Each heal uses one herb. |
 | [Green Thumb](powers.md#green-thumb) | Each second, crops within 5 blocks (2 up or down) have a 5% chance to grow a stage, and saplings and mangrove propagules a 1% chance to grow as if bone-mealed. |
 | [Bountiful Harvest](powers.md#bountiful-harvest) | Ripe crops you break or pick drop 50% more: wheat, carrots, potatoes, beetroots, nether wart, cocoa beans, sweet berries and glow berries. |
+| [Moonlit Harvest](powers.md#moonlit-harvest) | On a full-moon night: [Green Thumb](powers.md#green-thumb) reaches 10 blocks and works three times as fast, [Bountiful Harvest](powers.md#bountiful-harvest) gives 100% more, and grass, ferns and flowers you break drop [Healing Herbs](provisions-and-craft.md#healing-herbs) 15% of the time. |
 
 ## Loremaster
 
@@ -62,7 +65,7 @@ title: "Classes"
 |---|---|
 | [Friend of Beasts](powers.md#friend-of-beasts) | Wild beasts don't target you unless you strike first. Your tamed animals take half damage, and heal 1 heart every 10 seconds within 16 blocks of you. |
 | [Call of Huan](powers.md#call-of-huan) | Right-click with a bone, in the air or at a block, to call Huan for 5 minutes. 3-minute cooldown, from when he leaves. The bone isn't used up. Where the server lets wolves be ridden, you can ride him, and he bites what you hit. |
-| [Wild Allies](powers.md#wild-allies) | When you strike a hostile mob, untamed wolves, foxes and polar bears within 16 blocks attack it for 20 seconds. If none is near, once every 2 minutes a beast of the biome comes to fight beside you for 20 seconds, then leaves. |
+| [Wild Allies](powers.md#wild-allies) | When you strike a hostile mob, untamed wolves, foxes and polar bears within 16 blocks attack it for 20 seconds. If none is near, once every 2 minutes a beast of the biome comes to fight beside you for 20 seconds, then leaves. On a full-moon night, three come whether or not others are near, they stay 40 seconds, and the call is ready again after 1 minute. |
 
 ## Smith
 

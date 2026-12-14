@@ -77,6 +77,11 @@ public final class Powers {
         return (int) ((world.getFullTime() / 24000L) % 8L);
     }
 
+    /** Night in the Overworld, under a full moon (whatever is overhead). */
+    public static boolean isFullMoonNight(World world) {
+        return isNight(world) && moonPhase(world) == 0;
+    }
+
     /** Nights from this one until the moon is full: 0 on a full-moon night. */
     public static int nightsUntilFullMoon(World world) {
         return (8 - moonPhase(world)) % 8;

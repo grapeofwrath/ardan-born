@@ -4,11 +4,12 @@ order: 1
 icon: diamond_sword
 description: >-
   Long had the soldier of the free peoples been at war, and it had made them hard. Heavy fell their first blow,
-  and the stroke that felled one foe did not end there.
+  and the stroke that felled one foe did not end there; and under the full moon they kept the watch.
 powers:
   - first_strike
   - cleave
   - hardened_veteran
   - unyielding
+  - night_watch
 # max-players: 5   # at most this many players at once; leave out for any number
 # enabled: false    # hides this heritage

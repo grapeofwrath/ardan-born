@@ -20,6 +20,8 @@ public final class HuntPrey extends BasePower {
     private static final long PREY_MS = 60_000;
     private static final int PREY_TICKS = 1200;
     private static final double PREY_BONUS = 1.2;
+    /// Under the full moon (Hunter's Moon): more damage, and twice as long a mark.
+    private static final double MOON_BONUS = 1.4;
 
     private record Prey(UUID target, long until) {}
 
@@ -40,7 +42,7 @@ public final class HuntPrey extends BasePower {
                     Prey current = prey.get(p.getUniqueId());
                     long now = System.currentTimeMillis();
                     if (current != null && current.target().equals(victim.getUniqueId()) && now < current.until()) {
-                        e.setDamage(e.getDamage() * PREY_BONUS);
+                        e.setDamage(e.getDamage() * (HuntersMoon.active(p) ? MOON_BONUS : PREY_BONUS));
                     }
                     if (!(e.getDamager() instanceof Arrow)) return;
                     // An arrow marks (or re-marks) the prey.
@@ -48,8 +50,9 @@ public final class HuntPrey extends BasePower {
                             && Bukkit.getEntity(current.target()) instanceof LivingEntity old) {
                         old.removePotionEffect(PotionEffectType.GLOWING);
                     }
-                    prey.put(p.getUniqueId(), new Prey(victim.getUniqueId(), now + PREY_MS));
-                    Powers.effect(victim, PotionEffectType.GLOWING, PREY_TICKS, 0);
+                    int length = HuntersMoon.active(p) ? 2 : 1;
+                    prey.put(p.getUniqueId(), new Prey(victim.getUniqueId(), now + PREY_MS * length));
+                    Powers.effect(victim, PotionEffectType.GLOWING, PREY_TICKS * length, 0);
                 });
     }
 

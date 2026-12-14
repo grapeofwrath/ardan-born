@@ -503,6 +503,15 @@ The last mob your arrow hit glows for 60 seconds, through walls, and takes 20% m
 
 Used by [Ranger](classes.md#ranger)
 
+### Hunter's Moon
+
+On a full-moon night: [Hunt Prey](powers.md#hunt-prey) marks for 2 minutes and the prey takes 40% more, and your arrows fly 25% faster.
+
+- Full moon: as for [Moonlit Harvest](#moonlit-harvest).
+- The faster arrows go from bows and crossbows, and fly farther too.
+
+Used by [Ranger](classes.md#ranger)
+
 ### Lake-town Kitchens
 
 Only you can craft [Fish and Chips](provisions-and-craft.md#fish-and-chips) and [Smoked Salmon](provisions-and-craft.md#smoked-salmon).
@@ -533,6 +542,24 @@ A brew you loaded that finishes at night under a full moon, with open sky over t
 - [Potion Master](#potion-master) raises it one level more when you drink or throw it.
 
 Used by [Apothecary](classes.md#apothecary)
+
+### Moonlit Harvest
+
+On a full-moon night: [Green Thumb](powers.md#green-thumb) reaches 10 blocks and works three times as fast, [Bountiful Harvest](powers.md#bountiful-harvest) gives 100% more, and grass, ferns and flowers you break drop [Healing Herbs](provisions-and-craft.md#healing-herbs) 15% of the time.
+
+- Full moon: from time 13000 to 23000 on the first night of the 8-night cycle, anywhere in the Overworld; open sky isn't needed.
+- Herbs: from short and tall grass, ferns, large ferns and every flower, broken by hand or tool, but not in creative.
+
+Used by [Cleric](classes.md#cleric)
+
+### Night-watch
+
+On a full-moon night: [First Strike](powers.md#first-strike) deals 100% more, and [Cleave](powers.md#cleave) deals full damage to the mobs beside the target instead of half.
+
+- Full moon: as for [Moonlit Harvest](#moonlit-harvest).
+- [Unyielding](#unyielding) and [Hardened Veteran](#hardened-veteran) are not changed.
+
+Used by [Warrior](classes.md#warrior)
 
 ### Potion Master
 
@@ -629,13 +656,14 @@ Used by [Ranger](classes.md#ranger)
 
 ### Wild Allies
 
-When you strike a hostile mob, untamed wolves, foxes and polar bears within 16 blocks attack it for 20 seconds. If none is near, once every 2 minutes a beast of the biome comes to fight beside you for 20 seconds, then leaves.
+When you strike a hostile mob, untamed wolves, foxes and polar bears within 16 blocks attack it for 20 seconds. If none is near, once every 2 minutes a beast of the biome comes to fight beside you for 20 seconds, then leaves. On a full-moon night, three come whether or not others are near, they stay 40 seconds, and the call is ready again after 1 minute.
 
 - Only melee hits on hostile mobs. Never players, and never tamed animals, yours or another's.
 - Beasts already near keep at the foe for 20 seconds, or until it falls, then return to their own ways.
 - The beast called: a fox in taiga, a polar bear in snowy and frozen biomes, an ocelot in jungles, and a wolf anywhere else. It comes about 3 blocks away.
 - It is called only when no wild wolf, fox or polar bear is near. It drops nothing and isn't saved with the world.
 - The 2-minute cooldown starts when it comes.
+- Full moon: from time 13000 to 23000 on the first night of the 8-night cycle, anywhere in the Overworld; open sky isn't needed. The beasts already near still fight for 20 seconds.
 
 Used by [Beastfriend](classes.md#beastfriend)
 

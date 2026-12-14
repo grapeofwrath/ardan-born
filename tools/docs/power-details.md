@@ -210,7 +210,20 @@ Never drawn: Silk Touch, Mending, Infinity, Flame, Multishot, Channeling. Only t
 - The beast called: a fox in taiga, a polar bear in snowy and frozen biomes, an ocelot in jungles, and a wolf anywhere else. It comes about 3 blocks away.
 - It is called only when no wild wolf, fox or polar bear is near. It drops nothing and isn't saved with the world.
 - The 2-minute cooldown starts when it comes.
+- Full moon: from time 13000 to 23000 on the first night of the 8-night cycle, anywhere in the Overworld; open sky isn't needed. The beasts already near still fight for 20 seconds.
 
 ## unyielding
 - Only melee blows, not arrows or blasts. The damage returned is thorns damage from you, so melee bonuses don't add to it.
 - Axes can't disable your shield, whether a player's or a vindicator's.
+
+## moonlit_harvest
+- Full moon: from time 13000 to 23000 on the first night of the 8-night cycle, anywhere in the Overworld; open sky isn't needed.
+- Herbs: from short and tall grass, ferns, large ferns and every flower, broken by hand or tool, but not in creative.
+
+## hunters_moon
+- Full moon: as for [Moonlit Harvest](#moonlit-harvest).
+- The faster arrows go from bows and crossbows, and fly farther too.
+
+## night_watch
+- Full moon: as for [Moonlit Harvest](#moonlit-harvest).
+- [Unyielding](#unyielding) and [Hardened Veteran](#hardened-veteran) are not changed.
