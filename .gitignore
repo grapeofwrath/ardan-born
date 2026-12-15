@@ -25,3 +25,4 @@ __pycache__/
 
 # playtest log, overwritten each playtest
 tools/playtest/latest-log.md
+tools/playtest/survey/results-*.json
