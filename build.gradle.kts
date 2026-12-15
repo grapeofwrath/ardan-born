@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "dev.grapeofwrath"
-version = "2.1.0"
+version = "2.1.1"
 
 val paperVersion = "26.3.build.256-stable"
 val minecraftVersion = "26.3"
