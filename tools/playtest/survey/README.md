@@ -9,6 +9,7 @@ here are the results of past runs, kept to compare against after a change to the
 | `rings-2026-12-14.md`, `.json` | Rings, 10 of each place (trial chambers apart), 1 opening + 10 refreshes |
 | `relics-2026-12-14.md`, `.json` | Relics, 10 of each place (trial chambers apart), 1 opening + 10 refreshes |
 | `trials-2026-12-14.md`, `.json` | Rings and relics in 10 trial chambers, every vault opened once (`KIND=trials`) |
+| `rings-mineshaft-fortress-2026-12-14.md`, `.json` | Mineshafts and fortresses after the raise to 5% (12445c0) |
 
 ## Running
 
