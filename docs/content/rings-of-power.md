@@ -11,8 +11,8 @@ The rings cannot be crafted. They lie hidden in the chests of ancient cities, of
 |---|---|---|
 | Chests of ancient cities, strongholds, bastion remnants and woodland mansions, the treasure of end cities, and ominous vaults of trial chambers | Ring of the Seven, Ring of the Nine | 10% each |
 | The same places | Narya, Nenya, Vilya, the One Ring | 5% each, and only while that ring is not already in the world ([unique](#unique-rings)) |
-| Chests of mineshafts | Ring of the Seven | 2% |
-| Chests of nether fortresses | Ring of the Nine | 2% |
+| Chests of mineshafts | Ring of the Seven | 5% |
+| Chests of nether fortresses | Ring of the Nine | 5% |
 | A catch from open water in a river | Any ring | 1%; a unique ring only while it is not already in the world |
 
 ## Wearing a ring

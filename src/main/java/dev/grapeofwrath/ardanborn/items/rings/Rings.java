@@ -51,7 +51,7 @@ public final class Rings implements Listener {
     private static final double COMMON_CHANCE = 0.10;
     private static final double UNIQUE_CHANCE = 0.05;
     /// The dwarf-rings in mineshafts and the Nine in nether fortresses. Both are common, so the chance is lower.
-    private static final double THEMED_CHANCE = 0.02;
+    private static final double THEMED_CHANCE = 0.05;
     /// As Déagol found the One in the Anduin: a catch in a river may be a ring.
     private static final double RIVER_CHANCE = 0.01;
 
