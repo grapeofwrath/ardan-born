@@ -43,7 +43,7 @@ The barding is made from horse armor of diamond or netherite, and a horse wears 
 
 ## The Mearas
 
-Of all horses the Mearas were the noblest, and though any rider may in time break one in, to the Rohirrim they yield at once. White is their coat, and their name is written in gold.
+Of all horses the Mearas were the noblest, and though any rider may in time break one in, to the Rohirrim they yield at once. Their coats are of every hue that horses bear, but their name is written in gold; and Shadowfax alone is white, from his mane to his hooves, as no other horse is.
 
 | | Meara | Shadowfax |
 |---|---|---|

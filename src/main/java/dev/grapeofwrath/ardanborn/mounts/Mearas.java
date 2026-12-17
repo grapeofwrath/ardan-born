@@ -48,7 +48,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
-/// The Mearas: rare white horses, bred by the Rohirrim or found wild in the plains; and Shadowfax, their
+/// The Mearas: rare horses of any coat, bred by the Rohirrim or found wild in the plains; and Shadowfax, their
 /// lord, of whom there is one in the world.
 ///
 /// Anyone may tame a Meara by breaking it in; one of the Rohirrim tames it the moment they mount. Shadowfax
@@ -206,8 +206,11 @@ public final class Mearas implements Listener {
     private static void make(Horse horse, String kind) {
         boolean lord = kind.equals(SHADOWFAX);
         horse.getPersistentDataContainer().set(KIND, PersistentDataType.STRING, kind);
-        horse.setColor(Horse.Color.WHITE);
-        horse.setStyle(Horse.Style.NONE);
+        // A Meara keeps the coat it was born with; Shadowfax is white from nose to hoof.
+        if (lord) {
+            horse.setColor(Horse.Color.WHITE);
+            horse.setStyle(Horse.Style.NONE);
+        }
         horse.customName(Component.text(lord ? "Shadowfax" : "Meara", NamedTextColor.GOLD));
         base(horse, Attribute.MAX_HEALTH, lord ? 60 : 40);
         base(horse, Attribute.MOVEMENT_SPEED, BEST_SPEED * (lord ? 1.25 : 1.1));
