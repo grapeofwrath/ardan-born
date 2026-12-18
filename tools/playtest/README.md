@@ -27,7 +27,7 @@ turn, and ends with one report of every script's counts, failures and time:
 
 ```
 tools/playtest/run all                    # every script
-tools/playtest/run quick                  # items, smithing, weapons, heritage, enchants, artifacts, rings, apothecary, moonlit
+tools/playtest/run quick                  # items, smithing, weapons, racemenu, heritage, enchants, artifacts, rings, apothecary, moonlit
 tools/playtest/run long                   # powers, fisher, moon, adornments, circlets, armor, lore
 tools/playtest/run powers rings           # named scripts
 tools/playtest/run armor:edoras,mithril   # only those sections (any section whose name contains one of them)
@@ -44,6 +44,7 @@ A single script also runs on its own, with the server and client up: `python3 to
 | `smithing.py` | Every smithing upgrade at a real table, rune inscription, the grindstone under Purpur's `remove-attributes` |
 | `armor.py` | Armor piece and full-set effects (about 20 minutes) |
 | `weapons.py` | Weapon bonuses, barding, Cleave |
+| `racemenu.py` | The race items menu: swap hands with a template, the recipe view lets nothing out |
 | `powers.py` | Ancestry and class powers, goat-horn songs, food (about 5 minutes) |
 | `heritage.py` | Heritage commands, and powers checked by attribute, damage, food and effect |
 | `artifacts.py` | Artifacts used by right-click, the Arkenstone pickaxe |

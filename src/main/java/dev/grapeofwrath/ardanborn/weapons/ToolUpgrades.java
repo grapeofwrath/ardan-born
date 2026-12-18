@@ -59,6 +59,13 @@ public final class ToolUpgrades implements Listener {
         return UPGRADES.stream().map(ToolUpgrade::id).collect(Collectors.toSet());
     }
 
+    public static @Nullable ToolUpgrade byId(String id) {
+        for (ToolUpgrade upgrade : UPGRADES) {
+            if (upgrade.id().equals(id)) return upgrade;
+        }
+        return null;
+    }
+
     public static @Nullable ToolUpgrade of(@Nullable ItemStack item) {
         for (ToolUpgrade upgrade : UPGRADES) {
             if (upgrade.is(item)) return upgrade;

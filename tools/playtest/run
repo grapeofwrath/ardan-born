@@ -22,7 +22,7 @@ from pathlib import Path
 sys.stdout.reconfigure(line_buffering=True)  # in order with the scripts' output, even into a file
 HERE = Path(__file__).resolve().parent
 TESTS = HERE / "tests"
-QUICK = ["items", "smithing", "weapons", "heritage", "enchants", "artifacts", "rings", "apothecary", "moonlit"]
+QUICK = ["items", "smithing", "weapons", "racemenu", "heritage", "enchants", "artifacts", "rings", "apothecary", "moonlit"]
 LONG = ["powers", "fisher", "moon", "adornments", "circlets", "armor", "lore"]
 GROUPS = {"quick": QUICK, "long": LONG, "all": QUICK + LONG}
 

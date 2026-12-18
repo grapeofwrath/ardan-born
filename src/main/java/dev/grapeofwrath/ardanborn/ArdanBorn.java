@@ -67,6 +67,7 @@ public final class ArdanBorn extends JavaPlugin {
         pm.registerEvents(new MoonlitAnvil(), this);
         pm.registerEvents(new GrindstoneGuard(), this);
         ToolUpgrades.registerAll(this);
+        dev.grapeofwrath.ardanborn.weapons.RaceItemsMenu.register(this);
         Runes.registerAll(this);
         Rings.registerAll(this);
         Summons.register(this);

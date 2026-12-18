@@ -1,27 +1,59 @@
 #!/usr/bin/env bash
-# Draw the resource pack of the adornments screen and zip it: tools/pack/build (in the playtest shell).
+# Draw the resource pack of the adornments and race items screens and zip it: tools/pack/build (in the playtest shell).
 # Never rebuild a zip that has been published. Raise the number here and in AdornmentPack.java instead.
 set -euo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-OUT=$ROOT/docs/static/pack/adornments-2.zip
+OUT=$ROOT/docs/static/pack/adornments-3.zip
 P=$(mktemp -d); trap 'rm -rf "$P"' EXIT
 A=$P/assets/ardanborn
 mkdir -p "$A"/{items,models/item,textures/item,textures/font,font} "$(dirname "$OUT")"
-echo '{"pack":{"description":"ArdanBorn adornments","min_format":97,"max_format":97}}' > "$P/pack.mcmeta"
+echo '{"pack":{"description":"ArdanBorn screens","min_format":97,"max_format":97}}' > "$P/pack.mcmeta"
 echo '{"model":{"type":"minecraft:empty"}}' > "$A/items/empty.json"
 
-# The screen's background is a glyph in its title:  steps back to the edge,  back to the title.
+# A screen's background is a glyph in its title.  steps back to the edge,  back to the title after the
+# adornments background,  after a recipe background; - step back 1, 2, 4 ... 128 pixels.
 cat > "$A/font/screen.json" <<'J'
 {"providers":[
-{"type":"space","advances":{"":-8,"":-165}},
-{"type":"bitmap","file":"ardanborn:font/adornments.png","ascent":13,"height":35,"chars":[""]}]}
+{"type":"space","advances":{"":-8,"":-165,"":-169,
+ "":-1,"":-2,"":-4,"":-8,"":-16,"":-32,"":-64,"":-128}},
+{"type":"bitmap","file":"ardanborn:font/adornments.png","ascent":13,"height":35,"chars":[""]},
+{"type":"bitmap","file":"ardanborn:font/smithing_1.png","ascent":13,"height":108,"chars":[""]},
+{"type":"bitmap","file":"ardanborn:font/smithing_2.png","ascent":13,"height":108,"chars":[""]},
+{"type":"bitmap","file":"ardanborn:font/crafting.png","ascent":13,"height":108,"chars":[""]}]}
 J
-slots=()
-for c in 0 2 4 6 8; do x=$((7 + 18 * c))
-  slots+=(-fill '#373737' -draw "rectangle $x,17 $((x+17)),34" -fill white -draw "rectangle $((x+1)),18 $((x+17)),34"
-    -fill '#8b8b8b' -draw "rectangle $((x+1)),18 $((x+16)),33")
-done
-magick -size 176x35 xc:none +antialias -fill '#c6c6c6' -draw 'rectangle 4,4 171,34' "${slots[@]}" -strip "PNG32:$A/textures/font/adornments.png"
+# The vanilla font, drawn 15 pixels lower: the second line of a recipe screen's title.
+cp "$ROOT/tools/pack/font-low.json" "$A/font/low.json"
+
+slot() { # column, row: a chest slot's frame
+  local x=$((7 + 18 * $1)) y=$((17 + 18 * $2))
+  frame+=(-fill '#373737' -draw "rectangle $x,$y $((x+17)),$((y+17))" -fill white -draw "rectangle $((x+1)),$((y+1)) $((x+17)),$((y+17))"
+    -fill '#8b8b8b' -draw "rectangle $((x+1)),$((y+1)) $((x+16)),$((y+16))")
+}
+frame=()
+for c in 0 2 4 6 8; do slot $c 0; done
+magick -size 176x35 xc:none +antialias -fill '#c6c6c6' -draw 'rectangle 4,4 171,34' "${frame[@]}" -strip "PNG32:$A/textures/font/adornments.png"
+
+arrow() { # row: the big arrow across columns 4 and 5
+  local m=$((17 + 18 * $1 + 9))
+  frame+=(-fill '#8b8b8b' -draw "rectangle 86,$((m-2)) 99,$((m+2))" -draw "polygon 99,$((m-7)) 108,$m 99,$((m+7))")
+}
+result() { # column, row: a result slot, with the wider frame of the vanilla one
+  local x=$((7 + 18 * $1)) y=$((17 + 18 * $2))
+  frame+=(-fill '#373737' -draw "rectangle $((x-4)),$((y-4)) $((x+21)),$((y+21))" -fill white -draw "rectangle $((x-3)),$((y-3)) $((x+21)),$((y+21))"
+    -fill '#8b8b8b' -draw "rectangle $((x-3)),$((y-3)) $((x+20)),$((y+20))")
+  slot "$1" "$2"
+}
+recipe() { # name: a 5-row recipe screen with a header strip, then the frames drawn into $frame
+  magick -size 176x108 xc:none +antialias -fill '#c6c6c6' -draw 'rectangle 4,4 171,107' \
+    -fill '#b4b4b4' -draw 'rectangle 4,4 171,32' -fill '#a0a0a0' -draw 'line 4,33 171,33' -fill white -draw 'line 4,34 171,34' \
+    "${frame[@]}" \
+    -fill '#373737' -draw 'rectangle 7,89 24,106' -fill white -draw 'rectangle 8,90 23,105' -fill '#a8a8a8' -draw 'rectangle 8,90 22,104' \
+    -fill '#404040' -draw 'polygon 11,97 19,92 19,102' \
+    -strip "PNG32:$A/textures/font/$1.png"
+}
+frame=(); for r in 1; do slot 1 $r; slot 2 $r; slot 3 $r; arrow $r; slot 6 $r; done; recipe smithing_1
+frame=(); for r in 1 2; do slot 1 $r; slot 2 $r; slot 3 $r; arrow $r; slot 6 $r; done; recipe smithing_2
+frame=(); for r in 1 2 3; do for c in 1 2 3; do slot $c $r; done; done; arrow 2; result 6 2; recipe crafting
 
 item() { # name, then magick drawing arguments
   local n=$1; shift

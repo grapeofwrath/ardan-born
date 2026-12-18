@@ -15,6 +15,8 @@ Each ancestry has a template, which makes a set of armor, a weapon and a tool.
 | Great Eagle | [Feather of Thorondor](feather-of-thorondor.md) | Thorondor | Aeglos | Breath of Manwë |
 | Beorning | [Honey of Beorn](honey-of-beorn.md) | Carrock | Hunting Bow | Skin-changer's Claw |
 
+Hold a template and press the swap-hands key to see its race items, how each is made, and which you have made.
+
 The power level of effects can be adjusted in the [main config file](configuration.md#race-items).
 
 ## Templates

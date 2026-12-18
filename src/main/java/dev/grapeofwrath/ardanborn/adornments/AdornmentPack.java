@@ -21,19 +21,19 @@ import java.util.HexFormat;
 import java.util.Set;
 import java.util.UUID;
 
-/// The optional resource pack of the adornments screen, offered to each player as they join.
+/// The optional resource pack of the adornments and race items screens, offered to each player as they join.
 ///
 /// The zip is published with the docs (docs/static/pack) and also lies in the jar, only so that its hash can be
 /// worked out. Never change a published zip: give it a new name, since older versions still ask for it.
 public final class AdornmentPack implements Listener {
-    private static final String FILE = "adornments-2.zip";
+    private static final String FILE = "adornments-3.zip";
     private static final String URL = "https://grapeofwrath.github.io/ardan-born/pack/" + FILE;
     private static final UUID ID = UUID.fromString("5d0c7a52-3f0e-4e0b-9a6c-2b8f4a1d6e01");
     private static final Set<UUID> LOADED = new HashSet<>();
     private static @Nullable ResourcePackInfo info;
 
     /** Whether the player's client has loaded the pack. */
-    static boolean loaded(Player player) {
+    public static boolean loaded(Player player) {
         return LOADED.contains(player.getUniqueId());
     }
 
@@ -58,7 +58,7 @@ public final class AdornmentPack implements Listener {
         player.sendResourcePacks(ResourcePackRequest.resourcePackRequest()
                 .packs(info)
                 .required(false)
-                .prompt(Component.text("The look of the adornments screen. Without it the screen is plain, and works the same."))
+                .prompt(Component.text("The look of the adornments and race items screens. Without it they are plain, and work the same."))
                 .build());
         return true;
     }

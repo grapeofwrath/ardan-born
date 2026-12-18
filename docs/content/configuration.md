@@ -110,7 +110,7 @@ The heritages themselves are files in `plugins/ArdanBorn/heritages/`; see [Herit
 | Name | Default | Function |
 |---|---|---|
 | `drop-on-death` | `true` | Whether worn adornments drop when a player dies, as armor does. The `keep_inventory` game rule still applies |
-| `resource-pack` | `true` | Offers players the resource pack of the adornments screen as they join. Without it the screen is plain, and works the same |
+| `resource-pack` | `true` | Offers players the resource pack of the adornments and race items screens as they join. Without it the screens are plain, and work the same |
 
 ### Resource pack
 

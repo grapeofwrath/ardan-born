@@ -79,6 +79,6 @@ mearas:
 adornments:
   # Whether worn adornments drop when a player dies, as armor does. The keep_inventory game rule still applies.
   drop-on-death: true
-  # Offer players the resource pack of the adornments screen as they join. Without it the screen is plain, and
-  # works the same.
+  # Offer players the resource pack of the adornments and race items screens as they join. Without it the screens
+  # are plain, and work the same.
   resource-pack: true
